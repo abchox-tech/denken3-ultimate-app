@@ -8,7 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="電験三種" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d1f'/%3E%3Cpath d='M36 8L14 36h15l-3 20 24-28H35l1-20z' fill='%2338bdf8' stroke='%23facc15' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <title>電験三種 ALL-IN-ONE — 全解説ステップ総点検済 × テブナン図解 × ランダム迷宮 × 質問コーチ × 30分ラジオ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap" rel="stylesheet" />
+  <title>電験三種 ALL-IN-ONE — 手書きノート公式 × 全解説点検済 × テブナン図解 × ランダム迷宮 × 30分ラジオ</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);"></script>
   <style>
     :root {
@@ -397,6 +399,188 @@
     @keyframes eqBar { 0%, 100% { height: 6px; } 50% { height: 22px; } }
     .eq-bar { animation: eqBar 0.7s ease-in-out infinite; }
     img, svg, select, input, textarea { max-width: 100%; box-sizing: border-box; }
+
+    /* ===== ✏️ 手書きノート風・公式レンダラー (.nb-*) ===== */
+    .nb-card {
+      background-color: #fffdf6;
+      background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.085) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.085) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid #f43f5e;
+      border-radius: 13px;
+      padding: 11px 13px 10px 14px;
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      text-align: left;
+      max-width: 100%;
+    }
+    .nb-card.nb-amber { border-left-color: #f59e0b; }
+    .nb-card.nb-emerald { border-left-color: #10b981; }
+    .nb-card.nb-cyan { border-left-color: #0284c7; }
+    .nb-card.nb-compact {
+      padding: 8px 10px 8px 11px;
+      border-radius: 11px;
+      border-left-width: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    .nb-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .nb-title {
+      font-family: 'Klee One', 'Hiragino Maru Gothic ProN', 'Yu Gothic', cursive, sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #be123c;
+    }
+    .nb-card.nb-amber .nb-title { color: #b45309; }
+    .nb-card.nb-emerald .nb-title { color: #047857; }
+    .nb-card.nb-cyan .nb-title { color: #0369a1; }
+    .nb-math-box {
+      background: rgba(254, 249, 195, 0.36);
+      border: 1.5px dashed rgba(37, 99, 235, 0.3);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .nb-compact .nb-math-box { padding: 6px 9px; gap: 6px; }
+    .nb-eq-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 5px;
+      font-family: 'Klee One', 'Hiragino Maru Gothic ProN', 'Comic Sans MS', cursive, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #0f172a;
+      letter-spacing: 0.015em;
+    }
+    .nb-compact .nb-eq-row { font-size: 16px; }
+    .nb-eq-row + .nb-eq-row {
+      padding-top: 7px;
+      border-top: 1.5px dashed rgba(100, 116, 139, 0.3);
+    }
+    .nb-plain-row {
+      font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .nb-eq-prefix {
+      font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1e3a8a;
+      background: rgba(219, 234, 254, 0.92);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      margin-right: 2px;
+      line-height: 1.3;
+    }
+    .nb-var { color: #0f172a; font-style: italic; font-weight: 700; }
+    .nb-op { color: #334155; margin: 0 1px; font-style: normal; }
+    .nb-eq-sign { color: #1d4ed8; font-weight: 800; margin: 0 3px; font-style: normal; }
+    .nb-fn { font-style: normal; color: #1e293b; font-size: 0.88em; font-weight: 700; }
+    .nb-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.92em;
+    }
+    .nb-fnum { padding: 0 6px 2px; text-align: center; line-height: 1.15; }
+    .nb-fbar {
+      width: 100%;
+      height: 4px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.5 Q 25 1.4, 52 3.4 T 99 2.5' stroke='%231d4ed8' stroke-width='2.3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+    }
+    .nb-fden { padding: 2px 6px 0; text-align: center; line-height: 1.15; }
+    .nb-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 1px;
+    }
+    .nb-sqrt-svg {
+      width: 13px;
+      height: auto;
+      align-self: stretch;
+      flex-shrink: 0;
+      margin-right: -1px;
+    }
+    .nb-sqrt-body {
+      border-top: 2px solid #1d4ed8;
+      padding: 3px 5px 1px 4px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nb-card sup { font-size: 0.66em; vertical-align: super; line-height: 0; color: #be123c; font-weight: 800; }
+    .nb-card sub { font-size: 0.64em; vertical-align: -0.22em; line-height: 0; color: #1d4ed8; font-style: normal; margin-left: -1px; font-weight: 800; }
+    .nb-unit-out {
+      font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1d4ed8;
+      background: rgba(219, 234, 254, 0.88);
+      border: 1.5px dashed rgba(37, 99, 235, 0.55);
+      padding: 1px 7px;
+      border-radius: 7px;
+      margin-left: 4px;
+      line-height: 1.3;
+    }
+    .nb-memo-pill {
+      font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid #cbd5e1;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 3px;
+      line-height: 1.35;
+    }
+    .nb-legend {
+      margin-top: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 5px;
+    }
+    .nb-chip {
+      font-family: 'Noto Sans JP', system-ui, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #cbd5e1;
+      padding: 2px 7px;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+    .nb-chip em { font-style: normal; color: #be123c; font-weight: 800; }
+    .nb-tip-wrap { margin-top: 6px; line-height: 1.65; }
+    .nb-tip {
+      font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7c2d12;
+      background: linear-gradient(transparent 58%, rgba(253, 224, 71, 0.65) 58%);
+      padding: 0 2px;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -405,6 +589,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
+    const APP_UPDATED_AT = '2026/12/10 11:30 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -4222,6 +4407,281 @@
       }[m]));
     }
 
+    // ===== ✏️ 手書きノート風・自動数式レンダラー (全200公式・オフライン完全動作) =====
+    (function initNotebookFormulaRenderer() {
+      const SUB_MAP = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+      const SUP_MAP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'−'};
+      const TOKEN_RE = /(cos|sin|tan|log|lim)|([₀-₉]+)|([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)|(%Z[s]?)|([RVIPNXEGTQ])_([A-Za-z0-9]+)|([RVIPNXEGTQ])([LClpisomabghscv])(?![A-Za-z])|(\b(?:AC|DC|CB|DS|GR|DGR|ZCT|ZPD|VCB|OCR|LBS|PF|PSE|GIS|SR|ShR|LA|CT|VT|COPh|COPc|XOR|AND|PID|Hz|kW|MW|kV|kVA|kvar|MΩ|kΩ|mΩ|μF|mH|mA|ms|mm|Pa|cd|lx|lm|mol|bit)\b)|([A-Za-z])(?![A-Za-z])|([ηθΦπΔωρτδεσ])|([=＝≒∝≦≧<>⇒→])|([×+\-−])/g;
+
+      function escNb(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function formatAtom(raw) {
+        let out = '';
+        let lastIdx = 0;
+        TOKEN_RE.lastIndex = 0;
+        let m;
+        while ((m = TOKEN_RE.exec(raw)) !== null) {
+          if (m.index > lastIdx) out += escNb(raw.slice(lastIdx, m.index));
+          if (m[1]) out += `<span class="nb-fn">${m[1]}</span>`;
+          else if (m[2]) out += `<sub>${[...m[2]].map(c => SUB_MAP[c] || c).join('')}</sub>`;
+          else if (m[3]) out += `<sup>${[...m[3]].map(c => SUP_MAP[c] || c).join('')}</sup>`;
+          else if (m[4]) out += `<span class="nb-var">${escNb(m[4])}</span>`;
+          else if (m[5] && m[6]) out += `<span class="nb-var">${m[5]}</span><sub>${escNb(m[6])}</sub>`;
+          else if (m[7] && m[8]) out += `<span class="nb-var">${m[7]}</span><sub>${m[8]}</sub>`;
+          else if (m[9]) out += `<span class="nb-fn">${escNb(m[9])}</span>`;
+          else if (m[10]) out += `<span class="nb-var">${m[10]}</span>`;
+          else if (m[11]) out += `<span class="nb-var">${m[11]}</span>`;
+          else if (m[12]) out += `<span class="nb-eq-sign">${escNb(m[12])}</span>`;
+          else if (m[13]) out += `<span class="nb-op">${escNb(m[13])}</span>`;
+          lastIdx = TOKEN_RE.lastIndex;
+        }
+        if (lastIdx < raw.length) out += escNb(raw.slice(lastIdx));
+        return out;
+      }
+
+      function stripOuterParens(s) {
+        s = s.trim();
+        if (!s.startsWith('(') || !s.endsWith(')')) return s;
+        let depth = 0;
+        for (let i = 0; i < s.length; i++) {
+          if (s[i] === '(') depth++;
+          else if (s[i] === ')') depth--;
+          if (depth === 0 && i < s.length - 1) return s;
+        }
+        return s.slice(1, -1).trim();
+      }
+
+      function findTopLevel(s, chars) {
+        let depth = 0;
+        for (let i = 0; i < s.length; i++) {
+          if (s[i] === '(') depth++;
+          else if (s[i] === ')') depth--;
+          else if (depth === 0 && chars.includes(s[i])) return i;
+        }
+        return -1;
+      }
+
+      function renderSqrtAndGroups(expr) {
+        let out = '';
+        let i = 0;
+        while (i < expr.length) {
+          if (expr[i] === '√' && expr[i + 1] === '(') {
+            let depth = 0, j = i + 1;
+            for (; j < expr.length; j++) {
+              if (expr[j] === '(') depth++;
+              else if (expr[j] === ')') { depth--; if (depth === 0) break; }
+            }
+            if (depth === 0) {
+              const inner = expr.slice(i + 2, j);
+              out += `<span class="nb-sqrt"><svg class="nb-sqrt-svg" viewBox="0 0 14 28" preserveAspectRatio="none" aria-hidden="true"><path d="M1 16.5 Q 3 14.5, 4.5 15.5 L 7.6 26.2 Q 10.5 13, 13.5 1.2" fill="none" stroke="#1d4ed8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-sqrt-body">${renderMathExpr(inner)}</span></span>`;
+              i = j + 1;
+              continue;
+            }
+          }
+          if (expr[i] === '(') {
+            let depth = 0, j = i;
+            for (; j < expr.length; j++) {
+              if (expr[j] === '(') depth++;
+              else if (expr[j] === ')') { depth--; if (depth === 0) break; }
+            }
+            if (depth === 0) {
+              const inner = expr.slice(i + 1, j);
+              if (findTopLevel(inner, ['÷']) !== -1) {
+                out += renderMathExpr(inner);
+                i = j + 1;
+                continue;
+              }
+              if (inner.includes('√(') || inner.includes('÷')) {
+                out += `<span class="nb-op">(</span>${renderMathExpr(inner)}<span class="nb-op">)</span>`;
+                i = j + 1;
+                continue;
+              }
+            }
+          }
+          if (expr[i] === '½') {
+            out += `<span class="nb-frac"><span class="nb-fnum">1</span><span class="nb-fbar"></span><span class="nb-fden">2</span></span>`;
+            i++;
+            continue;
+          }
+          const start = i;
+          i++;
+          while (i < expr.length && expr[i] !== '½' && expr[i] !== '(' && !(expr[i] === '√' && expr[i + 1] === '(')) i++;
+          out += formatAtom(expr.slice(start, i));
+        }
+        return out;
+      }
+
+      function renderMathExpr(raw) {
+        const s = raw.trim();
+        if (!s) return '';
+        const relIdx = findTopLevel(s, ['=', '＝', '≒', '∝', '≦', '≧', '⇒', '→']);
+        if (relIdx !== -1) {
+          const left = s.slice(0, relIdx).trim();
+          const op = s[relIdx];
+          const right = s.slice(relIdx + 1).trim();
+          return `${renderMathExpr(left)} <span class="nb-eq-sign">${escNb(op)}</span> ${renderMathExpr(right)}`;
+        }
+        // Binary + / − at depth 0 (outside parentheses) MUST split BEFORE ÷ or / so S + 8D²/(3S) stays mathematically exact!
+        let addDepth = 0;
+        let addIdx = -1;
+        for (let i = 1; i < s.length; i++) {
+          const ch = s[i];
+          if (ch === '(') addDepth++;
+          else if (ch === ')') addDepth--;
+          else if (addDepth === 0 && (ch === '+' || ch === '−' || ch === '＋') && !/[×÷=＝≒∝≦≧(]/.test(s[i - 1])) {
+            addIdx = i;
+            break;
+          }
+        }
+        if (addIdx !== -1 && (s.includes('÷') || s.includes('/'))) {
+          const left = s.slice(0, addIdx).trim();
+          const op = s[addIdx] === '＋' ? '+' : s[addIdx];
+          const right = s.slice(addIdx + 1).trim();
+          return `${renderMathExpr(left)} <span class="nb-op">${escNb(op)}</span> ${renderMathExpr(right)}`;
+        }
+        const divIdx = findTopLevel(s, ['÷']);
+        if (divIdx !== -1) {
+          let leftStr = s.slice(0, divIdx).trim();
+          let rightStr = s.slice(divIdx + 1).trim();
+          let suffix = '';
+          let depth = 0, splitMul = -1;
+          for (let i = 0; i < rightStr.length; i++) {
+            if (rightStr[i] === '(') depth++;
+            else if (rightStr[i] === ')') depth--;
+            else if (depth === 0 && rightStr[i] === '×' && i > 0 && rightStr.slice(0, i).trim().endsWith(')')) {
+              splitMul = i; break;
+            }
+          }
+          if (splitMul !== -1) {
+            suffix = ' ' + renderMathExpr(rightStr.slice(splitMul));
+            rightStr = rightStr.slice(0, splitMul).trim();
+          }
+          return `<span class="nb-frac"><span class="nb-fnum">${renderMathExpr(stripOuterParens(leftStr))}</span><span class="nb-fbar"></span><span class="nb-fden">${renderMathExpr(stripOuterParens(rightStr))}</span></span>${suffix}`;
+        }
+        const slashIdx = findTopLevel(s, ['/']);
+        if (slashIdx !== -1 && !/[0-9]+\/[0-9]+V/.test(s) && !/GR\s*\/\s*DGR/.test(s)) {
+          const lhsPart = s.slice(0, slashIdx).trim();
+          const afterSlash = s.slice(slashIdx + 1).trim();
+          const rhsM = afterSlash.match(/^(\([^)]+\)|[A-Za-z0-9₀-₉²³]+)(.*)$/);
+          if (rhsM && lhsPart && lhsPart.length <= 16 && !/[：:、。]/.test(lhsPart)) {
+            const rhsPart = stripOuterParens(rhsM[1].trim());
+            const restPart = rhsM[2].trim();
+            if (!/^(s|kg|m|mol|kW|V|A)$/i.test(rhsPart) || /^[0-9LC]|^3S$/i.test(rhsPart)) {
+              return `<span class="nb-frac"><span class="nb-fnum">${renderMathExpr(stripOuterParens(lhsPart))}</span><span class="nb-fbar"></span><span class="nb-fden">${renderMathExpr(rhsPart)}</span></span>${restPart ? ' ' + renderMathExpr(restPart) : ''}`;
+            }
+          }
+        }
+        return renderSqrtAndGroups(s);
+      }
+
+      function highlightUnitInChip(text) {
+        return escNb(text).replace(/\[([^\]]+)\]/g, '<em>[$1]</em>');
+      }
+
+      function extractAutoUnitChips(raw) {
+        const seen = new Set();
+        const chips = [];
+        const re = /([A-Za-zηθΦπΔωρτδ%_0-9₀-₉]+)\s*\[([^\]]+)\]/g;
+        let m;
+        while ((m = re.exec(raw)) !== null) {
+          const sym = m[1].trim();
+          const unit = m[2].trim();
+          if (!sym || !unit || /^\d+$/.test(sym) || unit === '無次元') continue;
+          const key = sym + '|' + unit;
+          if (!seen.has(key)) {
+            seen.add(key);
+            chips.push(`${sym} [${unit}]`);
+          }
+        }
+        return chips;
+      }
+
+      function renderSingleRow(rowRaw) {
+        let body = rowRaw.trim();
+        if (!body) return '';
+
+        const hasMath = /[=＝≒∝≦≧÷√½²³]/.test(body);
+        if (!hasMath) {
+          return `<div class="nb-plain-row">${highlightUnitInChip(body)}</div>`;
+        }
+
+        let trailingMemo = '';
+        const trailM = body.match(/（([^）]+)）\s*$/);
+        if (trailM && trailM.index > 3) {
+          trailingMemo = trailM[1].trim();
+          body = body.slice(0, trailM.index).trim();
+        }
+
+        let prefix = '';
+        const colonM = body.match(/^([^=＝≒∝≦≧÷]+?)[：:]\s*(.+)$/);
+        if (colonM) {
+          prefix = colonM[1].trim();
+          body = colonM[2].trim();
+        } else {
+          const jpLeadM = body.match(/^([\u3040-\u30FF\u4E00-\u9FFF・ー0-9\-]+)\s+([A-Za-zηθΦπΔ%][^=＝]*[=＝≒∝≦≧].+)$/);
+          if (jpLeadM) {
+            prefix = jpLeadM[1].trim();
+            body = jpLeadM[2].trim();
+          }
+        }
+
+        let outUnit = '';
+        const eqPos = body.search(/[=＝≒∝≦≧]/);
+        if (eqPos !== -1) {
+          const lhsUnitM = body.slice(0, eqPos).match(/\[([^\]]+)\]/);
+          if (lhsUnitM && lhsUnitM[1] !== '無次元') outUnit = lhsUnitM[1];
+        } else {
+          const endUnitM = body.match(/\[([^\]]+)\]\s*$/);
+          if (endUnitM) outUnit = endUnitM[1];
+        }
+
+        const cleaned = body.replace(/\[[^\]]+\]/g, '').replace(/\s+/g, ' ').trim();
+        return `<div class="nb-eq-row">
+          ${prefix ? `<span class="nb-eq-prefix">${escNb(prefix)}</span>` : ''}
+          ${renderMathExpr(cleaned)}
+          ${outUnit ? `<span class="nb-unit-out">[${escNb(outUnit)}]</span>` : ''}
+          ${trailingMemo ? `<span class="nb-memo-pill">${highlightUnitInChip(trailingMemo)}</span>` : ''}
+        </div>`;
+      }
+
+      window.renderNotebookFormula = function renderNotebookFormula(rawFormula, opts = {}) {
+        const raw = String(rawFormula || '').trim();
+        if (!raw) return '';
+        const accentCls = opts.accent ? ` nb-${opts.accent}` : '';
+        const compactCls = opts.compact ? ' nb-compact' : '';
+        const rowsHtml = raw.split(/\s*／\s*/).map(renderSingleRow).filter(Boolean).join('');
+
+        let chips = [];
+        if (opts.unitLine && String(opts.unitLine).trim()) {
+          chips = String(opts.unitLine).split(/\s*／\s*/).map(x => x.trim()).filter(Boolean);
+        } else if (opts.autoUnits !== false) {
+          chips = extractAutoUnitChips(raw);
+        }
+
+        return `
+          <div class="nb-card${accentCls}${compactCls}">
+            ${(opts.title || opts.badge) ? `
+              <div class="nb-head">
+                ${opts.title ? `<span class="nb-title">📌 ${escNb(opts.title)}</span>` : '<span></span>'}
+                ${opts.badge ? `<span class="nb-eq-prefix">${escNb(opts.badge)}</span>` : ''}
+              </div>
+            ` : ''}
+            <div class="nb-math-box">${rowsHtml}</div>
+            ${chips.length > 0 ? `
+              <div class="nb-legend">
+                ${chips.map(ch => `<span class="nb-chip">${highlightUnitInChip(ch)}</span>`).join('')}
+              </div>
+            ` : ''}
+            ${opts.note ? `<div class="nb-tip-wrap"><span class="nb-tip">✏️ ${escNb(opts.note)}</span></div>` : ''}
+          </div>
+        `;
+      };
+    })();
+
+
     // ===== 難読記号・ギリシャ文字・添字・単位の自動フリガナ(<ruby>)付与エンジン =====
     const SYMBOL_FURIGANA_PAIRS = [
       // Multi-char trig & compound terms (longest first so they match atomically)
@@ -5028,13 +5488,14 @@
             <div class="flex items-center gap-2.5">
               <div class="w-10 h-10 rounded-xl bg-slate-950 border-2 border-cyan-400 text-cyan-300 font-extrabold grid place-items-center text-xl">⚡</div>
               <div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                   <span class="font-extrabold text-base sm:text-lg">電験三種 ALL-IN-ONE</span>
                   <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
                     ${prof.badge} Lv.${prof.level}
                   </span>
                   <span class="hidden sm:inline text-xs font-mono text-amber-400 font-bold">🔥 ${store.stats.streakDays}日 / 🪙 ${gq.coins} / ⚔️+${gq.atkPct}%</span>
                 </div>
+                <div class="text-[11px] font-mono text-[var(--muted-foreground)] mt-0.5">🕒 更新: ${APP_UPDATED_AT}</div>
               </div>
             </div>
 
@@ -5778,10 +6239,12 @@
                     </div>
 
                     <div class="space-y-3 my-3">
-                      <div class="p-3.5 rounded-2xl bg-slate-950/90 border-2 border-cyan-400/60 text-center shadow-[0_0_20px_rgba(0,229,255,0.25)]">
-                        <div class="text-[10px] font-mono text-cyan-300 uppercase tracking-widest">CORE ANSWER // 結論・公式</div>
-                        <div class="text-base sm:text-xl font-extrabold text-white mt-1 leading-loose">${escRuby(card.back)}</div>
-                      </div>
+                      ${/[=＝≒∝≦≧÷√½²³]/.test(card.back || '') && typeof window.renderNotebookFormula === 'function'
+                        ? window.renderNotebookFormula(card.back, { title: '結論・公式（手書きノート）', accent: card.category === '電力' ? 'amber' : (card.category === '機械' ? 'cyan' : (card.category === '法規' ? 'emerald' : '')) })
+                        : `<div class="p-3.5 rounded-2xl bg-slate-950/90 border-2 border-cyan-400/60 text-center shadow-[0_0_20px_rgba(0,229,255,0.25)]">
+                            <div class="text-[10px] font-mono text-cyan-300 uppercase tracking-widest">CORE ANSWER // 結論・公式</div>
+                            <div class="text-base sm:text-xl font-extrabold text-white mt-1 leading-loose">${escRuby(card.back)}</div>
+                          </div>`}
 
                       ${(CARD_IMAGES[card.id] || SUBJECT_IMAGES[card.category]) ? `
                         <div class="bg-white border-2 border-cyan-400/50 rounded-2xl overflow-hidden shadow-md p-1">
@@ -6404,6 +6867,7 @@
           <div>
             <h1 class="text-xl font-bold">問題・設定管理</h1>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">自分の資格試験に合わせてカードや問題を追加・バックアップできます。</p>
+            <div class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-slate-900/70 border border-cyan-500/40 text-[11px] font-mono text-cyan-300">🕒 アプリ最終更新：${APP_UPDATED_AT}</div>
           </div>
 
           <div class="flex gap-1.5 overflow-x-auto whitespace-nowrap">
@@ -11764,10 +12228,10 @@
             </div>
 
             ${cd.showHint && cd.result === null ? `
-              <div class="p-3.5 rounded-2xl bg-indigo-950/60 border border-indigo-400/50 text-xs space-y-1">
-                <div class="font-mono font-extrabold text-amber-300">📐 公式：${escRuby(p.formula)}</div>
-                ${getFormulaUnitLine(p.fmId) ? `<div class="text-[11px] font-mono text-cyan-300">📏 単位：${esc(getFormulaUnitLine(p.fmId))}</div>` : ''}
-                <div class="text-slate-200">💡 ${esc(p.tip)}</div>
+              <div class="space-y-1.5">
+                ${typeof window.renderNotebookFormula === 'function'
+                  ? window.renderNotebookFormula(p.formula, { title: '公式ヒント', unitLine: getFormulaUnitLine(p.fmId) || '', note: p.tip || '', compact: true, accent: 'amber' })
+                  : `<div class="font-mono font-extrabold text-amber-300">📐 公式：${escRuby(p.formula)}</div>`}
               </div>
             ` : ''}
 
@@ -11816,10 +12280,9 @@
                     🧪 ラボで動きを確認
                   </button>
                 </div>
-                <div class="font-mono text-xs sm:text-sm font-extrabold text-amber-300 bg-slate-950/85 px-3 py-2 rounded-xl border border-amber-400/30 space-y-1">
-                  <div>📐 公式：${escRuby(p.formula)}</div>
-                  ${getFormulaUnitLine(p.fmId) ? `<div class="text-[11px] text-cyan-300 font-bold">📏 単位：${esc(getFormulaUnitLine(p.fmId))}</div>` : ''}
-                </div>
+                ${typeof window.renderNotebookFormula === 'function'
+                  ? window.renderNotebookFormula(p.formula, { unitLine: getFormulaUnitLine(p.fmId) || '', compact: true, accent: 'amber' })
+                  : `<div class="font-mono text-xs font-extrabold text-amber-300">📐 公式：${escRuby(p.formula)}</div>`}
                 ${p.subLabel ? `<div class="text-xs text-cyan-200 font-bold">📊 関連値：${esc(p.subLabel)} → <span class="font-mono">${esc(p.subVal)}</span></div>` : ''}
                 <div class="text-xs text-slate-200 leading-relaxed">💡 ${esc(p.tip)}</div>
 
@@ -11919,8 +12382,10 @@
                 <h2 class="text-base sm:text-xl font-extrabold">${esc(cfg.title)}</h2>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <div class="text-xs sm:text-sm font-mono font-extrabold text-amber-300 bg-slate-950/90 border border-amber-400/40 px-3 py-1 rounded-xl">
-                  ${escRuby(cfg.formula)}
+                <div class="w-full sm:w-auto">
+                  ${typeof window.renderNotebookFormula === 'function'
+                    ? window.renderNotebookFormula(cfg.formula, { compact: true, accent: 'amber', autoUnits: false })
+                    : `<div class="text-xs sm:text-sm font-mono font-extrabold text-amber-300">${escRuby(cfg.formula)}</div>`}
                 </div>
                 <button onclick="startFormulaCalcDrill(cfg.category, cfg.id)"
                   class="px-2.5 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer shadow-sm">
@@ -12084,6 +12549,11 @@
                         <div class="flex items-center justify-between">
                           <span class="text-xs font-bold text-[var(--primary)]">📐 公式の形（${maskMode ? 'オレンジ枠をクリックして答え合わせ' : '全体表示'}）</span>
                         </div>
+                        ${!maskMode && typeof window.renderNotebookFormula === 'function' ? `
+                          <div class="mb-2">
+                            ${window.renderNotebookFormula(f.fullExpr, { unitLine: f.symbols || '', accent: f.category === '電力' ? 'amber' : (f.category === '機械' ? 'cyan' : (f.category === '法規' ? 'emerald' : '')) })}
+                          </div>
+                        ` : `
                         <div class="text-base sm:text-lg font-mono font-bold flex flex-wrap items-center gap-1.5 leading-relaxed">
                           ${(f.maskParts || []).map((p, pIdx) => {
                             if (p.text !== undefined) {
@@ -12096,6 +12566,7 @@
                               : `<button onclick="toggleFormulaReveal('${k}')" class="px-3 py-1 rounded-lg bg-[var(--warning)]/20 border-2 border-dashed border-[var(--warning)] text-[var(--warning)] text-xs sm:text-sm font-sans font-bold transition hover:bg-[var(--warning)]/30">❓ ${esc(p.label)}（タップで表示）</button>`;
                           }).join('')}
                         </div>
+                        `}
 
                         <!-- Fraction Breakdown -->
                         <div class="grid sm:grid-cols-2 gap-2 pt-2 border-t border-[var(--border)] text-xs">
@@ -12250,7 +12721,7 @@
                     <div class="text-sm font-bold ${ui.fmDrillSelected === 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
                       ${ui.fmDrillSelected === 0 ? '🎉 正解！公式の形を正確に掴めています！' : '💡 惜しい！ここで分母・分子・係数の形を整理しましょう'}
                     </div>
-                    <div class="text-sm font-mono font-bold mt-1.5 text-[var(--foreground)]">正しい公式：${escRuby(item.fullExpr)}</div>
+                    <div class="mt-2">${typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(item.fullExpr, { unitLine: item.symbols || '', compact: true, accent: 'amber' }) : escRuby(item.fullExpr)}</div>
                     <div class="text-xs font-bold mt-1 text-amber-600 dark:text-amber-400">🗣️ 読み方：「${esc(item.readAloud || '')}」</div>
                   </div>
 
@@ -12445,7 +12916,7 @@
           { q: '平行板コンデンサの極板面積 S を 2倍、極板間隔 d を 1/2倍 にすると静電容量 C は何倍になる？', choices: ['4 倍', '2 倍', '1 倍', '1/4 倍'], ans: 0, exp: 'C = εS/d より 2 ÷ (1/2) = 4 倍になります！' },
           { q: '10 μF のコンデンサに 100 V を加えたときの静電エネルギー W は何 J か？', choices: ['0.05 J', '0.10 J', '0.50 J', '5.0 J'], ans: 0, exp: 'W = ½ C V² = 0.5 × 10×10⁻⁶ × 100² = 0.05 J！' },
           { q: '6 μF と 3 μF のコンデンサを直列接続して 90 V を加えたとき、3 μF 側にかかる電圧は？', choices: ['60 V', '30 V', '45 V', '90 V'], ans: 0, exp: '直列コンデンサは容量の逆比で分圧！ 小さい 3μF 側に 90×6/9 = 60 V！' },
-          { q: '点電荷から距離 r 離れた点の「電界 E」と「電位 V」の距離 r への反比例次数は？', choices: ['電界 E は r²、電位 V は r（1乗）', 'どちらも r²', '電界 E は r、電位 V は r²', 'どちらも r'], ans: 0, exp: '力F・電界Eは 1/r²、電位Vは 1/r（1乗）が鉄則！' }
+          { q: '点電荷から距離 r 離れた点の「電界 E」と「電位 V」の距離 r への反比例次数は？', choices: ['電界 E は r²、電位 V は r', 'どちらも r²', '電界 E は r、電位 V は r²', 'どちらも r'], ans: 0, exp: '力F・電界Eは 1/r²、電位Vは 1/r（1乗）が鉄則！' }
         ]
       },
       {
@@ -12474,7 +12945,7 @@
           { q: '直流分 6 A と基本波実効値 8 A が重なったひずみ波電流の実効値 I は？', choices: ['10 A', '14 A', '7 A', '11.3 A'], ans: 0, exp: 'I = √(6² + 8²) = √100 = 10 A！' },
           { q: '内部抵抗 10 kΩ の電圧計の測定範囲を 5倍 に拡大する倍率器の抵抗 Rm は？', choices: ['40 kΩ', '50 kΩ', '2.5 kΩ', '20 kΩ'], ans: 0, exp: 'Rm = (m − 1) × rv = (5 − 1) × 10 = 40 kΩ！' },
           { q: 'R₁=10kΩ、帰還抵抗 R₂=30kΩ の「非反転増幅オペアンプ」の増幅率 Av は？', choices: ['4 倍', '3 倍', '−3 倍', '1.33 倍'], ans: 0, exp: '非反転増幅は Av = 1 + (R₂/R₁) = 1 + 3 = 4 倍！' },
-          { q: 'フレミングの法則で、電動機（電磁力の向き）に使うのは左手・右手のどっち？', choices: ['左手（電動機＝左手、発電機＝右手）', '右手', 'どちらも左手', 'どちらも右手'], ans: 0, exp: '左手＝電動機(F=BIL)、右手＝発電機(e=Blv)！ 理論エリア制覇！' }
+          { q: 'フレミングの法則で、電動機（電磁力の向き）に使うのは左手・右手のどっち？', choices: ['左手', '右手', 'どちらも左手', 'どちらも右手'], ans: 0, exp: '左手＝電動機(F=BIL)、右手＝発電機(e=Blv)！ 理論エリア制覇！' }
         ]
       },
 
@@ -12503,8 +12974,8 @@
         questions: [
           { q: '径間 S=200m、電線重量 W=20N/m、水平張力 T=25,000N の送電線のたるみ D は？', choices: ['4.0 m', '2.0 m', '8.0 m', '1.0 m'], ans: 0, exp: 'D = (20 × 200²) ÷ (8 × 25,000) = 800,000 ÷ 200,000 = 4.0 m！' },
           { q: '同じ電力を送るとき、送電電圧 V を 2倍 に昇圧すると送電損失は何倍になる？', choices: ['1/4 倍', '1/2 倍', '2 倍', '1/8 倍'], ans: 0, exp: '損失は電圧 V の2乗に反比例するため 1/2² = 1/4 倍！' },
-          { q: 'サージインピーダンス 400Ω の架空送電線の「開放端」に 100kV の雷サージが到達すると何 kV になる？', choices: ['200 kV（全反射で2倍）', '100 kV', '0 kV', '50 kV'], ans: 0, exp: '開放端では進行波が全反射して電圧が 2 倍に跳ね上がります！' },
-          { q: '架空送電線の「コロナ放電」を防止するための代表的な対策は？', choices: ['多導体（複導体）方式の採用・電線外径を太くする', '電線を細くする', '鉄塔の径間を広げる', '送電電圧を上げる'], ans: 0, exp: '等価半径を大きくして電線表面の電界強度を下げる多導体方式が有効！' }
+          { q: 'サージインピーダンス 400Ω の架空送電線の「開放端」に 100kV の雷サージが到達すると何 kV になる？', choices: ['200 kV', '100 kV', '0 kV', '50 kV'], ans: 0, exp: '開放端では進行波が全反射して電圧が 2 倍に跳ね上がります！' },
+          { q: '架空送電線の「コロナ放電」を防止するための代表的な対策は？', choices: ['電線外径を太くする', '電線を細くする', '鉄塔の径間を広げる', '送電電圧を上げる'], ans: 0, exp: '等価半径を大きくして電線表面の電界強度を下げる多導体方式が有効！' }
         ]
       },
       {
@@ -12517,8 +12988,8 @@
         questions: [
           { q: '変電所で停電させる（電路を切る）ときの、遮断器(CB)と断路器(DS)の正しい操作順序は？', choices: ['CB を切る → DS を切る', 'DS を切る → CB を切る', '同時に切る', 'どちらが先でもよい'], ans: 0, exp: '必ず消弧能力のある CB で電流を遮断してから DS を開放します！' },
           { q: '同容量の変圧器 A(%ZA=4%) と B(%ZB=6%) で合計 1,500 kVA を並行運転すると A の分担は？', choices: ['900 kVA', '600 kVA', '750 kVA', '1,000 kVA'], ans: 0, exp: '%Zの逆比 1/4 : 1/6 = 3 : 2 より、PA = 1500 × 3/5 = 900 kVA！' },
-          { q: 'ガス絶縁開閉装置（GIS）に封入される絶縁・消弧能力が極めて高いガスは？', choices: ['SF₆（六フッ化硫黄）ガス', 'CO₂ ガス', '窒素ガス', 'アルゴンガス'], ans: 0, exp: 'SF₆ガスは絶縁耐力が空気の2〜3倍、消弧能力は約100倍！' },
-          { q: '電力用コンデンサと「直列」に接続して第5調波を抑制する機器は？', choices: ['直列リアクトル（SR、容量の6%）', '分路リアクトル（ShR）', '避雷器（LA）', 'ブッフホルツ継電器'], ans: 0, exp: '直列リアクトル(SR)＝第5調波抑制、分路リアクトル(ShR)＝フェランチ効果対策！' }
+          { q: 'ガス絶縁開閉装置（GIS）に封入される絶縁・消弧能力が極めて高いガスは？', choices: ['SF₆ ガス', 'CO₂ ガス', '窒素ガス', 'アルゴンガス'], ans: 0, exp: 'SF₆ガスは絶縁耐力が空気の2〜3倍、消弧能力は約100倍！' },
+          { q: '電力用コンデンサと「直列」に接続して第5調波を抑制する機器は？', choices: ['直列リアクトル（SR）', '分路リアクトル（ShR）', '避雷器（LA）', 'ブッフホルツ継電器'], ans: 0, exp: '直列リアクトル(SR)＝第5調波抑制、分路リアクトル(ShR)＝フェランチ効果対策！' }
         ]
       },
       {
@@ -12529,10 +13000,10 @@
           { f: '電力ボス撃破で「⚙️ AREA 3：機械セクター」が解放！', note: '必殺スキルも活用して一気に撃破しよう！' }
         ],
         questions: [
-          { q: '深夜の軽負荷時に地中ケーブル等で受電端電圧が送電端電圧より高くなる現象と対策は？', choices: ['フェランチ効果 ／ 対策：分路リアクトル（ShR）投入', '表皮効果 ／ 対策：直列リアクトル投入', 'コロナ放電 ／ 対策：避雷器設置', '水トリー ／ 対策：コンデンサ投入'], ans: 0, exp: '進み充電電流によるフェランチ効果は、遅れ電流を吸収する分路リアクトルで抑制！' },
+          { q: '深夜の軽負荷時に地中ケーブル等で受電端電圧が送電端電圧より高くなる現象と対策は？', choices: ['フェランチ効果 ／ 対策：分路リアクトル投入', '表皮効果 ／ 対策：直列リアクトル投入', 'コロナ放電 ／ 対策：避雷器設置', '水トリー ／ 対策：コンデンサ投入'], ans: 0, exp: '進み充電電流によるフェランチ効果は、遅れ電流を吸収する分路リアクトルで抑制！' },
           { q: '1線あたり R=0.4Ω, X=0.3Ω の三相3線配電線で I=100A, cosθ=0.8 の線間電圧降下 ΔV は？', choices: ['86.6 V', '100 V', '50 V', '121 V'], ans: 0, exp: 'ΔV = √3 × 100 × (0.4×0.8 + 0.3×0.6) = 173.2 × 0.5 = 86.6 V！' },
           { q: 'ガスタービン効率 40%、蒸気タービン効率 30% のコンバインドサイクル総合効率は？', choices: ['58 %', '70 %', '42 %', '35 %'], ans: 0, exp: '0.40 + (1 − 0.40) × 0.30 = 0.58（58 %）！' },
-          { q: '単相3線式配電線で中性線が断線したとき、最も危険なのはどちらの負荷側？', choices: ['軽い負荷側（抵抗大）に最大約200Vの過電圧がかかり焼損', '重い負荷側に200Vがかかる', 'どちらも0Vになる', '変化しない'], ans: 0, exp: '直列回路では抵抗が大きい（軽い負荷）側に高い電圧が分圧されます！' },
+          { q: '単相3線式配電線で中性線が断線したとき、最も危険なのはどちらの負荷側？', choices: ['軽い負荷側に過電圧がかかる', '重い負荷側に過電圧がかかる', '両方の負荷が0Vになる', '両方の電圧は変化しない'], ans: 0, exp: '直列回路では抵抗が大きい（軽い負荷）側に高い電圧が分圧されます！' },
           { q: '変圧器の内部故障を油の分解ガスや油流で機械的に検出する保護継電器は？', choices: ['ブッフホルツ継電器', '過電流継電器', '距離継電器', '不足電圧継電器'], ans: 0, exp: 'ブッフホルツ継電器（本体とコンサベータの連結管に設置）！ 電力エリア制覇！' }
         ]
       },
@@ -12546,9 +13017,9 @@
           { f: 'V結線出力 Pv[kV·A] = √3×P₁[kV·A]（利用率 86.6[%]・対Δ比 57.7[%]）', u: 'P₁：単相変圧器1台の定格容量[kV·A] ／ 利用率・出力比[%]', note: '電機子反作用の対策は「補極・補償巻線（電機子と直列）」！' }
         ],
         questions: [
-          { q: '定格銅損 Pc = 800 W、鉄損 Pi = 200 W の変圧器が最大効率となる負荷率 m は？', choices: ['50 %（m = 0.5）', '25 %', '75 %', '100 %'], ans: 0, exp: 'm = √(Pi ÷ Pc) = √(200 ÷ 800) = √0.25 = 0.5（50 %）！' },
+          { q: '定格銅損 Pc = 800 W、鉄損 Pi = 200 W の変圧器が最大効率となる負荷率 m は？', choices: ['50 %', '25 %', '75 %', '100 %'], ans: 0, exp: 'm = √(Pi ÷ Pc) = √(200 ÷ 800) = √0.25 = 0.5（50 %）！' },
           { q: '直流「直巻」電動機で電機子電流 Ia を 2倍 にすると、発生トルク T は何倍になる？', choices: ['4 倍', '2 倍', '1/2 倍', '変化しない'], ans: 0, exp: '直巻は界磁磁束 Φ も Ia に比例するため T ∝ Ia² ＝ 2² ＝ 4 倍！' },
-          { q: '100 kVA の単相変圧器 2台 を V結線にしたときの最大出力と利用率は？', choices: ['173.2 kVA ／ 利用率 86.6 %', '200 kVA ／ 100 %', '173.2 kVA ／ 57.7 %', '150 kVA ／ 75 %'], ans: 0, exp: 'Pv = √3×100 = 173.2 kVA、利用率 = √3/2 = 86.6 %！' },
+          { q: '100 kVA の単相変圧器 2台 を V結線にしたときの最大出力と利用率は？', choices: ['173.2 kVA ／ 86.6 %', '200 kVA ／ 100 %', '173.2 kVA ／ 57.7 %', '150 kVA ／ 75 %'], ans: 0, exp: 'Pv = √3×100 = 173.2 kVA、利用率 = √3/2 = 86.6 %！' },
           { q: '直流機の電機子反作用によるブラシ火花を防止するため主磁極の間に設ける小磁極は？', choices: ['補極', '界磁極', '制動巻線', '励磁機'], ans: 0, exp: '補極・補償巻線（どちらも電機子と直列接続）！' }
         ]
       },
@@ -12589,7 +13060,7 @@
         ],
         questions: [
           { q: '高さ h = 3 m の点光源(I=900cd)から水平距離 4 m(斜め r=5m)の床面の水平面照度 Eh は？', choices: ['21.6 lx', '36.0 lx', '60.0 lx', '100 lx'], ans: 0, exp: 'cosθ = 3/5 = 0.6。Eh = (900 ÷ 5²) × 0.6 = 36 × 0.6 = 21.6 lx！' },
-          { q: '鉛蓄電池が放電したときの正極・負極の物質と電解液の比重変化として正しいものは？', choices: ['両極とも硫酸鉛(PbSO₄)になり、比重は低下する', '両極とも鉛になり、比重は上昇する', '正極のみ硫酸鉛になり、比重は一定', '比重は上昇する'], ans: 0, exp: '放電すると両極とも PbSO₄、硫酸が水に変わり比重は低下します！' },
+          { q: '鉛蓄電池が放電したときの正極・負極の物質と電解液の比重変化として正しいものは？', choices: ['両極とも硫酸鉛になり、比重は低下する', '両極とも鉛になり、比重は上昇する', '正極のみ硫酸鉛になり、比重は一定', '負極のみ硫酸鉛になり、比重は上昇する'], ans: 0, exp: '放電すると両極とも PbSO₄、硫酸が水に変わり比重は低下します！' },
           { q: 'PID制御において、定常偏差（オフセット）を完全に 0 にする働きを持つのは？', choices: ['I 動作（積分動作）', 'P 動作（比例動作）', 'D 動作（微分動作）', 'オンオフ動作'], ans: 0, exp: '過去の偏差を積み上げる I（積分）動作が定常偏差を 0 にします！' },
           { q: '2進数 4ビット「0101」(5) の「2の補数（−5）」はどれか？', choices: ['1011', '1010', '0110', '1101'], ans: 0, exp: '全ビット反転 (1010) ＋ 1 ＝ 1011！' },
           { q: '金属を渦電流で加熱する方式と、食品などの絶縁体を高周波電界で加熱する方式は？', choices: ['金属＝誘導加熱 ／ 絶縁体＝誘電加熱', '金属＝誘電加熱 ／ 絶縁体＝誘導加熱', 'どちらも誘導加熱', 'どちらもアーク加熱'], ans: 0, exp: 'IH＝誘導加熱、電子レンジ＝誘電加熱！ 機械エリア制覇！' }
@@ -12608,7 +13079,7 @@
           { q: '交流の「高圧」に該当する電圧の範囲は？', choices: ['600 V を超え 7,000 V 以下', '750 V を超え 7,000 V 以下', '600 V 以上 7,000 V 未満', '300 V を超え 6,600 V 以下'], ans: 0, exp: '「以下」は低い方に入る！ AC 600V超〜7,000V以下が高圧！' },
           { q: '1線地絡電流 Ig = 5 A の変圧器で「1秒以内自動遮断装置あり」のB種接地抵抗上限 Rb は？', choices: ['120 Ω 以下', '30 Ω 以下', '60 Ω 以下', '10 Ω 以下'], ans: 0, exp: '1秒以内遮断は Rb ≦ 600 ÷ Ig = 600 ÷ 5 = 120 Ω 以下！' },
           { q: '300V以下の低圧機器（D種接地）に 0.5秒以内動作の漏電遮断器を設けたときの抵抗上限は？', choices: ['500 Ω 以下', '100 Ω 以下', '10 Ω 以下', '50 Ω 以下'], ans: 0, exp: 'C種・D種ともに0.5秒以内ELBで 500 Ω 以下に緩和！' },
-          { q: '電気主任技術者の選任が不要な「小規模発電設備」となる太陽電池発電設備の出力上限は？', choices: ['50 kW 未満（10〜50kW未満は小規模事業用）', '20 kW 未満', '100 kW 未満', '500 kW 未満'], ans: 0, exp: '太陽電池50kW未満（10kW未満は一般用、10〜50kW未満は小規模事業用）、風力・水力20kW未満、内燃力10kW未満！' }
+          { q: '電気主任技術者の選任が不要な「小規模発電設備」となる太陽電池発電設備の出力上限は？', choices: ['50 kW 未満', '20 kW 未満', '100 kW 未満', '500 kW 未満'], ans: 0, exp: '太陽電池50kW未満（10kW未満は一般用、10〜50kW未満は小規模事業用）、風力・水力20kW未満、内燃力10kW未満！' }
         ]
       },
       {
@@ -12621,7 +13092,7 @@
         questions: [
           { q: '6,600 V 高圧受電設備の「最大使用電圧」と「交流絶縁耐力試験電圧（10分間）」は？', choices: ['6,900 V ／ 10,350 V', '6,600 V ／ 9,900 V', '6,900 V ／ 13,800 V', '7,000 V ／ 10,500 V'], ans: 0, exp: '6600×1.15/1.1 = 6,900V → ×1.5倍 = 10,350V を10分間印加！' },
           { q: '中性点接地の単相3線式 100/200 V（対地100V）電路の絶縁抵抗値の下限は？', choices: ['0.1 MΩ 以上', '0.2 MΩ 以上', '0.4 MΩ 以上', '1.0 MΩ 以上'], ans: 0, exp: '対地電圧が 100V（150V以下）なので 0.1 MΩ 以上！' },
-          { q: '外径 12 mm の電線に厚さ 6 mm の氷雪が付着する「乙種風圧荷重(490Pa)」の見かけ直径は？', choices: ['24 mm（12 + 6×2）', '18 mm', '12 mm', '36 mm'], ans: 0, exp: '氷雪は電線の上下両側につくので 12 + 6×2 = 24 mm！' },
+          { q: '外径 12 mm の電線に厚さ 6 mm の氷雪が付着する「乙種風圧荷重(490Pa)」の見かけ直径は？', choices: ['24 mm', '18 mm', '12 mm', '36 mm'], ans: 0, exp: '氷雪は電線の上下両側につくので 12 + 6×2 = 24 mm！' },
           { q: '水平荷重 6 kN を受ける電柱を電柱角 30°(sin30°=0.5)の支線で支えるときの張力 T は？', choices: ['12 kN', '3 kN', '6 kN', '18 kN'], ans: 0, exp: 'T = Th ÷ sinθ = 6 ÷ 0.5 = 12 kN（必要強度は×1.5=18kN以上）！' }
         ]
       },
@@ -12636,7 +13107,7 @@
           { q: '需要家A(最大180kW)とB(最大150kW)の不等率が 1.1 のとき、合成最大需要電力は？', choices: ['300 kW', '330 kW', '363 kW', '270 kW'], ans: 0, exp: '(180 + 150) ÷ 1.1 = 330 ÷ 1.1 = 300 kW！' },
           { q: '有効電力 200 kW を力率 0.6(tan=1.33) から 0.8(tan=0.75) に改善するコンデンサ容量 Qc は？', choices: ['116 kvar', '40 kvar', '150 kvar', '266 kvar'], ans: 0, exp: 'Qc = 200 × (1.33 − 0.75) = 200 × 0.58 = 116 kvar！' },
           { q: '高圧受電設備の計器用変成器（CT・VT）の二次側の取り扱い上の絶対鉄則は？', choices: ['CT二次＝開放厳禁 ／ VT二次＝短絡厳禁', 'CT二次＝短絡厳禁 ／ VT二次＝開放厳禁', '両方とも開放厳禁', '両方とも短絡厳禁'], ans: 0, exp: 'CT二次を開放すると異常高電圧が発生して超危険！' },
-          { q: '電気用品安全法で危険度が高い「特定電気用品」に表示される PSE マークの形は？', choices: ['◇ ひし形 PSE（第三者機関検査必須）', '○ 丸形 PSE', '△ 三角形 PSE', '☆ 星形 PSE'], ans: 0, exp: '特定電気用品＝◇ひし形PSE、特定以外＝○丸形PSE！' }
+          { q: '電気用品安全法で危険度が高い「特定電気用品」に表示される PSE マークの形は？', choices: ['◇ ひし形 PSE', '○ 丸形 PSE', '△ 三角形 PSE', '☆ 星形 PSE'], ans: 0, exp: '特定電気用品＝◇ひし形PSE、特定以外＝○丸形PSE！' }
         ]
       },
       {
@@ -12649,9 +13120,9 @@
         questions: [
           { q: '一般家庭の標準電圧「100 V」および「200 V」の維持すべき許容範囲は？', choices: ['101 ± 6 V ／ 202 ± 20 V', '100 ± 5 V ／ 200 ± 10 V', '100 ± 10 V ／ 200 ± 20 V', '101 ± 10 V ／ 202 ± 10 V'], ans: 0, exp: '中心値が 101V と 202V なのが超頻出ポイント！' },
           { q: '感電死傷や電気火災などの電気事故報告の「速報」と「詳報」の提出期限は？', choices: ['速報：24時間以内 ／ 詳報：30日以内', '速報：48時間以内 ／ 詳報：15日以内', '速報：12時間以内 ／ 詳報：10日以内', '速報：72時間以内 ／ 詳報：60日以内'], ans: 0, exp: '速報24時間（1日）以内、詳報30日（1ヶ月）以内！' },
-          { q: '変圧器の「混触防止板」に施す接地工事と、3線一括で地絡を検出する機器は？', choices: ['B種接地工事 ／ ZCT（零相変流器）', 'A種接地工事 ／ CT（変流器）', 'B種接地工事 ／ VT（計器用変圧器）', 'A種接地工事 ／ ZCT'], ans: 0, exp: '混触防止板＝B種接地、地絡検出＝ZCT！' },
+          { q: '変圧器の「混触防止板」に施す接地工事と、3線一括で地絡を検出する機器は？', choices: ['B種接地工事 ／ ZCT（零相変流器）', 'A種接地工事 ／ CT（変流器）', 'B種接地工事 ／ VT（計器用変圧器）', 'A種接地工事 ／ ZCT（零相変流器）'], ans: 0, exp: '混触防止板＝B種接地、地絡検出＝ZCT！' },
           { q: '風力発電において、風速 v が 2倍（5m/s → 10m/s）になると発電出力は何倍になる？', choices: ['8 倍', '4 倍', '2 倍', '16 倍'], ans: 0, exp: '風力出力は風速 v の「3乗」に比例！ 2³ = 8 倍！' },
-          { q: '過電流遮断器（ヒューズ・ブレーカ）の施設が原則「禁止」されている箇所は？', choices: ['接地工事の接地線・多線式電路の中性線・低圧架空の接地側電線', '高圧受電の主遮断部', '分岐回路の電圧側電線', '変圧器の一次側'], ans: 0, exp: '切れると感電保護喪失や200V焼損に繋がる3箇所は禁止！ 法規エリア制覇！' }
+          { q: '過電流遮断器（ヒューズ・ブレーカ）の施設が原則「禁止」されている箇所は？', choices: ['多線式電路の中性線', '高圧受電の主遮断部', '分岐回路の電圧側電線', '変圧器の一次側'], ans: 0, exp: '切れると感電保護喪失や200V焼損に繋がる3箇所は禁止！ 法規エリア制覇！' }
         ]
       },
 
@@ -12666,8 +13137,8 @@
           { q: '【電力】%Z = 5% の変圧器二次側で三相短絡が起きたとき、短絡電流 Is は定格電流 In の何倍か？', choices: ['20 倍', '5 倍', '50 倍', '10 倍'], ans: 0, exp: 'Is = (100 ÷ %Z) × In = (100 ÷ 5) × In = 20 倍！' },
           { q: '【機械】60 Hz・4極の三相誘導電動機の同期速度 Ns は何 min⁻¹ か？', choices: ['1,800 min⁻¹', '1,500 min⁻¹', '3,600 min⁻¹', '1,200 min⁻¹'], ans: 0, exp: 'Ns = 120 × 60 ÷ 4 = 1,800 min⁻¹！' },
           { q: '【機械】ステファン・ボルツマンの法則で、絶対温度 T が 2倍 になると熱放射は何倍になる？', choices: ['16 倍', '8 倍', '4 倍', '2 倍'], ans: 0, exp: '絶対温度 T の 4乗（T⁴）に比例するため 2⁴ = 16 倍！' },
-          { q: '【法規】定格出力100kW、鉄損1kW、銅損2kWの変圧器を1日10時間だけ定格運転するときの1日の全鉄損は？', choices: ['24 kW·h（必ず24時間分！）', '10 kW·h', '14 kW·h', '48 kW·h'], ans: 0, exp: '全日効率の鉄損は無負荷時間も含め必ず 24時間分（1×24 = 24 kWh）！' },
-          { q: '【法規】第三種電気主任技術者（電験三種）が保安監督できる事業用電気工作物の電圧範囲は？', choices: ['50,000 V（5万V）未満（出力5,000kW以上の発電所除く）', '170,000 V 未満', '7,000 V 以下', '制限なし'], ans: 0, exp: '5万V未満・発電所は5,000kW未満！ 完全制覇おめでとうございます！！' }
+          { q: '【法規】定格出力100kW、鉄損1kW、銅損2kWの変圧器を1日10時間だけ定格運転するときの1日の全鉄損は？', choices: ['24 kW·h', '10 kW·h', '14 kW·h', '48 kW·h'], ans: 0, exp: '全日効率の鉄損は無負荷時間も含め必ず 24時間分（1×24 = 24 kWh）！' },
+          { q: '【法規】第三種電気主任技術者（電験三種）が保安監督できる事業用電気工作物の電圧範囲は？', choices: ['50,000 V 未満', '170,000 V 未満', '7,000 V 以下', '制限なし'], ans: 0, exp: '5万V未満・発電所は5,000kW未満！ 完全制覇おめでとうございます！！' }
         ]
       }
     ];
@@ -13141,7 +13612,12 @@
           <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 space-y-2 text-xs">
             <div class="font-extrabold text-amber-300">🪜 解き方ステップ（公式 → 根拠・計算 → 結論）</div>
             <div class="space-y-1.5 text-slate-200 leading-relaxed">
-              <div><span class="font-mono font-extrabold text-cyan-300">STEP 1【公式・ルール】</span> ${q._step1 ? `<span class="font-mono text-cyan-200">${esc(q._step1)}</span>` : (bestBrief ? `<span class="font-mono text-cyan-200">${esc(bestBrief.f)}</span>` : '問題文の条件を整理する')}</div>
+              <div class="space-y-1.5">
+                <div><span class="font-mono font-extrabold text-cyan-300">STEP 1【公式・ルール】</span></div>
+                ${(q._step1 || bestBrief) && typeof window.renderNotebookFormula === 'function'
+                  ? window.renderNotebookFormula(q._step1 || bestBrief.f, { compact: true, accent: 'emerald' })
+                  : `<span class="text-slate-200">問題文の条件を整理する</span>`}
+              </div>
               <div><span class="font-mono font-extrabold text-amber-300">STEP 2【計算・根拠】</span> ${esc(q.exp)}</div>
               <div><span class="font-mono font-extrabold text-emerald-300">STEP 3【結論】</span> したがって正解は <strong class="text-emerald-200">「${esc(q.choices[q.ans])}」</strong></div>
             </div>
@@ -13176,12 +13652,13 @@
           <!-- 4. ステージ公式まとめ -->
           <div class="p-3 rounded-xl bg-slate-900/80 border border-cyan-500/30 space-y-1.5 text-xs">
             <div class="font-extrabold text-cyan-300">📐 このステージの公式まとめ</div>
-            ${st.briefing.map(b => `
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 border-t border-slate-800/80 pt-1.5 first:border-t-0 first:pt-0">
-                <span class="font-mono font-extrabold text-cyan-200">${esc(b.f)}</span>
-                <span class="text-[11px] text-slate-400">${esc(b.note)}</span>
-              </div>
-            `).join('')}
+            <div class="space-y-2">
+              ${st.briefing.map(b => (
+                typeof window.renderNotebookFormula === 'function'
+                  ? window.renderNotebookFormula(b.f, { unitLine: b.u || '', note: b.note || '', compact: true, accent: 'cyan' })
+                  : `<div class="font-mono font-extrabold text-cyan-200">${esc(b.f)}</div>`
+              )).join('')}
+            </div>
           </div>
 
           ${/テブナン|開放電圧/.test(q.q + q.exp) && typeof CARD_IMAGES !== 'undefined' && CARD_IMAGES['fc-26'] ? `
@@ -13342,7 +13819,7 @@
       ],
       '1-2-0': [
         { q: '平行板コンデンサの極板面積 S を 3倍、極板間隔 d を 1/2倍 にすると静電容量 C は何倍になる？', choices: ['6 倍', '1.5 倍', '3 倍', '1/6 倍'], ans: 0, exp: 'C = εS/d より、面積3倍・距離1/2倍なら 3÷(1/2) = 6 倍！' },
-        { q: '平行板コンデンサの極板面積 S を 2倍、極板間隔 d を 2倍 にすると静電容量 C は何倍になる？', choices: ['1 倍（変わらない）', '4 倍', '2 倍', '1/2 倍'], ans: 0, exp: 'C = εS/d より、2÷2 = 1 倍で変わらない！' },
+        { q: '平行板コンデンサの極板面積 S を 2倍、極板間隔 d を 2倍 にすると静電容量 C は何倍になる？', choices: ['1 倍', '4 倍', '2 倍', '1/2 倍'], ans: 0, exp: 'C = εS/d より、2÷2 = 1 倍で変わらない！' },
         { q: '平行板コンデンサの誘電率 ε を 2倍、極板間隔 d を 1/3倍 にすると静電容量 C は何倍になる？', choices: ['6 倍', '2/3 倍', '3 倍', '5 倍'], ans: 0, exp: 'C = εS/d より、2÷(1/3) = 6 倍！' }
       ],
       '1-2-1': [
@@ -13395,8 +13872,8 @@
         { q: '同じ電力を送るとき、送電電圧 V を 2倍 に昇圧すると送電損失は何%減少するか？', choices: ['75 % 減少', '50 % 減少', '25 % 減少', '80 % 減少'], ans: 0, exp: '損失が 1/2² = 1/4（25%）になるので、75% も減少します！' }
       ],
       '2-2-2': [
-        { q: 'サージインピーダンス 400Ω の架空送電線の「開放端」に 150kV の雷サージが到達すると何 kV になる？', choices: ['300 kV（全反射で2倍）', '150 kV（そのまま）', '75 kV（半分）', '0 kV（消滅）'], ans: 0, exp: '開放端（Z₂=∞）では全反射して電圧が 2倍（150×2 = 300 kV）に跳ね上がる！' },
-        { q: 'サージインピーダンス 400Ω の架空送電線の「開放端」に 80kV の雷サージが到達すると何 kV になる？', choices: ['160 kV（全反射で2倍）', '80 kV（そのまま）', '40 kV（半分）', '0 kV（消滅）'], ans: 0, exp: '開放端（Z₂=∞）では全反射して電圧が 2倍（80×2 = 160 kV）になる！' }
+        { q: 'サージインピーダンス 400Ω の架空送電線の「開放端」に 150kV の雷サージが到達すると何 kV になる？', choices: ['300 kV', '150 kV', '75 kV', '0 kV'], ans: 0, exp: '開放端（Z₂=∞）では全反射して電圧が 2倍（150×2 = 300 kV）に跳ね上がる！' },
+        { q: 'サージインピーダンス 400Ω の架空送電線の「開放端」に 80kV の雷サージが到達すると何 kV になる？', choices: ['160 kV', '80 kV', '40 kV', '0 kV'], ans: 0, exp: '開放端（Z₂=∞）では全反射して電圧が 2倍（80×2 = 160 kV）になる！' }
       ],
       '2-3-1': [
         { q: '同容量の変圧器 A(%ZA=3%) と B(%ZB=6%) で合計 900 kVA を並行運転すると A の分担は？', choices: ['600 kVA', '300 kVA', '450 kVA', '540 kVA'], ans: 0, exp: '%Zの「逆比」で分担！ 900 × 6÷(3+6) = 600 kVA。%Zが小さいほど多く負担する！' },
@@ -13407,9 +13884,9 @@
         { q: 'ガスタービン効率 40%、蒸気タービン効率 25% のコンバインドサイクル総合効率は？', choices: ['55 %', '65 %', '32.5 %', '15 %'], ans: 0, exp: 'η = η₁ + (1 - η₁)η₂ = 0.4 + (1 - 0.4)×0.25 = 0.4 + 0.15 = 55 %！' }
       ],
       '3-1-0': [
-        { q: '定格銅損 Pc = 900 W、鉄損 Pi = 100 W の変圧器が最大効率となる負荷率 m は？', choices: ['33.3 %（m = 1/3）', '50 %（m = 0.5）', '11.1 %', '66.7 %'], ans: 0, exp: '最大効率条件 Pi = m²Pc より m = √(100/900) = 1/3 ≒ 33.3%！' },
-        { q: '定格銅損 Pc = 400 W、鉄損 Pi = 100 W の変圧器が最大効率となる負荷率 m は？', choices: ['50 %（m = 0.5）', '25 %（m = 0.25）', '70.7 %', '100 %'], ans: 0, exp: '最大効率条件 Pi = m²Pc より m = √(100/400) = 0.5 = 50%！' },
-        { q: '定格銅損 Pc = 1,600 W、鉄損 Pi = 400 W の変圧器が最大効率となる負荷率 m は？', choices: ['50 %（m = 0.5）', '25 %（m = 0.25）', '80 %', '40 %'], ans: 0, exp: '最大効率条件 Pi = m²Pc より m = √(400/1600) = 0.5 = 50%！' }
+        { q: '定格銅損 Pc = 900 W、鉄損 Pi = 100 W の変圧器が最大効率となる負荷率 m は？', choices: ['33.3 %', '50 %', '11.1 %', '66.7 %'], ans: 0, exp: '最大効率条件 Pi = m²Pc より m = √(100/900) = 1/3 ≒ 33.3%！' },
+        { q: '定格銅損 Pc = 400 W、鉄損 Pi = 100 W の変圧器が最大効率となる負荷率 m は？', choices: ['50 %', '25 %', '70.7 %', '100 %'], ans: 0, exp: '最大効率条件 Pi = m²Pc より m = √(100/400) = 0.5 = 50%！' },
+        { q: '定格銅損 Pc = 1,600 W、鉄損 Pi = 400 W の変圧器が最大効率となる負荷率 m は？', choices: ['50 %', '25 %', '80 %', '40 %'], ans: 0, exp: '最大効率条件 Pi = m²Pc より m = √(400/1600) = 0.5 = 50%！' }
       ],
       '3-1-1': [
         { q: '直流「直巻」電動機で電機子電流 Ia を 3倍 にすると、発生トルク T は何倍になる？', choices: ['9 倍', '3 倍', '1.5 倍', '6 倍'], ans: 0, exp: '直巻電動機は界磁電流=電機子電流なので T ∝ Ia²！ 3倍なら 3² = 9 倍！' },
@@ -13434,7 +13911,7 @@
         { q: '入力電圧 E = 120 V、通流率 α = 0.4 の「昇圧チョッパ」の出力電圧 Vo は何 V か？', choices: ['200 V', '48 V', '160 V', '300 V'], ans: 0, exp: '昇圧チョッパは Vo = E ÷ (1 - α) = 120 ÷ 0.6 = 200 V！' }
       ],
       '3-3-2': [
-        { q: '前向き伝達関数 G = 12、帰還伝達関数 H = 0.5 の負帰還系の閉ループ伝達関数 W は？', choices: ['1.71（12/7）', '2.0', '6.0', '24.0'], ans: 0, exp: 'W = G ÷ (1 + GH) = 12 ÷ (1 + 12×0.5) = 12 ÷ 7 ≒ 1.71！' },
+        { q: '前向き伝達関数 G = 12、帰還伝達関数 H = 0.5 の負帰還系の閉ループ伝達関数 W は？', choices: ['1.71', '2.0', '6.0', '24.0'], ans: 0, exp: 'W = G ÷ (1 + GH) = 12 ÷ (1 + 12×0.5) = 12 ÷ 7 ≒ 1.71！' },
         { q: '前向き伝達関数 G = 20、帰還伝達関数 H = 0.2 の負帰還系の閉ループ伝達関数 W は？', choices: ['4.0', '5.0', '10.0', '2.0'], ans: 0, exp: 'W = G ÷ (1 + GH) = 20 ÷ (1 + 20×0.2) = 20 ÷ 5 = 4.0！' }
       ],
       '3-3-3': [
@@ -13450,8 +13927,8 @@
         { q: '3,300 V 高圧受電設備の「最大使用電圧」と「交流絶縁耐力試験電圧（10分間）」は？', choices: ['3,450 V ／ 5,175 V', '3,300 V ／ 4,950 V', '3,630 V ／ 5,445 V', '6,900 V ／ 10,350 V'], ans: 0, exp: '最大使用電圧 = 3300×(1.15/1.1) = 3,450 V、交流試験電圧 = 3450×1.5 = 5,175 V！' }
       ],
       '4-2-2': [
-        { q: '外径 10 mm の電線に厚さ 6 mm の氷雪が付着する「乙種風圧荷重(490Pa)」の見かけ直径は？', choices: ['22 mm（10 + 6×2）', '16 mm（10 + 6）', '28 mm', '12 mm'], ans: 0, exp: '氷雪は電線の「両側（上下・左右）」につくので厚さを2倍して足す！ 10 + 6×2 = 22 mm。' },
-        { q: '外径 14 mm の電線に厚さ 6 mm の氷雪が付着する「乙種風圧荷重(490Pa)」の見かけ直径は？', choices: ['26 mm（14 + 6×2）', '20 mm（14 + 6）', '32 mm', '18 mm'], ans: 0, exp: '氷雪は両側につくので 14 + 6×2 = 26 mm！' }
+        { q: '外径 10 mm の電線に厚さ 6 mm の氷雪が付着する「乙種風圧荷重(490Pa)」の見かけ直径は？', choices: ['22 mm', '16 mm', '28 mm', '12 mm'], ans: 0, exp: '氷雪は電線の「両側（上下・左右）」につくので厚さを2倍して足す！ 10 + 6×2 = 22 mm。' },
+        { q: '外径 14 mm の電線に厚さ 6 mm の氷雪が付着する「乙種風圧荷重(490Pa)」の見かけ直径は？', choices: ['26 mm', '20 mm', '32 mm', '18 mm'], ans: 0, exp: '氷雪は両側につくので 14 + 6×2 = 26 mm！' }
       ],
       '4-2-3': [
         { q: '水平荷重 4 kN を受ける電柱を電柱角 30°(sin30°=0.5)の支線で支えるときの張力 T は？', choices: ['8 kN', '2 kN', '4 kN', '12 kN'], ans: 0, exp: '支線の水平分力 T×sin30° = 4 kN より、T = 4 ÷ 0.5 = 8 kN！' },
@@ -13474,8 +13951,8 @@
         { q: '【機械】50 Hz・2極の三相誘導電動機の同期速度 Ns は何 min⁻¹ か？', choices: ['3,000 min⁻¹', '1,500 min⁻¹', '3,600 min⁻¹', '1,800 min⁻¹'], ans: 0, exp: 'Ns = 120f/p = 120×50÷2 = 3,000 min⁻¹！' }
       ],
       'FINAL-4': [
-        { q: '【法規】定格出力100kW、鉄損2kW、銅損4kWの変圧器を1日8時間だけ定格運転するときの1日の全鉄損は？', choices: ['48 kW·h（必ず24時間分！）', '16 kW·h', '32 kW·h', '80 kW·h'], ans: 0, exp: '鉄損は電源に繋いでいる限り24時間ずっと発生！ 2 kW × 24h = 48 kW·h！' },
-        { q: '【法規】定格出力100kW、鉄損0.5kW、銅損2kWの変圧器を1日12時間だけ定格運転するときの1日の全鉄損は？', choices: ['12 kW·h（必ず24時間分！）', '6 kW·h', '24 kW·h', '30 kW·h'], ans: 0, exp: '鉄損は負荷に関係なく24時間ずっと発生！ 0.5 kW × 24h = 12 kW·h！' }
+        { q: '【法規】定格出力100kW、鉄損2kW、銅損4kWの変圧器を1日8時間だけ定格運転するときの1日の全鉄損は？', choices: ['48 kW·h', '16 kW·h', '32 kW·h', '80 kW·h'], ans: 0, exp: '鉄損は電源に繋いでいる限り24時間ずっと発生！ 2 kW × 24h = 48 kW·h！' },
+        { q: '【法規】定格出力100kW、鉄損0.5kW、銅損2kWの変圧器を1日12時間だけ定格運転するときの1日の全鉄損は？', choices: ['12 kW·h', '6 kW·h', '24 kW·h', '30 kW·h'], ans: 0, exp: '鉄損は負荷に関係なく24時間ずっと発生！ 0.5 kW × 24h = 12 kW·h！' }
       ]
     };
 
@@ -14649,12 +15126,12 @@
           <div class="space-y-2.5">
             <div class="text-xs font-extrabold text-amber-300">📐 このステージで使う必勝公式＆覚え方（30秒チェック！）</div>
             ${st.briefing.map(b => `
-              <div class="p-3.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 space-y-1.5">
-                <div class="font-mono font-extrabold text-sm sm:text-base text-cyan-300">${esc(b.f)}</div>
-                ${b.u ? `<div class="font-mono text-[11px] font-bold text-emerald-300">📏 単位：${esc(b.u)}</div>` : ''}
-                <div class="text-xs text-slate-300">💡 ${esc(b.note)}</div>
+              <div class="space-y-2">
+                ${typeof window.renderNotebookFormula === 'function'
+                  ? window.renderNotebookFormula(b.f, { unitLine: b.u || '', note: b.note || '', accent: st.sector === '電力' ? 'amber' : (st.sector === '機械' ? 'cyan' : (st.sector === '法規' ? 'emerald' : '')) })
+                  : `<div class="p-3.5 rounded-xl bg-slate-950/90 border border-cyan-500/40"><div class="font-mono font-extrabold text-sm text-cyan-300">${esc(b.f)}</div></div>`}
                 ${/テブナン/.test(b.f) && typeof CARD_IMAGES !== 'undefined' && CARD_IMAGES['fc-26'] ? `
-                  <div class="mt-2 rounded-xl overflow-hidden border border-cyan-400/50 bg-white p-1">
+                  <div class="rounded-xl overflow-hidden border border-cyan-400/50 bg-white p-1">
                     <img src="${CARD_IMAGES['fc-26']}" alt="テブナンの定理 3ステップ回路ロジック図解" class="w-full h-auto rounded-lg" />
                   </div>
                 ` : ''}
@@ -16514,7 +16991,7 @@
                 <div class="space-y-3">
                   <div class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-400/50 space-y-2 text-xs sm:text-sm">
                     <div class="font-extrabold text-emerald-300">✅ 正解：${esc(m.correctAnswer)}</div>
-                    ${m.formula ? `<div class="font-mono text-amber-300 font-bold">📐 公式：${esc(m.formula)}</div>` : ''}
+                    ${m.formula ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(m.formula, { unitLine: m.fmId ? getFormulaUnitLine(m.fmId) : '', compact: true, accent: 'amber' }) : `<div class="font-mono text-amber-300 font-bold">📐 公式：${esc(m.formula)}</div>`) : ''}
                     ${m.explanation ? `<div class="text-slate-200 leading-relaxed">💡 ${esc(m.explanation)}</div>` : ''}
                   </div>
                   ${renderPersonalCoachWidget(m.id, false)}
@@ -16567,7 +17044,7 @@
 
                   ${renderPersonalCoachWidget(m.id, false)}
 
-                  ${m.formula ? `<div class="font-mono text-xs font-extrabold text-amber-300 bg-slate-950/85 px-3 py-2 rounded-xl border border-amber-400/30 space-y-1"><div>📐 公式：${esc(m.formula)}</div>${m.fmId && getFormulaUnitLine(m.fmId) ? `<div class="text-[11px] text-cyan-300">📏 単位：${esc(getFormulaUnitLine(m.fmId))}</div>` : ''}</div>` : ''}
+                  ${m.formula ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(m.formula, { unitLine: m.fmId ? getFormulaUnitLine(m.fmId) : '', compact: true, accent: 'amber' }) : `<div class="font-mono text-xs font-extrabold text-amber-300">📐 公式：${esc(m.formula)}</div>`) : ''}
                   ${m.explanation ? `<div class="text-xs text-slate-200 leading-relaxed bg-slate-950/60 p-3 rounded-xl border border-slate-800">💡 基本解説：${esc(m.explanation)}</div>` : ''}
                   ${diag ? `<div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">${diag}</div>` : ''}
                   ${/テブナン|開放電圧/.test((m.question||'') + (m.title||'') + (m.formula||'')) && typeof CARD_IMAGES !== 'undefined' && CARD_IMAGES['fc-26'] ? `
