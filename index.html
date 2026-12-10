@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/10 19:15 JST';
+    const APP_UPDATED_AT = '2026/12/10 19:26 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -4707,14 +4707,14 @@
           return `<span class="nb-frac"><span class="nb-fnum">${renderMathExpr(stripOuterParens(leftStr))}</span><span class="nb-fbar"></span><span class="nb-fden">${renderMathExpr(stripOuterParens(rightStr))}</span></span>${suffix}`;
         }
         const slashIdx = findTopLevel(s, ['/']);
-        if (slashIdx !== -1 && !/[0-9]+\/[0-9]+V/.test(s) && !/GR\s*\/\s*DGR/.test(s)) {
+        if (slashIdx !== -1 && !/[0-9]+\/[0-9]+V/.test(s) && !/GR\s*\/\s*DGR/.test(s) && !/[0-9]+\s*\/\s*[0-9]+\s*\/\s*[0-9]+/.test(s)) {
           const lhsPart = s.slice(0, slashIdx).trim();
           const afterSlash = s.slice(slashIdx + 1).trim();
           const rhsM = afterSlash.match(/^(\([^)]+\)|[A-Za-z0-9₀-₉²³]+)(.*)$/);
           if (rhsM && lhsPart && lhsPart.length <= 16 && !/[：:、。]/.test(lhsPart)) {
             const rhsPart = stripOuterParens(rhsM[1].trim());
             const restPart = rhsM[2].trim();
-            if (!/^(s|kg|m|mol|kW|V|A)$/i.test(rhsPart) || /^[0-9LC]|^3S$/i.test(rhsPart)) {
+            if (!/^(s|kg|m|m²|m³|mol|kW|kW·h|V|A|h)$/i.test(rhsPart) || /^[0-9LC]|^3S$/i.test(rhsPart)) {
               return `<span class="nb-frac"><span class="nb-fnum">${renderMathExpr(stripOuterParens(lhsPart))}</span><span class="nb-fbar"></span><span class="nb-fden">${renderMathExpr(rhsPart)}</span></span>${restPart ? renderMathExpr(restPart) : ''}`;
             }
           }
@@ -4726,19 +4726,45 @@
         return addNbGreekRuby(escNb(text)).replace(/\[([^\]]+)\]/g, (m, inner) => isUnitBracket(inner) ? `<em>[${inner}]</em>` : m);
       }
 
+      function cleanChipSymbol(rawSym) {
+        let s = String(rawSym || '').trim();
+        // Strip leading numeric/constant multipliers glued to a variable (e.g. "4πε" -> "ε", "4πεr" -> "r", "2πf" -> "f", "3Vp" -> "Vp", "kΦ" -> "Φ")
+        s = s.replace(/^[0-9]+π[εμ]?(?=[A-Za-zηεθΦΨωρτδσΣαβμ])/, '');
+        s = s.replace(/^[0-9]+π(?=[εμ])/, '');
+        s = s.replace(/^[0-9]+(?=[A-Za-zηεθΦΨωρτδσΣαβμ])/, '');
+        s = s.replace(/^k(?=[Φ])/, '');
+        return s.trim();
+      }
+
       function extractAutoUnitChips(raw) {
         const seen = new Set();
         const chips = [];
-        const re = /([A-Za-zηθΦπΔωρτδ%_0-9₀-₉]+)\s*\[([^\]]+)\]/g;
-        let m;
-        while ((m = re.exec(raw)) !== null) {
-          const sym = m[1].trim();
-          const unit = m[2].trim();
-          if (!sym || !unit || !isUnitBracket(unit) || /^\d+$/.test(sym) || unit === '無次元') continue;
+        const addChip = (symRaw, unitRaw) => {
+          const sym = cleanChipSymbol(symRaw);
+          const unit = String(unitRaw || '').trim();
+          if (!sym || !unit || !isUnitBracket(unit) || /^\d+$/.test(sym) || unit === '無次元') return;
+          if (/^(?:sin|cos|tan|log|ln|lim)/.test(sym)) return;
           const key = sym + '|' + unit;
           if (!seen.has(key)) {
             seen.add(key);
             chips.push(`${sym} [${unit}]`);
+          }
+        };
+        // 1. Direct variable[unit] attached WITHOUT space (prevents misattributing trailing equation result units like "× η [kW]" or "÷ Ig [Ω]"!)
+        const directRe = /([A-Za-zηεθΦΨπΔδωρτδσΣαβμ%_0-9₀-₉]+)\[([^\]]+)\]/g;
+        let m;
+        while ((m = directRe.exec(raw)) !== null) {
+          if (/^[0-9.,/]+$/.test(m[1])) continue; // numeric literal unit (e.g. 600[V], 0.1[MΩ])
+          addChip(m[1], m[2]);
+        }
+        // 2. Explicit parenthetical symbol definition (e.g. "（1線地絡電流 Ig [A]）" or "（P：有効電力[kW]）")
+        const parenRe = /（([^）]+)）/g;
+        while ((m = parenRe.exec(raw)) !== null) {
+          const inner = m[1];
+          const defRe = /[\u3040-\u30FF\u4E00-\u9FFF]\s+([A-Za-zηεθΦΨπΔδωρτδσΣαβμ%][A-Za-z0-9₀-₉_]*)\s+\[([^\]]+)\]/g;
+          let dm;
+          while ((dm = defRe.exec(inner)) !== null) {
+            addChip(dm[1], dm[2]);
           }
         }
         return chips;
@@ -4815,20 +4841,45 @@
       }
 
       function extractOutUnit(segRaw) {
-        let outUnit = '';
         const eqPos = segRaw.search(/[=＝≒∝≦≧]/);
         if (eqPos !== -1) {
-          const lhsUnitM = segRaw.slice(0, eqPos).match(/\[([^\]]+)\]/);
-          if (lhsUnitM && isUnitBracket(lhsUnitM[1]) && lhsUnitM[1] !== '無次元') outUnit = lhsUnitM[1];
-        } else {
-          const endUnitM = segRaw.match(/\[([^\]]+)\]\s*$/);
-          if (endUnitM && isUnitBracket(endUnitM[1]) && endUnitM[1] !== '無次元') outUnit = endUnitM[1];
+          const lhs = segRaw.slice(0, eqPos);
+          // Skip ratio equations (e.g. P₂[W] : Pc₂[W] : Pm[W] = 1 : s : (1-s))
+          if (!lhs.includes(':')) {
+            const lhsMatches = [...lhs.matchAll(/([^\s\[])\[([^\]]+)\]/g)].filter(m => isUnitBracket(m[2]));
+            // Only extract LHS result unit when there is exactly ONE variable unit (never from numeric condition like "150[V]以下" or product "R₁[Ω]×R₄[Ω]")
+            if (lhsMatches.length === 1 && !/[0-9]/.test(lhsMatches[0][1]) && lhsMatches[0][2] !== '無次元') {
+              return lhsMatches[0][2].trim();
+            }
+          }
+          // Otherwise check trailing equation result unit after a space at RHS end (e.g. "P = 9.8 × Q × H × η [kW]")
+          const trailM = segRaw.match(/\s+\[([^\]]+)\]\s*$/);
+          if (trailM && isUnitBracket(trailM[1]) && trailM[1] !== '無次元') {
+            return trailM[1].trim();
+          }
+          return '';
         }
-        return outUnit;
+        const endUnitM = segRaw.match(/\s+\[([^\]]+)\]\s*$/);
+        if (endUnitM && isUnitBracket(endUnitM[1]) && endUnitM[1] !== '無次元') {
+          return endUnitM[1].trim();
+        }
+        return '';
       }
 
       function stripUnitBrackets(segRaw) {
-        return segRaw.replace(/\[([^\]]+)\]/g, (m, inner) => isUnitBracket(inner) ? '' : m).replace(/\s+/g, ' ').trim();
+        // 1. Remove trailing space+[unit] (already moved to .nb-unit-out badge)
+        let s = segRaw.replace(/\s+\[([^\]]+)\]\s*$/, (m, inner) => isUnitBracket(inner) ? '' : m);
+        // 2. Preserve units directly attached to numeric values (e.g. "0.1[MΩ]" -> "0.1 MΩ", "600[V]" -> "600 V", "24[時間]" -> "24時間", "86.6[%]" -> "86.6%")
+        s = s.replace(/([0-9])\[([^\]]+)\]/g, (m, digit, inner) => {
+          if (!isUnitBracket(inner)) return m;
+          const u = inner.trim();
+          if (u === '無次元') return digit;
+          const noSpace = /^[%°倍時間日分秒極回台]$/.test(u) || /^[\u3040-\u30FF\u4E00-\u9FFF]/.test(u);
+          return digit + (noSpace ? '' : ' ') + u;
+        });
+        // 3. Remove variable annotation [unit] brackets (shown in .nb-unit-out / .nb-chip instead)
+        s = s.replace(/\[([^\]]+)\]/g, (m, inner) => isUnitBracket(inner) ? '' : m);
+        return s.replace(/\s+/g, ' ').trim();
       }
 
       function splitFormulaLines(bodyRaw) {
@@ -8754,7 +8805,7 @@
           unit: 'Pa, 安全率',
           numerator: '甲種：980 Pa（電線等） ／ 乙種：氷雪 6 mm 付着時の投影面積 × 490 Pa（甲種の半分）',
           denominator: '丙種：甲種風圧荷重の 1/2（490 Pa） ／ 支線の安全率 1.5 以上（4.31 kN）',
-          fullExpr: '甲種(電線) = 980 Pa  ／  乙種 = (d + 12mm) × 490 Pa  ／  丙種 = 甲種の 1/2 (490 Pa)',
+          fullExpr: '甲種(電線) = 980 Pa  ／  乙種 = ((d + 12mm) ÷ 1000) × 490 Pa [N/m]  ／  丙種 = 甲種の 1/2 (490 Pa)',
           maskParts: [
             { label: '乙種氷雪厚さ', text: '乙種：電線の周囲に厚さ ' },
             { label: '氷の厚さ', mask: '6 mm（両側で直径+12mm）' },
@@ -9797,7 +9848,7 @@
             { label: ' ／ シース損対策 = ', text: ' ／ 対策：' },
             { label: '接地方式名', mask: 'クロスボンド接地' }
           ],
-          symbols: 'Wd：誘電体損[W] ／ ω：角周波数[rad/s] ／ C：静電容量[F] ／ V：相電圧[V] ／ tanδ：誘電正接[無次元]',
+          symbols: 'Wd：誘電体損[W] ／ ω：角周波数[rad/s] ／ C：静電容量[F] ／ V：線間電圧[V] ／ tanδ：誘電正接[無次元]',
           whyShape: 'ケーブルの充電容量 Qc = ωCV² に、絶縁体のロスの割合である誘電正接 tanδ を掛けたものが「誘電体損 Wd = ωCV²tanδ」です！ また単心ケーブルの金属シースに流れる循環電流損を減らすため、3区間ごとにシースを交差接続して誘起電圧を打ち消すのが「クロスボンド接地」です。',
           trap: '⚠️ CVケーブルは OFケーブルに比べて「誘電率 ε と誘電正接 tanδ が小さく、誘電体損が小さい」のが大きな長所です！',
           mnemonic: '語呂：「誘電体損は 充電容量(ωCV²) × タンデルタ(tanδ)！ シース損対策は『クロスボンド接地』！」',
@@ -11318,7 +11369,7 @@
         },
         {
           id: 'fm-35', category: '法規', icon: '⚖️', title: '乙種風圧荷重（氷雪6mm付着・490 Pa）',
-          formula: '乙種荷重 = (外径 d + 12 mm) × 1m × 490 Pa',
+          formula: '乙種荷重 = ((外径 d + 12 mm) ÷ 1000) × 490 Pa [N/m]',
           tip: '氷雪 6mm は電線の上下両側につくので直径は「d ＋ 12mm」！そこに甲種(980Pa)の半分の 490Pa を掛けます。',
           controls: [
             { key: 'd', label: '電線の外径 d', min: 5, max: 30, step: 1, unit: 'mm', def: 12 }
@@ -13469,7 +13520,7 @@
       {
         id: '3-4', area: 3, num: 12, title: '【BOSS】脱調ゴーレム・シンクロ', enemyName: '脱調ゴーレム・シンクロ', enemyIcon: '👹', isBoss: true,
         briefing: [
-          { f: '同期機出力 P[W] = (E[V]×V[V] ÷ Xs[Ω]) × sinδ[°]（δ=90°で最大）', u: 'P：出力[W] ／ E, V：電圧[V] ／ Xs：同期リアクタンス[Ω] ／ δ：負荷角[°/rad]', note: '鉛蓄電池は放電で両極とも「硫酸鉛 PbSO₄」になり比重低下！' },
+          { f: '同期機出力 P[W] = (E[V]×V[V] ÷ Xs[Ω]) × sinδ（δ=90°で最大）', u: 'P：出力[W] ／ E, V：電圧[V] ／ Xs：同期リアクタンス[Ω] ／ δ：負荷角[°/rad]', note: '鉛蓄電池は放電で両極とも「硫酸鉛 PbSO₄」になり比重低下！' },
           { f: 'ファラデー定数 F = 96,500[C/mol] ＝ 26.8[A·h/mol]', u: '電気量 Q[C] または [A·h] ／ 物質量[mol] ／ 電気化学当量 k[g/C]', note: 'PID制御：I（積分）で定常偏差0、D（微分）で振動抑制！' },
           { f: '機械ボス撃破で「⚖️ AREA 4：法規セクター」が解放！', note: '全知識をぶつけて撃破しよう！' }
         ],
@@ -13502,7 +13553,7 @@
         briefing: [
           { f: '低圧絶縁抵抗：対地150[V]以下 0.1[MΩ] ／ 300[V]以下 0.2[MΩ] ／ 300[V]超 0.4[MΩ]', u: '絶縁抵抗[MΩ] ／ 対地・使用電圧[V] ／ 試験電圧[V] ／ 試験時間[分]', note: '6,600V高圧の絶縁耐力試験：最大使用 6,900V × 1.5 ＝ 10,350V（10分間）！' },
           { f: '低圧・高圧架空電線の地上高：道路 6[m]・一般 5[m]（鉄道 5.5[m]）', u: '地上高さ[m]（低圧引込線は道路5m・一般4m）', note: '低圧も高圧も道路6m・一般5m！（道路5m・一般4mは低圧架空「引込線」の基準）' },
-          { f: '支線安全率 1.5以上(4.31[kN]) ／ 乙種風圧：(外径[mm]+12[mm])×490[Pa] ／ T[kN]=Th[kN]÷sinθ', u: '安全率[無次元] ／ 張力・許容荷重[kN] ／ 外径・氷厚[mm] ／ 風圧[Pa] ／ 角度 θ[°]', note: '支線張力 T = Th ÷ sinθ！' }
+          { f: '支線安全率 1.5以上(4.31[kN]) ／ 乙種風圧[N/m]=((外径[mm]+12[mm])÷1000)×490[Pa] ／ T[kN]=Th[kN]÷sinθ', u: '安全率[無次元] ／ 張力・許容荷重[kN] ／ 外径・氷厚[mm] ／ 風圧[Pa] ／ 角度 θ[°]', note: '支線張力 T = Th ÷ sinθ！' }
         ],
         questions: [
           { q: '6,600 V 高圧受電設備の「最大使用電圧」と「交流絶縁耐力試験電圧（10分間）」は？', choices: ['6,900 V ／ 10,350 V', '6,600 V ／ 9,900 V', '6,900 V ／ 13,800 V', '7,000 V ／ 10,500 V'], ans: 0, exp: '6600×1.15/1.1 = 6,900V → ×1.5倍 = 10,350V を10分間印加！' },
@@ -13514,7 +13565,7 @@
       {
         id: '4-3', area: 4, num: 15, title: '需要率・力率改善・受電設備', enemyName: 'キュービクル・ナイト', enemyIcon: '🏢', isBoss: false,
         briefing: [
-          { f: '需要率[%]=最大[kW]÷設備[kW] ／ 負荷率[%]=平均[kW]÷最大[kW] ／ 不等率=各最大和[kW]÷合成最大[kW]', u: '設備容量・最大・平均需要電力[kW] ／ 需要率・負荷率[%] ／ 不等率[無次元]', note: '合成最大電力 ＝ (各設備容量×需要率の和) ÷ 不等率！' },
+          { f: '需要率[%]=最大[kW]÷設備[kW]×100 ／ 負荷率[%]=平均[kW]÷最大[kW]×100 ／ 不等率=各最大和[kW]÷合成最大[kW]', u: '設備容量・最大・平均需要電力[kW] ／ 需要率・負荷率[%] ／ 不等率[無次元]', note: '合成最大電力 ＝ (各設備容量×需要率の和) ÷ 不等率！' },
           { f: 'コンデンサ容量 Qc[kvar] = P[kW] × (tanθ₁ − tanθ₂)', u: 'Qc：コンデンサ容量[kvar] ／ P：有効電力[kW] ／ 鉄損 Pi[kW] ／ 電力量[kW·h]', note: '変圧器の全日効率では鉄損 Pi は必ず 24時間分（24×Pi）！' },
           { f: 'PF・S形：300[kVA]以下 ／ CT二次[5A]開放厳禁・VT二次[110V]短絡厳禁', u: '受電設備容量[kVA] ／ CT二次電流[A]（5A） ／ VT二次電圧[V]（110V）', note: '責任分界点はPAS/UGS！ 特定電気用品は「◇ひし形PSE」！' }
         ],
