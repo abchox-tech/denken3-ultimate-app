@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/10 19:50 JST';
+    const APP_UPDATED_AT = '2026/12/10 20:43 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -3891,7 +3891,10 @@
       const cDone = Array.isArray(s.flashcards) ? s.flashcards.filter(c => (c.repetitions || 0) > 0).length : 0;
       const mCnt = Array.isArray(s.mistakeLog) ? s.mistakeLog.length : 0;
       const acts = (s.studyMemory && s.studyMemory.modeCounts) ? Object.values(s.studyMemory.modeCounts).reduce((a, b) => a + b, 0) : 0;
-      return gqClears * 10000 + qDone * 50 + cDone * 30 + mCnt * 40 + acts * 10 + ((s.stats && s.stats.totalReviews) || 0) * 5;
+      const rPlays = (s.radioSave && Number(s.radioSave.totalPlays))
+        ? Number(s.radioSave.totalPlays)
+        : ((s.radioSave && Array.isArray(s.radioSave.listened)) ? s.radioSave.listened.length : 0);
+      return gqClears * 10000 + qDone * 50 + cDone * 30 + mCnt * 40 + acts * 10 + rPlays * 15 + ((s.stats && s.stats.totalReviews) || 0) * 5;
     }
 
     function writeMainIdb(dataObj, force = false) {
@@ -3935,7 +3938,11 @@
             getReq.onsuccess = () => {
               const idbStore = getReq.result;
               if (idbStore && mainStoreRichness(idbStore) > mainStoreRichness(store)) {
-                applyImportedBackupObject({ store: idbStore, gqSave: idbStore.gqSave || null });
+                applyImportedBackupObject({ store: idbStore, gqSave: idbStore.gqSave || null, radioState: idbStore.radioSave || null });
+              } else if (idbStore && idbStore.radioSave && window.CR && typeof window.CR.applyExternalSave === 'function') {
+                if (window.CR.applyExternalSave(idbStore.radioSave, { merge: true })) {
+                  if (typeof render === 'function') render();
+                }
               }
             };
           } catch (_) {}
@@ -3953,6 +3960,7 @@
         const compact = {
           v: 2,
           gq: window.GQ && window.GQ._getSave ? window.GQ._getSave() : (store.gqSave || null),
+          rd: window.CR && window.CR._getCompactSave ? window.CR._getCompactSave() : null,
           mk: (store.mistakeLog || []).slice(0, 60),
           sm: store.studyMemory || null,
           rm: store.roadmap || null,
@@ -3974,6 +3982,7 @@
         try {
           const obj = JSON.parse(decodeURIComponent(escape(atob(clean.slice(6)))));
           if (obj.gq && window.GQ && window.GQ.applyExternalSave) window.GQ.applyExternalSave(obj.gq);
+          if (obj.rd && window.CR && window.CR.applyExternalSave) window.CR.applyExternalSave(obj.rd);
           if (Array.isArray(obj.mk)) store.mistakeLog = obj.mk;
           if (obj.sm) store.studyMemory = obj.sm;
           if (obj.rm) store.roadmap = obj.rm;
@@ -4056,6 +4065,22 @@
     }
     window.readGqFromMainStore = readGqFromMainStore;
 
+    function syncRadioToMainStore(radioSaveObj) {
+      try {
+        if (!store || !radioSaveObj) return;
+        store.radioSave = structuredClone(radioSaveObj);
+        saveStore();
+      } catch (_) {}
+    }
+    window.syncRadioToMainStore = syncRadioToMainStore;
+
+    function readRadioFromMainStore() {
+      try {
+        return (store && store.radioSave && typeof store.radioSave === 'object') ? store.radioSave : null;
+      } catch (_) { return null; }
+    }
+    window.readRadioFromMainStore = readRadioFromMainStore;
+
     function exportAllBackupJson() {
       const payload = {
         app: 'denken3_all_in_one',
@@ -4063,7 +4088,7 @@
         exportedAt: new Date().toISOString(),
         store: store,
         gqSave: window.GQ && window.GQ._getSave ? window.GQ._getSave() : (store.gqSave || null),
-        radioState: window.CR && window.CR._getState ? window.CR._getState() : null
+        radioState: window.CR && window.CR._getPersistPayload ? window.CR._getPersistPayload() : (window.CR && window.CR._getState ? window.CR._getState() : (store.radioSave || null))
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -4074,7 +4099,7 @@
       a.click();
       setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (_) {} }, 500);
       if (typeof triggerPraiseToast === 'function') {
-        triggerPraiseToast('💾 全データ（クエスト＋弱点＋学習記録）を保存しました！', 'denken3_save.json');
+        triggerPraiseToast('💾 全データ（クエスト＋弱点＋学習記録＋ラジオ）を保存しました！', 'denken3_save.json');
       }
       return payload;
     }
@@ -4090,12 +4115,17 @@
         if (Array.isArray(parsed.store.mistakeLog)) store.mistakeLog = parsed.store.mistakeLog;
         if (parsed.store.studyMemory) store.studyMemory = parsed.store.studyMemory;
         if (parsed.store.roadmap) store.roadmap = parsed.store.roadmap;
+        if (parsed.store.radioSave && typeof parsed.store.radioSave === 'object') store.radioSave = parsed.store.radioSave;
         restoredAny = true;
       }
       const gqCandidate = parsed.gqSave || (parsed.cleared ? parsed : null);
       if (gqCandidate && window.GQ && typeof window.GQ.applyExternalSave === 'function') {
         window.GQ.applyExternalSave(gqCandidate);
         restoredAny = true;
+      }
+      const radioCandidate = parsed.radioState || (parsed.store && parsed.store.radioSave) || null;
+      if (radioCandidate && window.CR && typeof window.CR.applyExternalSave === 'function') {
+        if (window.CR.applyExternalSave(radioCandidate)) restoredAny = true;
       }
       if (restoredAny) {
         saveStore();
@@ -6344,7 +6374,9 @@
     function renderPassRoadmap() {
       const rm = ensureRoadmap();
       const gq = window.GQ ? window.GQ.getSummary() : { clearedCount: 0, totalStages: 17 };
-      const radioCount = window.CR ? (window.CR._getState().listened || []).length : 0;
+      const radioSummary = window.CR && window.CR.getSummary ? window.CR.getSummary() : null;
+      const radioCount = radioSummary ? radioSummary.uniqueCount : (window.CR ? (window.CR._getState().listened || []).length : 0);
+      const radioTotalPlays = radioSummary ? radioSummary.totalPlays : radioCount;
       const attemptedQs = store.questions.filter(q => (q.attempts || 0) > 0).length;
       const totalQs = store.questions.length;
       const calcCount = (ensureStudyMemory().modeCounts && ensureStudyMemory().modeCounts.calc) || 0;
@@ -6397,7 +6429,7 @@
                 </p>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10px] font-mono text-slate-300">
-                    <span>達成度（クエ ${gq.clearedCount}/${gq.totalStages}・聴了 ${radioCount}/28）</span>
+                    <span>達成度（クエ ${gq.clearedCount}/${gq.totalStages}・聴了 ${radioCount}/28${radioTotalPlays > 0 ? `・計${radioTotalPlays}回` : ''}）</span>
                     <span class="text-cyan-300 font-bold">${s1Pct}%</span>
                   </div>
                   <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -6480,6 +6512,7 @@
 
     function renderDashboard(dueCount) {
       const gq = window.GQ ? window.GQ.getSummary() : null;
+      const radioSummary = window.CR && window.CR.getSummary ? window.CR.getSummary() : null;
       return `
         <section class="space-y-5">
           ${window.GQ && window.GQ.renderLivePowerGrid ? `<div class="gq-root">${window.GQ.renderLivePowerGrid()}</div>` : ''}
@@ -6519,7 +6552,11 @@
                 class="card-lift p-4 rounded-2xl bg-gradient-to-br from-indigo-400 to-purple-500 text-white text-left space-y-1 shadow-lg cursor-pointer">
                 <div class="text-2xl">🎧</div>
                 <div class="text-sm sm:text-base font-extrabold">30分ラジオ講義</div>
-                <div class="text-[11px] font-bold opacity-90">たとえ話28話・癒しBGM付</div>
+                <div class="text-[11px] font-bold opacity-90">${
+                  radioSummary && radioSummary.totalPlays > 0
+                    ? `聴了 ${radioSummary.uniqueCount}話・累計 ${radioSummary.totalPlays}回${radioSummary.todayPlays > 0 ? `（今日${radioSummary.todayPlays}回）` : ''}`
+                    : 'たとえ話28話・癒しBGM付'
+                }</div>
               </button>
             </div>
           </div>
@@ -16195,32 +16232,108 @@
       return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
     }
 
+    function localDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function pruneDailyPlays(dailyObj) {
+      const entries = Object.entries(dailyObj || {})
+        .filter(([k, v]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && Number(v) > 0)
+        .map(([k, v]) => [k, Math.floor(Number(v))])
+        .sort((a, b) => b[0].localeCompare(a[0]))
+        .slice(0, 90);
+      return Object.fromEntries(entries);
+    }
+
+    function normalizeRadioCounts(raw) {
+      const src = (raw && typeof raw === 'object') ? raw : {};
+      const rawListened = Array.isArray(src.listened) ? src.listened : (Array.isArray(src.l) ? src.l : []);
+      const rawCounts = (src.playCounts && typeof src.playCounts === 'object')
+        ? src.playCounts
+        : ((src.c && typeof src.c === 'object') ? src.c : {});
+      const rawDaily = (src.dailyPlays && typeof src.dailyPlays === 'object')
+        ? src.dailyPlays
+        : ((src.d && typeof src.d === 'object') ? src.d : {});
+      const rawTotal = src.totalPlays !== undefined ? src.totalPlays : src.t;
+      const rawAt = typeof src.lastPlayedAt === 'string' ? src.lastPlayedAt : (typeof src.at === 'string' ? src.at : '');
+
+      const playCounts = {};
+      Object.entries(rawCounts).forEach(([id, cnt]) => {
+        const n = Math.floor(Number(cnt));
+        if (id && Number.isFinite(n) && n > 0) playCounts[String(id)] = n;
+      });
+
+      const listenedSet = new Set();
+      rawListened.forEach(id => {
+        if (typeof id === 'string' && id) {
+          listenedSet.add(id);
+          if (!playCounts[id]) playCounts[id] = 1;
+        }
+      });
+      Object.keys(playCounts).forEach(id => listenedSet.add(id));
+
+      const listened = Array.from(listenedSet);
+      const sumCounts = Object.values(playCounts).reduce((s, n) => s + n, 0);
+      const totalPlays = Math.max(Math.floor(Number(rawTotal) || 0), sumCounts);
+      const dailyPlays = pruneDailyPlays(rawDaily);
+      return { listened, playCounts, totalPlays, dailyPlays, lastPlayedAt: rawAt };
+    }
+
+    function mergeRadioCounts(aRaw, bRaw) {
+      const a = normalizeRadioCounts(aRaw);
+      const b = normalizeRadioCounts(bRaw);
+      const playCounts = { ...a.playCounts };
+      Object.entries(b.playCounts).forEach(([id, cnt]) => {
+        playCounts[id] = Math.max(playCounts[id] || 0, cnt);
+      });
+      const listened = Array.from(new Set([...a.listened, ...b.listened, ...Object.keys(playCounts)]));
+      const dailyPlays = { ...a.dailyPlays };
+      Object.entries(b.dailyPlays).forEach(([day, cnt]) => {
+        dailyPlays[day] = Math.max(dailyPlays[day] || 0, cnt);
+      });
+      const sumCounts = Object.values(playCounts).reduce((s, n) => s + n, 0);
+      const totalPlays = Math.max(sumCounts, a.totalPlays, b.totalPlays);
+      const lastPlayedAt = (a.lastPlayedAt && b.lastPlayedAt)
+        ? (a.lastPlayedAt >= b.lastPlayedAt ? a.lastPlayedAt : b.lastPlayedAt)
+        : (a.lastPlayedAt || b.lastPlayedAt || '');
+      return { listened, playCounts, totalPlays, dailyPlays: pruneDailyPlays(dailyPlays), lastPlayedAt };
+    }
+
     function loadRadioState() {
+      let localObj = null;
       try {
         const raw = localStorage.getItem(RADIO_SAVE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          return {
-            course: COURSES.some(c => c.id === p.course) ? p.course : 'analogy30',
-            idx: Math.max(0, Math.floor(clampNum(p.idx, 0, 999, 0))),
-            rate: clampNum(p.rate, 0.6, 2.0, 0.95),
-            pitch: clampNum(p.pitch, 0.7, 1.3, 0.88),
-            preset: p.preset || 'midnight',
-            voiceName: typeof p.voiceName === 'string' ? p.voiceName : '',
-            pauseSec: clampNum(p.pauseSec, 0, 5, 1),
-            breathMs: clampNum(p.breathMs, 80, 600, 300),
-            bgmOn: !!p.bgmOn,
-            bgmVol: clampNum(p.bgmVol, 0.01, 0.2, 0.06),
-            loop: p.loop !== undefined ? !!p.loop : true,
-            shuffle: !!p.shuffle,
-            listened: Array.isArray(p.listened) ? p.listened : []
-          };
+        if (raw) localObj = JSON.parse(raw);
+      } catch (_) {}
+      let mirrorObj = null;
+      try {
+        if (typeof window.readRadioFromMainStore === 'function') {
+          mirrorObj = window.readRadioFromMainStore();
         }
       } catch (_) {}
+      const p = (localObj && typeof localObj === 'object') ? localObj : ((mirrorObj && typeof mirrorObj === 'object') ? mirrorObj : {});
+      const counts = mergeRadioCounts(localObj, mirrorObj);
       return {
-        course: 'analogy30', idx: 0, rate: 0.95, pitch: 0.88, preset: 'midnight',
-        voiceName: '', pauseSec: 1, breathMs: 300, bgmOn: false, bgmVol: 0.06,
-        loop: true, shuffle: false, listened: []
+        course: COURSES.some(c => c.id === p.course) ? p.course : 'analogy30',
+        idx: Math.max(0, Math.floor(clampNum(p.idx, 0, 999, 0))),
+        rate: clampNum(p.rate, 0.6, 2.0, 0.95),
+        pitch: clampNum(p.pitch, 0.7, 1.3, 0.88),
+        preset: p.preset || 'midnight',
+        voiceName: typeof p.voiceName === 'string' ? p.voiceName : '',
+        pauseSec: clampNum(p.pauseSec, 0, 5, 1),
+        breathMs: clampNum(p.breathMs, 80, 600, 300),
+        bgmOn: !!p.bgmOn,
+        bgmVol: clampNum(p.bgmVol, 0.01, 0.2, 0.06),
+        loop: p.loop !== undefined ? !!p.loop : true,
+        shuffle: !!p.shuffle,
+        listened: counts.listened,
+        playCounts: counts.playCounts,
+        totalPlays: counts.totalPlays,
+        dailyPlays: counts.dailyPlays,
+        lastPlayedAt: counts.lastPlayedAt
       };
     }
 
@@ -16311,15 +16424,118 @@
       }
     }
 
-    function saveRadioState() {
+    function buildPersistPayload() {
+      const counts = normalizeRadioCounts(st);
+      return {
+        course: st.course, idx: st.idx, rate: st.rate, pitch: st.pitch,
+        preset: st.preset, voiceName: st.voiceName, pauseSec: st.pauseSec,
+        breathMs: st.breathMs, bgmOn: st.bgmOn, bgmVol: st.bgmVol,
+        loop: st.loop, shuffle: !!st.shuffle,
+        listened: counts.listened,
+        playCounts: counts.playCounts,
+        totalPlays: counts.totalPlays,
+        dailyPlays: counts.dailyPlays,
+        lastPlayedAt: counts.lastPlayedAt
+      };
+    }
+
+    function saveRadioState(syncMain = true) {
+      const payload = buildPersistPayload();
       try {
-        localStorage.setItem(RADIO_SAVE_KEY, JSON.stringify({
-          course: st.course, idx: st.idx, rate: st.rate, pitch: st.pitch,
-          preset: st.preset, voiceName: st.voiceName, pauseSec: st.pauseSec,
-          breathMs: st.breathMs, bgmOn: st.bgmOn, bgmVol: st.bgmVol,
-          loop: st.loop, shuffle: !!st.shuffle, listened: st.listened || []
-        }));
+        localStorage.setItem(RADIO_SAVE_KEY, JSON.stringify(payload));
       } catch (_) {}
+      if (syncMain) {
+        try {
+          if (typeof window.syncRadioToMainStore === 'function') window.syncRadioToMainStore(payload);
+        } catch (_) {}
+      }
+    }
+
+    function getTrackPlayCount(trackId) {
+      if (!trackId) return 0;
+      const c = (st.playCounts && st.playCounts[trackId]) ? Number(st.playCounts[trackId]) : 0;
+      if (c > 0) return c;
+      return Array.isArray(st.listened) && st.listened.includes(trackId) ? 1 : 0;
+    }
+
+    function recordTrackListen(track) {
+      if (!track || !track.id) return 0;
+      if (!Array.isArray(st.listened)) st.listened = [];
+      if (!st.playCounts || typeof st.playCounts !== 'object') st.playCounts = {};
+      if (!st.dailyPlays || typeof st.dailyPlays !== 'object') st.dailyPlays = {};
+      if (!st.listened.includes(track.id)) st.listened.push(track.id);
+      st.playCounts[track.id] = (Math.floor(Number(st.playCounts[track.id]) || 0)) + 1;
+      const sumCounts = Object.values(st.playCounts).reduce((s, n) => s + (Math.floor(Number(n)) || 0), 0);
+      st.totalPlays = Math.max((Math.floor(Number(st.totalPlays) || 0)) + 1, sumCounts);
+      const todayKey = localDateStr();
+      st.dailyPlays[todayKey] = (Math.floor(Number(st.dailyPlays[todayKey]) || 0)) + 1;
+      st.dailyPlays = pruneDailyPlays(st.dailyPlays);
+      st.lastPlayedAt = new Date().toISOString();
+      saveRadioState(true);
+      return st.playCounts[track.id];
+    }
+
+    function getSummary() {
+      const counts = normalizeRadioCounts(st);
+      const todayKey = localDateStr();
+      const lectureTracks = ALL_TRACKS.filter(t => t.kind === 'lecture');
+      const lectureUnique = lectureTracks.filter(t => (counts.playCounts[t.id] || 0) > 0).length;
+      return {
+        uniqueCount: counts.listened.length,
+        lectureUnique,
+        lectureTotal: lectureTracks.length,
+        totalPlays: counts.totalPlays,
+        todayPlays: counts.dailyPlays[todayKey] || 0,
+        playCounts: { ...counts.playCounts },
+        dailyPlays: { ...counts.dailyPlays },
+        lastPlayedAt: counts.lastPlayedAt
+      };
+    }
+
+    function _getCompactSave() {
+      const counts = normalizeRadioCounts(st);
+      if (!counts.totalPlays && !counts.listened.length) return null;
+      return {
+        l: counts.listened,
+        c: counts.playCounts,
+        t: counts.totalPlays,
+        d: counts.dailyPlays,
+        at: counts.lastPlayedAt
+      };
+    }
+
+    function applyExternalSave(obj, opts = {}) {
+      if (!obj || typeof obj !== 'object') return false;
+      const incoming = normalizeRadioCounts(obj);
+      const current = normalizeRadioCounts(st);
+      const merged = opts.merge ? mergeRadioCounts(current, incoming) : incoming;
+      if (opts.merge) {
+        const changed = merged.totalPlays > current.totalPlays
+          || merged.listened.length > current.listened.length
+          || Object.keys(merged.playCounts).some(k => (merged.playCounts[k] || 0) > (current.playCounts[k] || 0));
+        if (!changed) return false;
+      }
+      st.listened = merged.listened;
+      st.playCounts = merged.playCounts;
+      st.totalPlays = merged.totalPlays;
+      st.dailyPlays = merged.dailyPlays;
+      st.lastPlayedAt = merged.lastPlayedAt;
+      if (!opts.merge) {
+        if (obj.course && COURSES.some(c => c.id === obj.course)) st.course = obj.course;
+        if (obj.idx !== undefined) st.idx = Math.max(0, Math.floor(clampNum(obj.idx, 0, 999, st.idx)));
+        if (obj.rate !== undefined) st.rate = clampNum(obj.rate, 0.6, 2.0, st.rate);
+        if (obj.pitch !== undefined) st.pitch = clampNum(obj.pitch, 0.7, 1.3, st.pitch);
+        if (obj.preset) st.preset = obj.preset;
+        if (typeof obj.voiceName === 'string') st.voiceName = obj.voiceName;
+        if (obj.pauseSec !== undefined) st.pauseSec = clampNum(obj.pauseSec, 0, 5, st.pauseSec);
+        if (obj.breathMs !== undefined) st.breathMs = clampNum(obj.breathMs, 80, 600, st.breathMs);
+        if (obj.bgmOn !== undefined) st.bgmOn = !!obj.bgmOn;
+        if (obj.bgmVol !== undefined) st.bgmVol = clampNum(obj.bgmVol, 0.01, 0.2, st.bgmVol);
+        if (obj.loop !== undefined) st.loop = !!obj.loop;
+        if (obj.shuffle !== undefined) st.shuffle = !!obj.shuffle;
+      }
+      saveRadioState(true);
+      return true;
     }
 
     function esc(s) {
@@ -16545,7 +16761,10 @@
           render();
           speakText(track.body, () => {
             if (!st.playing) return;
-            if (!st.listened.includes(track.id)) st.listened.push(track.id); if (window.GQ && window.GQ.earnStudyCoin) window.GQ.earnStudyCoin(5); if (typeof window.recordStudyHabit === 'function') window.recordStudyHabit('radio', track.category || '', true);
+            recordTrackListen(track);
+            if (window.GQ && window.GQ.earnStudyCoin) window.GQ.earnStudyCoin(5);
+            if (typeof window.recordStudyHabit === 'function') window.recordStudyHabit('radio', track.category || '', true);
+            render();
             if (st.idx + 1 < list.length) {
               st.idx += 1;
               _pauseTimer = setTimeout(() => playCurrentTrack(), 750);
@@ -16647,6 +16866,10 @@
       const pct = list.length ? Math.min(100, Math.max(0, Math.round(((st.idx + 1) / list.length) * 100))) : 0;
       const jaVoices = getJapaneseVoices();
       const activeVoice = resolveActiveVoice();
+      const summary = getSummary();
+      const curPlays = cur ? getTrackPlayCount(cur.id) : 0;
+      const curCourseUnique = list.filter(t => getTrackPlayCount(t.id) > 0).length;
+      const curCoursePlays = list.reduce((sum, t) => sum + getTrackPlayCount(t.id), 0);
       const phaseLabel = st.phase === 'prompt' ? '🎤 イントロ読み上げ中...'
         : st.phase === 'pause' ? `⏳ ちょっと間を置いています...（${st.pauseSec}秒）`
         : st.phase === 'body' ? '🎙️ たとえ話＆理由をじっくり解説中...'
@@ -16655,19 +16878,23 @@
       return `<div class="gq-root space-y-4">
         <header class="panel rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-cyan-400 text-slate-950 font-extrabold grid place-items-center text-2xl shadow-lg">🎙️</div>
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-amber-400 to-cyan-400 text-slate-950 font-extrabold grid place-items-center text-2xl shadow-lg">🎙️</div>
             <div>
               <h1 class="text-lg sm:text-xl font-extrabold">電験三種「たとえ話」通勤30分ラジオ講義</h1>
               <p class="text-xs text-slate-300">心地よい声質チューニング＆自然な息継ぎ＋癒しBGMで車内でも聴きやすい</p>
             </div>
           </div>
-          <div class="flex items-center gap-2 text-xs font-mono">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono">
             <span class="px-2.5 py-1 rounded-xl bg-slate-950 border border-cyan-400/40 text-cyan-300 font-bold">
               ⏱️ 約${estMin}分 (${list.length}話)
             </span>
             <span class="px-2.5 py-1 rounded-xl bg-slate-950 border border-emerald-400/40 text-emerald-300 font-bold">
-              ✅ 聴了 ${st.listened.length}
+              ✅ 聴了 ${summary.uniqueCount}話
             </span>
+            <span class="px-2.5 py-1 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-300 font-bold">
+              🔁 累計 ${summary.totalPlays}回
+            </span>
+            ${summary.todayPlays > 0 ? `<span class="px-2.5 py-1 rounded-xl bg-slate-950 border border-indigo-400/50 text-indigo-200 font-bold">📅 今日 ${summary.todayPlays}回</span>` : ''}
           </div>
         </header>
 
@@ -16744,13 +16971,18 @@
             <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/50">
               ${esc(cur.category)} ・ ${cur.kind === 'lecture' ? '🎙️ たとえ話ラジオ講義' : cur.kind === 'formula' ? '📐 公式解説' : '🗂️ 一問一答'}
             </span>
-            <div class="flex items-center gap-2 font-mono text-xs text-slate-300">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
               ${st.playing ? `<span class="inline-flex items-end gap-0.5 h-5 mr-1">
                 <span class="w-1 bg-amber-400 rounded-full eq-bar" style="animation-delay:0s"></span>
                 <span class="w-1 bg-cyan-400 rounded-full eq-bar" style="animation-delay:0.2s"></span>
                 <span class="w-1 bg-emerald-400 rounded-full eq-bar" style="animation-delay:0.4s"></span>
               </span>` : ''}
               ${st.shuffle ? '<span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px] font-extrabold">🔀 ランダム</span>' : ''}
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${
+                curPlays > 0
+                  ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                  : 'bg-slate-900 border-slate-700 text-slate-400'
+              }">${curPlays > 0 ? `🎧 ${curPlays}回聴取` : '未聴'}</span>
               <span>EPISODE <strong>${st.idx + 1}</strong> / ${list.length}</span>
             </div>
           </div>
@@ -16824,8 +17056,10 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${COURSES.map(c => {
-              const cList = getPlaylist(c.id);
-              const cMin = estimateMinutes(cList);
+              const cBase = getBasePlaylist(c.id);
+              const cMin = estimateMinutes(cBase);
+              const cUnique = cBase.filter(t => getTrackPlayCount(t.id) > 0).length;
+              const cPlays = cBase.reduce((sum, t) => sum + getTrackPlayCount(t.id), 0);
               return `
                 <button onclick="CR.selectCourse('${c.id}')" class="p-3 rounded-xl border text-left transition cursor-pointer ${
                   st.course === c.id
@@ -16834,6 +17068,7 @@
                 }">
                   <div class="text-xs font-extrabold">${c.label}</div>
                   <div class="text-[10px] text-slate-400 mt-0.5">${c.desc}（約${cMin}分）</div>
+                  <div class="text-[10px] font-mono mt-1 ${cPlays > 0 ? 'text-emerald-300 font-bold' : 'text-slate-500'}">🎧 聴了 ${cUnique}/${cBase.length}話${cPlays > 0 ? `・計${cPlays}回` : ''}</div>
                 </button>
               `;
             }).join('')}
@@ -16841,23 +17076,30 @@
         </section>
 
         <section class="panel rounded-3xl p-4 sm:p-5 space-y-3">
-          <button onclick="CR.togglePlaylist()" class="w-full flex items-center justify-between text-sm font-extrabold text-slate-200 cursor-pointer">
-            <span>📜 エピソード一覧（全${list.length}話）</span>
+          <button onclick="CR.togglePlaylist()" class="w-full flex flex-wrap items-center justify-between gap-1 text-sm font-extrabold text-slate-200 cursor-pointer">
+            <span>📜 エピソード一覧（${curCourseUnique}/${list.length}話・計${curCoursePlays}回）</span>
             <span class="text-xs text-cyan-300">${st.showPlaylist ? '▲ 閉じる' : '▼ 開いて好きな話から聴く'}</span>
           </button>
           ${st.showPlaylist ? `
             <div class="max-h-72 overflow-y-auto space-y-1.5 pr-1">
-              ${list.map((t, i) => `
-                <button onclick="CR.jumpToTrack(${i})" class="w-full text-left p-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 cursor-pointer ${
-                  i === st.idx ? 'bg-amber-500/20 border-amber-400 text-white font-extrabold' : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-600'
-                }">
-                  <div class="min-w-0">
-                    <div class="truncate">${esc(t.title)}</div>
-                    ${t.analogy ? `<div class="text-[10px] text-amber-300/80 truncate">${esc(t.analogy)}</div>` : ''}
-                  </div>
-                  <span class="shrink-0 text-[10px] font-mono ${st.listened.includes(t.id) ? 'text-emerald-400' : 'text-slate-500'}">${st.listened.includes(t.id) ? '済' : ''}</span>
-                </button>
-              `).join('')}
+              ${list.map((t, i) => {
+                const cnt = getTrackPlayCount(t.id);
+                return `
+                  <button onclick="CR.jumpToTrack(${i})" class="w-full text-left p-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 cursor-pointer ${
+                    i === st.idx ? 'bg-amber-500/20 border-amber-400 text-white font-extrabold' : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-600'
+                  }">
+                    <div class="min-w-0">
+                      <div class="truncate">${esc(t.title)}</div>
+                      ${t.analogy ? `<div class="text-[10px] text-amber-300/80 truncate">${esc(t.analogy)}</div>` : ''}
+                    </div>
+                    <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold border ${
+                      cnt > 0
+                        ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                        : 'bg-slate-900 border-slate-800 text-slate-500'
+                    }">${cnt > 0 ? `✅ ${cnt}回` : '未聴'}</span>
+                  </button>
+                `;
+              }).join('')}
             </div>
           ` : ''}
         </section>
@@ -16907,7 +17149,9 @@
       renderView, startRadio, stopRadio, toggleRadio, nextTrack, prevTrack,
       selectCourse, setRate, setPitch, setVoiceName, applyVoicePreset, previewVoice,
       toggleBgm, setBgmVol, setPauseSec, copyFullScript, jumpToTrack,
-      toggleLoop, toggleShuffle, playRandomNow, togglePlaylist, _getState: () => st,
+      toggleLoop, toggleShuffle, playRandomNow, togglePlaylist,
+      recordTrackListen, getTrackPlayCount, getSummary, applyExternalSave,
+      _getState: () => st, _getPersistPayload: buildPersistPayload, _getCompactSave,
       getPlaylist, getBasePlaylist, estimateMinutes, splitSentences, scoreVoice
     };
 
