@@ -410,17 +410,18 @@
       border: 1.5px solid #cbd5e1;
       border-left: 5px solid #f43f5e;
       border-radius: 13px;
-      padding: 11px 13px 10px 14px;
+      padding: 10px 10px 9px 11px;
       color: #0f172a;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
       text-align: left;
       max-width: 100%;
+      box-sizing: border-box;
     }
     .nb-card.nb-amber { border-left-color: #f59e0b; }
     .nb-card.nb-emerald { border-left-color: #10b981; }
     .nb-card.nb-cyan { border-left-color: #0284c7; }
     .nb-card.nb-compact {
-      padding: 8px 10px 8px 11px;
+      padding: 7px 8px 7px 9px;
       border-radius: 11px;
       border-left-width: 4px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
@@ -446,14 +447,16 @@
       background: rgba(254, 249, 195, 0.36);
       border: 1.5px dashed rgba(37, 99, 235, 0.3);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 7px 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      overflow-x: hidden;
+      gap: 7px;
+      overflow-x: clip;
+      overflow-y: visible;
       max-width: 100%;
+      box-sizing: border-box;
     }
-    .nb-compact .nb-math-box { padding: 6px 9px; gap: 6px; }
+    .nb-compact .nb-math-box { padding: 6px 7px; gap: 6px; }
     .nb-eq-row {
       display: flex;
       flex-direction: column;
@@ -476,32 +479,35 @@
     .nb-eq-lines {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       max-width: 100%;
     }
     .nb-eq-line-wrap {
       width: 100%;
       max-width: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
+      overflow-x: clip;
+      overflow-y: visible;
+      position: relative;
+      box-sizing: border-box;
     }
     .nb-eq-line {
       display: inline-flex;
       flex-wrap: nowrap;
       align-items: center;
       white-space: nowrap;
+      padding: 4px 4px 5px 2px;
+      box-sizing: border-box;
+      transform-origin: left top;
       font-family: 'Klee One', 'Hiragino Maru Gothic ProN', 'Comic Sans MS', cursive, sans-serif;
-      font-size: 17.5px;
+      font-size: 17px;
       font-weight: 700;
-      line-height: 1.32;
+      line-height: 1.38;
       color: #0f172a;
       letter-spacing: 0.01em;
     }
-    .nb-compact .nb-eq-line { font-size: 16px; }
+    .nb-compact .nb-eq-line { font-size: 15.5px; }
     .nb-eq-line.nb-eq-cont {
-      padding-left: 0.9em;
+      padding-left: 0.85em;
     }
     .nb-eq-memo-line {
       display: flex;
@@ -515,7 +521,7 @@
       font-size: 13px;
       font-weight: 700;
       color: #1e293b;
-      line-height: 1.55;
+      line-height: 1.65;
       word-break: break-word;
     }
     .nb-plain-row .nb-eq-prefix {
@@ -537,30 +543,30 @@
     }
     .nb-atom { display: inline; white-space: nowrap; }
     .nb-var { color: #0f172a; font-style: italic; font-weight: 700; }
-    .nb-op { color: #334155; margin: 0 3px; font-style: normal; }
-    .nb-paren { color: #334155; margin: 0 1px; font-style: normal; }
-    .nb-eq-sign { color: #1d4ed8; font-weight: 800; margin: 0 5px; font-style: normal; }
-    .nb-fn { font-style: normal; color: #1e293b; font-size: 0.9em; font-weight: 700; margin: 0 1px; }
+    .nb-op { color: #334155; margin: 0 0.16em; font-style: normal; }
+    .nb-paren { color: #334155; margin: 0 0.06em; font-style: normal; }
+    .nb-eq-sign { color: #1d4ed8; font-weight: 800; margin: 0 0.25em; font-style: normal; }
+    .nb-fn { font-style: normal; color: #1e293b; font-size: 0.9em; font-weight: 700; margin: 0 0.06em; }
     .nb-frac {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       vertical-align: middle;
-      margin: 0 2px;
+      margin: 0 0.14em;
       font-size: 0.86em;
     }
-    .nb-fnum { padding: 2px 4px 2px; text-align: center; line-height: 1.15; white-space: nowrap; }
+    .nb-fnum { padding: 3px 4px 2px; text-align: center; line-height: 1.25; white-space: nowrap; }
     .nb-fbar {
       width: 100%;
       height: 4px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.5 Q 25 1.4, 52 3.4 T 99 2.5' stroke='%231d4ed8' stroke-width='2.3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;
     }
-    .nb-fden { padding: 3px 4px 0; text-align: center; line-height: 1.15; white-space: nowrap; }
+    .nb-fden { padding: 3px 4px 3px; text-align: center; line-height: 1.25; white-space: nowrap; }
     .nb-sqrt {
       display: inline-flex;
       align-items: stretch;
       vertical-align: middle;
-      margin: 0 1px;
+      margin: 0 0.06em;
     }
     .nb-sqrt-svg {
       width: 12px;
@@ -571,7 +577,7 @@
     }
     .nb-sqrt-body {
       border-top: 2px solid #1d4ed8;
-      padding: 4px 4px 1px 3px;
+      padding: 5px 5px 2px 3px;
       display: inline-flex;
       align-items: center;
       white-space: nowrap;
@@ -583,7 +589,7 @@
     }
     ruby.nb-ruby > rt {
       font-family: 'Noto Sans JP', system-ui, sans-serif;
-      font-size: 7.5px;
+      font-size: max(6.8px, 0.46em);
       font-weight: 800;
       font-style: normal;
       color: #0369a1;
@@ -619,14 +625,14 @@
     .nb-card sub { font-size: 0.64em; vertical-align: -0.22em; line-height: 0; color: #1d4ed8; font-style: normal; margin-left: 0; font-weight: 800; }
     .nb-unit-out {
       font-family: 'Klee One', 'Noto Sans JP', sans-serif;
-      font-size: 11px;
+      font-size: 0.65em;
       font-weight: 800;
       color: #1d4ed8;
       background: rgba(219, 234, 254, 0.88);
       border: 1.5px dashed rgba(37, 99, 235, 0.55);
-      padding: 1px 6px;
-      border-radius: 7px;
-      margin-left: 6px;
+      padding: 0.1em 0.42em;
+      border-radius: 6px;
+      margin-left: 0.35em;
       line-height: 1.3;
       flex-shrink: 0;
     }
@@ -678,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/10 13:55 JST';
+    const APP_UPDATED_AT = '2026/12/10 19:15 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -4850,7 +4856,7 @@
           }
         }
 
-        // Step 3: Break long chained equalities (2+ top-level = / ＝ / ≒) cleanly before a subsequent '='
+        // Step 3: Break long chained equalities (2+ top-level = / ＝ / ≒ / ∝) cleanly before a subsequent relation operator
         const step3 = [];
         for (const item of step2) {
           const t = item.text;
@@ -4860,12 +4866,12 @@
             const ch = t[i];
             if (ch === '(' || ch === '（' || ch === '[') depth++;
             else if (ch === ')' || ch === '）' || ch === ']') depth = Math.max(0, depth - 1);
-            else if (depth === 0 && (ch === '=' || ch === '＝' || ch === '≒')) {
+            else if (depth === 0 && (ch === '=' || ch === '＝' || ch === '≒' || ch === '∝')) {
               eqPositions.push(i);
             }
           }
           const hasFrac = t.includes('÷') || t.includes('/');
-          const shouldBreak = eqPositions.length >= 2 && (t.length >= 26 || (hasFrac && t.length >= 24));
+          const shouldBreak = eqPositions.length >= 2 && (t.length >= 24 || (hasFrac && t.length >= 22));
           if (shouldBreak) {
             let splitAt = eqPositions[1];
             if (eqPositions.length >= 3) {
@@ -4879,8 +4885,9 @@
             const first = t.slice(0, splitAt).trim();
             const rest = t.slice(splitAt).trim();
             if (first && rest) {
-              step3.push({ text: first, cont: item.cont, outUnit: '' });
-              step3.push({ text: rest, cont: true, outUnit: item.outUnit });
+              const isPropSplit = rest.startsWith('∝');
+              step3.push({ text: first, cont: item.cont, outUnit: isPropSplit ? item.outUnit : '' });
+              step3.push({ text: rest, cont: true, outUnit: isPropSplit ? '' : item.outUnit });
               continue;
             }
           }
@@ -4925,40 +4932,88 @@
         </div>`;
       }
 
-      window.fitNotebookFormulas = function fitNotebookFormulas(root) {
+      const _observedWraps = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+      let _nbResizeObs = null;
+
+      function measureLineVisualWidth(line) {
+        const lr = line.getBoundingClientRect();
+        let maxW = Math.max(line.scrollWidth, Math.ceil(lr.width));
+        const rts = line.querySelectorAll('rt, .nb-unit-out');
+        for (let j = 0; j < rts.length; j++) {
+          const rr = rts[j].getBoundingClientRect();
+          if (rr.right - lr.left > maxW) maxW = Math.ceil(rr.right - lr.left);
+        }
+        return maxW;
+      }
+
+      function fitSingleWrap(wrap, force) {
+        const line = wrap.firstElementChild;
+        if (!line) return;
+        const avail = wrap.clientWidth;
+        if (avail <= 0) return;
+        if (!force && line.dataset.nbFittedW === String(avail)) return;
+
+        // Reset before measuring natural width
+        line.style.fontSize = '';
+        line.style.transform = '';
+        wrap.style.height = '';
+
+        const targetMax = Math.max(40, avail - 2);
+        let needed = measureLineVisualWidth(line);
+        if (needed > targetMax) {
+          const basePx = parseFloat(getComputedStyle(line).fontSize) || 17;
+          let nextPx = Math.max(11.5, Math.floor((basePx * (targetMax / needed)) * 10) / 10);
+          line.style.fontSize = nextPx + 'px';
+          let guard = 0;
+          needed = measureLineVisualWidth(line);
+          while (needed > targetMax && nextPx > 11.5 && guard < 12) {
+            nextPx = Math.max(11.5, Math.round((nextPx - 0.5) * 10) / 10);
+            line.style.fontSize = nextPx + 'px';
+            needed = measureLineVisualWidth(line);
+            guard++;
+          }
+          // Hybrid fallback: if still wider than container (e.g. narrow nested card on 360px phone or mobile Font Boosting), scale smoothly so nothing ever clips!
+          if (needed > targetMax) {
+            const scale = Math.max(0.55, Math.min(1, targetMax / needed));
+            line.style.transform = `scale(${scale.toFixed(4)})`;
+            wrap.style.height = Math.ceil(line.offsetHeight * scale) + 'px';
+          }
+        }
+        line.dataset.nbFittedW = String(avail);
+      }
+
+      window.fitNotebookFormulas = function fitNotebookFormulas(root, force) {
         const scope = root || document;
         const wraps = scope.querySelectorAll('.nb-eq-line-wrap');
         for (let i = 0; i < wraps.length; i++) {
           const wrap = wraps[i];
-          const line = wrap.firstElementChild;
-          if (!line) continue;
-          const avail = wrap.clientWidth;
-          if (avail <= 0) continue;
-          if (line.dataset.nbFittedW === String(avail)) continue;
-          line.style.fontSize = '';
-          const needed = line.scrollWidth;
-          if (needed > avail + 1) {
-            const basePx = parseFloat(getComputedStyle(line).fontSize) || 17;
-            let nextPx = Math.max(10.5, Math.floor((basePx * (avail / needed)) * 10) / 10);
-            line.style.fontSize = nextPx + 'px';
-            let guard = 0;
-            while (line.scrollWidth > avail + 1 && nextPx > 10.5 && guard < 14) {
-              nextPx = Math.max(10.5, Math.round((nextPx - 0.5) * 10) / 10);
-              line.style.fontSize = nextPx + 'px';
-              guard++;
-            }
+          if (_nbResizeObs && _observedWraps && !_observedWraps.has(wrap)) {
+            _observedWraps.add(wrap);
+            _nbResizeObs.observe(wrap);
           }
-          line.dataset.nbFittedW = String(avail);
+          fitSingleWrap(wrap, !!force);
         }
       };
 
       let _fitScheduled = false;
-      function scheduleFitNotebookFormulas() {
+      let _fitForce = false;
+      function scheduleFitNotebookFormulas(force) {
+        if (force) _fitForce = true;
         if (_fitScheduled) return;
         _fitScheduled = true;
         requestAnimationFrame(() => {
+          const doForce = _fitForce;
           _fitScheduled = false;
-          window.fitNotebookFormulas();
+          _fitForce = false;
+          window.fitNotebookFormulas(document, doForce);
+        });
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        _nbResizeObs = new ResizeObserver((entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            fitSingleWrap(entries[i].target, false);
+          }
         });
       }
 
@@ -4968,22 +5023,24 @@
           const obs = new MutationObserver((muts) => {
             for (let i = 0; i < muts.length; i++) {
               if (muts[i].addedNodes && muts[i].addedNodes.length > 0) {
-                scheduleFitNotebookFormulas();
+                scheduleFitNotebookFormulas(false);
                 break;
               }
             }
           });
           obs.observe(document.body, { childList: true, subtree: true });
-          scheduleFitNotebookFormulas();
+          document.addEventListener('toggle', () => scheduleFitNotebookFormulas(true), true);
+          scheduleFitNotebookFormulas(true);
         };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startObs);
         else startObs();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => scheduleFitNotebookFormulas(true));
+        }
       }
       if (typeof window !== 'undefined') {
-        window.addEventListener('resize', () => {
-          document.querySelectorAll('.nb-eq-line[data-nb-fitted-w]').forEach(el => { delete el.dataset.nbFittedW; });
-          scheduleFitNotebookFormulas();
-        });
+        window.addEventListener('resize', () => scheduleFitNotebookFormulas(true));
+        window.addEventListener('load', () => scheduleFitNotebookFormulas(true));
       }
 
       window.renderNotebookFormula = function renderNotebookFormula(rawFormula, opts = {}) {
