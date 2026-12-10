@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/10 20:43 JST';
+    const APP_UPDATED_AT = '2026/12/10 21:12 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -3330,8 +3330,10 @@
       mistakeStatus: 'active',
       mistakeMode: 'list',
       mistakeIdx: 0,
+      mistakeCurrentId: null,
       mistakeSelected: null,
-      mistakeRevealed: false, // dashboard | flashcards | quiz | manage
+      mistakeRevealed: false,
+      mistakeLastOk: null, // dashboard | flashcards | quiz | manage
       fcCategory: 'すべて',
       fcDueOnly: true,
       fcFlipped: false,
@@ -17326,7 +17328,7 @@
         }
       } else {
         rec = {
-          id: 'mk-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          id: 'mk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
           key,
           source: entry.source || '過去問',
           category: entry.category || '理論',
@@ -17618,6 +17620,38 @@
       });
     }
 
+    function resetMistakeRevengeState() {
+      ui.mistakeIdx = 0;
+      ui.mistakeCurrentId = null;
+      ui.mistakeSelected = null;
+      ui.mistakeRevealed = false;
+      ui.mistakeLastOk = null;
+    }
+    window.resetMistakeRevengeState = resetMistakeRevengeState;
+
+    function resolveCurrentRevengeMistake(list) {
+      const all = Array.isArray(store.mistakeLog) ? store.mistakeLog : [];
+      if (ui.mistakeCurrentId && (ui.mistakeSelected !== null || ui.mistakeRevealed)) {
+        const pinned = all.find(x => x.id === ui.mistakeCurrentId);
+        if (pinned) return { m: pinned, inListIdx: list.findIndex(x => x.id === pinned.id), pinned: true };
+      }
+      if (ui.mistakeCurrentId) {
+        const existingIdx = list.findIndex(x => x.id === ui.mistakeCurrentId);
+        if (existingIdx >= 0) {
+          ui.mistakeIdx = existingIdx;
+          return { m: list[existingIdx], inListIdx: existingIdx, pinned: false };
+        }
+      }
+      if (!list.length) {
+        ui.mistakeCurrentId = null;
+        return { m: null, inListIdx: -1, pinned: false };
+      }
+      const safeIdx = (((ui.mistakeIdx || 0) % list.length) + list.length) % list.length;
+      ui.mistakeIdx = safeIdx;
+      ui.mistakeCurrentId = list[safeIdx].id;
+      return { m: list[safeIdx], inListIdx: safeIdx, pinned: false };
+    }
+
     function toggleMistakeMastered(id, val) {
       const m = (store.mistakeLog || []).find(x => x.id === id);
       if (!m) return;
@@ -17631,6 +17665,20 @@
       render();
     }
 
+    function masterAndNextMistakeRevenge(id) {
+      const m = (store.mistakeLog || []).find(x => x.id === id);
+      if (!m) return;
+      if (!m.mastered) {
+        m.mastered = true;
+        m.fixedCount = (m.fixedCount || 0) + 1;
+        if (window.GQ && typeof window.GQ.earnStudyCoin === 'function') window.GQ.earnStudyCoin(8);
+        triggerPraiseToast('📕 弱点を1問克服しました！', '+8 🪙');
+        saveStore();
+      }
+      nextMistakeRevenge();
+    }
+    window.masterAndNextMistakeRevenge = masterAndNextMistakeRevenge;
+
     function saveMistakeNote(id, noteVal) {
       const m = (store.mistakeLog || []).find(x => x.id === id);
       if (!m) return;
@@ -17641,6 +17689,12 @@
 
     function deleteMistake(id) {
       store.mistakeLog = (store.mistakeLog || []).filter(x => x.id !== id);
+      if (ui.mistakeCurrentId === id) {
+        ui.mistakeCurrentId = null;
+        ui.mistakeSelected = null;
+        ui.mistakeRevealed = false;
+        ui.mistakeLastOk = null;
+      }
       saveStore();
       render();
     }
@@ -17650,24 +17704,25 @@
       ui.studyMode = 'mistakes';
       ui.mistakeStatus = 'active';
       ui.mistakeMode = 'revenge';
-      ui.mistakeIdx = 0;
-      ui.mistakeSelected = null;
-      ui.mistakeRevealed = false;
+      resetMistakeRevengeState();
       render();
     }
 
     function answerMistakeRevenge(idx) {
       if (ui.mistakeSelected !== null) return;
       const list = getFilteredMistakes();
-      const m = list[ui.mistakeIdx % Math.max(1, list.length)];
+      const { m } = resolveCurrentRevengeMistake(list);
       if (!m) return;
+      ui.mistakeCurrentId = m.id;
       ui.mistakeSelected = idx;
       ui.mistakeRevealed = true;
       const ok = idx === m.ansIndex;
+      ui.mistakeLastOk = ok;
       recordStudyHabit('mistakes', m.category, ok);
       if (ok) {
         m.fixedCount = (m.fixedCount || 0) + 1;
         m.mastered = true;
+        if (window.GQ && typeof window.GQ.earnStudyCoin === 'function') window.GQ.earnStudyCoin(8);
         recordActivity();
         triggerPraiseToast('🔥 弱点リベンジ成功！克服済みに登録しました', '+25 XP / +8 🪙');
         spawnCelebration('🔥 弱点克服! +8 🪙', true);
@@ -17682,14 +17737,22 @@
 
     function nextMistakeRevenge() {
       const list = getFilteredMistakes();
+      const prevId = ui.mistakeCurrentId;
       if (!list.length) {
+        resetMistakeRevengeState();
         ui.mistakeMode = 'list';
         render();
         return;
       }
-      ui.mistakeIdx = (ui.mistakeIdx + 1) % list.length;
+      const curPos = prevId ? list.findIndex(x => x.id === prevId) : -1;
+      const nextIdx = curPos >= 0
+        ? (curPos + 1) % list.length
+        : (((ui.mistakeIdx || 0) % list.length) + list.length) % list.length;
+      ui.mistakeIdx = nextIdx;
+      ui.mistakeCurrentId = list[nextIdx].id;
       ui.mistakeSelected = null;
       ui.mistakeRevealed = false;
+      ui.mistakeLastOk = null;
       render();
     }
 
@@ -17703,6 +17766,7 @@
       const rf = ui.mistakeReasonFilter || 'all';
       const mode = ui.mistakeMode || 'list';
       const habit = getUserHabitSummary();
+      const revResolved = mode === 'revenge' ? resolveCurrentRevengeMistake(list) : { m: null, inListIdx: -1, pinned: false };
 
       const habitBox = habit.totalTagged > 0 ? `
         <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-indigo-400/40 space-y-2">
@@ -17747,7 +17811,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex flex-wrap gap-1.5">
               ${['すべて', '理論', '電力', '機械', '法規'].map(c => `
-                <button onclick="ui.mistakeCat='${c}'; ui.mistakeIdx=0; ui.mistakeSelected=null; ui.mistakeRevealed=false; render();"
+                <button onclick="ui.mistakeCat='${c}'; resetMistakeRevengeState(); render();"
                   class="px-2.5 py-1 rounded-lg text-xs font-extrabold border cursor-pointer ${
                     cat === c ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-950/70 text-slate-300 border-slate-700'
                   }">${c}</button>
@@ -17755,11 +17819,11 @@
             </div>
 
             <div class="flex flex-wrap gap-1.5">
-              <button onclick="ui.mistakeMode='list'; render();"
+              <button onclick="ui.mistakeMode='list'; resetMistakeRevengeState(); render();"
                 class="px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
                   mode === 'list' ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-950/70 text-slate-300 border-slate-700'
                 }">📖 詳細復習リスト</button>
-              <button onclick="ui.mistakeMode='revenge'; ui.mistakeIdx=0; ui.mistakeSelected=null; ui.mistakeRevealed=false; render();"
+              <button onclick="ui.mistakeMode='revenge'; resetMistakeRevengeState(); render();"
                 class="px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
                   mode === 'revenge' ? 'bg-gradient-to-r from-rose-500 to-amber-400 text-white border-rose-400' : 'bg-slate-950/70 text-rose-300 border-rose-500/40'
                 }">🔥 弱点リベンジ演習 (${list.length})</button>
@@ -17768,14 +17832,14 @@
 
           <div class="flex flex-wrap gap-1.5 text-[11px]">
             ${[['active', '未克服のみ'], ['mastered', '克服済み'], ['all', 'すべて表示']].map(([k, lbl]) => `
-              <button onclick="ui.mistakeStatus='${k}'; ui.mistakeIdx=0; ui.mistakeSelected=null; ui.mistakeRevealed=false; render();"
+              <button onclick="ui.mistakeStatus='${k}'; resetMistakeRevengeState(); render();"
                 class="px-2.5 py-1 rounded-lg font-bold border cursor-pointer ${
                   st === k ? 'bg-slate-800 text-white border-cyan-400' : 'bg-slate-950/60 text-slate-400 border-slate-800'
                 }">${lbl}</button>
             `).join('')}
             <span class="text-slate-600 self-center">|</span>
             ${[['all', '全原因'], ...MISTAKE_REASONS.map(r => [r.id, r.icon + r.short]), ['none', '未分類']].map(([k, lbl]) => `
-              <button onclick="ui.mistakeReasonFilter='${k}'; ui.mistakeIdx=0; ui.mistakeSelected=null; ui.mistakeRevealed=false; render();"
+              <button onclick="ui.mistakeReasonFilter='${k}'; resetMistakeRevengeState(); render();"
                 class="px-2 py-1 rounded-lg font-bold border cursor-pointer ${
                   rf === k ? 'bg-indigo-500/30 text-indigo-200 border-indigo-400' : 'bg-slate-950/60 text-slate-400 border-slate-800'
                 }">${lbl}</button>
@@ -17784,7 +17848,7 @@
         </div>
       `;
 
-      if (!list.length) {
+      if (!list.length && !(mode === 'revenge' && revResolved.m)) {
         return `
           <section class="space-y-4">
             ${headerBar}
@@ -17801,25 +17865,43 @@
         `;
       }
 
-      if (mode === 'revenge') {
-        const idx = ui.mistakeIdx % list.length;
-        const m = list[idx];
+      if (mode === 'revenge' && revResolved.m) {
+        const m = revResolved.m;
         const hasChoices = Array.isArray(m.choices) && m.choices.length >= 2 && m.ansIndex >= 0;
+        const progressLabel = revResolved.inListIdx >= 0
+          ? `弱点 ${revResolved.inListIdx + 1} / ${list.length}`
+          : `✅ 克服完了（残り未克服 ${list.length}問）`;
+        const nextBtnLabel = list.length > 0
+          ? `➡ 次の弱点へ（残り ${list.length}問）`
+          : '🎉 すべての弱点を克服！一覧へ戻る';
         return `
           <section class="space-y-4">
             ${headerBar}
-            <div class="holo-panel rounded-3xl p-5 sm:p-6 border-2 border-rose-400/50 space-y-4">
+            <div class="holo-panel rounded-3xl p-5 sm:p-6 border-2 ${ui.mistakeSelected !== null && ui.mistakeLastOk ? 'border-emerald-400/70' : 'border-rose-400/50'} space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2.5 py-0.5 rounded-full font-extrabold border ${getCategoryBadgeStyle(m.category)}">${esc(m.category)}</span>
                   <span class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-amber-300 font-bold">${esc(m.source)}</span>
                   <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-mono font-bold">❌ ${m.wrongCount}回ミス</span>
+                  ${m.mastered ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold">✅ 克服済</span>' : ''}
                 </div>
-                <span class="font-mono text-slate-400">弱点 ${idx + 1} / ${list.length}</span>
+                <span class="font-mono text-slate-400">${progressLabel}</span>
               </div>
 
-              ${m.title ? `<div class="text-xs font-bold text-cyan-300">${esc(m.title)}</div>` : ''}
-              <div class="text-base sm:text-lg font-extrabold text-white leading-relaxed">${esc(m.question)}</div>
+              ${m.title ? `<div class="text-xs font-bold text-cyan-300">${escGreekRuby(m.title)}</div>` : ''}
+              <div class="text-base sm:text-lg font-extrabold text-white leading-relaxed">${escGreekRuby(m.question)}</div>
+
+              ${ui.mistakeSelected !== null ? `
+                <div class="p-3 rounded-2xl border text-xs sm:text-sm font-extrabold ${
+                  ui.mistakeLastOk
+                    ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
+                    : 'bg-rose-500/20 border-rose-400/60 text-rose-200'
+                }">
+                  ${ui.mistakeLastOk
+                    ? '🎉 リベンジ成功！この1問を「克服済み」にしました。解説を確認したら次へ進めます。'
+                    : '💪 不正解：この問題はまだ「未克服」のまま残してあります。原因を確認してまた挑戦しよう！'}
+                </div>
+              ` : ''}
 
               ${hasChoices ? `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -17844,7 +17926,7 @@
                     class="px-4 py-2.5 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer">
                     ${ui.mistakeRevealed ? '🙈 答えを隠す' : '👀 正解と専用解説を確認する'}
                   </button>
-                  <button onclick="toggleMistakeMastered('${m.id}', true); nextMistakeRevenge();"
+                  <button onclick="masterAndNextMistakeRevenge('${m.id}')"
                     class="px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
                     ✅ 覚えた！克服済みにする (+8 🪙)
                   </button>
@@ -17861,7 +17943,7 @@
                   ${renderPersonalCoachWidget(m.id, false)}
                   <div class="flex flex-wrap gap-2">
                     <button onclick="nextMistakeRevenge()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
-                      ➡ 次の弱点へ
+                      ${nextBtnLabel}
                     </button>
                     ${m.fmId ? `<button onclick="openFormulaInLab('${m.fmId}')" class="px-3 py-2 rounded-xl bg-slate-900 border border-cyan-400/50 text-cyan-300 text-xs font-bold cursor-pointer">🧪 ラボで実験</button>` : ''}
                   </div>
