@@ -549,13 +549,13 @@
       margin: 0 2px;
       font-size: 0.86em;
     }
-    .nb-fnum { padding: 0 4px 2px; text-align: center; line-height: 1.15; white-space: nowrap; }
+    .nb-fnum { padding: 2px 4px 2px; text-align: center; line-height: 1.15; white-space: nowrap; }
     .nb-fbar {
       width: 100%;
       height: 4px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.5 Q 25 1.4, 52 3.4 T 99 2.5' stroke='%231d4ed8' stroke-width='2.3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;
     }
-    .nb-fden { padding: 2px 4px 0; text-align: center; line-height: 1.15; white-space: nowrap; }
+    .nb-fden { padding: 3px 4px 0; text-align: center; line-height: 1.15; white-space: nowrap; }
     .nb-sqrt {
       display: inline-flex;
       align-items: stretch;
@@ -571,11 +571,50 @@
     }
     .nb-sqrt-body {
       border-top: 2px solid #1d4ed8;
-      padding: 2px 4px 1px 3px;
+      padding: 4px 4px 1px 3px;
       display: inline-flex;
       align-items: center;
       white-space: nowrap;
     }
+    ruby.nb-ruby {
+      ruby-position: over;
+      ruby-align: center;
+      margin: 0 1px;
+    }
+    ruby.nb-ruby > rt {
+      font-family: 'Noto Sans JP', system-ui, sans-serif;
+      font-size: 7.5px;
+      font-weight: 800;
+      font-style: normal;
+      color: #0369a1;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      user-select: none;
+    }
+    .nb-plain-row ruby.nb-ruby > rt,
+    .nb-chip ruby.nb-ruby > rt,
+    .nb-memo-pill ruby.nb-ruby > rt,
+    .nb-tip ruby.nb-ruby > rt {
+      font-size: 8px;
+      color: #0369a1;
+    }
+    ruby.greek-ruby {
+      ruby-position: over;
+      ruby-align: center;
+      margin: 0 1px;
+    }
+    ruby.greek-ruby > rt {
+      font-family: 'Noto Sans JP', system-ui, sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      font-style: normal;
+      color: #38bdf8;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      user-select: none;
+    }
+    html[data-theme="light"] ruby.greek-ruby > rt { color: #0369a1; }
+    html[data-theme="sunset"] ruby.greek-ruby > rt { color: #fde047; }
     .nb-card sup { font-size: 0.66em; vertical-align: super; line-height: 0; color: #be123c; font-weight: 800; }
     .nb-card sub { font-size: 0.64em; vertical-align: -0.22em; line-height: 0; color: #1d4ed8; font-style: normal; margin-left: 0; font-weight: 800; }
     .nb-unit-out {
@@ -639,7 +678,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/10 12:00 JST';
+    const APP_UPDATED_AT = '2026/12/10 13:55 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -4461,11 +4500,32 @@
     (function initNotebookFormulaRenderer() {
       const SUB_MAP = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
       const SUP_MAP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'−'};
-      const TOKEN_RE = /(cos|sin|tan|log|ln|lim|exp)|([₀-₉]+)|([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)|(%Z)_([A-Za-z0-9]+)|(%Z)([A-Za-z])(?![A-Za-z])|(%Z)|([A-Za-zηθΦπΔωρτδεσ])_([A-Za-z0-9]+)|([PVIR])(max|min|rms)(?![A-Za-z])|(P)(nA|nB|c2)(?![A-Za-z])|(T)(on|off)(?![A-Za-z])|(h)(FE)(?![A-Za-z])|(\b(?:NOT|AND|OR|XOR|NAND|NOR|AC|DC|CB|DS|GR|DGR|ZCT|ZPD|VCB|OCR|LBS|PF|PSE|GIS|SR|ShR|LA|CT|VT|ELB|LRT|SVR|SC|LFC|ELD|COPh|COPc|PID|Hz|kW|MW|kV|kVA|kvar|MΩ|kΩ|mΩ|μF|mH|mA|ms|mm|Pa|cd|lx|lm|mol|bit)\b)|([RVIPNXEGTQACKEWHr])([LClpisomabghscvdwtrn])(?![A-Za-z])|([A-Za-z])(?![A-Za-z])|([ηθΦπΔωρτδεσΣ])|([=＝≒∝≦≧<>⇒→⇔])|([×+\-−＋])|([()\[\]])/g;
+      const GREEK_READINGS = {
+        'η': 'イータ', 'ε': 'イプシロン', 'θ': 'シータ', 'Φ': 'ファイ', 'Ψ': 'プサイ',
+        'π': 'パイ', 'Δ': 'デルタ', 'δ': 'デルタ', 'ω': 'オメガ', 'ρ': 'ロー',
+        'τ': 'タウ', 'σ': 'シグマ', 'Σ': 'シグマ', 'α': 'アルファ', 'β': 'ベータ',
+        'μ': 'ミュー', '∝': 'ひれい', '≒': 'ほぼ', '∞': 'むげん'
+      };
+      const TOKEN_RE = /(cos|sin|tan|log|ln|lim|exp)|([₀-₉]+)|([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)|(%Z)_([A-Za-z0-9]+)|(%Z)([A-Za-z])(?![A-Za-z])|(%Z)|([A-Za-zηθΦΨπΔωρτδεσΣαβμ])_([A-Za-z0-9]+)|([PVIR])(max|min|rms)(?![A-Za-z])|(P)(nA|nB|c2)(?![A-Za-z])|(T)(on|off)(?![A-Za-z])|(h)(FE)(?![A-Za-z])|(\b(?:NOT|AND|OR|XOR|NAND|NOR|AC|DC|CB|DS|GR|DGR|ZCT|ZPD|VCB|OCR|LBS|PF|PSE|GIS|SR|ShR|LA|CT|VT|ELB|LRT|SVR|SC|LFC|ELD|COPh|COPc|PID|Hz|kW|MW|kV|kVA|kvar|MΩ|kΩ|mΩ|μF|mH|mA|ms|mm|Pa|cd|lx|lm|mol|bit)\b)|([ηε])([tgpmwr])(?![A-Za-z])|([RVIPNXEGTQACKEWHr])([LClpisomabghscvdwtrn])(?![A-Za-z])|([A-Za-z])(?![A-Za-z])|([ηθΦΨπΔωρτδεσΣαβμ∞])|([=＝≒∝≦≧<>⇒→⇔])|([×+\-−＋])|([()\[\]])/g;
 
       function escNb(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function wrapNbGreek(ch, innerHtml) {
+        if (typeof ui !== 'undefined' && ui && ui.showFurigana === false) return innerHtml;
+        const r = GREEK_READINGS[ch];
+        return r ? `<ruby class="nb-ruby">${innerHtml}<rt>${r}</rt></ruby>` : innerHtml;
+      }
+
+      function addNbGreekRuby(escapedStr) {
+        if (typeof ui !== 'undefined' && ui && ui.showFurigana === false) return escapedStr;
+        return escapedStr.replace(/([ηεθΦΨπΔδωρτδσΣαβμ∞])([FHAmWsV]?)/g, (m, ch, next) => {
+          if (ch === 'μ' && next) return `<ruby class="nb-ruby">μ<rt>マイクロ</rt></ruby>${next}`;
+          const r = GREEK_READINGS[ch];
+          return r ? `<ruby class="nb-ruby">${ch}<rt>${r}</rt></ruby>${next}` : m;
+        });
       }
 
       function isUnitBracket(inner) {
@@ -4488,18 +4548,19 @@
           else if (m[4] && m[5]) out += `<span class="nb-var">${escNb(m[4])}</span><sub>${escNb(m[5])}</sub>`;
           else if (m[6] && m[7]) out += `<span class="nb-var">${escNb(m[6])}</span><sub>${escNb(m[7])}</sub>`;
           else if (m[8]) out += `<span class="nb-var">${escNb(m[8])}</span>`;
-          else if (m[9] && m[10]) out += `<span class="nb-var">${escNb(m[9])}</span><sub>${escNb(m[10])}</sub>`;
+          else if (m[9] && m[10]) out += `${wrapNbGreek(m[9], `<span class="nb-var">${escNb(m[9])}</span>`)}<sub>${escNb(m[10])}</sub>`;
           else if (m[11] && m[12]) out += `<span class="nb-var">${escNb(m[11])}</span><sub>${escNb(m[12])}</sub>`;
           else if (m[13] && m[14]) out += `<span class="nb-var">${escNb(m[13])}</span><sub>${escNb(m[14])}</sub>`;
           else if (m[15] && m[16]) out += `<span class="nb-var">${escNb(m[15])}</span><sub>${escNb(m[16])}</sub>`;
           else if (m[17] && m[18]) out += `<span class="nb-var">${escNb(m[17])}</span><sub>${escNb(m[18])}</sub>`;
-          else if (m[19]) out += `<span class="nb-fn">${escNb(m[19])}</span>`;
-          else if (m[20] && m[21]) out += `<span class="nb-var">${escNb(m[20])}</span><sub>${escNb(m[21])}</sub>`;
-          else if (m[22]) out += `<span class="nb-var">${escNb(m[22])}</span>`;
-          else if (m[23]) out += `<span class="nb-var">${escNb(m[23])}</span>`;
-          else if (m[24]) out += `<span class="nb-eq-sign">${escNb(m[24])}</span>`;
-          else if (m[25]) out += `<span class="nb-op">${escNb(m[25])}</span>`;
-          else if (m[26]) out += `<span class="nb-paren">${escNb(m[26])}</span>`;
+          else if (m[19]) out += `<span class="nb-fn">${addNbGreekRuby(escNb(m[19]))}</span>`;
+          else if (m[20] && m[21]) out += `${wrapNbGreek(m[20], `<span class="nb-var">${escNb(m[20])}</span>`)}<sub>${escNb(m[21])}</sub>`;
+          else if (m[22] && m[23]) out += `<span class="nb-var">${escNb(m[22])}</span><sub>${escNb(m[23])}</sub>`;
+          else if (m[24]) out += `<span class="nb-var">${escNb(m[24])}</span>`;
+          else if (m[25]) out += wrapNbGreek(m[25], `<span class="nb-var">${escNb(m[25])}</span>`);
+          else if (m[26]) out += wrapNbGreek(m[26], `<span class="nb-eq-sign">${escNb(m[26])}</span>`);
+          else if (m[27]) out += `<span class="nb-op">${escNb(m[27])}</span>`;
+          else if (m[28]) out += `<span class="nb-paren">${escNb(m[28])}</span>`;
           lastIdx = TOKEN_RE.lastIndex;
         }
         if (lastIdx < raw.length) out += escNb(raw.slice(lastIdx));
@@ -4600,7 +4661,7 @@
           const left = s.slice(0, relIdx).trim();
           const op = s[relIdx];
           const right = s.slice(relIdx + 1).trim();
-          return `${left ? renderMathExpr(left) : ''}<span class="nb-eq-sign">${escNb(op)}</span>${right ? renderMathExpr(right) : ''}`;
+          return `${left ? renderMathExpr(left) : ''}${wrapNbGreek(op, `<span class="nb-eq-sign">${escNb(op)}</span>`)}${right ? renderMathExpr(right) : ''}`;
         }
         // Binary + / − at depth 0 (outside parentheses) MUST split BEFORE ÷ or / so S + 8D²/(3S) stays mathematically exact!
         let addDepth = 0;
@@ -4656,7 +4717,7 @@
       }
 
       function highlightUnitInChip(text) {
-        return escNb(text).replace(/\[([^\]]+)\]/g, (m, inner) => isUnitBracket(inner) ? `<em>[${inner}]</em>` : m);
+        return addNbGreekRuby(escNb(text)).replace(/\[([^\]]+)\]/g, (m, inner) => isUnitBracket(inner) ? `<em>[${inner}]</em>` : m);
       }
 
       function extractAutoUnitChips(raw) {
@@ -4953,7 +5014,7 @@
                 ${chips.map(ch => `<span class="nb-chip">${highlightUnitInChip(ch)}</span>`).join('')}
               </div>
             ` : ''}
-            ${opts.note ? `<div class="nb-tip-wrap"><span class="nb-tip">✏️ ${escNb(opts.note)}</span></div>` : ''}
+            ${opts.note ? `<div class="nb-tip-wrap"><span class="nb-tip">✏️ ${addNbGreekRuby(escNb(opts.note))}</span></div>` : ''}
           </div>
         `;
       };
@@ -5120,11 +5181,13 @@
       ['Δ', 'デルタ'],
       ['π', 'パイ'],
       ['α', 'アルファ'],
+      ['β', 'ベータ'],
       ['μ', 'ミュー'],
       ['Σ', 'シグマ'],
       ['√', 'ルート'],
       ['∝', '比例'],
       ['≒', 'ニアリーイコール'],
+      ['∞', 'むげんだい'],
       ['≦', '小なりイコール'],
       ['≧', '大なりイコール']
     ];
@@ -5158,6 +5221,23 @@
       }
       return out;
     }
+
+    const _GREEK_ONLY_MAP = {
+      'η': 'イータ', 'ε': 'イプシロン', 'θ': 'シータ', 'Φ': 'ファイ', 'Ψ': 'プサイ',
+      'π': 'パイ', 'Δ': 'デルタ', 'δ': 'デルタ', 'ω': 'オメガ', 'ρ': 'ロー',
+      'τ': 'タウ', 'σ': 'シグマ', 'Σ': 'シグマ', 'α': 'アルファ', 'β': 'ベータ',
+      'μ': 'ミュー', '∝': 'ひれい', '≒': 'ほぼ', '∞': 'むげん'
+    };
+    function escGreekRuby(str) {
+      const escaped = esc(str);
+      if (typeof ui !== 'undefined' && ui && ui.showFurigana === false) return escaped;
+      return escaped.replace(/([ηεθΦΨπΔδωρτδσΣαβμ∝≒∞])([FHAmWsV]?)/g, (m, ch, next) => {
+        if (ch === 'μ' && next) return `<ruby class="greek-ruby">μ<rt>マイクロ</rt></ruby>${next}`;
+        const r = _GREEK_ONLY_MAP[ch];
+        return r ? `<ruby class="greek-ruby">${ch}<rt>${r}</rt></ruby>${next}` : m;
+      });
+    }
+    window.escGreekRuby = escGreekRuby;
 
 
     // Actions
@@ -13882,7 +13962,7 @@
             </div>
             <div class="p-3 rounded-xl border bg-emerald-500/15 border-emerald-400/60">
               <div class="font-extrabold text-emerald-300 mb-1">⭕ 正解</div>
-              <div class="text-white font-extrabold">${esc(q.choices[q.ans])}</div>
+              <div class="text-white font-extrabold">${escGreekRuby(q.choices[q.ans])}</div>
             </div>
           </div>
 
@@ -13896,8 +13976,8 @@
                   ? window.renderNotebookFormula(q._step1 || bestBrief.f, { compact: true, accent: 'emerald' })
                   : `<span class="text-slate-200">問題文の条件を整理する</span>`}
               </div>
-              <div><span class="font-mono font-extrabold text-amber-300">STEP 2【計算・根拠】</span> ${esc(q.exp)}</div>
-              <div><span class="font-mono font-extrabold text-emerald-300">STEP 3【結論】</span> したがって正解は <strong class="text-emerald-200">「${esc(q.choices[q.ans])}」</strong></div>
+              <div><span class="font-mono font-extrabold text-amber-300">STEP 2【計算・根拠】</span> ${escGreekRuby(q.exp)}</div>
+              <div><span class="font-mono font-extrabold text-emerald-300">STEP 3【結論】</span> したがって正解は <strong class="text-emerald-200">「${escGreekRuby(q.choices[q.ans])}」</strong></div>
             </div>
           </div>
 
@@ -14865,7 +14945,7 @@
                 </div>
               </div>
 
-              <div class="text-base sm:text-lg font-extrabold text-white leading-relaxed">${esc(q.q)}</div>
+              <div class="text-base sm:text-lg font-extrabold text-white leading-loose">${escGreekRuby(q.q)}</div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 ${dg.choiceOrder.map((origIdx, dispIdx) => {
@@ -14880,7 +14960,7 @@
                     <button onclick="GQ.answerDungeon(${origIdx})" ${answered ? 'disabled' : ''}
                       class="p-3.5 rounded-2xl border-2 text-left text-sm font-extrabold transition flex items-start gap-2.5 cursor-pointer ${cls}">
                       <span class="shrink-0 w-6 h-6 rounded-lg bg-slate-900 border border-slate-700 grid place-items-center font-mono text-xs text-cyan-300">${lbl}</span>
-                      <span>${esc(q.choices[origIdx])}</span>
+                      <span>${escGreekRuby(q.choices[origIdx])}</span>
                     </button>
                   `;
                 }).join('')}
@@ -14889,9 +14969,9 @@
               ${answered ? `
                 <div class="space-y-3">
                   <div class="p-3.5 rounded-2xl border ${isOk ? 'bg-emerald-500/15 border-emerald-400' : 'bg-rose-500/15 border-rose-400'} space-y-1.5 text-xs">
-                    <div class="font-extrabold ${isOk ? 'text-emerald-300' : 'text-rose-300'}">${isOk ? '⭕ 正解！' : `✕ 不正解（正解：${esc(q.choices[q.ans])}）`}</div>
-                    ${q.formula ? `<div class="font-mono text-amber-300 font-bold">📐 公式：${esc(q.formula)}</div>` : ''}
-                    <div class="text-slate-100 leading-relaxed">💡 ${esc(q.exp)}</div>
+                    <div class="font-extrabold ${isOk ? 'text-emerald-300' : 'text-rose-300'}">${isOk ? '⭕ 正解！' : `✕ 不正解（正解：${escGreekRuby(q.choices[q.ans])}）`}</div>
+                    ${q.formula ? `<div class="font-mono text-amber-300 font-bold leading-loose">📐 公式：${escGreekRuby(q.formula)}</div>` : ''}
+                    <div class="text-slate-100 leading-loose">💡 ${escGreekRuby(q.exp)}</div>
                   </div>
                   ${!isOk && dg.lastMistakeId && typeof window.renderPersonalCoachWidget === 'function' ? window.renderPersonalCoachWidget(dg.lastMistakeId, true) : ''}
                   <button onclick="GQ.advanceDungeonFloor()"
@@ -15533,7 +15613,7 @@
               <div class="text-[11px] text-slate-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-1">
                 ${qTier.tip}
               </div>
-              <div class="text-base sm:text-lg font-extrabold leading-relaxed">${esc(q.q)}</div>
+              <div class="text-base sm:text-lg font-extrabold leading-loose">${escGreekRuby(q.q)}</div>
             </div>
 
             <!-- 4 Choices -->
@@ -15550,7 +15630,7 @@
                   <button onclick="GQ.answerBattle(${origIdx})" ${answered || isHidden ? 'disabled' : ''}
                     class="card-hover p-3.5 rounded-xl border-2 text-left text-xs sm:text-sm font-bold flex items-center gap-3 transition ${isHidden ? 'opacity-20 line-through' : cls}">
                     <span class="w-7 h-7 rounded-lg bg-slate-950 border border-slate-700 grid place-items-center font-mono text-xs font-extrabold shrink-0">${['A','B','C','D'][dispIdx]}</span>
-                    <span>${esc(q.choices[origIdx])}</span>
+                    <span>${escGreekRuby(q.choices[origIdx])}</span>
                   </button>
                 `;
               }).join('')}
@@ -15567,7 +15647,7 @@
                     ${ui.showDetailExp ? '🔼 詳細解説を閉じる' : '🔍 詳細解説を見る'}
                   </button>
                 </div>
-                <div class="text-xs sm:text-sm text-slate-200">📘 要点解説：${esc(q.exp)}</div>
+                <div class="text-xs sm:text-sm text-slate-200 leading-loose">📘 要点解説：${escGreekRuby(q.exp)}</div>
                 ${ui.showDetailExp ? buildDetailExplanationHtml(st, q, ui.answered) : ''}
                 <button onclick="GQ.nextBattleStep()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-extrabold text-sm">
                   次へ進む →
@@ -16421,8 +16501,8 @@
             <div class="text-xs font-extrabold ${st.playing ? 'text-amber-300' : 'text-slate-400'}">${phaseLabel}</div>
             <div class="text-lg sm:text-xl font-extrabold text-white leading-snug">${esc(cur.title)}</div>
             ${cur.analogy ? `<div class="inline-block px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-extrabold">💡 たとえ：${esc(cur.analogy)}</div>` : ''}
-            ${cur.expr ? `<div class="font-mono text-xs sm:text-sm font-extrabold text-cyan-300 bg-slate-900/90 px-3 py-2 rounded-xl border border-cyan-500/30">${esc(cur.expr)}</div>` : ''}
-            <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">${esc(cur.body)}</div>
+            ${cur.expr ? `<div class="font-mono text-xs sm:text-sm font-extrabold text-cyan-300 bg-slate-900/90 px-3 py-2 rounded-xl border border-cyan-500/30 leading-loose">${escGreekRuby(cur.expr)}</div>` : ''}
+            <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escGreekRuby(cur.body)}</div>
           </div>
 
           <div class="grid grid-cols-[1fr_2fr_1fr] gap-3">
@@ -17247,7 +17327,7 @@
                     return `
                       <button onclick="answerMistakeRevenge(${cIdx})" ${ui.mistakeSelected !== null ? 'disabled' : ''}
                         class="p-3.5 rounded-2xl border-2 text-left text-sm font-extrabold transition cursor-pointer ${cls}">
-                        ${esc(ch)}
+                        ${escGreekRuby(ch)}
                       </button>
                     `;
                   }).join('')}
@@ -17268,9 +17348,9 @@
               ${ui.mistakeRevealed ? `
                 <div class="space-y-3">
                   <div class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-400/50 space-y-2 text-xs sm:text-sm">
-                    <div class="font-extrabold text-emerald-300">✅ 正解：${esc(m.correctAnswer)}</div>
-                    ${m.formula ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(m.formula, { unitLine: m.fmId ? getFormulaUnitLine(m.fmId) : '', compact: true, accent: 'amber' }) : `<div class="font-mono text-amber-300 font-bold">📐 公式：${esc(m.formula)}</div>`) : ''}
-                    ${m.explanation ? `<div class="text-slate-200 leading-relaxed">💡 ${esc(m.explanation)}</div>` : ''}
+                    <div class="font-extrabold text-emerald-300">✅ 正解：${escGreekRuby(m.correctAnswer)}</div>
+                    ${m.formula ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(m.formula, { unitLine: m.fmId ? getFormulaUnitLine(m.fmId) : '', compact: true, accent: 'amber' }) : `<div class="font-mono text-amber-300 font-bold">📐 公式：${escGreekRuby(m.formula)}</div>`) : ''}
+                    ${m.explanation ? `<div class="text-slate-200 leading-relaxed">💡 ${escGreekRuby(m.explanation)}</div>` : ''}
                   </div>
                   ${renderPersonalCoachWidget(m.id, false)}
                   <div class="flex flex-wrap gap-2">
@@ -17312,18 +17392,18 @@
                     </div>
                   </div>
 
-                  ${m.title ? `<div class="text-xs font-bold text-cyan-300">${esc(m.title)}</div>` : ''}
-                  <div class="text-sm sm:text-base font-extrabold text-white leading-snug">${esc(m.question)}</div>
+                  ${m.title ? `<div class="text-xs font-bold text-cyan-300">${escGreekRuby(m.title)}</div>` : ''}
+                  <div class="text-sm sm:text-base font-extrabold text-white leading-loose">${escGreekRuby(m.question)}</div>
 
                   <div class="grid sm:grid-cols-2 gap-2 text-xs">
-                    ${m.yourAnswer ? `<div class="p-2.5 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200"><strong>あなたの解答：</strong>${esc(m.yourAnswer)}</div>` : ''}
-                    <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200"><strong>正解：</strong>${esc(m.correctAnswer)}</div>
+                    ${m.yourAnswer ? `<div class="p-2.5 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200"><strong>あなたの解答：</strong>${escGreekRuby(m.yourAnswer)}</div>` : ''}
+                    <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200"><strong>正解：</strong>${escGreekRuby(m.correctAnswer)}</div>
                   </div>
 
                   ${renderPersonalCoachWidget(m.id, false)}
 
-                  ${m.formula ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(m.formula, { unitLine: m.fmId ? getFormulaUnitLine(m.fmId) : '', compact: true, accent: 'amber' }) : `<div class="font-mono text-xs font-extrabold text-amber-300">📐 公式：${esc(m.formula)}</div>`) : ''}
-                  ${m.explanation ? `<div class="text-xs text-slate-200 leading-relaxed bg-slate-950/60 p-3 rounded-xl border border-slate-800">💡 基本解説：${esc(m.explanation)}</div>` : ''}
+                  ${m.formula ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(m.formula, { unitLine: m.fmId ? getFormulaUnitLine(m.fmId) : '', compact: true, accent: 'amber' }) : `<div class="font-mono text-xs font-extrabold text-amber-300">📐 公式：${escGreekRuby(m.formula)}</div>`) : ''}
+                  ${m.explanation ? `<div class="text-xs text-slate-200 leading-loose bg-slate-950/60 p-3 rounded-xl border border-slate-800">💡 基本解説：${escGreekRuby(m.explanation)}</div>` : ''}
                   ${diag ? `<div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">${diag}</div>` : ''}
                   ${/テブナン|開放電圧/.test((m.question||'') + (m.title||'') + (m.formula||'')) && typeof CARD_IMAGES !== 'undefined' && CARD_IMAGES['fc-26'] ? `
                     <div class="rounded-xl overflow-hidden border border-cyan-400/50 bg-white p-1">
