@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/11 19:51 JST';
+    const APP_UPDATED_AT = '2026/12/11 20:32 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -7357,7 +7357,7 @@
         const defaultDojo = {
           totalSolved: 0, totalCorrect: 0, sprintsCompleted: 0, examPasses: 0,
           bestCombo: 0, luckyBoxes: 0, highWrongCount: 0, guessRightCount: 0,
-          dailySolved: {}, guessIds: [], passedIds: []
+          dailySolved: {}, guessIds: [], passedIds: [], previewedIds: []
         };
         if (!parsed.dojoStats || typeof parsed.dojoStats !== 'object') {
           parsed.dojoStats = structuredClone(defaultDojo);
@@ -7367,7 +7367,8 @@
             ...parsed.dojoStats,
             dailySolved: (parsed.dojoStats.dailySolved && typeof parsed.dojoStats.dailySolved === 'object') ? parsed.dojoStats.dailySolved : {},
             guessIds: Array.isArray(parsed.dojoStats.guessIds) ? parsed.dojoStats.guessIds : [],
-            passedIds: Array.isArray(parsed.dojoStats.passedIds) ? parsed.dojoStats.passedIds : []
+            passedIds: Array.isArray(parsed.dojoStats.passedIds) ? parsed.dojoStats.passedIds : [],
+            previewedIds: Array.isArray(parsed.dojoStats.previewedIds) ? parsed.dojoStats.previewedIds : []
           };
         }
         parsed.stats = {
@@ -10314,7 +10315,7 @@
                   <span class="px-2 py-0.5 rounded-full bg-slate-900 font-mono text-[10px] font-extrabold text-cyan-200">0 → 45点</span>
                 </div>
                 <p class="text-[11px] text-slate-200 leading-relaxed">
-                  <strong>クエストRPG</strong>＋通勤中の<strong>30分ラジオ</strong>で、4科目の超頻出公式（単位つき）とイメージをまずは1周！
+                  <strong>クエストRPG（やさしい4択74問）</strong>＋<strong>30分ラジオ</strong>で基礎固め！過去問が難しく感じたらまずここを1周！
                 </p>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10px] font-mono text-slate-300">
@@ -10326,7 +10327,7 @@
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-1.5 pt-0.5">
-                  <button onclick="setTab('quest')" class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚔️ クエストへ</button>
+                  <button onclick="setTab('quest')" class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚔️ やさしい4択クエスト</button>
                   <button onclick="setTab('radio')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-indigo-400/50 text-indigo-200 text-[11px] font-bold cursor-pointer">🎧 30分ラジオ</button>
                 </div>
               </div>
@@ -10336,11 +10337,11 @@
                 currentStep === 2 ? 'bg-amber-950/45 border-amber-400 shadow-md' : 'bg-slate-950/75 border-slate-800'
               }">
                 <div class="flex items-center justify-between gap-1">
-                  <span class="font-extrabold text-amber-300">STEP 2｜抜け漏れ解消</span>
+                  <span class="font-extrabold text-amber-300">STEP 2｜過去問ステップアップ</span>
                   <span class="px-2 py-0.5 rounded-full bg-slate-900 font-mono text-[10px] font-extrabold text-amber-200">45 → 60点</span>
                 </div>
                 <p class="text-[11px] text-slate-200 leading-relaxed">
-                  <strong>過去問269問（バンバン道場・必取）＋数値替え計算＋弱点ノート</strong>を回して、暗記抜けと計算ミスを徹底的に潰す！
+                  <strong>バンバン道場（🌱Lv.1超入門→Lv.3本試験／ヒント＆2択あり）</strong>と<strong>👀答え見インプット</strong>で無理なく過去問269問へ！
                 </p>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10px] font-mono text-slate-300">
@@ -10352,8 +10353,8 @@
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-1.5 pt-0.5">
-                  <button onclick="launchPastExamDojo(5, 'すべて')" class="px-2 py-1 rounded-lg bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚡ 5問道場</button>
-                  <button onclick="launchPassStrategy('must', 'すべて')" class="px-2 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🟢 必取過去問</button>
+                  <button onclick="launchPastExamDojo(5, 'すべて', 'lv1', 'test')" class="px-2 py-1 rounded-lg bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🌱 Lv.1道場</button>
+                  <button onclick="launchPastExamDojo(5, 'すべて', 'lv1', 'preview')" class="px-2 py-1 rounded-lg bg-indigo-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">👀 答え見インプット</button>
                   <button onclick="startFormulaCalcDrill('すべて')" class="px-2 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🔢 数値替え</button>
                   <button onclick="ui.tab='study'; ui.studyMode='mistakes'; ui.mistakeMode='list'; render();" class="px-2 py-1 rounded-lg bg-slate-900 border border-rose-400/50 text-rose-200 text-[11px] font-bold cursor-pointer">📕 弱点</button>
                 </div>
@@ -10422,7 +10423,7 @@
                 class="card-lift p-4 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
                 <div class="text-2xl">⚔️</div>
                 <div class="text-sm sm:text-base font-extrabold">クエストRPG</div>
-                <div class="text-[11px] font-bold opacity-90">全17戦・ガチャ強化＆60秒復旧</div>
+                <div class="text-[11px] font-bold opacity-90">まずはここ！やさしい4択74問で基礎固め</div>
               </button>
 
               <button onclick="startFormulaCalcDrill('すべて');"
@@ -10432,14 +10433,14 @@
                 <div class="text-[11px] font-bold opacity-90">全75公式・毎回数字が変わる特訓</div>
               </button>
 
-              <button onclick="launchPastExamDojo(5, 'すべて')"
+              <button onclick="launchPastExamDojo(5, 'すべて', 'lv1', 'test')"
                 class="card-lift p-4 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-400 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
                 <div class="text-2xl">⚡</div>
                 <div class="text-sm sm:text-base font-extrabold">バンバン過去問道場</div>
                 <div class="text-[11px] font-bold opacity-90">${
                   dojoSummary && dojoSummary.todaySolved > 0
-                    ? `今日 ${dojoSummary.todaySolved}問・制覇 ${dojoSummary.masteredCount}/${store.questions.length}問`
-                    : `公式過去問${store.questions.length}問・5問/60点挑戦`
+                    ? `🌱Lv.1〜3・今日 ${dojoSummary.todaySolved}問・制覇 ${dojoSummary.masteredCount}/${store.questions.length}問`
+                    : `🌱Lv.1超入門から・ヒント＆2択＆答え見対応`
                 }</div>
               </button>
 
@@ -11283,7 +11284,7 @@
       `;
     }
 
-    // ===== ⚡ バンバン過去問道場（行動心理学ブースト全4機能搭載・全269問対応） =====
+    // ===== ⚡ バンバン過去問道場（3段階レベル・ヒント＆2択・答え見インプット・行動心理学ブースト全機能・全269問対応） =====
     window.DOJO = (function() {
       function localDayKey(d = new Date()) {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -11294,13 +11295,14 @@
           store.dojoStats = {
             totalSolved: 0, totalCorrect: 0, sprintsCompleted: 0, examPasses: 0,
             bestCombo: 0, luckyBoxes: 0, highWrongCount: 0, guessRightCount: 0,
-            dailySolved: {}, guessIds: [], passedIds: []
+            dailySolved: {}, guessIds: [], passedIds: [], previewedIds: []
           };
         }
         const ds = store.dojoStats;
         if (!ds.dailySolved || typeof ds.dailySolved !== 'object') ds.dailySolved = {};
         if (!Array.isArray(ds.guessIds)) ds.guessIds = [];
         if (!Array.isArray(ds.passedIds)) ds.passedIds = [];
+        if (!Array.isArray(ds.previewedIds)) ds.previewedIds = [];
         return ds;
       }
 
@@ -11312,12 +11314,55 @@
         return Object.fromEntries(entries);
       }
 
+      function getDojoDifficulty(q) {
+        if (!q) {
+          return { level: 1, key: 'lv1', score: 0, shortBadge: '🌱 Lv.1 超入門', badgeCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50' };
+        }
+        const qtext = q.question || '';
+        const exp = q.explanation || '';
+        const qlen = qtext.length;
+        if (q.type === 'fill-blank') {
+          return {
+            level: 1, key: 'lv1', score: qlen * 0.05,
+            shortBadge: '🌱 Lv.1 超入門',
+            badgeCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50'
+          };
+        }
+        let score = 20 + Math.min(65, qlen * 0.22);
+        const choices = Array.isArray(q.choices) ? q.choices : [];
+        const avgClen = choices.length ? choices.reduce((s, c) => s + String(c).length, 0) / choices.length : 0;
+        score += Math.min(30, avgClen * 0.55);
+        if (/過渡現象|ラプラス|伝達関数|ボード線図|ナイキスト|対称座標|ひずみ波|フーリエ|サイリスタ|フェランチ|鉄共振|パーセントインピーダンス.*短絡/.test(qtext + ' ' + exp)) {
+          score += 35;
+        }
+        if (/誤っているもの|正しくないもの|不適切/.test(qtext)) score += 10;
+        if (/[0-9]+\s*(Ω|kW|kV|Hz|μF|mH|Wb|N・m|V|A|％|%)/.test(qtext)) score += 14;
+        if (/最も近い|計算|求めよ|値はいくら|何倍/.test(qtext)) score += 10;
+
+        if (score <= 68) {
+          return { level: 1, key: 'lv1', score, shortBadge: '🌱 Lv.1 超入門', badgeCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50' };
+        }
+        if (score <= 95) {
+          return { level: 2, key: 'lv2', score, shortBadge: '🌿 Lv.2 標準', badgeCls: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50' };
+        }
+        return { level: 3, key: 'lv3', score, shortBadge: '🔥 Lv.3 本試験', badgeCls: 'bg-rose-500/20 text-rose-200 border-rose-400/50' };
+      }
+
+      const LEVEL_META = {
+        lv1: { label: '🌱 Lv.1 超入門', desc: '短文1タップ穴埋め＆素直な定番だけ！サクサク解ける' },
+        lv2: { label: '🌿 Lv.2 標準', desc: '公式1本で解ける基本計算・標準5択' },
+        lv3: { label: '🔥 Lv.3 本試験ガチ', desc: '長文5択・複合計算・本試験レベル' },
+        all: { label: '🌐 全レベル', desc: 'Lv.1→Lv.3まで全問をやさしい順に攻略' }
+      };
+
       const st = {
         phase: 'lobby', // lobby | play | result
         size: 5,        // 5 (3分スプリント) | 10 (60点合格アタック)
         category: 'すべて',
-        strategy: 'smart', // smart (未着手+勘優先) | must (必取優先) | random
-        queue: [],         // [{ qId, isRevenge, result: null|'correct'|'wrong'|'pass'|'guess_ok' }]
+        strategy: 'smart', // smart (やさしい＆未着手優先) | must (必取優先) | random
+        level: 'lv1',      // lv1 (初期設定:超入門!) | lv2 | lv3 | all
+        inputMode: 'test', // test (テスト実践) | preview (答え見ながら高速インプット)
+        queue: [],         // [{ qId, isRevenge, result: null|'correct'|'wrong'|'pass'|'guess_ok'|'preview_ok'|'preview_unsure' }]
         curIdx: 0,
         confidence: null,  // null | 'high' | 'mid' | 'guess'
         answered: false,
@@ -11325,12 +11370,18 @@
         selectedWord: '',
         lastStatus: null,  // 'correct' | 'guess_ok' | 'wrong' | 'high_wrong' | 'pass'
         revengeQueuedThisQ: false,
+        hintOpen: false,
+        eliminatedChoices: [], // indices for MC, words for fill-blank
+        usedAssist: false,
         sessionCombo: 0,
         sessionBestCombo: 0,
         sessionCoins: 0,
         sessionRevengeWins: 0,
         sessionGuessWins: 0,
         sessionPasses: 0,
+        sessionPreviewOk: 0,
+        sessionPreviewUnsure: 0,
+        lastPreviewQIds: [],
         luckyBonus: 0,
         revengeScheduledIds: new Set(),
         showHeatmap: false,
@@ -11352,6 +11403,7 @@
           bestCombo: ds.bestCombo || 0,
           masteredCount,
           guessCount,
+          previewedCount: ds.previewedIds.length,
           totalQuestions: qs.length
         };
       }
@@ -11365,44 +11417,53 @@
         return 'new';
       }
 
-      function pickDojoQuestions(size, category, strategy) {
-        const ds = ensureStats();
+      function getLevelCounts(category) {
         const pool = (store.questions || []).filter(q => category === 'すべて' || q.category === category);
-        if (!pool.length) return [];
+        const counts = { lv1: 0, lv2: 0, lv3: 0, all: pool.length };
+        pool.forEach(q => {
+          const d = getDojoDifficulty(q);
+          counts[d.key] = (counts[d.key] || 0) + 1;
+        });
+        return counts;
+      }
 
-        const scoreForSmart = (q) => {
+      function pickDojoQuestions(size, category, strategy, level = st.level) {
+        const catPool = (store.questions || []).filter(q => category === 'すべて' || q.category === category);
+        if (!catPool.length) return [];
+        let pool = level === 'all' ? catPool : catPool.filter(q => getDojoDifficulty(q).key === level);
+        if (!pool.length) pool = catPool;
+
+        const statusRank = (q) => {
           const status = getQuestionStatus(q);
-          const tier = getQuestionTier(q).key;
-          const tierBonus = tier === 'must' ? 0 : (tier === 'border' ? 15 : 35);
-          if (status === 'guess') return 0 + tierBonus;
-          if (status === 'wrong') return 5 + tierBonus;
-          if (status === 'new') return 10 + tierBonus;
-          if (status === 'passed') return 30 + tierBonus;
-          return 80 + tierBonus;
+          if (status === 'guess') return 0;
+          if (status === 'wrong') return 1;
+          if (status === 'new') return 2;
+          if (status === 'passed') return 3;
+          return 4;
         };
 
         let ordered = [];
         if (strategy === 'random') {
           ordered = shuffleArray(pool);
         } else if (strategy === 'must') {
-          const musts = pool.filter(q => getQuestionTier(q).key === 'must');
-          const rest = pool.filter(q => getQuestionTier(q).key !== 'must');
-          const sortSmart = (arr) => [...arr].sort((a, b) => scoreForSmart(a) - scoreForSmart(b) || (Math.random() - 0.5));
-          ordered = [...sortSmart(musts), ...sortSmart(rest)];
-        } else {
-          // smart: prioritize guess/wrong/unstudied + gentle randomness within same score bucket
-          const buckets = new Map();
-          pool.forEach(q => {
-            const sc = scoreForSmart(q);
-            if (!buckets.has(sc)) buckets.set(sc, []);
-            buckets.get(sc).push(q);
+          ordered = [...pool].sort((a, b) => {
+            const ta = getQuestionTier(a).key === 'must' ? 0 : (getQuestionTier(a).key === 'border' ? 1 : 2);
+            const tb = getQuestionTier(b).key === 'must' ? 0 : (getQuestionTier(b).key === 'border' ? 1 : 2);
+            if (ta !== tb) return ta - tb;
+            const sa = statusRank(a), sb = statusRank(b);
+            if (sa !== sb) return sa - sb;
+            return getDojoDifficulty(a).score - getDojoDifficulty(b).score;
           });
-          Array.from(buckets.keys()).sort((a, b) => a - b).forEach(k => {
-            ordered.push(...shuffleArray(buckets.get(k)));
+        } else {
+          // smart: ALWAYS keep easiest-first inside each status bucket (never ambush beginners with long hard Qs!)
+          ordered = [...pool].sort((a, b) => {
+            const sa = statusRank(a), sb = statusRank(b);
+            if (sa !== sb) return sa - sb;
+            return getDojoDifficulty(a).score - getDojoDifficulty(b).score;
           });
         }
 
-        // Balance subjects when category === 'すべて'
+        // Balance subjects when category === 'すべて' while keeping easiest-first order
         if (category === 'すべて' && ordered.length > size) {
           const picked = [];
           const usedIds = new Set();
@@ -11422,47 +11483,6 @@
         return ordered.slice(0, size);
       }
 
-      function startSprint(size = st.size, category = st.category, strategy = st.strategy, singleQId = null) {
-        st.size = size === 10 ? 10 : 5;
-        st.category = category || 'すべて';
-        st.strategy = strategy || 'smart';
-        let chosen = [];
-        if (singleQId) {
-          const one = (store.questions || []).find(q => q.id === singleQId);
-          if (one) {
-            const others = pickDojoQuestions(st.size - 1, st.category, st.strategy).filter(x => x.id !== one.id);
-            chosen = [one, ...others].slice(0, st.size);
-          }
-        }
-        if (!chosen.length) chosen = pickDojoQuestions(st.size, st.category, st.strategy);
-        if (!chosen.length) {
-          st.phase = 'lobby';
-          render();
-          return;
-        }
-        st.phase = 'play';
-        st.queue = chosen.map(q => ({ qId: q.id, isRevenge: false, result: null }));
-        st.curIdx = 0;
-        st.confidence = null;
-        st.answered = false;
-        st.selectedChoice = null;
-        st.selectedWord = '';
-        st.lastStatus = null;
-        st.revengeQueuedThisQ = false;
-        st.sessionCombo = 0;
-        st.sessionBestCombo = 0;
-        st.sessionCoins = 0;
-        st.sessionRevengeWins = 0;
-        st.sessionGuessWins = 0;
-        st.sessionPasses = 0;
-        st.luckyBonus = 0;
-        st.revengeScheduledIds = new Set();
-        st.showDiagram = false;
-        ui.fillBankCache = {};
-        render();
-        scrollToDojoTop();
-      }
-
       function scrollToDojoTop() {
         try {
           requestAnimationFrame(() => {
@@ -11474,10 +11494,87 @@
         } catch {}
       }
 
+      function resetQuestionAssist() {
+        st.confidence = null;
+        st.answered = false;
+        st.selectedChoice = null;
+        st.selectedWord = '';
+        st.lastStatus = null;
+        st.revengeQueuedThisQ = false;
+        st.hintOpen = false;
+        st.eliminatedChoices = [];
+        st.usedAssist = false;
+        st.showDiagram = false;
+      }
+
+      function startSprint(size = st.size, category = st.category, strategy = st.strategy, singleQId = null, level = st.level, inputMode = st.inputMode, fixedQIds = null) {
+        st.size = size === 10 ? 10 : 5;
+        st.category = category || 'すべて';
+        st.strategy = strategy || 'smart';
+        st.level = ['lv1', 'lv2', 'lv3', 'all'].includes(level) ? level : 'lv1';
+        st.inputMode = inputMode === 'preview' ? 'preview' : 'test';
+
+        let chosen = [];
+        if (Array.isArray(fixedQIds) && fixedQIds.length) {
+          const byId = new Map((store.questions || []).map(q => [q.id, q]));
+          chosen = fixedQIds.map(id => byId.get(id)).filter(Boolean);
+        } else if (singleQId) {
+          const one = (store.questions || []).find(q => q.id === singleQId);
+          if (one) {
+            const oneLv = getDojoDifficulty(one).key;
+            st.level = oneLv;
+            const others = pickDojoQuestions(st.size - 1, st.category, st.strategy, st.level).filter(x => x.id !== one.id);
+            chosen = [one, ...others].slice(0, st.size);
+          }
+        }
+        if (!chosen.length) chosen = pickDojoQuestions(st.size, st.category, st.strategy, st.level);
+        if (!chosen.length) {
+          st.phase = 'lobby';
+          render();
+          return;
+        }
+        st.phase = 'play';
+        st.queue = chosen.map(q => ({ qId: q.id, isRevenge: false, result: null }));
+        st.curIdx = 0;
+        resetQuestionAssist();
+        st.sessionCombo = 0;
+        st.sessionBestCombo = 0;
+        st.sessionCoins = 0;
+        st.sessionRevengeWins = 0;
+        st.sessionGuessWins = 0;
+        st.sessionPasses = 0;
+        st.sessionPreviewOk = 0;
+        st.sessionPreviewUnsure = 0;
+        st.lastPreviewQIds = st.inputMode === 'preview' ? chosen.map(q => q.id) : [];
+        st.luckyBonus = 0;
+        st.revengeScheduledIds = new Set();
+        ui.fillBankCache = {};
+        render();
+        scrollToDojoTop();
+      }
+
+      function testPreviewedSet() {
+        const ids = Array.isArray(st.lastPreviewQIds) && st.lastPreviewQIds.length
+          ? [...st.lastPreviewQIds]
+          : st.queue.filter(x => !x.isRevenge).map(x => x.qId);
+        if (!ids.length) {
+          startSprint(st.size, st.category, st.strategy, null, st.level, 'test');
+          return;
+        }
+        startSprint(ids.length >= 10 ? 10 : 5, st.category, st.strategy, null, st.level, 'test', ids);
+      }
+
+      function switchToPreviewCurrent() {
+        const curIds = st.queue.filter(x => !x.isRevenge).map(x => x.qId);
+        startSprint(curIds.length >= 10 ? 10 : 5, st.category, st.strategy, null, st.level, 'preview', curIds.length ? curIds : null);
+      }
+
       function setConfig(key, val) {
         if (key === 'size') st.size = Number(val) === 10 ? 10 : 5;
         if (key === 'category') st.category = val;
         if (key === 'strategy') st.strategy = val;
+        if (key === 'level' && ['lv1', 'lv2', 'lv3', 'all'].includes(val)) st.level = val;
+        if (key === 'inputMode' && ['test', 'preview'].includes(val)) st.inputMode = val;
         render();
       }
 
@@ -11492,6 +11589,82 @@
         if (!item) return { item: null, q: null };
         const q = (store.questions || []).find(x => x.id === item.qId) || null;
         return { item, q };
+      }
+
+      function toggleHint() {
+        if (st.answered) return;
+        st.hintOpen = !st.hintOpen;
+        if (st.hintOpen) st.usedAssist = true;
+        render();
+      }
+
+      function useFiftyFifty() {
+        if (st.answered || st.eliminatedChoices.length > 0) return;
+        const { q } = getCurrentPair();
+        if (!q) return;
+        if (q.type === 'multiple-choice' && Array.isArray(q.choices) && q.choices.length >= 3) {
+          const wrongIndices = q.choices.map((_, i) => i).filter(i => i !== q.correctChoiceIndex);
+          const shuffledWrong = shuffleArray(wrongIndices);
+          st.eliminatedChoices = shuffledWrong.slice(1);
+          st.usedAssist = true;
+          triggerPraiseToast('✂️ ハズレ選択肢をカット！2択まで絞りました！', '50:50アシスト');
+          render();
+        } else if (q.type === 'fill-blank') {
+          const bank = getFillBlankWordBank(q);
+          const accepted = (q.acceptedAnswers || []).map(normalizeAnswer);
+          const wrongWords = bank.filter(w => !accepted.includes(normalizeAnswer(w)));
+          if (wrongWords.length >= 2) {
+            const shuffledWrong = shuffleArray(wrongWords);
+            st.eliminatedChoices = shuffledWrong.slice(1);
+            st.usedAssist = true;
+            triggerPraiseToast('✂️ 語群を2択まで絞り込みました！', '50:50アシスト');
+            render();
+          }
+        }
+      }
+
+      function buildSpoilerFreeHint(q) {
+        if (!q) return { formulaHtml: '', noteText: '' };
+        const formulaHtml = typeof renderQuizFormulaCard === 'function' ? renderQuizFormulaCard(q) : '';
+        const ansList = [];
+        if (q.type === 'multiple-choice' && Array.isArray(q.choices) && q.choices[q.correctChoiceIndex]) {
+          ansList.push(String(q.choices[q.correctChoiceIndex]));
+        } else if (Array.isArray(q.acceptedAnswers)) {
+          q.acceptedAnswers.forEach(a => ansList.push(String(a)));
+        }
+        const maskSpoiler = (txt) => {
+          let out = String(txt || '');
+          out = out.replace(/（[1-5１-５]）|\([1-5]\)/g, '(？)');
+          out = out.replace(/正解は[^。．\n]*/g, 'ここが注目ポイント');
+          ansList.forEach(ans => {
+            const clean = ans.trim();
+            if (clean.length >= 2 && clean.length <= 30) {
+              const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              out = out.replace(new RegExp(escaped, 'gi'), '『〇〇』');
+            }
+          });
+          return out.trim();
+        };
+
+        let noteParts = [];
+        const mappedCardId = (typeof QUESTION_CARD_MAP !== 'undefined' && QUESTION_CARD_MAP[q.id]) || '';
+        const fc = mappedCardId ? (store.flashcards || []).find(c => c.id === mappedCardId) : null;
+        if (fc && fc.userNote) {
+          noteParts.push(`🧠 語呂・イメージ：${maskSpoiler(fc.userNote)}`);
+        }
+        if (q.explanation) {
+          const firstSent = String(q.explanation).split(/[。．\n]/).map(s => s.trim()).find(s => s.length >= 8) || '';
+          if (firstSent) {
+            const masked = maskSpoiler(firstSent);
+            if (masked && (!noteParts.length || masked.length > 10)) {
+              noteParts.push(`🔎 考え方ヒント：${masked.slice(0, 110)}${masked.length > 110 ? '…' : ''}`);
+            }
+          }
+        }
+        if (!noteParts.length) {
+          noteParts.push(`🔎 ${q.category}の基本ルールに注目！迷ったら「✂️ 2択に絞る」も活用しよう。`);
+        }
+        return { formulaHtml, noteText: noteParts.join('\n') };
       }
 
       function scheduleSpeedRevenge(qId) {
@@ -11529,7 +11702,6 @@
           if (st.sessionCombo >= 3 && st.sessionCombo % 3 === 0) earned += 5;
 
           if (conf === 'guess' && !item.isRevenge) {
-            // 勘で当たった → 要復習フラグ＆3問後リベンジ予約！
             item.result = 'guess_ok';
             st.lastStatus = 'guess_ok';
             q.guessFlag = true;
@@ -11552,7 +11724,11 @@
               triggerPraiseToast(`🔥 ${st.sessionCombo}連続正解！ゾーンに入っています！`, `+${earned} 🪙`);
               spawnCelebration(`🔥 ${st.sessionCombo}連撃! +${earned}🪙`, true);
             } else {
-              triggerPraiseToast(conf === 'high' ? '😎 自信満々で正解！完全習得！' : '⚡ ナイス正解！テンポ最高！', `+${earned} 🪙`);
+              triggerPraiseToast(
+                st.usedAssist ? '💡 ヒント・2択アシストで正解！自力で仕留めた1問！'
+                  : (conf === 'high' ? '😎 自信満々で正解！完全習得！' : '⚡ ナイス正解！テンポ最高！'),
+                `+${earned} 🪙`
+              );
             }
           }
           st.sessionCoins += earned;
@@ -11599,7 +11775,7 @@
       }
 
       function answerChoice(choiceIdx) {
-        if (st.answered) return;
+        if (st.answered || st.eliminatedChoices.includes(choiceIdx)) return;
         const { q } = getCurrentPair();
         if (!q || q.type !== 'multiple-choice') return;
         st.selectedChoice = choiceIdx;
@@ -11607,12 +11783,56 @@
       }
 
       function answerFill(word) {
-        if (st.answered) return;
+        if (st.answered || st.eliminatedChoices.includes(word)) return;
         const { q } = getCurrentPair();
         if (!q || q.type !== 'fill-blank') return;
         st.selectedWord = word;
         const ok = (q.acceptedAnswers || []).map(normalizeAnswer).includes(normalizeAnswer(word));
         finishAnswer(ok, word);
+      }
+
+      function markPreviewed(confident) {
+        const { item, q } = getCurrentPair();
+        if (!item || !q) return;
+        const ds = ensureStats();
+        const todayKey = localDayKey();
+        if (!ds.previewedIds.includes(q.id)) ds.previewedIds.push(q.id);
+        ds.dailySolved[todayKey] = (ds.dailySolved[todayKey] || 0) + 1;
+        ds.dailySolved = pruneDaily(ds.dailySolved);
+
+        const earned = confident ? 3 : 2;
+        st.sessionCoins += earned;
+        if (confident) {
+          item.result = 'preview_ok';
+          st.sessionPreviewOk += 1;
+          triggerPraiseToast('✅ 高速インプット完了！記憶のフックが作られました！', `+${earned} 🪙`);
+        } else {
+          item.result = 'preview_unsure';
+          st.sessionPreviewUnsure += 1;
+          q.guessFlag = true;
+          if (!ds.guessIds.includes(q.id)) ds.guessIds.push(q.id);
+          triggerPraiseToast('🔁 要復習マーク！次のテストで優先出題します！', `+${earned} 🪙`);
+        }
+        if (window.GQ && typeof window.GQ.earnStudyCoin === 'function') window.GQ.earnStudyCoin(earned);
+        if (typeof recordActivity === 'function') recordActivity();
+        saveStore();
+
+        if (st.curIdx + 1 < st.queue.length) {
+          st.curIdx += 1;
+          resetQuestionAssist();
+          render();
+          scrollToDojoTop();
+        } else {
+          ds.sprintsCompleted = (ds.sprintsCompleted || 0) + 1;
+          const finishBonus = 10;
+          st.sessionCoins += finishBonus;
+          if (window.GQ && typeof window.GQ.earnStudyCoin === 'function') window.GQ.earnStudyCoin(finishBonus);
+          saveStore();
+          st.phase = 'result';
+          spawnCelebration('👀 高速インプット完走!!', true);
+          render();
+          scrollToDojoTop();
+        }
       }
 
       function skipHardQuestion() {
@@ -11633,18 +11853,11 @@
       function nextQuestion() {
         if (st.curIdx + 1 < st.queue.length) {
           st.curIdx += 1;
-          st.confidence = null;
-          st.answered = false;
-          st.selectedChoice = null;
-          st.selectedWord = '';
-          st.lastStatus = null;
-          st.revengeQueuedThisQ = false;
-          st.showDiagram = false;
+          resetQuestionAssist();
           render();
           scrollToDojoTop();
           return;
         }
-        // Sprint Completed!
         const ds = ensureStats();
         ds.sprintsCompleted = (ds.sprintsCompleted || 0) + 1;
         const baseItems = st.queue.filter(x => !x.isRevenge);
@@ -11656,7 +11869,6 @@
           ds.examPasses = (ds.examPasses || 0) + 1;
           finishCoins += 20;
         }
-        // Variable ratio reward (35% chance for Lucky Bonus!)
         st.luckyBonus = Math.random() < 0.35 ? (st.size >= 10 ? 40 : 25) : 0;
         if (st.luckyBonus > 0) ds.luckyBoxes = (ds.luckyBoxes || 0) + 1;
         const totalEndBonus = finishCoins + st.luckyBonus;
@@ -11688,37 +11900,43 @@
         const qs = store.questions || [];
         const cats = ['理論', '電力', '機械', '法規'];
         const summary = getSummary();
-        const pctAll = qs.length ? Math.round((summary.masteredCount / qs.length) * 100) : 0;
+        const pct = qs.length ? Math.round((summary.masteredCount / qs.length) * 100) : 0;
         const inspectedQ = st.inspectQId ? qs.find(q => q.id === st.inspectQId) : null;
-        const inspectedStatus = inspectedQ ? getQuestionStatus(inspectedQ) : null;
-        const statusText = { mastered: '✅ 正解習得', guess: '🎲 勘正解(要復習)', wrong: '❌ 誤答(要リベンジ)', passed: '⏭️ パス済', new: '⬜ 未着手' };
+        const inspectedStatus = inspectedQ ? getQuestionStatus(inspectedQ) : '';
+        const statusText = {
+          mastered: '✅ 正解習得',
+          guess: '🎲 勘正解（要復習）',
+          wrong: '❌ 誤答（弱点）',
+          passed: '⏭️ 捨て問パス済',
+          new: '⬜ 未着手'
+        };
 
         return `
-          <div class="holo-panel rounded-2xl p-4 border border-emerald-400/40 space-y-3">
+          <div class="holo-panel rounded-3xl p-4 sm:p-5 border border-cyan-400/40 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="text-sm font-extrabold text-emerald-300">🗺️ 公式過去問 全${qs.length}問 制覇ヒートマップ</div>
-                <div class="text-[11px] text-slate-300">完全習得 <strong class="text-emerald-300">${summary.masteredCount}</strong> / ${qs.length}問 (${pctAll}%) ${summary.guessCount > 0 ? `・ 🎲勘で正解 ${summary.guessCount}問` : ''}</div>
+                <div class="text-sm sm:text-base font-extrabold text-cyan-300">🗺️ 公式過去問 全${qs.length}問 制覇ヒートマップ</div>
+                <div class="text-[11px] font-mono text-slate-300">完全習得 <strong class="text-emerald-300">${summary.masteredCount}</strong> / ${qs.length}問 (${pct}%)</div>
               </div>
-              <button onclick="DOJO.toggleHeatmap()"
-                class="px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold cursor-pointer">
-                ${st.showHeatmap ? '▲ マップを閉じる' : '🗺️ 269問タイルを開く'}
+              <button type="button" onclick="DOJO.toggleHeatmap()"
+                class="px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold cursor-pointer">
+                ${st.showHeatmap ? '▲ マップを閉じる' : '▼ 全269マスを開く'}
               </button>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
               ${cats.map(cat => {
-                const cQs = qs.filter(q => q.category === cat);
-                const cOk = cQs.filter(q => getQuestionStatus(q) === 'mastered').length;
-                const cPct = cQs.length ? Math.round((cOk / cQs.length) * 100) : 0;
+                const sub = qs.filter(q => q.category === cat);
+                const done = sub.filter(q => getQuestionStatus(q) === 'mastered').length;
+                const sp = sub.length ? Math.round((done / sub.length) * 100) : 0;
                 return `
-                  <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-                    <div class="flex justify-between font-bold">
+                  <div class="p-2 rounded-xl bg-slate-950/85 border border-slate-800 space-y-1">
+                    <div class="flex justify-between font-bold text-slate-200">
                       <span>${getCategoryIcon(cat)} ${cat}</span>
-                      <span class="font-mono text-emerald-300">${cOk}/${cQs.length}</span>
+                      <span class="text-emerald-300">${done}/${sub.length}</span>
                     </div>
                     <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                      <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width:${Math.max(cOk ? 6 : 0, cPct)}%"></div>
+                      <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width:${Math.max(done ? 5 : 0, sp)}%"></div>
                     </div>
                   </div>
                 `;
@@ -11726,7 +11944,7 @@
             </div>
 
             ${st.showHeatmap ? `
-              <div class="space-y-3 pt-2 border-t border-slate-800">
+              <div class="space-y-3 pt-1">
                 <div class="flex flex-wrap gap-2 text-[10px] font-bold text-slate-300">
                   <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span>習得済</span>
                   <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>勘正解/パス</span>
@@ -11735,12 +11953,12 @@
                   <span class="text-slate-400">（マスをタップで詳細）</span>
                 </div>
                 ${cats.map(cat => {
-                  const cQs = qs.filter(q => q.category === cat);
+                  const sub = qs.filter(q => q.category === cat);
                   return `
                     <div class="space-y-1">
-                      <div class="text-[11px] font-extrabold text-slate-200">${getCategoryIcon(cat)} ${cat} (${cQs.length}問)</div>
+                      <div class="text-[11px] font-extrabold text-slate-200">${getCategoryIcon(cat)} ${cat}（${sub.length}問）</div>
                       <div class="flex flex-wrap gap-1">
-                        ${cQs.map(q => {
+                        ${sub.map(q => {
                           const s = getQuestionStatus(q);
                           const color = s === 'mastered' ? 'bg-emerald-400' : (s === 'guess' || s === 'passed' ? 'bg-amber-400' : (s === 'wrong' ? 'bg-rose-500' : 'bg-slate-700/90'));
                           const ring = st.inspectQId === q.id ? 'ring-2 ring-white scale-125' : '';
@@ -11755,13 +11973,19 @@
                   <div class="p-3 rounded-xl bg-slate-950 border border-cyan-400/50 space-y-2 text-xs">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <span class="font-mono font-extrabold text-indigo-200">🏛️ ${esc(inspectedQ.sourceExam || inspectedQ.id)}</span>
-                      <span class="font-bold text-cyan-300">${statusText[inspectedStatus]}</span>
+                      <span class="font-bold text-cyan-300">${getDojoDifficulty(inspectedQ).shortBadge} / ${statusText[inspectedStatus]}</span>
                     </div>
                     <div class="text-slate-200 line-clamp-2">${escRuby(inspectedQ.question)}</div>
-                    <button onclick="DOJO.startSprint(5, '${esc(inspectedQ.category)}', 'smart', '${inspectedQ.id}')"
-                      class="px-3 py-1.5 rounded-lg bg-cyan-400 text-slate-950 font-extrabold text-xs cursor-pointer">
-                      🎯 この1問から5問スプリント開始！
-                    </button>
+                    <div class="flex flex-wrap gap-2">
+                      <button onclick="DOJO.startSprint(5, '${esc(inspectedQ.category)}', 'smart', '${inspectedQ.id}', '${getDojoDifficulty(inspectedQ).key}', 'test')"
+                        class="px-3 py-1.5 rounded-lg bg-cyan-400 text-slate-950 font-extrabold text-xs cursor-pointer">
+                        🎯 この1問から5問テスト！
+                      </button>
+                      <button onclick="DOJO.startSprint(5, '${esc(inspectedQ.category)}', 'smart', '${inspectedQ.id}', '${getDojoDifficulty(inspectedQ).key}', 'preview')"
+                        class="px-3 py-1.5 rounded-lg bg-indigo-400 text-slate-950 font-extrabold text-xs cursor-pointer">
+                        👀 答えを見ながら見る
+                      </button>
+                    </div>
                   </div>
                 ` : ''}
               </div>
@@ -11771,18 +11995,66 @@
       }
 
       function renderView() {
-        const ds = ensureStats();
         const summary = getSummary();
         const dailyGoal = summary.todaySolved < 5 ? 5 : (summary.todaySolved < 10 ? 10 : 20);
         const dailyPct = Math.min(100, Math.round((summary.todaySolved / dailyGoal) * 100));
+        const lvMeta = LEVEL_META[st.level] || LEVEL_META.lv1;
 
         // === PHASE: RESULT ===
         if (st.phase === 'result') {
+          if (st.inputMode === 'preview') {
+            const count = st.queue.length;
+            return `
+              <div id="dojo-stage-top" class="space-y-4 scroll-mt-3">
+                <div class="holo-panel rounded-3xl p-5 sm:p-6 border-2 border-indigo-400 shadow-[0_0_28px_rgba(99,102,241,0.28)] space-y-4 text-center anim-pop">
+                  <div class="text-4xl">👀⚡🧠</div>
+                  <div>
+                    <div class="text-xs font-mono font-extrabold text-indigo-300">RAPID INPUT COMPLETE // 高速インプット完走！</div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${count}問の答え＆公式をインプット完了！</h2>
+                    <p class="text-xs text-slate-300 mt-1">
+                      記憶がホカホカな<strong>「今すぐ」同じ${count}問をテストで解く</strong>と、80〜100%正解できて脳に最強定着します！
+                    </p>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+                    <div class="p-2.5 rounded-xl bg-slate-950 border border-emerald-400/40">
+                      <div class="text-[10px] text-slate-400">覚えた</div>
+                      <div class="text-base font-extrabold text-emerald-300">${st.sessionPreviewOk}問</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-950 border border-amber-400/40">
+                      <div class="text-[10px] text-slate-400">獲得コイン</div>
+                      <div class="text-base font-extrabold text-amber-300">+${st.sessionCoins}🪙</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-950 border border-cyan-400/40">
+                      <div class="text-[10px] text-slate-400">今日の累計</div>
+                      <div class="text-base font-extrabold text-cyan-300">${summary.todaySolved}問</div>
+                    </div>
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+                    <button onclick="DOJO.testPreviewedSet()"
+                      class="btn-pulse py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl cursor-pointer">
+                      ⚡ 今見た${count}問をそのままテストで解く！
+                    </button>
+                    <button onclick="DOJO.startSprint(${st.size}, '${esc(st.category)}', '${st.strategy}', null, '${st.level}', 'preview')"
+                      class="py-3.5 px-4 rounded-2xl bg-slate-900 border-2 border-indigo-400/60 text-indigo-200 font-extrabold text-sm hover:bg-indigo-500/15 cursor-pointer">
+                      👀 次の${st.size}問を答え見ながらインプット
+                    </button>
+                  </div>
+                  <div class="flex flex-wrap justify-center gap-2 pt-1 text-xs">
+                    <button onclick="DOJO.backToLobby()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-bold cursor-pointer">⚙️ 道場メニューへ</button>
+                    <button onclick="setTab('quest')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/40 text-cyan-200 font-bold cursor-pointer">⚔️ やさしい4択クエストRPGへ</button>
+                  </div>
+                </div>
+                ${renderHeatmapCard()}
+              </div>
+            `;
+          }
+
           const baseItems = st.queue.filter(x => !x.isRevenge);
           const baseCorrect = baseItems.filter(x => x.result === 'correct' || x.result === 'guess_ok').length;
           const passTarget = Math.ceil(baseItems.length * 0.6);
           const scorePct = baseItems.length ? Math.round((baseCorrect / baseItems.length) * 100) : 0;
           const passedExam = baseCorrect >= passTarget;
+          const nextLv = st.level === 'lv1' ? 'lv2' : (st.level === 'lv2' ? 'lv3' : null);
 
           return `
             <div id="dojo-stage-top" class="space-y-4 scroll-mt-3">
@@ -11790,13 +12062,13 @@
                 <div class="text-4xl">${passedExam ? '🏆⚡🎉' : '💪🔥'}</div>
                 <div>
                   <div class="text-xs font-mono font-extrabold ${passedExam ? 'text-emerald-300' : 'text-amber-300'}">
-                    ${passedExam ? 'PASS LINE CLEARED // 60点合格ライン突破！' : `SPRINT COMPLETE // あと ${Math.max(1, passTarget - baseCorrect)} 問で60点合格！`}
+                    ${lvMeta.label} // ${passedExam ? '60点合格ライン突破！' : `あと ${Math.max(1, passTarget - baseCorrect)} 問で60点合格！`}
                   </div>
                   <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">
                     ${baseCorrect} / ${baseItems.length} 問正解（${scorePct}点）
                   </h2>
                   <p class="text-xs text-slate-300 mt-1">
-                    ${passedExam ? '本番と同じ60点基準をクリア！この調子でバンバン周回しよう！' : '1セット完走で脳が温まりました（作業興奮ON）！もう1周で一気に定着します！'}
+                    ${passedExam ? '本番と同じ60点基準をクリア！この調子でバンバン周回しよう！' : '1セット完走で脳が温まりました！次は「👀 答え見インプット」や「💡 ヒント・2択」も使ってみよう！'}
                   </p>
                 </div>
 
@@ -11828,18 +12100,26 @@
                 </div>
 
                 <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
-                  <button onclick="DOJO.startSprint(${st.size}, '${esc(st.category)}', '${st.strategy}')"
+                  <button onclick="DOJO.startSprint(${st.size}, '${esc(st.category)}', '${st.strategy}', null, '${st.level}', 'test')"
                     class="btn-pulse py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl cursor-pointer">
                     🔥 もう${st.size}問おかわり！（即スタート）
                   </button>
-                  <button onclick="DOJO.startSprint(${st.size === 5 ? 10 : 5}, '${esc(st.category)}', '${st.strategy}')"
-                    class="py-3.5 px-4 rounded-2xl bg-slate-900 border-2 border-amber-400/60 text-amber-200 font-extrabold text-sm cursor-pointer">
-                    ${st.size === 5 ? '🎯 10問・60点合格アタックへ' : '⚡ 5問スプリントへ切替'}
-                  </button>
+                  ${passedExam && nextLv ? `
+                    <button onclick="DOJO.startSprint(${st.size}, '${esc(st.category)}', '${st.strategy}', null, '${nextLv}', 'test')"
+                      class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold text-sm shadow-lg cursor-pointer">
+                      ⬆️ ${LEVEL_META[nextLv].label}へステップアップ！
+                    </button>
+                  ` : `
+                    <button onclick="DOJO.startSprint(${st.size}, '${esc(st.category)}', '${st.strategy}', null, '${st.level}', 'preview')"
+                      class="py-3.5 px-4 rounded-2xl bg-slate-900 border-2 border-indigo-400/60 text-indigo-200 font-extrabold text-sm hover:bg-indigo-500/15 cursor-pointer">
+                      👀 答えを見ながら高速インプットへ
+                    </button>
+                  `}
                 </div>
-                <div class="flex flex-wrap justify-center gap-2">
-                  <button onclick="DOJO.backToLobby()" class="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-300 cursor-pointer">⚙️ 設定・269問マップを見る</button>
-                  <button onclick="setTab('quest'); GQ.setScreen('gacha');" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-xs font-extrabold text-amber-200 cursor-pointer">🎰 貯めたコインでガチャを引く</button>
+
+                <div class="flex flex-wrap justify-center gap-2 pt-1 text-xs">
+                  <button onclick="DOJO.backToLobby()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-bold cursor-pointer">⚙️ 道場メニューへ</button>
+                  <button onclick="setTab('quest')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-400/40 text-amber-300 font-bold cursor-pointer">⚔️ クエスト＆ガチャへ</button>
                 </div>
               </div>
               ${renderHeatmapCard()}
@@ -11854,16 +12134,81 @@
             st.phase = 'lobby';
             return renderView();
           }
+          const qDiff = getDojoDifficulty(q);
+          const formatQHtml = (raw) => escRuby(raw).replace(/（\s*[？\?]\s*）|\[\s*[？\?]\s*\]/g,
+            '<span class="inline-flex items-center px-2.5 py-0.5 mx-1 rounded-lg bg-amber-500/20 border-2 border-dashed border-amber-400 text-amber-300 font-mono font-extrabold">⚡ [ 空欄 ]</span>'
+          );
+
+          // --- PLAY SUBMODE: 👀 HIGH-SPEED ANSWER-PREVIEW INPUT ---
+          if (st.inputMode === 'preview') {
+            const ansText = q.type === 'multiple-choice'
+              ? `(${q.correctChoiceIndex + 1}) ${(q.choices && q.choices[q.correctChoiceIndex]) || ''}`
+              : ((q.acceptedAnswers && q.acceptedAnswers[0]) || '');
+            const progressPct = Math.round(((st.curIdx + 1) / Math.max(1, st.queue.length)) * 100);
+            return `
+              <div id="dojo-stage-top" class="space-y-4 scroll-mt-3">
+                <div class="holo-panel rounded-2xl p-3.5 sm:p-4 border-2 border-indigo-400/70 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="font-extrabold text-indigo-200">
+                      👀 答えを見ながら高速インプット（${st.curIdx + 1} / ${st.queue.length}問）
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-[11px]">
+                      <span class="text-amber-300 font-bold">+${st.sessionCoins}🪙</span>
+                      <button onclick="DOJO.backToLobby()" class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-[10px] font-bold cursor-pointer">中断</button>
+                    </div>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-950 border border-slate-700 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 transition-all" style="width:${progressPct}%"></div>
+                  </div>
+                  <div class="text-[11px] text-slate-300">解かなくてOK！<strong>問題 → 正解 → 手書き公式</strong>を15秒で眺めて「覚えた！」をタップしよう。終わったら同じ問題をテストできます！</div>
+                </div>
+
+                <div class="holo-panel rounded-3xl p-4 sm:p-6 border-2 border-indigo-400/60 space-y-4">
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span class="px-2.5 py-0.5 rounded-lg font-extrabold border ${getCategoryBadgeStyle(q.category)}">${getCategoryIcon(q.category)} ${esc(q.category)}</span>
+                    <span class="px-2 py-0.5 rounded-lg font-extrabold border ${qDiff.badgeCls}">${qDiff.shortBadge}</span>
+                    ${q.sourceExam ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50">🏛️ ${esc(q.sourceExam)}</span>` : ''}
+                  </div>
+
+                  <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-950/90 border border-slate-800 text-sm sm:text-base font-extrabold leading-relaxed text-white">
+                    ${formatQHtml(q.question)}
+                  </div>
+
+                  <div class="p-3.5 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 space-y-1">
+                    <div class="text-[11px] font-mono font-extrabold text-emerald-300">✅ 正解（ここを脳に焼き付けよう！）</div>
+                    <div class="text-sm sm:text-base font-extrabold text-white leading-relaxed">${escRuby(ansText)}</div>
+                  </div>
+
+                  ${renderQuizFormulaCard(q)}
+
+                  <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm leading-relaxed text-slate-100">
+                    <span class="font-extrabold text-cyan-400">📘 ポイント解説：</span>${escRuby(q.explanation)}
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" onclick="DOJO.markPreviewed(true)"
+                      class="btn-pulse py-3.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg cursor-pointer">
+                      ✅ なるほど！覚えた！（+3🪙）
+                    </button>
+                    <button type="button" onclick="DOJO.markPreviewed(false)"
+                      class="py-3.5 px-3 rounded-2xl bg-slate-900 border-2 border-amber-400/60 text-amber-200 font-extrabold text-xs sm:text-sm hover:bg-amber-500/15 cursor-pointer">
+                      🔁 まだ不安（あとでテスト +2🪙）
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          // --- PLAY SUBMODE: ⚡ TEST SPRINT (WITH HINT + 50:50 + 60-PT GAUGE) ---
           const baseItems = st.queue.filter(x => !x.isRevenge);
           const baseCorrect = baseItems.filter(x => x.result === 'correct' || x.result === 'guess_ok').length;
           const passTarget = Math.ceil(baseItems.length * 0.6);
           const passPct = Math.min(100, Math.round((baseCorrect / Math.max(1, passTarget)) * 100));
           const passCleared = baseCorrect >= passTarget;
-          const qTier = getQuestionTier(q);
           const hasLongChoice = q.type === 'multiple-choice' && Array.isArray(q.choices) && q.choices.some(c => String(c).length > 22);
-          const formatQHtml = (raw) => escRuby(raw).replace(/（\s*[？\?]\s*）|\[\s*[？\?]\s*\]/g,
-            '<span class="inline-flex items-center px-2.5 py-0.5 mx-1 rounded-lg bg-amber-500/20 border-2 border-dashed border-amber-400 text-amber-300 font-mono font-extrabold">⚡ [ 空欄 ]</span>'
-          );
+          const hintObj = st.hintOpen ? buildSpoilerFreeHint(q) : null;
+          const canFiftyFifty = !st.answered && st.eliminatedChoices.length === 0;
 
           return `
             <div id="dojo-stage-top" class="space-y-4 scroll-mt-3">
@@ -11914,7 +12259,7 @@
 
                 <div class="flex flex-wrap items-center gap-1.5 text-xs">
                   <span class="px-2.5 py-0.5 rounded-lg font-extrabold border ${getCategoryBadgeStyle(q.category)}">${getCategoryIcon(q.category)} ${esc(q.category)}</span>
-                  <span class="px-2 py-0.5 rounded-lg font-extrabold border ${qTier.badgeCls}">${qTier.shortLabel}</span>
+                  <span class="px-2 py-0.5 rounded-lg font-extrabold border ${qDiff.badgeCls}">${qDiff.shortBadge}</span>
                   ${q.sourceExam ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50">🏛️ ${esc(q.sourceExam)}</span>` : ''}
                 </div>
 
@@ -11922,21 +12267,48 @@
                   ${formatQHtml(q.question)}
                 </div>
 
-                <!-- Metacognition Confidence Selector (Optional 1-tap before answering) -->
+                <!-- Assist Bar (💡 Hint + ✂️ 50:50 Cut) & Confidence Bar (Before Answering) -->
                 ${!st.answered ? `
-                  <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800 text-[11px]">
-                    <span class="font-bold text-slate-300">🧠 自信度（任意）：</span>
-                    <div class="flex flex-wrap gap-1.5">
-                      ${[
-                        ['high', '😎 自信あり', 'bg-emerald-500/25 border-emerald-400 text-emerald-200'],
-                        ['mid',  '🤔 あやしい', 'bg-cyan-500/25 border-cyan-400 text-cyan-200'],
-                        ['guess','🎲 勘で選ぶ', 'bg-amber-500/25 border-amber-400 text-amber-200']
-                      ].map(([k, lbl, activeCls]) => `
-                        <button type="button" onclick="DOJO.setConfidence('${k}')"
-                          class="px-2.5 py-1 rounded-lg border font-extrabold cursor-pointer transition ${
-                            st.confidence === k ? activeCls : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'
-                          }">${lbl}</button>
-                      `).join('')}
+                  <div class="space-y-2">
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" onclick="DOJO.toggleHint()"
+                        class="py-2 px-2.5 rounded-xl border-2 text-xs font-extrabold cursor-pointer transition ${
+                          st.hintOpen ? 'bg-amber-400/25 border-amber-400 text-amber-200' : 'bg-slate-950/85 border-amber-400/45 text-amber-200 hover:border-amber-300'
+                        }">
+                        💡 ${st.hintOpen ? 'ヒントを閉じる' : 'ヒントを見る（公式）'}
+                      </button>
+                      <button type="button" onclick="DOJO.useFiftyFifty()" ${canFiftyFifty ? '' : 'disabled'}
+                        class="py-2 px-2.5 rounded-xl border-2 text-xs font-extrabold transition ${
+                          canFiftyFifty
+                            ? 'bg-slate-950/85 border-cyan-400/50 text-cyan-200 hover:border-cyan-300 cursor-pointer'
+                            : 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200 opacity-75 cursor-default'
+                        }">
+                        ✂️ ${canFiftyFifty ? '2択に絞る（50:50）' : '2択に絞り込み済！'}
+                      </button>
+                    </div>
+
+                    ${st.hintOpen && hintObj ? `
+                      <div class="p-3 rounded-2xl bg-amber-950/35 border border-amber-400/60 space-y-2 text-xs anim-pop">
+                        <div class="font-extrabold text-amber-300">💡 解き方ヒント（答えは隠しています）</div>
+                        ${hintObj.formulaHtml ? hintObj.formulaHtml : ''}
+                        <div class="text-slate-100 leading-relaxed whitespace-pre-line">${escRuby(hintObj.noteText)}</div>
+                      </div>
+                    ` : ''}
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800 text-[11px]">
+                      <span class="font-bold text-slate-300">🧠 自信度（任意）：</span>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${[
+                          ['high', '😎 自信あり', 'bg-emerald-500/25 border-emerald-400 text-emerald-200'],
+                          ['mid',  '🤔 あやしい', 'bg-cyan-500/25 border-cyan-400 text-cyan-200'],
+                          ['guess','🎲 勘で選ぶ', 'bg-amber-500/25 border-amber-400 text-amber-200']
+                        ].map(([k, lbl, activeCls]) => `
+                          <button type="button" onclick="DOJO.setConfidence('${k}')"
+                            class="px-2.5 py-1 rounded-lg border font-extrabold cursor-pointer transition ${
+                              st.confidence === k ? activeCls : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'
+                            }">${lbl}</button>
+                        `).join('')}
+                      </div>
                     </div>
                   </div>
                 ` : ''}
@@ -11945,14 +12317,17 @@
                   <div class="grid ${hasLongChoice ? 'grid-cols-1' : 'sm:grid-cols-2'} gap-2.5">
                     ${q.choices.map((ch, idx) => {
                       const badge = q.choices.length === 5 ? `(${idx + 1})` : (['A','B','C','D','E'][idx] || String(idx + 1));
+                      const isElim = !st.answered && st.eliminatedChoices.includes(idx);
                       let cls = 'bg-slate-950/85 border-2 border-slate-700 hover:border-cyan-400 text-white';
-                      if (st.answered) {
+                      if (isElim) {
+                        cls = 'bg-slate-950/30 border border-slate-800 text-slate-500 opacity-30 line-through pointer-events-none';
+                      } else if (st.answered) {
                         if (idx === q.correctChoiceIndex) cls = 'border-2 border-emerald-400 bg-emerald-500/25 text-emerald-200 font-extrabold';
                         else if (idx === st.selectedChoice) cls = 'border-2 border-rose-500 bg-rose-500/25 text-rose-200';
                         else cls = 'bg-slate-950/40 border border-slate-800 opacity-50';
                       }
                       return `
-                        <button type="button" onclick="DOJO.answerChoice(${idx})" ${st.answered ? 'disabled' : ''}
+                        <button type="button" onclick="DOJO.answerChoice(${idx})" ${(st.answered || isElim) ? 'disabled' : ''}
                           class="card-lift w-full p-3.5 rounded-2xl text-left text-xs sm:text-sm flex items-start gap-2.5 transition cursor-pointer ${cls}">
                           <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 grid place-items-center font-mono text-xs font-extrabold shrink-0 text-cyan-300">${badge}</span>
                           <span class="leading-relaxed font-bold min-w-0 break-words">${escRuby(ch)}</span>
@@ -11966,14 +12341,17 @@
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       ${getFillBlankWordBank(q).map(word => {
                         const isCorrectWord = (q.acceptedAnswers || []).map(normalizeAnswer).includes(normalizeAnswer(word));
+                        const isElim = !st.answered && st.eliminatedChoices.includes(word);
                         let cls = 'bg-slate-900 border-2 border-cyan-500/40 hover:border-cyan-300 text-white';
-                        if (st.answered) {
+                        if (isElim) {
+                          cls = 'bg-slate-950/30 border border-slate-800 text-slate-500 opacity-30 line-through pointer-events-none';
+                        } else if (st.answered) {
                           if (isCorrectWord) cls = 'bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200';
                           else if (word === st.selectedWord) cls = 'bg-rose-500/25 border-2 border-rose-500 text-rose-200';
                           else cls = 'bg-slate-950/40 border border-slate-800 opacity-45 text-slate-400';
                         }
                         return `
-                          <button type="button" onclick="DOJO.answerFill('${esc(word)}')" ${st.answered ? 'disabled' : ''}
+                          <button type="button" onclick="DOJO.answerFill('${esc(word)}')" ${(st.answered || isElim) ? 'disabled' : ''}
                             class="py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm text-center transition cursor-pointer ${cls}">
                             ${escRuby(word)}
                           </button>
@@ -11984,12 +12362,15 @@
                 `}
 
                 ${!st.answered ? `
-                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
                     <button type="button" onclick="DOJO.skipHardQuestion()"
                       class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-400/50 text-amber-200 text-xs font-extrabold hover:bg-amber-500/15 cursor-pointer">
-                      ⏭️ 難問ならパス（本番の捨て問戦略）
+                      ⏭️ 難問ならパス（捨て問戦略）
                     </button>
-                    <span class="text-[10px] text-slate-400">60点取れば合格！止まらず次へ！</span>
+                    <button type="button" onclick="DOJO.switchToPreviewCurrent()"
+                      class="px-2.5 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-[11px] font-extrabold cursor-pointer">
+                      👀 答え見ながらモードへ切替
+                    </button>
                   </div>
                 ` : `
                   <div class="space-y-3 pt-2 border-t border-slate-800 anim-pop">
@@ -12013,6 +12394,12 @@
                       class="btn-pulse w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-emerald-400 to-teal-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg cursor-pointer">
                       ${st.curIdx + 1 < st.queue.length ? `➡ 次の問題へ（${st.curIdx + 2} / ${st.queue.length}）` : '🏆 スプリント結果を見る →'}
                     </button>
+                    ${(st.lastStatus === 'wrong' || st.lastStatus === 'high_wrong' || st.lastStatus === 'pass') ? `
+                      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">
+                        <span class="text-slate-400">基礎からゆっくり確認したいときは：</span>
+                        <button type="button" onclick="setTab('quest')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-cyan-200 font-bold cursor-pointer">⚔️ やさしい4択クエストRPGへ</button>
+                      </div>
+                    ` : ''}
                   </div>
                 `}
               </div>
@@ -12021,13 +12408,32 @@
         }
 
         // === PHASE: LOBBY ===
+        const lvCounts = getLevelCounts(st.category);
         return `
           <div class="space-y-4">
+            <!-- Beginner Bridge Banner: Quest RPG <-> Answer-Preview <-> Dojo Lv.1 -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-cyan-950/70 via-indigo-950/70 to-slate-950/90 border border-cyan-400/50 space-y-2 text-xs">
+              <div class="font-extrabold text-cyan-200">🌱 過去問が難しく感じるときのおすすめ手順</div>
+              <p class="text-[11px] text-slate-200 leading-relaxed">
+                ① まずは<strong>⚔️ クエストRPG（やさしい4択74問）</strong>で基礎を1周 → ② 過去問は<strong>👀 答え見ながら高速インプット</strong>で眺める → ③ <strong>🌱 Lv.1 超入門（ヒント＆2択あり）</strong>でサクサク解く！
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setTab('quest')"
+                  class="px-3 py-1.5 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-[11px] cursor-pointer">
+                  ⚔️ やさしい4択クエストRPGへ
+                </button>
+                <button type="button" onclick="DOJO.startSprint(5, '${esc(st.category)}', '${st.strategy}', null, 'lv1', 'preview')"
+                  class="px-3 py-1.5 rounded-xl bg-indigo-400 text-slate-950 font-extrabold text-[11px] cursor-pointer">
+                  👀 答え見ながら5問インプット
+                </button>
+              </div>
+            </div>
+
             <div class="holo-panel rounded-3xl p-4 sm:p-5 border-2 border-emerald-400/55 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-300">⚡ バンバン過去問道場（全${summary.totalQuestions}問・心理ブースト）</h2>
-                  <p class="text-xs text-slate-300 mt-0.5">まず5問だけ！60点合格ゲージ・捨て問パス・自信度チェック・3問後スピードリベンジで止まらない！</p>
+                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-300">⚡ バンバン過去問道場（全${summary.totalQuestions}問・3段階レベル）</h2>
+                  <p class="text-xs text-slate-300 mt-0.5">🌱Lv.1超入門からスタート！ヒント＆2択カット・答え見モード・3問後スピードリベンジ搭載</p>
                 </div>
                 <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
                   <span class="px-2.5 py-1 rounded-xl bg-slate-950 border border-amber-400/50 text-amber-300 font-bold">🔥 今日 ${summary.todaySolved}問</span>
@@ -12036,7 +12442,7 @@
                 </div>
               </div>
 
-              <!-- Daily Milestone Bar (Loss Aversion / Habit) -->
+              <!-- Daily Milestone Bar -->
               <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-1.5">
                 <div class="flex justify-between text-[11px] font-mono">
                   <span class="font-bold text-slate-200">📅 今日の目標：${dailyGoal}問クリアまであと ${Math.max(0, dailyGoal - summary.todaySolved)} 問</span>
@@ -12047,23 +12453,58 @@
                 </div>
               </div>
 
-              <!-- Quick Config Selectors -->
-              <div class="space-y-3 text-xs">
+              <!-- Mode Switch: Test vs High-Speed Answer Preview -->
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" onclick="DOJO.setConfig('inputMode', 'test')"
+                  class="p-3 rounded-2xl border-2 text-left transition cursor-pointer ${
+                    st.inputMode === 'test' ? 'bg-emerald-500/20 border-emerald-400 text-white' : 'bg-slate-950/75 border-slate-800 text-slate-300'
+                  }">
+                  <div class="font-extrabold">⚡ テスト実践</div>
+                  <div class="text-[10px] text-slate-300 mt-0.5">ヒント＆2択カット・60点ゲージで挑戦</div>
+                </button>
+                <button type="button" onclick="DOJO.setConfig('inputMode', 'preview')"
+                  class="p-3 rounded-2xl border-2 text-left transition cursor-pointer ${
+                    st.inputMode === 'preview' ? 'bg-indigo-500/25 border-indigo-400 text-white' : 'bg-slate-950/75 border-slate-800 text-slate-300'
+                  }">
+                  <div class="font-extrabold">👀 答え見インプット</div>
+                  <div class="text-[10px] text-slate-300 mt-0.5">1問15秒で正解＆公式を眺めて即テスト</div>
+                </button>
+              </div>
+
+              <!-- 3-Stage Difficulty Selector -->
+              <div class="space-y-2 text-xs">
+                <div class="text-[11px] font-extrabold text-emerald-300">📶 難易度ステップ（最初は Lv.1 超入門がおすすめ！）</div>
                 <div class="grid grid-cols-2 gap-2">
+                  ${[
+                    ['lv1', `🌱 Lv.1 超入門 (${lvCounts.lv1})`, '短文穴埋め＆素直な定番'],
+                    ['lv2', `🌿 Lv.2 標準 (${lvCounts.lv2})`, '基本計算・標準5択'],
+                    ['lv3', `🔥 Lv.3 本試験 (${lvCounts.lv3})`, '長文5択・複合計算'],
+                    ['all', `🌐 全レベル (${lvCounts.all})`, 'やさしい順に全問攻略']
+                  ].map(([k, lbl, sub]) => `
+                    <button type="button" onclick="DOJO.setConfig('level', '${k}')"
+                      class="p-2.5 rounded-xl border-2 text-left transition cursor-pointer ${
+                        st.level === k
+                          ? (k === 'lv1' ? 'bg-emerald-500/25 border-emerald-400 text-white'
+                            : k === 'lv2' ? 'bg-cyan-500/25 border-cyan-400 text-white'
+                            : k === 'lv3' ? 'bg-rose-500/25 border-rose-400 text-white'
+                            : 'bg-indigo-500/25 border-indigo-400 text-white')
+                          : 'bg-slate-950/75 border-slate-800 text-slate-300'
+                      }">
+                      <div class="font-extrabold text-xs">${lbl}</div>
+                      <div class="text-[10px] text-slate-300 mt-0.5">${sub}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Set Size + Category + Strategy -->
+              <div class="space-y-2.5 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-400 mr-1">問題数：</span>
                   <button type="button" onclick="DOJO.setConfig('size', 5)"
-                    class="p-3 rounded-2xl border-2 text-left transition cursor-pointer ${
-                      st.size === 5 ? 'bg-emerald-500/20 border-emerald-400 text-white' : 'bg-slate-950/75 border-slate-800 text-slate-300'
-                    }">
-                    <div class="font-extrabold">⚡ 5問スプリント</div>
-                    <div class="text-[10px] text-slate-300 mt-0.5">約3分・3問正解で60点合格！</div>
-                  </button>
+                    class="px-2.5 py-1 rounded-lg font-extrabold border cursor-pointer ${st.size === 5 ? 'bg-emerald-400 text-slate-950 border-emerald-300' : 'bg-slate-950/80 text-slate-300 border-slate-700'}">⚡ 5問（約3分）</button>
                   <button type="button" onclick="DOJO.setConfig('size', 10)"
-                    class="p-3 rounded-2xl border-2 text-left transition cursor-pointer ${
-                      st.size === 10 ? 'bg-amber-500/20 border-amber-400 text-white' : 'bg-slate-950/75 border-slate-800 text-slate-300'
-                    }">
-                    <div class="font-extrabold">🎯 10問・60点アタック</div>
-                    <div class="text-[10px] text-slate-300 mt-0.5">本番模擬・6問正解で合格報酬！</div>
-                  </button>
+                    class="px-2.5 py-1 rounded-lg font-extrabold border cursor-pointer ${st.size === 10 ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-950/80 text-slate-300 border-slate-700'}">🎯 10問（60点模擬）</button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -12077,10 +12518,10 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-slate-400 mr-1">出題：</span>
+                  <span class="text-[11px] font-bold text-slate-400 mr-1">出題順：</span>
                   ${[
-                    ['smart', '🧠 賢くおまかせ（未着手＋勘優先）'],
-                    ['must',  '🟢 必取(やさしい)優先'],
+                    ['smart', '🧠 やさしい＆未着手優先'],
+                    ['must',  '🟢 必取優先'],
                     ['random','🎲 ランダム']
                   ].map(([k, lbl]) => `
                     <button type="button" onclick="DOJO.setConfig('strategy', '${k}')"
@@ -12092,8 +12533,14 @@
               </div>
 
               <button type="button" onclick="DOJO.startSprint()"
-                class="btn-pulse w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400 text-slate-950 font-extrabold text-base sm:text-lg shadow-xl cursor-pointer">
-                🚀 ${st.size}問スプリントを今すぐスタート！（${esc(st.category)}）
+                class="btn-pulse w-full py-4 rounded-2xl ${
+                  st.inputMode === 'preview'
+                    ? 'bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-300'
+                    : 'bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400'
+                } text-slate-950 font-extrabold text-sm sm:text-base shadow-xl cursor-pointer">
+                ${st.inputMode === 'preview'
+                  ? `👀 ${lvMeta.label}・${st.size}問を答え見ながらインプット！（${esc(st.category)}）`
+                  : `🚀 ${lvMeta.label}・${st.size}問スプリント開始！（${esc(st.category)}）`}
               </button>
             </div>
 
@@ -12103,20 +12550,23 @@
       }
 
       return {
-        renderView, startSprint, setConfig, setConfidence, answerChoice, answerFill,
+        renderView, startSprint, setConfig, setConfidence, toggleHint, useFiftyFifty,
+        answerChoice, answerFill, markPreviewed, testPreviewedSet, switchToPreviewCurrent,
         skipHardQuestion, nextQuestion, backToLobby, toggleHeatmap, inspectTile,
-        getSummary, _getState: () => st
+        getDojoDifficulty, getLevelCounts, getSummary, _getState: () => st
       };
     })();
 
-    function launchPastExamDojo(size = 5, category = 'すべて') {
+    function launchPastExamDojo(size = 5, category = 'すべて', level = 'lv1', inputMode = 'test') {
       ui.tab = 'study';
       ui.studyMode = 'quiz';
       ui.quizMode = 'dojo';
       if (window.DOJO) {
         window.DOJO.setConfig('size', size);
         window.DOJO.setConfig('category', category);
-        window.DOJO.startSprint(size, category);
+        window.DOJO.setConfig('level', level);
+        window.DOJO.setConfig('inputMode', inputMode);
+        window.DOJO.startSprint(size, category, 'smart', null, level, inputMode);
         return;
       }
       render();
