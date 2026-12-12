@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/11 20:32 JST';
+    const APP_UPDATED_AT = '2026/12/12 09:50 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -11241,8 +11241,1028 @@
       return '';
     }
 
+    // ===== 📐 構造図・断面図・結線図SVGエンジン（全16テーマ・スマホ360px最適化） =====
+    window.renderConceptDiagram = (function() {
+      const DEFS = `
+        <defs>
+          <marker id="cd-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+          </marker>
+          <marker id="cd-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+          </marker>
+          <marker id="cd-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#facc15"/>
+          </marker>
+          <marker id="cd-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+          </marker>
+        </defs>`;
+
+      function wrapCard(title, badge, svgBody, bullets, viewBox = '0 0 640 310') {
+        return `
+          <div class="rounded-2xl bg-slate-950/95 border border-cyan-400/50 p-3 space-y-2.5 shadow-inner">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+              <span class="font-extrabold text-cyan-300">🛠️ ${title}</span>
+              <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-mono font-bold text-[10px]">${badge}</span>
+            </div>
+            <div class="rounded-xl bg-[#071124] border border-slate-700/80 overflow-hidden p-1.5">
+              <svg viewBox="${viewBox}" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}" style="font-family:'Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif;">
+                ${DEFS}
+                ${svgBody}
+              </svg>
+            </div>
+            <div class="space-y-1 text-[11px] leading-relaxed text-slate-200 bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
+              <div class="font-extrabold text-amber-300 text-[11px]">👀 図でわかる仕組み（ここがポイント！）</div>
+              ${bullets.map(b => `<div class="pl-1">・${b}</div>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const DIAGRAMS = {
+        dc_series: () => wrapCard(
+          '直流直巻電動機：断面図（回転のしくみ）＆ 直列結線図',
+          '構造断面図＋結線図',
+          `
+            <!-- Left Panel: Cross-Section -->
+            <rect x="6" y="6" width="322" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="167" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 直流電動機の断面図（横から見た図）</text>
+
+            <!-- Outer Stator Yoke -->
+            <circle cx="167" cy="154" r="108" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+            <circle cx="167" cy="154" r="92" fill="#071124" stroke="#475569" stroke-width="1.5"/>
+            <text x="167" y="57" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">固定子ヨーク（外枠）</text>
+
+            <!-- N Pole (Left) & S Pole (Right) -->
+            <path d="M 75 112 L 108 118 A 56 56 0 0 0 108 190 L 75 196 Z" fill="#dc2626" fill-opacity="0.85" stroke="#fca5a5" stroke-width="2"/>
+            <text x="90" y="159" fill="#ffffff" font-size="18" font-weight="bold" text-anchor="middle">N</text>
+            <!-- Field Winding Coils on N Pole -->
+            <rect x="64" y="122" width="14" height="14" rx="3" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+            <rect x="64" y="172" width="14" height="14" rx="3" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+
+            <path d="M 259 112 L 226 118 A 56 56 0 0 1 226 190 L 259 196 Z" fill="#2563eb" fill-opacity="0.85" stroke="#93c5fd" stroke-width="2"/>
+            <text x="244" y="159" fill="#ffffff" font-size="18" font-weight="bold" text-anchor="middle">S</text>
+            <!-- Field Winding Coils on S Pole -->
+            <rect x="256" y="122" width="14" height="14" rx="3" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+            <rect x="256" y="172" width="14" height="14" rx="3" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+
+            <!-- Field Winding Labels -->
+            <line x1="71" y1="122" x2="52" y2="85" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="16" y="80" fill="#fde047" font-size="11" font-weight="bold">界磁巻線</text>
+            <text x="16" y="94" fill="#fcd34d" font-size="10">(電流 I が通過)</text>
+
+            <!-- Magnetic Flux Arrows (N -> S) -->
+            <line x1="111" y1="132" x2="218" y2="132" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#cd-arr-blue)"/>
+            <line x1="111" y1="154" x2="218" y2="154" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#cd-arr-blue)"/>
+            <line x1="111" y1="176" x2="218" y2="176" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#cd-arr-blue)"/>
+            <rect x="139" y="79" width="56" height="18" rx="4" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+            <text x="167" y="92" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">磁束 Φ</text>
+
+            <!-- Armature Rotor (Center) -->
+            <circle cx="167" cy="154" r="39" fill="#334155" stroke="#cbd5e1" stroke-width="2.5"/>
+            <!-- Commutator & Brushes -->
+            <circle cx="167" cy="154" r="14" fill="#d97706" stroke="#fef08a" stroke-width="1.5"/>
+            <line x1="167" y1="140" x2="167" y2="168" stroke="#0f172a" stroke-width="2"/>
+            <rect x="160" y="131" width="14" height="8" rx="1" fill="#475569" stroke="#e2e8f0" stroke-width="1"/>
+            <rect x="160" y="169" width="14" height="8" rx="1" fill="#475569" stroke="#e2e8f0" stroke-width="1"/>
+
+            <!-- Armature Conductors: Left (X = into page), Right (Dot = out of page) -->
+            <circle cx="131" cy="154" r="9" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="131" y="159" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">×</text>
+            <circle cx="203" cy="154" r="9" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="203" cy="154" r="3.2" fill="#ffffff"/>
+
+            <!-- Fleming Left-Hand Force Arrows -->
+            <line x1="131" y1="143" x2="131" y2="108" stroke="#facc15" stroke-width="3" marker-end="url(#cd-arr-amber)"/>
+            <text x="103" y="106" fill="#fde047" font-size="11" font-weight="bold">力F↑</text>
+            <line x1="203" y1="165" x2="203" y2="200" stroke="#facc15" stroke-width="3" marker-end="url(#cd-arr-amber)"/>
+            <text x="206" y="213" fill="#fde047" font-size="11" font-weight="bold">力F↓</text>
+
+            <!-- Rotation Arrow -->
+            <path d="M 145 117 A 34 34 0 0 1 190 117" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#cd-arr-green)"/>
+            <text x="167" y="274" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">電機子(回転子)・整流子・ブラシ</text>
+            <text x="167" y="291" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">フレミング左手：磁束 Φ × 電流 I → 回転力 T</text>
+
+            <!-- Right Panel: Series Circuit -->
+            <rect x="336" y="6" width="298" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="485" y="26" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② 直巻の結線図（1本道の直列！）</text>
+
+            <!-- DC Source V -->
+            <line x1="362" y1="74" x2="362" y2="180" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="348" y1="118" x2="376" y2="118" stroke="#f87171" stroke-width="3.5"/>
+            <line x1="354" y1="130" x2="370" y2="130" stroke="#94a3b8" stroke-width="2.5"/>
+            <text x="344" y="113" fill="#f87171" font-size="12" font-weight="bold">+</text>
+            <text x="346" y="144" fill="#94a3b8" font-size="12" font-weight="bold">-</text>
+            <text x="380" y="128" fill="#e2e8f0" font-size="12" font-weight="bold">電源 V</text>
+
+            <!-- Top Wire & Current Arrow -->
+            <line x1="362" y1="74" x2="424" y2="74" stroke="#f87171" stroke-width="3" marker-end="url(#cd-arr-red)"/>
+            <text x="394" y="64" fill="#fca5a5" font-size="11.5" font-weight="bold" text-anchor="middle">負荷電流 I</text>
+
+            <!-- Series Field Coil -->
+            <path d="M 428 74 q 8 -14 16 0 q 8 -14 16 0 q 8 -14 16 0 q 8 -14 16 0" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
+            <text x="460" y="54" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">界磁巻線</text>
+            <text x="460" y="94" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">磁束 Φ ∝ I</text>
+
+            <!-- Wire from Field Coil to Armature -->
+            <polyline points="492,74 553,74 553,102" fill="none" stroke="#f87171" stroke-width="3" marker-end="url(#cd-arr-red)"/>
+            <text x="526" y="65" fill="#fca5a5" font-size="11" font-weight="bold">同じ I !</text>
+
+            <!-- Armature M -->
+            <circle cx="553" cy="132" r="24" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <rect x="547" y="102" width="12" height="7" fill="#fbbf24"/>
+            <rect x="547" y="155" width="12" height="7" fill="#fbbf24"/>
+            <text x="553" y="138" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle">M</text>
+            <text x="584" y="130" fill="#7dd3fc" font-size="11" font-weight="bold">電機子</text>
+            <text x="584" y="144" fill="#fca5a5" font-size="10.5" font-weight="bold">(電流 I)</text>
+
+            <!-- Return Wire -->
+            <polyline points="553,162 553,180 362,180" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+
+            <!-- Bottom Callout Box -->
+            <rect x="348" y="196" width="274" height="96" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="485" y="216" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">なぜ「2乗（I²）」に比例する？</text>
+            <text x="358" y="236" fill="#e2e8f0" font-size="11.5">① 界磁も電機子も同じ電流 I が流れる</text>
+            <text x="358" y="255" fill="#7dd3fc" font-size="11.5">② I が2倍 → 磁束 Φ も2倍 × 電流 I も2倍</text>
+            <text x="358" y="276" fill="#34d399" font-size="12" font-weight="bold">③ T = K_T・Φ・I ＝ 2×2＝4倍 (T ∝ I²)</text>
+          `,
+          [
+            '<strong>左の断面図</strong>：外側の<strong>界磁巻線</strong>が N→S の磁束 Φ を作り、中心の<strong>電機子</strong>に電流（×奥・●手前）が流れると、フレミング左手の法則で回転力（トルク T）が発生します。',
+            '<strong>右の結線図</strong>：<strong>直巻</strong>は界磁巻線と電機子が<strong>1本道（直列）</strong>なので、同じ負荷電流 I が両方を通ります。磁気未飽和なら Φ ∝ I となり、T = K_T Φ I ∝ <strong>I²</strong>（始動トルクが超強力！）になります。'
+          ]
+        ),
+
+        dc_shunt: () => wrapCard(
+          '直流分巻・他励機の構造断面図 ＆ 電機子反作用・結線図',
+          '構造断面図＋並列結線',
+          `
+            <!-- Left: Cross Section & Armature Reaction -->
+            <rect x="6" y="6" width="322" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="167" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 断面図：主磁極・補極・電機子反作用</text>
+            <circle cx="167" cy="154" r="102" fill="#1e293b" stroke="#64748b" stroke-width="3.5"/>
+            <circle cx="167" cy="154" r="88" fill="#071124" stroke="#475569" stroke-width="1.5"/>
+            <!-- N & S Main Poles -->
+            <rect x="74" y="122" width="28" height="64" rx="5" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+            <text x="88" y="159" fill="#fff" font-size="17" font-weight="bold" text-anchor="middle">N</text>
+            <rect x="232" y="122" width="28" height="64" rx="5" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+            <text x="246" y="159" fill="#fff" font-size="17" font-weight="bold" text-anchor="middle">S</text>
+            <!-- Interpoles (補極) Top & Bottom -->
+            <rect x="155" y="70" width="24" height="22" rx="4" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+            <text x="167" y="85" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">補極</text>
+            <rect x="155" y="216" width="24" height="22" rx="4" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+            <text x="167" y="231" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">補極</text>
+            <!-- Distorted Flux -->
+            <path d="M 104 140 Q 167 122 228 142" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#cd-arr-blue)"/>
+            <path d="M 104 168 Q 167 186 228 166" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#cd-arr-blue)"/>
+            <!-- Armature + Commutator -->
+            <circle cx="167" cy="154" r="36" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="167" cy="154" r="13" fill="#d97706" stroke="#fef08a" stroke-width="1.5"/>
+            <text x="167" y="158" fill="#0f172a" font-size="9" font-weight="bold" text-anchor="middle">整流子</text>
+            <text x="167" y="274" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">補極・補償巻線：電機子反作用＆火花を防止！</text>
+            <text x="167" y="291" fill="#7dd3fc" font-size="11" text-anchor="middle">発電機の自己励磁には磁極の「残留磁気」が必要</text>
+
+            <!-- Right: Shunt Parallel Circuit -->
+            <rect x="336" y="6" width="298" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="485" y="26" fill="#34d399" font-size="13" font-weight="bold" text-anchor="middle">② 分巻の結線図（並列だから Φ 一定！）</text>
+            <!-- Bus rails -->
+            <line x1="366" y1="68" x2="574" y2="68" stroke="#f87171" stroke-width="3"/>
+            <line x1="366" y1="176" x2="574" y2="176" stroke="#94a3b8" stroke-width="2.5"/>
+            <!-- Source -->
+            <line x1="366" y1="68" x2="366" y2="176" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="352" y1="115" x2="380" y2="115" stroke="#f87171" stroke-width="3.5"/>
+            <line x1="358" y1="127" x2="374" y2="127" stroke="#94a3b8" stroke-width="2.5"/>
+            <text x="386" y="125" fill="#e2e8f0" font-size="12" font-weight="bold">V</text>
+            <!-- Branch 1: Field -->
+            <line x1="454" y1="68" x2="454" y2="94" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#cd-arr-amber)"/>
+            <rect x="442" y="96" width="24" height="54" rx="5" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+            <text x="454" y="128" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">界磁</text>
+            <line x1="454" y1="150" x2="454" y2="176" stroke="#94a3b8" stroke-width="2.5"/>
+            <text x="424" y="90" fill="#fde047" font-size="11" font-weight="bold">If一定</text>
+            <!-- Branch 2: Armature -->
+            <line x1="560" y1="68" x2="560" y2="98" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#cd-arr-blue)"/>
+            <circle cx="560" cy="124" r="24" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="560" y="130" fill="#fff" font-size="15" font-weight="bold" text-anchor="middle">M/G</text>
+            <line x1="560" y1="148" x2="560" y2="176" stroke="#94a3b8" stroke-width="2.5"/>
+            <text x="594" y="120" fill="#7dd3fc" font-size="11" font-weight="bold">Ia</text>
+
+            <rect x="348" y="196" width="274" height="96" rx="10" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.5"/>
+            <text x="485" y="216" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">分巻・他励の特徴（直巻との違い）</text>
+            <text x="358" y="236" fill="#e2e8f0" font-size="11.5">① 並列なので界磁電流 If ＝ 一定 → 磁束 Φ 一定</text>
+            <text x="358" y="255" fill="#7dd3fc" font-size="11.5">② だからトルクは T = K_T・Φ・Ia ∝ Ia（1乗！）</text>
+            <text x="358" y="275" fill="#fde047" font-size="11.5">③ 回転速度 N ∝ E/Φ：界磁を弱めると速度上昇！</text>
+          `,
+          [
+            '<strong>分巻</strong>は界磁巻線と電機子が<strong>並列</strong>につながっているため、電源電圧 V が一定なら磁束 Φ がほぼ一定になり、回転速度が安定します。',
+            '電機子電流による磁界のゆがみ（<strong>電機子反作用</strong>）を防ぐために、主磁極の間に<strong>補極</strong>や<strong>補償巻線</strong>を設けます。'
+          ]
+        ),
+
+        induction_motor: () => wrapCard(
+          '三相誘導電動機：構造断面図（回転磁界 Ns と回転子 N のすべり）',
+          '構造断面図＋すべり原理',
+          `
+            <!-- Left: Stator & Squirrel-Cage Rotor -->
+            <rect x="6" y="6" width="330" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="171" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 三相誘導電動機の断面図</text>
+            <circle cx="171" cy="155" r="102" fill="#1e293b" stroke="#38bdf8" stroke-width="3.5"/>
+            <circle cx="171" cy="155" r="78" fill="#071124" stroke="#475569" stroke-width="1.5"/>
+            <!-- 3-phase Stator Coils -->
+            <circle cx="171" cy="67" r="12" fill="#ef4444" stroke="#fff" stroke-width="1.5"/><text x="171" y="71" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">U</text>
+            <circle cx="247" cy="199" r="12" fill="#eab308" stroke="#fff" stroke-width="1.5"/><text x="247" y="203" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">V</text>
+            <circle cx="95" cy="199" r="12" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/><text x="95" y="203" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">W</text>
+            <!-- Rotating Magnetic Field Arc -->
+            <path d="M 110 112 A 74 74 0 0 1 232 112" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6,3" marker-end="url(#cd-arr-blue)"/>
+            <text x="171" y="102" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle">回転磁界 Ns = 120f/p ↻</text>
+            <!-- Squirrel Cage Rotor -->
+            <circle cx="171" cy="155" r="46" fill="#334155" stroke="#fbbf24" stroke-width="2.5"/>
+            <circle cx="171" cy="155" r="14" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5"/>
+            ${[0,45,90,135,180,225,270,315].map(deg => {
+              const rad = deg * Math.PI / 180;
+              const x = (171 + 36 * Math.cos(rad)).toFixed(1);
+              const y = (155 + 36 * Math.sin(rad)).toFixed(1);
+              return `<circle cx="${x}" cy="${y}" r="4.5" fill="#f59e0b" stroke="#fef08a" stroke-width="1"/>`;
+            }).join('')}
+            <path d="M 142 178 A 34 34 0 0 0 200 178" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#cd-arr-green)"/>
+            <text x="171" y="274" fill="#34d399" font-size="11.5" font-weight="bold" text-anchor="middle">かご形回転子（速度 N は Ns より少し遅れる！）</text>
+            <text x="171" y="292" fill="#94a3b8" font-size="11" text-anchor="middle">黄色丸＝回転子導体バー（誘導電流が流れて追いかける）</text>
+
+            <!-- Right: Slip & Ratio -->
+            <rect x="344" y="6" width="290" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="489" y="28" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② なぜ「すべり s」が必要？</text>
+            <rect x="358" y="44" width="262" height="72" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="370" y="66" fill="#7dd3fc" font-size="12" font-weight="bold">回転磁界 Ns（先頭を走る）</text>
+            <line x1="370" y1="78" x2="598" y2="78" stroke="#38bdf8" stroke-width="5" marker-end="url(#cd-arr-blue)"/>
+            <text x="370" y="102" fill="#34d399" font-size="12" font-weight="bold">回転子 N（少し遅れて追う）</text>
+            <line x1="370" y1="112" x2="555" y2="112" stroke="#34d399" stroke-width="5" marker-end="url(#cd-arr-green)"/>
+
+            <rect x="358" y="130" width="262" height="74" rx="10" fill="#172554" stroke="#facc15" stroke-width="1.5"/>
+            <text x="489" y="152" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">追いつかない差 ＝ すべり s</text>
+            <text x="489" y="174" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">s = (Ns − N) / Ns</text>
+            <text x="489" y="194" fill="#cbd5e1" font-size="11" text-anchor="middle">※N = Ns だと磁束を切れずトルク＝0！</text>
+
+            <rect x="358" y="216" width="262" height="76" rx="10" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.5"/>
+            <text x="489" y="236" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">超頻出！電力配分の黄金比</text>
+            <text x="489" y="258" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">P₂ : Pc₂ : Pm ＝ 1 : s : (1−s)</text>
+            <text x="489" y="278" fill="#fde047" font-size="11" text-anchor="middle">二次入力 : 二次銅損 : 機械出力</text>
+          `,
+          [
+            '固定子の3相巻線（U・V・W）に交流を流すと<strong>回転磁界（同期速度 Ns = 120f/p）</strong>が生まれ、中の回転子導体に誘導電流が流れて磁界を追いかけます。',
+            '回転子が完全に追いつく（N = Ns）と相対速度ゼロで力が消えるため、必ず少し遅れて回ります（<strong>すべり s = 2〜5%</strong>程度）。'
+          ]
+        ),
+
+        sync_machine: () => wrapCard(
+          '同期発電機・同期電動機：回転界磁形の構造断面図',
+          '構造断面図',
+          `
+            <rect x="6" y="6" width="330" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="171" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 同期発電機（回転界磁形）断面図</text>
+            <circle cx="171" cy="154" r="102" fill="#1e293b" stroke="#64748b" stroke-width="3.5"/>
+            <circle cx="171" cy="154" r="76" fill="#071124" stroke="#475569" stroke-width="1.5"/>
+            <!-- Stator Armature Coils -->
+            <rect x="159" y="57" width="24" height="16" rx="4" fill="#ef4444"/><text x="171" y="69" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">U</text>
+            <rect x="242" y="182" width="24" height="16" rx="4" fill="#eab308"/><text x="254" y="194" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">V</text>
+            <rect x="76" y="182" width="24" height="16" rx="4" fill="#3b82f6"/><text x="88" y="194" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">W</text>
+            <!-- Salient Rotating Field Magnet -->
+            <rect x="148" y="96" width="46" height="58" rx="8" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+            <text x="171" y="131" fill="#fff" font-size="17" font-weight="bold" text-anchor="middle">N</text>
+            <rect x="148" y="154" width="46" height="58" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+            <text x="171" y="189" fill="#fff" font-size="17" font-weight="bold" text-anchor="middle">S</text>
+            <path d="M 205 112 A 54 54 0 0 1 205 196" fill="none" stroke="#facc15" stroke-width="2.5" marker-end="url(#cd-arr-amber)"/>
+            <text x="171" y="274" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">中が磁石（界磁）で回る！外が電機子（大電流）</text>
+            <text x="171" y="291" fill="#7dd3fc" font-size="11" text-anchor="middle">同期速度 N = 120f/p でピタリ同期（すべり0）</text>
+
+            <rect x="344" y="6" width="290" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="489" y="28" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② 突極形 vs 円筒形 ＆ 電機子反作用</text>
+            <rect x="358" y="44" width="262" height="72" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="370" y="65" fill="#7dd3fc" font-size="12" font-weight="bold">💧 水車発電機：突極形（低速・多極・大径）</text>
+            <text x="370" y="86" fill="#fbbf24" font-size="12" font-weight="bold">🔥 タービン発電機：円筒形（高速・2〜4極）</text>
+            <text x="370" y="105" fill="#94a3b8" font-size="10.5">高速回転の遠心力に耐えるため細長い円筒形！</text>
+
+            <rect x="358" y="128" width="262" height="78" rx="10" fill="#172554" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="489" y="148" fill="#c4b5fd" font-size="12" font-weight="bold" text-anchor="middle">発電機の電機子反作用（力率で逆転！）</text>
+            <text x="370" y="169" fill="#f87171" font-size="11.5">・遅れ力率（L負荷）→ 減磁作用（電圧低下）</text>
+            <text x="370" y="189" fill="#34d399" font-size="11.5">・進み力率（C負荷）→ 増磁作用（電圧上昇）</text>
+
+            <rect x="358" y="218" width="262" height="74" rx="10" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-width="1.5"/>
+            <text x="489" y="238" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">同期電動機のV曲線（位相特性）</text>
+            <text x="370" y="259" fill="#e2e8f0" font-size="11">・過励磁 → 進み電流（コンデンサ役＝調相機）</text>
+            <text x="370" y="278" fill="#e2e8f0" font-size="11">・不足励磁 → 遅れ電流（リアクトル役）</text>
+          `,
+          [
+            '同期発電機は、高電圧・大電流を取り出す<strong>電機子を外側（固定子）</strong>にして絶縁を楽にし、小さな直流の<strong>界磁（磁石）を内側で回す（回転界磁形）</strong>のが基本構造です。',
+            '水力は低速・多極の<strong>突極形</strong>、火力・原子力は高速・2〜4極の<strong>円筒形</strong>を使います。'
+          ]
+        ),
+
+        transformer: () => wrapCard(
+          '変圧器：積層鉄心の構造断面図 ＆ 鉄損・銅損・結線',
+          '鉄心断面図＋損失原理',
+          `
+            <!-- Left: Core Cross-Section -->
+            <rect x="6" y="6" width="336" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="174" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 変圧器の鉄心断面図（電磁誘導）</text>
+            <!-- Iron Core -->
+            <rect x="52" y="54" width="244" height="176" rx="10" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+            <rect x="96" y="96" width="156" height="92" rx="6" fill="#071124" stroke="#64748b" stroke-width="2"/>
+            <!-- Flux Path inside Core -->
+            <rect x="74" y="75" width="200" height="134" rx="8" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#cd-arr-blue)"/>
+            <text x="174" y="71" fill="#7dd3fc" font-size="11.5" font-weight="bold" text-anchor="middle">共通の主磁束 Φ（鉄心の中をグルグル）</text>
+            <!-- Primary Coil N1 -->
+            ${[104,122,140,158,176].map(y => `<rect x="38" y="${y}" width="64" height="11" rx="4" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>`).join('')}
+            <text x="70" y="248" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">一次巻線 N₁</text>
+            <text x="70" y="265" fill="#cbd5e1" font-size="11" text-anchor="middle">電圧 V₁ / 電流 I₁</text>
+            <!-- Secondary Coil N2 -->
+            ${[112,134,156].map(y => `<rect x="246" y="${y}" width="64" height="13" rx="4" fill="#34d399" stroke="#a7f3d0" stroke-width="1.5"/>`).join('')}
+            <text x="278" y="248" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">二次巻線 N₂</text>
+            <text x="278" y="265" fill="#cbd5e1" font-size="11" text-anchor="middle">電圧 V₂ / 電流 I₂</text>
+            <text x="174" y="144" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">けい素鋼板の積層鉄心</text>
+            <text x="174" y="161" fill="#94a3b8" font-size="9.5" text-anchor="middle">(渦電流を減らす薄板重ね)</text>
+            <text x="174" y="291" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">巻数比 a = N₁/N₂ = V₁/V₂ = I₂/I₁</text>
+
+            <!-- Right: Losses & Connections -->
+            <rect x="350" y="6" width="284" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="492" y="28" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② 2大損失と最大効率の条件</text>
+            <rect x="364" y="44" width="256" height="72" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="376" y="65" fill="#fde047" font-size="12" font-weight="bold">🧲 鉄損 Pi（無負荷損）＝ 常に一定</text>
+            <text x="376" y="84" fill="#cbd5e1" font-size="11">鉄心で発生（ヒステリシス損＋渦電流損）</text>
+            <text x="376" y="102" fill="#94a3b8" font-size="10.5">無負荷試験で測定／電圧・周波数で決まる</text>
+
+            <rect x="364" y="126" width="256" height="72" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+            <text x="376" y="147" fill="#6ee7b7" font-size="12" font-weight="bold">🔥 銅損 Pc（負荷損）＝ α² Pc</text>
+            <text x="376" y="166" fill="#cbd5e1" font-size="11">巻線の抵抗損（I²R）：負荷率 α の2乗に比例</text>
+            <text x="376" y="184" fill="#94a3b8" font-size="10.5">短絡試験で測定／負荷が重いほど増える</text>
+
+            <rect x="364" y="210" width="256" height="82" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="492" y="232" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">★ 最大効率 ＝「鉄損 Pi ＝ 銅損 α²Pc」</text>
+            <text x="376" y="254" fill="#e2e8f0" font-size="11">・Δ結線あり → 第3調波を内部で循環・除去</text>
+            <text x="376" y="274" fill="#e2e8f0" font-size="11">・V結線 → 出力は Δの 1/√3倍（利用率86.6%）</text>
+          `,
+          [
+            '電気的にはつながっていない一次巻線と二次巻線を、<strong>鉄心を通る共通の磁束 Φ</strong> だけでつないで電圧を変換します（巻数に比例して電圧が変化）。',
+            '鉄心の渦電流を減らすため薄い<strong>けい素鋼板</strong>を重ねており、<strong>鉄損（一定）＝ 銅損（負荷の2乗）</strong>のときに効率が最大になります。'
+          ]
+        ),
+
+        electrostatic: () => wrapCard(
+          '静電界・導体内部 E=0・平行板コンデンサ断面図',
+          '物理断面図',
+          `
+            <!-- Left: Conductor in Electric Field (E=0) -->
+            <rect x="6" y="6" width="308" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="160" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 導体内部は E＝0（静電しゃへい）</text>
+            <!-- External E-field -->
+            <line x1="22" y1="100" x2="72" y2="100" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#cd-arr-blue)"/>
+            <line x1="22" y1="145" x2="72" y2="145" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#cd-arr-blue)"/>
+            <line x1="22" y1="190" x2="72" y2="190" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#cd-arr-blue)"/>
+            <line x1="246" y1="100" x2="296" y2="100" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#cd-arr-blue)"/>
+            <line x1="246" y1="145" x2="296" y2="145" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#cd-arr-blue)"/>
+            <line x1="246" y1="190" x2="296" y2="190" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#cd-arr-blue)"/>
+            <text x="48" y="84" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">外部電界 E</text>
+            <!-- Conductor Sphere -->
+            <circle cx="160" cy="145" r="78" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+            <circle cx="160" cy="145" r="64" fill="#1e293b" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Induced Charges -->
+            <text x="97" y="122" fill="#38bdf8" font-size="16" font-weight="bold">−</text>
+            <text x="92" y="150" fill="#38bdf8" font-size="16" font-weight="bold">−</text>
+            <text x="97" y="178" fill="#38bdf8" font-size="16" font-weight="bold">−</text>
+            <text x="214" y="122" fill="#f87171" font-size="16" font-weight="bold">+</text>
+            <text x="219" y="150" fill="#f87171" font-size="16" font-weight="bold">+</text>
+            <text x="214" y="178" fill="#f87171" font-size="16" font-weight="bold">+</text>
+            <text x="160" y="138" fill="#fde047" font-size="16" font-weight="bold" text-anchor="middle">内部 E ＝ 0</text>
+            <text x="160" y="159" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">導体全体は等電位！</text>
+            <text x="160" y="254" fill="#e2e8f0" font-size="11" text-anchor="middle">表面に誘導電荷（−と＋）が集まり</text>
+            <text x="160" y="272" fill="#e2e8f0" font-size="11" text-anchor="middle">内部の電界をピッタリ打ち消す！</text>
+            <text x="160" y="292" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">電荷はすべて「表面」にだけ分布</text>
+
+            <!-- Right: Parallel Plate Capacitor -->
+            <rect x="322" y="6" width="312" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="478" y="26" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② コンデンサ断面図（誘電体 ε）</text>
+            <!-- Top Plate (+) -->
+            <rect x="368" y="58" width="220" height="16" rx="3" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5"/>
+            <text x="478" y="71" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">+ + + + +  (+Q)  + + + + +</text>
+            <!-- Dielectric -->
+            <rect x="378" y="76" width="200" height="92" fill="#1e3a8a" fill-opacity="0.55" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <line x1="418" y1="84" x2="418" y2="160" stroke="#38bdf8" stroke-width="2" marker-end="url(#cd-arr-blue)"/>
+            <line x1="478" y1="84" x2="478" y2="160" stroke="#38bdf8" stroke-width="2" marker-end="url(#cd-arr-blue)"/>
+            <line x1="538" y1="84" x2="538" y2="160" stroke="#38bdf8" stroke-width="2" marker-end="url(#cd-arr-blue)"/>
+            <rect x="424" y="108" width="108" height="28" rx="6" fill="#0f172a" stroke="#7dd3fc" stroke-width="1"/>
+            <text x="478" y="126" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">誘電体 ε = ε₀εr</text>
+            <!-- Bottom Plate (-) -->
+            <rect x="368" y="170" width="220" height="16" rx="3" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+            <text x="478" y="183" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">− − − − −  (−Q)  − − − − −</text>
+            <!-- Distance d -->
+            <line x1="598" y1="74" x2="598" y2="170" stroke="#facc15" stroke-width="2" marker-start="url(#cd-arr-amber)" marker-end="url(#cd-arr-amber)"/>
+            <text x="614" y="126" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">d</text>
+            <text x="478" y="51" fill="#cbd5e1" font-size="11" text-anchor="middle">極板面積 S [m²]</text>
+
+            <rect x="340" y="198" width="276" height="94" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+            <text x="478" y="220" fill="#6ee7b7" font-size="13" font-weight="bold" text-anchor="middle">C = ε S / d  ,  Q = C V</text>
+            <text x="352" y="242" fill="#e2e8f0" font-size="11.5">・誘電体(εr倍)を入れると静電容量 C は εr 倍！</text>
+            <text x="352" y="261" fill="#7dd3fc" font-size="11.5">・クーロン力 F = Q₁Q₂/(4πεr²) は εr に反比例</text>
+            <text x="352" y="280" fill="#fde047" font-size="11.5">・蓄えるエネルギー W = ½ C V² = ½ Q V</text>
+          `,
+          [
+            '<strong>左図（導体）</strong>：静電界中の導体は表面に電荷が移動して内部の電界を打ち消すため、<strong>内部は常に E = 0、導体全体が等電位</strong>になります。',
+            '<strong>右図（コンデンサ）</strong>：面積 S が広いほど・距離 d が狭いほど・誘電率 ε が大きいほど、電気を多く蓄えられます（C = εS/d）。'
+          ]
+        ),
+
+        magnetism: () => wrapCard(
+          '磁気回路・ソレノイド断面 ＆ 平行導体の電磁力',
+          '磁気断面図＋電磁力',
+          `
+            <!-- Left: Solenoid & Magnetic Circuit -->
+            <rect x="6" y="6" width="314" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="163" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① ソレノイド断面・磁気回路</text>
+            <rect x="44" y="72" width="238" height="72" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+            <!-- Flux lines inside -->
+            <line x1="28" y1="95" x2="294" y2="95" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#cd-arr-blue)"/>
+            <line x1="28" y1="108" x2="294" y2="108" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#cd-arr-blue)"/>
+            <line x1="28" y1="121" x2="294" y2="121" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#cd-arr-blue)"/>
+            <!-- Coil Turns -->
+            ${[64,92,120,148,176,204,232,260].map(x => `
+              <circle cx="${x}" cy="70" r="7" fill="#f59e0b" stroke="#fef08a" stroke-width="1.2"/>
+              <text x="${x}" y="74" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">×</text>
+              <circle cx="${x}" cy="146" r="7" fill="#f59e0b" stroke="#fef08a" stroke-width="1.2"/>
+              <circle cx="${x}" cy="146" r="2.5" fill="#0f172a"/>
+            `).join('')}
+            <text x="163" y="55" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">巻数 N・電流 I（右ねじの向きに磁界 H）</text>
+            <text x="163" y="172" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">H = NI / l [A/m]  ,  B = μH [T]</text>
+            <rect x="24" y="188" width="278" height="102" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="163" y="209" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">電気回路とそっくり！「磁気オームの法則」</text>
+            <text x="36" y="230" fill="#e2e8f0" font-size="11.5">・起磁力 Fm = NI  ←→  電圧 V</text>
+            <text x="36" y="250" fill="#7dd3fc" font-size="11.5">・磁束 Φ = Fm / Rm  ←→  電流 I = V / R</text>
+            <text x="36" y="270" fill="#6ee7b7" font-size="11.5">・磁気抵抗 Rm = l / (μS)  ←→  抵抗 R</text>
+
+            <!-- Right: Parallel Conductors & Fleming -->
+            <rect x="328" y="6" width="306" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="481" y="26" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② 平行導体の電磁力（フレミング左手）</text>
+            <!-- Wire 1 & Wire 2 -->
+            <line x1="408" y1="54" x2="408" y2="172" stroke="#f87171" stroke-width="5" marker-start="url(#cd-arr-red)"/>
+            <line x1="554" y1="54" x2="554" y2="172" stroke="#f87171" stroke-width="5" marker-start="url(#cd-arr-red)"/>
+            <text x="386" y="114" fill="#fca5a5" font-size="13" font-weight="bold">I₁ ↑</text>
+            <text x="564" y="114" fill="#fca5a5" font-size="13" font-weight="bold">I₂ ↑</text>
+            <!-- Attractive Force -->
+            <line x1="418" y1="112" x2="466" y2="112" stroke="#facc15" stroke-width="3.5" marker-end="url(#cd-arr-amber)"/>
+            <line x1="544" y1="112" x2="496" y2="112" stroke="#facc15" stroke-width="3.5" marker-end="url(#cd-arr-amber)"/>
+            <text x="481" y="96" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">同じ向き＝吸引力！</text>
+            <text x="481" y="142" fill="#94a3b8" font-size="11" text-anchor="middle">(反対向き＝反発力)</text>
+            <!-- Distance r -->
+            <line x1="412" y1="162" x2="550" y2="162" stroke="#38bdf8" stroke-width="1.8" marker-start="url(#cd-arr-blue)" marker-end="url(#cd-arr-blue)"/>
+            <text x="481" y="177" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">距離 r [m]</text>
+
+            <rect x="344" y="190" width="274" height="100" rx="10" fill="#172554" stroke="#facc15" stroke-width="1.5"/>
+            <text x="481" y="213" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">F / l = μ₀ I₁ I₂ / (2πr)</text>
+            <text x="356" y="236" fill="#e2e8f0" font-size="11.5">★ 距離 r の「1乗」に反比例！（2乗ではない！）</text>
+            <text x="356" y="256" fill="#7dd3fc" font-size="11.5">・1本の導体が受ける力：F = B I l sinθ</text>
+            <text x="356" y="276" fill="#6ee7b7" font-size="11.5">・電磁誘導（発電）：e = B l v = −N dΦ/dt</text>
+          `,
+          [
+            '<strong>磁気回路</strong>は電気回路と1対1対応！起磁力 NI が電圧、磁束 Φ が電流、磁気抵抗 Rm = l/(μS) が抵抗と同じ働きをします。',
+            '<strong>平行導体</strong>は「同じ向き＝引き合う／逆向き＝反発」、力は距離 r の<strong>1乗</strong>に反比例します。'
+          ]
+        ),
+
+        ac_three_phase: () => wrapCard(
+          '三相交流（Y結線・Δ結線）＆ RLCインピーダンス図',
+          '結線図＋ベクトル図',
+          `
+            <!-- Left: Y & Delta -->
+            <rect x="6" y="6" width="318" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="165" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 三相結線：Y（スター）vs Δ（デルタ）</text>
+            <!-- Y Connection -->
+            <line x1="92" y1="126" x2="92" y2="66" stroke="#facc15" stroke-width="3"/>
+            <line x1="92" y1="126" x2="42" y2="162" stroke="#facc15" stroke-width="3"/>
+            <line x1="92" y1="126" x2="142" y2="162" stroke="#facc15" stroke-width="3"/>
+            <circle cx="92" cy="126" r="5" fill="#38bdf8"/>
+            <text x="92" y="56" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">Y結線</text>
+            <text x="92" y="185" fill="#7dd3fc" font-size="11.5" font-weight="bold" text-anchor="middle">Vl = √3 Vp</text>
+            <text x="92" y="202" fill="#e2e8f0" font-size="11" text-anchor="middle">Il = Ip (同じ)</text>
+            <text x="92" y="219" fill="#94a3b8" font-size="10" text-anchor="middle">線間電圧が30°進む</text>
+
+            <!-- Delta Connection -->
+            <polygon points="242,66 192,162 292,162" fill="none" stroke="#34d399" stroke-width="3"/>
+            <text x="242" y="56" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">Δ結線</text>
+            <text x="242" y="185" fill="#6ee7b7" font-size="11.5" font-weight="bold" text-anchor="middle">Il = √3 Ip</text>
+            <text x="242" y="202" fill="#e2e8f0" font-size="11" text-anchor="middle">Vl = Vp (同じ)</text>
+            <text x="242" y="219" fill="#94a3b8" font-size="10" text-anchor="middle">線電流が30°遅れる</text>
+
+            <rect x="20" y="236" width="290" height="56" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="165" y="258" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">三相電力 P = √3 V I cosθ [W]</text>
+            <text x="165" y="278" fill="#cbd5e1" font-size="11" text-anchor="middle">YでもΔでも線間電圧V・線電流Iなら式は共通！</text>
+
+            <!-- Right: RLC Vector Triangle & Resonance -->
+            <rect x="332" y="6" width="302" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="483" y="26" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② RLCベクトル＆インピーダンス三角形</text>
+            <!-- Axes -->
+            <line x1="382" y1="158" x2="554" y2="158" stroke="#34d399" stroke-width="3" marker-end="url(#cd-arr-green)"/>
+            <text x="470" y="176" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">抵抗 R（同相）</text>
+            <!-- XL up, XC down -->
+            <line x1="554" y1="158" x2="554" y2="74" stroke="#f87171" stroke-width="3" marker-end="url(#cd-arr-red)"/>
+            <text x="588" y="114" fill="#fca5a5" font-size="11.5" font-weight="bold" text-anchor="middle">XL−XC</text>
+            <!-- Z hypotenuse -->
+            <line x1="382" y1="158" x2="550" y2="78" stroke="#facc15" stroke-width="3.5" marker-end="url(#cd-arr-amber)"/>
+            <text x="454" y="106" fill="#fde047" font-size="12.5" font-weight="bold" text-anchor="middle">Z = √(R² + X²)</text>
+            <text x="424" y="150" fill="#7dd3fc" font-size="12" font-weight="bold">θ</text>
+
+            <rect x="346" y="192" width="274" height="100" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+            <text x="483" y="213" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">共振 ＆ 力率改善のイメージ</text>
+            <text x="358" y="234" fill="#7dd3fc" font-size="11.5">・共振：XL = XC で打ち消し → Z = R 最小！</text>
+            <text x="358" y="253" fill="#e2e8f0" font-size="11.5">  共振周波数 f₀ = 1 / (2π√LC)</text>
+            <text x="358" y="274" fill="#6ee7b7" font-size="11.5">・力率 cosθ = R/Z：Cを並列で遅れを打消し！</text>
+          `,
+          [
+            '<strong>Y結線は電圧が√3倍、Δ結線は電流が√3倍</strong>。線間電圧 V と線電流 I を使えば、どちらも三相電力は P = √3 V I cosθ で統一できます。',
+            '交流の <strong>L（上向き＋）と C（下向き−）は逆向きに打ち消し合う</strong>ため、XL = XC になると共振して R だけの回路になります。'
+          ]
+        ),
+
+        power_gen: () => wrapCard(
+          '発電所の構造・エネルギー変換フロー（水力・火力・原子力）',
+          '設備構造図',
+          `
+            <!-- Top: Hydro / Pumped Storage -->
+            <rect x="6" y="6" width="628" height="140" rx="12" fill="#0b1730" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="20" y="26" fill="#7dd3fc" font-size="13" font-weight="bold">💧 ① 水力・揚水発電の構造断面（有効落差 H × 流量 Q）</text>
+            <!-- Upper Dam -->
+            <rect x="22" y="42" width="110" height="44" rx="6" fill="#0284c7" fill-opacity="0.7" stroke="#7dd3fc" stroke-width="1.5"/>
+            <text x="77" y="68" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">上池ダム</text>
+            <!-- Penstock Pipe -->
+            <line x1="132" y1="74" x2="264" y2="114" stroke="#38bdf8" stroke-width="8"/>
+            <text x="198" y="84" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">水圧管（流量 Q）</text>
+            <!-- Head H arrow -->
+            <line x1="154" y1="48" x2="154" y2="122" stroke="#facc15" stroke-width="2" marker-start="url(#cd-arr-amber)" marker-end="url(#cd-arr-amber)"/>
+            <text x="166" y="108" fill="#fde047" font-size="11" font-weight="bold">落差 H</text>
+            <!-- Turbine & Generator -->
+            <circle cx="290" cy="112" r="24" fill="#1e293b" stroke="#34d399" stroke-width="2.5"/>
+            <text x="290" y="116" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">水車</text>
+            <line x1="314" y1="112" x2="352" y2="112" stroke="#e2e8f0" stroke-width="4"/>
+            <circle cx="378" cy="112" r="24" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
+            <text x="378" y="116" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">発電機</text>
+            <!-- Formula Box -->
+            <rect x="418" y="38" width="204" height="96" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+            <text x="520" y="60" fill="#6ee7b7" font-size="12.5" font-weight="bold" text-anchor="middle">P = 9.8 Q H η [kW]</text>
+            <text x="428" y="82" fill="#e2e8f0" font-size="11">・高落差：ペルトン(衝動)</text>
+            <text x="428" y="100" fill="#e2e8f0" font-size="11">・中落差：フランシス(反動)</text>
+            <text x="428" y="118" fill="#fde047" font-size="11">・揚水入力：9.8 Q H / η</text>
+
+            <!-- Bottom: Thermal / Nuclear Rankine Cycle -->
+            <rect x="6" y="156" width="628" height="148" rx="12" fill="#0b1730" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="20" y="176" fill="#fde047" font-size="13" font-weight="bold">🔥 ② 火力・原子力発電の循環サイクル（ランキンサイクル）</text>
+            <!-- Boiler/Reactor -->
+            <rect x="22" y="196" width="114" height="58" rx="8" fill="#9a3412" stroke="#fb923c" stroke-width="2"/>
+            <text x="79" y="220" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">ボイラ / 原子炉</text>
+            <text x="79" y="238" fill="#fed7aa" font-size="10" text-anchor="middle">(水を高温蒸気へ)</text>
+            <line x1="136" y1="225" x2="178" y2="225" stroke="#f87171" stroke-width="3" marker-end="url(#cd-arr-red)"/>
+            <!-- Steam Turbine -->
+            <polygon points="184,204 282,190 282,260 184,246" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <text x="234" y="224" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">蒸気タービン</text>
+            <text x="234" y="241" fill="#cbd5e1" font-size="10" text-anchor="middle">(熱→回転力)</text>
+            <line x1="282" y1="225" x2="324" y2="225" stroke="#e2e8f0" stroke-width="3.5"/>
+            <!-- Generator -->
+            <circle cx="352" cy="225" r="26" fill="#1e293b" stroke="#34d399" stroke-width="2.5"/>
+            <text x="352" y="229" fill="#6ee7b7" font-size="11.5" font-weight="bold" text-anchor="middle">発電機</text>
+            <!-- Condenser & Pump -->
+            <line x1="234" y1="256" x2="234" y2="274" stroke="#38bdf8" stroke-width="2.5"/>
+            <rect x="410" y="190" width="212" height="102" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="1.5"/>
+            <text x="516" y="211" fill="#fdba74" font-size="12" font-weight="bold" text-anchor="middle">熱損失と効率アップの仕組み</text>
+            <text x="420" y="231" fill="#fca5a5" font-size="11">・復水器：蒸気を水に戻す（最大熱損失）</text>
+            <text x="420" y="250" fill="#7dd3fc" font-size="11">・再熱/再生サイクル・コンバインドで高効率</text>
+            <text x="420" y="269" fill="#6ee7b7" font-size="11">・原子力：BWR(直接蒸気) / PWR(蒸気発生器)</text>
+            <text x="420" y="286" fill="#fde047" font-size="10.5">・蓄電池：NaS電池＝鉛の約3倍高エネルギー</text>
+          `,
+          [
+            '<strong>水力</strong>は「落差 H × 流量 Q」の位置エネルギーを水車で回転に変えます（発電時は ×η、揚水時は ÷η）。',
+            '<strong>火力・原子力</strong>は「水→蒸気→タービン→復水器で水に戻す」循環構造。最大の熱損失は<strong>復水器</strong>で起きます。'
+          ]
+        ),
+
+        transmission: () => wrapCard(
+          '架空送電線路（たるみ・がいし）＆ 地中ケーブル断面図',
+          '送電構造＋ケーブル断面',
+          `
+            <!-- Left: Overhead Line & Sag -->
+            <rect x="6" y="6" width="320" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="166" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 架空送電線（鉄塔・がいし・たるみ）</text>
+            <!-- Towers -->
+            <polygon points="34,204 52,66 70,204" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="28" y1="88" x2="76" y2="88" stroke="#94a3b8" stroke-width="3"/>
+            <polygon points="262,204 280,66 298,204" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="256" y1="88" x2="304" y2="88" stroke="#94a3b8" stroke-width="3"/>
+            <!-- Overhead Ground Wire (架空地線) -->
+            <line x1="52" y1="66" x2="280" y2="66" stroke="#34d399" stroke-width="2" stroke-dasharray="5,3"/>
+            <text x="166" y="58" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">⚡ 架空地線（直撃雷から電線をガード）</text>
+            <!-- Sagging Conductor -->
+            <path d="M 74 96 Q 166 172 258 96" fill="none" stroke="#facc15" stroke-width="3.5"/>
+            <line x1="74" y1="96" x2="258" y2="96" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- Sag D arrow -->
+            <line x1="166" y1="96" x2="166" y2="134" stroke="#f87171" stroke-width="2.5" marker-start="url(#cd-arr-red)" marker-end="url(#cd-arr-red)"/>
+            <text x="198" y="121" fill="#fca5a5" font-size="11.5" font-weight="bold">たるみ D</text>
+            <!-- Span S arrow -->
+            <line x1="54" y1="196" x2="278" y2="196" stroke="#38bdf8" stroke-width="2" marker-start="url(#cd-arr-blue)" marker-end="url(#cd-arr-blue)"/>
+            <text x="166" y="191" fill="#7dd3fc" font-size="11.5" font-weight="bold" text-anchor="middle">径間 S [m]</text>
+
+            <rect x="20" y="216" width="292" height="76" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+            <text x="166" y="236" fill="#fde047" font-size="12.5" font-weight="bold" text-anchor="middle">たるみ D = W S² / (8 T)</text>
+            <text x="30" y="256" fill="#e2e8f0" font-size="11">・多導体化 → コロナ放電＆リアクタンス低減！</text>
+            <text x="30" y="275" fill="#7dd3fc" font-size="11">・軽負荷フェランチ効果 → 分路リアクトルで対策</text>
+
+            <!-- Right: Underground Cable Cross-Section -->
+            <rect x="334" y="6" width="300" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="484" y="26" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② 地中電力ケーブル（CV）断面図</text>
+            <!-- Concentric Layers -->
+            <circle cx="448" cy="128" r="76" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="448" cy="128" r="62" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="448" cy="128" r="46" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+            <circle cx="448" cy="128" r="22" fill="#d97706" stroke="#fef08a" stroke-width="2"/>
+            <text x="448" y="132" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">導体</text>
+            <!-- Callout lines -->
+            <line x1="470" y1="112" x2="540" y2="70" stroke="#fde047" stroke-width="1.5"/>
+            <text x="544" y="74" fill="#fde047" font-size="11" font-weight="bold">銅/アルミ導体</text>
+            <line x1="490" y1="120" x2="540" y2="108" stroke="#7dd3fc" stroke-width="1.5"/>
+            <text x="544" y="112" fill="#7dd3fc" font-size="11" font-weight="bold">架橋ポリエチレン</text>
+            <line x1="506" y1="138" x2="540" y2="146" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="544" y="150" fill="#fbbf24" font-size="11" font-weight="bold">金属シース</text>
+            <line x1="518" y1="160" x2="540" y2="184" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="544" y="188" fill="#cbd5e1" font-size="11" font-weight="bold">ビニル防食層</text>
+
+            <rect x="348" y="216" width="272" height="76" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="484" y="236" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">地中ケーブルの頻出ポイント</text>
+            <text x="358" y="256" fill="#e2e8f0" font-size="11">・クロスボンド接地 → シース誘導電流を打消し！</text>
+            <text x="358" y="275" fill="#fde047" font-size="11">・静電容量 C が大きい → 充電電流に注意</text>
+          `,
+          [
+            '<strong>左図（架空送電）</strong>：一番上に雷除けの<strong>架空地線</strong>、その下に電線が<strong>たるみ D = WS²/8T</strong> を描いて吊るされます。',
+            '<strong>右図（地中ケーブル）</strong>：中心から「導体 → 絶縁体 → <strong>金属シース</strong> → 外被」の同心円構造。金属シースの渦電流損を減らすのが<strong>クロスボンド接地方式</strong>です。'
+          ]
+        ),
+
+        substation: () => wrapCard(
+          '変電所・高圧受電・スポットネットワーク結線図',
+          '単線結線図',
+          `
+            <rect x="6" y="6" width="628" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="320" y="28" fill="#7dd3fc" font-size="13.5" font-weight="bold" text-anchor="middle">変電・受電の保護フロー（DS → CB → Tr）＆ スポットネットワーク</text>
+
+            <!-- Top flow: DS -> CB -> CT/Relay -> Tr -->
+            <line x1="28" y1="92" x2="606" y2="92" stroke="#38bdf8" stroke-width="3.5"/>
+            <text x="48" y="76" fill="#7dd3fc" font-size="11.5" font-weight="bold">高圧受電</text>
+            <!-- DS -->
+            <rect x="92" y="72" width="76" height="40" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+            <text x="130" y="90" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">断路器 DS</text>
+            <text x="130" y="105" fill="#cbd5e1" font-size="9.5" text-anchor="middle">(無負荷で開閉)</text>
+            <!-- CB -->
+            <rect x="200" y="72" width="88" height="40" rx="8" fill="#991b1b" stroke="#f87171" stroke-width="2"/>
+            <text x="244" y="90" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">遮断器 CB</text>
+            <text x="244" y="105" fill="#fecaca" font-size="9.5" text-anchor="middle">(事故電流を遮断!)</text>
+            <!-- CT & Relay -->
+            <circle cx="332" cy="92" r="14" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+            <text x="332" y="96" fill="#6ee7b7" font-size="10.5" font-weight="bold" text-anchor="middle">CT</text>
+            <line x1="332" y1="106" x2="332" y2="146" stroke="#34d399" stroke-width="2" marker-end="url(#cd-arr-green)"/>
+            <rect x="278" y="148" width="110" height="36" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+            <text x="333" y="165" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">保護継電器(リレー)</text>
+            <text x="333" y="179" fill="#e2e8f0" font-size="9.5" text-anchor="middle">異常検知→CBへ遮断指令</text>
+            <polyline points="278,166 244,166 244,116" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#cd-arr-red)"/>
+            <!-- Transformer -->
+            <circle cx="436" cy="92" r="18" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+            <circle cx="460" cy="92" r="18" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+            <text x="448" y="64" fill="#c4b5fd" font-size="11.5" font-weight="bold" text-anchor="middle">変圧器 Tr</text>
+            <!-- Protector CB / Load -->
+            <rect x="510" y="72" width="102" height="40" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+            <text x="561" y="89" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">プロテクタ遮断器</text>
+            <text x="561" y="104" fill="#cbd5e1" font-size="9.5" text-anchor="middle">(スポットNW二次側)</text>
+
+            <!-- Bottom Key Rules -->
+            <rect x="22" y="202" width="596" height="88" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="36" y="224" fill="#fde047" font-size="12" font-weight="bold">★ 開閉操作の絶対ルール：切るときは「CB → DS」、入れるときは「DS → CB」！</text>
+            <text x="36" y="245" fill="#e2e8f0" font-size="11.5">・CT（変流器）の二次側は「開放厳禁（異常高電圧）」、VT（計器用変圧器）の二次側は「短絡厳禁」</text>
+            <text x="36" y="266" fill="#6ee7b7" font-size="11.5">・スポットネットワーク受電：3回線で受電し、一次に断路器・二次に逆電力遮断つきのプロテクタ遮断器</text>
+          `,
+          [
+            '<strong>断路器（DS）</strong>には消弧装置がないため電流を切れません。必ず<strong>遮断器（CB）で電流を切ってからDSを開く</strong>のが鉄則です。',
+            '<strong>CT（変流器）</strong>が事故電流を見張り、<strong>保護継電器（リレー）</strong>が遮断器へトリップ指令を送る連携構造です。'
+          ]
+        ),
+
+        grounding_law: () => wrapCard(
+          '接地工事（A・B・C・D種）配置図 ＆ 電圧区分（低圧・高圧・特高）',
+          '法規構造図',
+          `
+            <!-- Left: Grounding A/B/C/D Diagram -->
+            <rect x="6" y="6" width="346" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="179" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① A・B・C・D種 接地工事はどこに繋ぐ？</text>
+            <!-- High-V Line -> Transformer -> Low-V Machine -->
+            <line x1="20" y1="74" x2="104" y2="74" stroke="#f87171" stroke-width="3"/>
+            <text x="58" y="64" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">高圧 6600V</text>
+            <!-- Transformer Box -->
+            <rect x="104" y="48" width="84" height="58" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+            <text x="146" y="72" fill="#c4b5fd" font-size="11.5" font-weight="bold" text-anchor="middle">変圧器</text>
+            <text x="146" y="90" fill="#cbd5e1" font-size="10" text-anchor="middle">(高圧→低圧)</text>
+            <!-- A-class from Transformer Case -->
+            <line x1="122" y1="106" x2="122" y2="252" stroke="#f87171" stroke-width="2.5"/>
+            <rect x="26" y="130" width="86" height="44" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+            <text x="69" y="148" fill="#fecaca" font-size="11.5" font-weight="bold" text-anchor="middle">A種: 10Ω以下</text>
+            <text x="69" y="165" fill="#fca5a5" font-size="10" text-anchor="middle">高圧機器の外箱</text>
+            <!-- B-class from Low-V Neutral -->
+            <line x1="188" y1="74" x2="262" y2="74" stroke="#38bdf8" stroke-width="3"/>
+            <line x1="210" y1="74" x2="210" y2="252" stroke="#facc15" stroke-width="2.5"/>
+            <rect x="132" y="186" width="120" height="44" rx="6" fill="#713f12" stroke="#facc15" stroke-width="1.5"/>
+            <text x="192" y="204" fill="#fef08a" font-size="11.5" font-weight="bold" text-anchor="middle">B種（混触防止）</text>
+            <text x="192" y="221" fill="#fde047" font-size="10" text-anchor="middle">変圧器の低圧側中性点</text>
+            <!-- Low-V Motor Box -->
+            <rect x="262" y="52" width="76" height="52" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+            <text x="300" y="75" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">低圧機器</text>
+            <text x="300" y="92" fill="#cbd5e1" font-size="10" text-anchor="middle">外箱</text>
+            <line x1="300" y1="104" x2="300" y2="252" stroke="#34d399" stroke-width="2.5"/>
+            <rect x="256" y="130" width="90" height="50" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+            <text x="301" y="148" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">C種: 10Ω以下</text>
+            <text x="301" y="163" fill="#a7f3d0" font-size="10" text-anchor="middle">(300V超)</text>
+            <text x="301" y="176" fill="#6ee7b7" font-size="10.5" font-weight="bold" text-anchor="middle">D種: 100Ω以下</text>
+            <!-- Earth Line -->
+            <line x1="24" y1="252" x2="336" y2="252" stroke="#64748b" stroke-width="3"/>
+            <text x="179" y="274" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">🌍 大地（安全かつ確実に電流を大地へ逃がす）</text>
+            <text x="179" y="292" fill="#fde047" font-size="10.5" text-anchor="middle">※0.5秒遮断器あり→C・D種は500Ω以下OK</text>
+
+            <!-- Right: Voltage Class Scale -->
+            <rect x="360" y="6" width="274" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="497" y="28" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② 電圧区分（絶対に落とせない境界！）</text>
+            <rect x="376" y="48" width="242" height="54" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+            <text x="497" y="70" fill="#6ee7b7" font-size="12.5" font-weight="bold" text-anchor="middle">🟢 低圧（Low Voltage）</text>
+            <text x="497" y="90" fill="#ffffff" font-size="11.5" text-anchor="middle">直流 750V以下 ／ 交流 600V以下</text>
+
+            <rect x="376" y="114" width="242" height="54" rx="8" fill="#78350f" stroke="#facc15" stroke-width="2"/>
+            <text x="497" y="136" fill="#fde047" font-size="12.5" font-weight="bold" text-anchor="middle">🟡 高圧（High Voltage）</text>
+            <text x="497" y="156" fill="#ffffff" font-size="11.5" text-anchor="middle">低圧を超え 〜 7,000V以下</text>
+
+            <rect x="376" y="180" width="242" height="50" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
+            <text x="497" y="202" fill="#fecaca" font-size="12.5" font-weight="bold" text-anchor="middle">🔴 特別高圧</text>
+            <text x="497" y="220" fill="#ffffff" font-size="11.5" text-anchor="middle">交直とも 7,000V を超える</text>
+
+            <rect x="376" y="242" width="242" height="50" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="497" y="262" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">埋設深さ：重量物あり1.2m / なし0.6m</text>
+            <text x="497" y="280" fill="#cbd5e1" font-size="10.5" text-anchor="middle">感電死傷：24時間以内に速報・30日以内詳報</text>
+          `,
+          [
+            '<strong>B種接地</strong>は「変圧器の低圧側」につないで、高圧と低圧が混触したときに家庭側が高電圧になるのを防ぐ命綱です。',
+            '<strong>A種(高圧外箱)・C種(300V超低圧外箱)は10Ω以下、D種(300V以下外箱)は100Ω以下</strong>と位置で覚えると迷いません。'
+          ]
+        ),
+
+        power_elec: () => wrapCard(
+          '半導体PN接合・ダイオード/サイリスタ・オペアンプ構造図',
+          '電子回路・構造図',
+          `
+            <!-- Left: PN Junction & Thyristor -->
+            <rect x="6" y="6" width="314" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="163" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 半導体 PN接合の断面図</text>
+            <rect x="34" y="54" width="112" height="72" rx="6" fill="#991b1b" fill-opacity="0.8" stroke="#fca5a5" stroke-width="2"/>
+            <text x="90" y="84" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">P形半導体</text>
+            <text x="90" y="106" fill="#fecaca" font-size="11" text-anchor="middle">正孔(+)が多数</text>
+            <rect x="146" y="54" width="34" height="72" fill="#334155" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <text x="163" y="94" fill="#fde047" font-size="10" font-weight="bold" text-anchor="middle">空乏層</text>
+            <rect x="180" y="54" width="112" height="72" rx="6" fill="#1d4ed8" fill-opacity="0.8" stroke="#93c5fd" stroke-width="2"/>
+            <text x="236" y="84" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">N形半導体</text>
+            <text x="236" y="106" fill="#bfdbfe" font-size="11" text-anchor="middle">自由電子(−)が多数</text>
+
+            <line x1="68" y1="146" x2="258" y2="146" stroke="#34d399" stroke-width="3" marker-end="url(#cd-arr-green)"/>
+            <text x="163" y="166" fill="#6ee7b7" font-size="11.5" font-weight="bold" text-anchor="middle">順方向（Pに＋、Nに−）→ 空乏層が狭くなりON!</text>
+
+            <rect x="22" y="184" width="282" height="106" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="163" y="205" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">パワエレ変換の4大装置</text>
+            <text x="34" y="226" fill="#e2e8f0" font-size="11">・整流器（コンバータ）：AC → DC</text>
+            <text x="34" y="245" fill="#7dd3fc" font-size="11">・インバータ：DC → AC（PWMで周波数制御）</text>
+            <text x="34" y="264" fill="#6ee7b7" font-size="11">・チョッパ：DC → 電圧を変えたDC</text>
+            <text x="34" y="282" fill="#fca5a5" font-size="11">・サイリスタ：ゲート信号でON（自己消弧なし）</text>
+
+            <!-- Right: Ideal Op-Amp -->
+            <rect x="328" y="6" width="306" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="481" y="26" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② 理想オペアンプ（仮想短絡）</text>
+            <!-- Triangle -->
+            <polygon points="434,76 434,166 534,121" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="448" y="105" fill="#f87171" font-size="15" font-weight="bold">−</text>
+            <text x="448" y="148" fill="#34d399" font-size="15" font-weight="bold">+</text>
+            <line x1="366" y1="100" x2="434" y2="100" stroke="#f87171" stroke-width="2.5"/>
+            <line x1="366" y1="142" x2="434" y2="142" stroke="#34d399" stroke-width="2.5"/>
+            <line x1="534" y1="121" x2="594" y2="121" stroke="#facc15" stroke-width="3"/>
+            <text x="568" y="112" fill="#fde047" font-size="12" font-weight="bold">Vout</text>
+            <!-- Virtual Short bracket -->
+            <line x1="404" y1="104" x2="404" y2="138" stroke="#facc15" stroke-width="2" stroke-dasharray="3,2"/>
+            <text x="366" y="125" fill="#fde047" font-size="10.5" font-weight="bold">V−＝V+</text>
+
+            <rect x="344" y="184" width="274" height="106" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="481" y="205" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">理想オペアンプの鉄則3つ</text>
+            <text x="356" y="226" fill="#e2e8f0" font-size="11.5">① 入力インピーダンス ＝ ∞（入力電流＝0）</text>
+            <text x="356" y="246" fill="#e2e8f0" font-size="11.5">② 出力インピーダンス ＝ 0、増幅度 ＝ ∞</text>
+            <text x="356" y="268" fill="#fde047" font-size="11.5">③ 負帰還で「仮想短絡（V− ≒ V+）」が成立！</text>
+          `,
+          [
+            '<strong>PN接合</strong>は、Pに＋・Nに−をかけると真ん中の壁（<strong>空乏層</strong>）が薄くなって電流が流れ、逆だと壁が広がって遮断します。',
+            '<strong>オペアンプ</strong>は「入力に電流が流れ込まない」「＋端子と−端子が同じ電位になる（仮想短絡）」の2つだけで計算が解けます。'
+          ]
+        ),
+
+        thermal_light: () => wrapCard(
+          '照明（点光源の逆2乗則）＆ 熱伝導・熱電対の構造断面図',
+          '物理・断面図',
+          `
+            <!-- Left: Light Inverse-Square Law -->
+            <rect x="6" y="6" width="314" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="163" y="26" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">① 点光源の照度（距離の2乗に反比例）</text>
+            <circle cx="163" cy="68" r="16" fill="#facc15" stroke="#fef08a" stroke-width="2"/>
+            <text x="163" y="72" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">光源</text>
+            <line x1="163" y1="84" x2="163" y2="176" stroke="#fde047" stroke-width="2.2" marker-end="url(#cd-arr-amber)"/>
+            <line x1="163" y1="84" x2="254" y2="176" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#cd-arr-blue)"/>
+            <line x1="56" y1="180" x2="278" y2="180" stroke="#94a3b8" stroke-width="3"/>
+            <text x="148" y="135" fill="#fde047" font-size="11.5" font-weight="bold">高さ h</text>
+            <text x="226" y="128" fill="#7dd3fc" font-size="11.5" font-weight="bold">距離 r</text>
+            <text x="186" y="116" fill="#6ee7b7" font-size="11" font-weight="bold">θ</text>
+            <rect x="22" y="196" width="282" height="94" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+            <text x="163" y="218" fill="#fde047" font-size="12.5" font-weight="bold" text-anchor="middle">水平面照度 E = (I / r²) cosθ [lx]</text>
+            <text x="34" y="240" fill="#e2e8f0" font-size="11">・光束 Φ [lm]：出る光の総量（均等光源＝4πI）</text>
+            <text x="34" y="259" fill="#7dd3fc" font-size="11">・光度 I [cd]：ある方向への光の強さ</text>
+            <text x="34" y="278" fill="#6ee7b7" font-size="11">・照度 E [lx]＝Φ/S（受ける面の明るさ）</text>
+
+            <!-- Right: Heat Conduction & Thermocouple -->
+            <rect x="328" y="6" width="306" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="481" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">② 壁の熱伝導断面 ＆ 熱電対（ゼーベック）</text>
+            <!-- Furnace Wall -->
+            <rect x="418" y="48" width="126" height="82" fill="#7c2d12" stroke="#fb923c" stroke-width="2"/>
+            <text x="382" y="94" fill="#f87171" font-size="12" font-weight="bold" text-anchor="middle">高温 θ₁</text>
+            <text x="582" y="94" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">低温 θ₂</text>
+            <line x1="422" y1="64" x2="540" y2="118" stroke="#fde047" stroke-width="3"/>
+            <text x="481" y="84" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">直線的な温度勾配</text>
+            <text x="481" y="146" fill="#fdba74" font-size="11" font-weight="bold" text-anchor="middle">熱流 Q = λ A (θ₁−θ₂) / d [W]</text>
+
+            <!-- Thermocouple -->
+            <rect x="344" y="164" width="274" height="126" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+            <text x="481" y="184" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">ゼーベック効果（熱電対）</text>
+            <path d="M 380 226 Q 480 194 580 226" fill="none" stroke="#f87171" stroke-width="3"/>
+            <path d="M 380 226 Q 480 258 580 226" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <circle cx="380" cy="226" r="8" fill="#ef4444"/><text x="380" y="248" fill="#fca5a5" font-size="10.5" font-weight="bold" text-anchor="middle">高温接点</text>
+            <circle cx="580" cy="226" r="8" fill="#3b82f6"/><text x="580" y="248" fill="#93c5fd" font-size="10.5" font-weight="bold" text-anchor="middle">低温接点</text>
+            <text x="481" y="230" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">金属A・Bの温度差→熱起電力!</text>
+            <text x="481" y="276" fill="#cbd5e1" font-size="10.5" text-anchor="middle">逆（電流→吸熱・発熱）は「ペルチェ効果」</text>
+          `,
+          [
+            '<strong>照明</strong>は点光源から球状に広がるため、距離 r が2倍になると光は4倍の面積に薄まり、照度は<strong>1/r²</strong>になります。',
+            '<strong>壁の熱伝導</strong>は電気のオームの法則と同じで、均質な壁なら温度は直線的に下がります。<strong>熱電対</strong>は2種金属の温度差で起電力を生むゼーベック効果です。'
+          ]
+        ),
+
+        control_logic: () => wrapCard(
+          'フィードバック制御（PID）ブロック図 ＆ ステッピング/論理構造',
+          '制御・ディジタル図',
+          `
+            <rect x="6" y="6" width="628" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="320" y="28" fill="#7dd3fc" font-size="13.5" font-weight="bold" text-anchor="middle">① フィードバック制御系（PID制御）のブロック線図</text>
+            <!-- Target R(s) -> Sum -> PID -> Plant -> Y(s) -->
+            <text x="42" y="88" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">目標値 R</text>
+            <line x1="74" y1="84" x2="112" y2="84" stroke="#34d399" stroke-width="2.5" marker-end="url(#cd-arr-green)"/>
+            <circle cx="128" cy="84" r="14" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <text x="128" y="89" fill="#fde047" font-size="14" font-weight="bold" text-anchor="middle">＋</text>
+            <text x="112" y="112" fill="#f87171" font-size="14" font-weight="bold">−</text>
+            <line x1="142" y1="84" x2="196" y2="84" stroke="#facc15" stroke-width="2.5" marker-end="url(#cd-arr-amber)"/>
+            <text x="169" y="74" fill="#fde047" font-size="10.5" font-weight="bold" text-anchor="middle">偏差 e</text>
+
+            <rect x="200" y="58" width="150" height="52" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+            <text x="275" y="80" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">PID 調節部</text>
+            <text x="275" y="99" fill="#e2e8f0" font-size="10" text-anchor="middle">P比例 / I積分 / D微分</text>
+
+            <line x1="350" y1="84" x2="394" y2="84" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#cd-arr-blue)"/>
+            <rect x="398" y="58" width="142" height="52" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+            <text x="469" y="80" fill="#c4b5fd" font-size="12" font-weight="bold" text-anchor="middle">制御対象（装置）</text>
+            <text x="469" y="99" fill="#cbd5e1" font-size="10" text-anchor="middle">温度・速度・位置</text>
+
+            <line x1="540" y1="84" x2="606" y2="84" stroke="#34d399" stroke-width="3" marker-end="url(#cd-arr-green)"/>
+            <text x="586" y="72" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">出力 Y</text>
+
+            <!-- Feedback Loop -->
+            <polyline points="566,84 566,144 128,144 128,101" fill="none" stroke="#f87171" stroke-width="2.5" marker-end="url(#cd-arr-red)"/>
+            <rect x="294" y="130" width="140" height="26" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+            <text x="364" y="147" fill="#fecaca" font-size="11" font-weight="bold" text-anchor="middle">フィードバック（戻す）</text>
+
+            <!-- Bottom Summary Cards -->
+            <rect x="20" y="176" width="292" height="114" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="166" y="197" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">PIDの役割（1行で覚える！）</text>
+            <text x="32" y="218" fill="#e2e8f0" font-size="11.5">・P（比例）：ズレに比例して戻す（残留偏差あり）</text>
+            <text x="32" y="239" fill="#fde047" font-size="11.5">・I（積分）：ズレを溜めて「残留偏差＝0」にする！</text>
+            <text x="32" y="260" fill="#6ee7b7" font-size="11.5">・D（微分）：変化の勢いを見てブレーキをかける</text>
+            <text x="32" y="280" fill="#94a3b8" font-size="10.5">評価：定常特性（最終ズレ）＋過渡特性（速さ・揺れ）</text>
+
+            <rect x="326" y="176" width="292" height="114" rx="10" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+            <text x="472" y="197" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">ディジタル・パルス駆動のポイント</text>
+            <text x="338" y="218" fill="#e2e8f0" font-size="11">・ステッピングモータ：1パルス＝1ステップ角回転</text>
+            <text x="338" y="239" fill="#7dd3fc" font-size="11">・16進数：(3D)₁₆ ＝ 3×16 + 13 ＝ 61</text>
+            <text x="338" y="260" fill="#6ee7b7" font-size="11">・論理式：A + Ā = 1 , A・1 = A でまとめる</text>
+            <text x="338" y="280" fill="#cbd5e1" font-size="10.5">・A/D変換：標本化 → 量子化 → 符号化</text>
+          `,
+          [
+            '<strong>フィードバック制御</strong>は、実際の出力 Y を目標値 R と引き算（偏差 e）して、ズレがゼロになるまで自動で調整し続ける仕組みです。',
+            '<strong>I（積分）動作</strong>が「定常偏差（オフセット）を消す主役」、<strong>D（微分）動作</strong>が「行き過ぎを抑えるブレーキ役」です。'
+          ]
+        ),
+
+        measurement_demand: () => wrapCard(
+          '電気計測（分流器・ブリッジ）＆ 電力需給曲線（負荷率・不等率）',
+          '計測回路＋需給グラフ',
+          `
+            <!-- Left: Ammeter Shunt & Bridge -->
+            <rect x="6" y="6" width="308" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="160" y="26" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">① 電流計の測定範囲拡大（分流器）</text>
+            <line x1="22" y1="92" x2="80" y2="92" stroke="#f87171" stroke-width="3" marker-end="url(#cd-arr-red)"/>
+            <text x="46" y="80" fill="#fca5a5" font-size="11.5" font-weight="bold">全電流 I</text>
+            <line x1="84" y1="62" x2="84" y2="128" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="234" y1="62" x2="234" y2="128" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="234" y1="92" x2="292" y2="92" stroke="#94a3b8" stroke-width="2.5"/>
+            <!-- Ammeter -->
+            <line x1="84" y1="62" x2="234" y2="62" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="159" cy="62" r="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="159" y="67" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">A</text>
+            <text x="204" y="54" fill="#7dd3fc" font-size="10.5">内部抵抗 ra</text>
+            <!-- Shunt -->
+            <line x1="84" y1="128" x2="234" y2="128" stroke="#facc15" stroke-width="2.5"/>
+            <rect x="122" y="116" width="74" height="24" rx="5" fill="#78350f" stroke="#facc15" stroke-width="2"/>
+            <text x="159" y="132" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">分流器 Rs</text>
+
+            <rect x="20" y="160" width="280" height="130" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="160" y="182" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">電流計と電圧計の鉄則</text>
+            <text x="32" y="204" fill="#7dd3fc" font-size="11">・電流計(A)：並列に分流器 Rs = ra / (m−1)</text>
+            <text x="32" y="224" fill="#6ee7b7" font-size="11">・電圧計(V)：直列に倍率器 Rm = (m−1) rv</text>
+            <text x="32" y="246" fill="#e2e8f0" font-size="11">・ホイートストンブリッジ平衡：R₁R₄ = R₂R₃</text>
+            <text x="32" y="268" fill="#fca5a5" font-size="11">・抵抗温度変化：R = R₀{1 + α(t − t₀)}</text>
+
+            <!-- Right: Load Curve -->
+            <rect x="322" y="6" width="312" height="298" rx="12" fill="#0b1730" stroke="#1e3a5f" stroke-width="1.5"/>
+            <text x="478" y="26" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">② 1日の負荷曲線（需要率・負荷率・不等率）</text>
+            <!-- Axes -->
+            <line x1="354" y1="158" x2="612" y2="158" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="354" y1="48" x2="354" y2="158" stroke="#94a3b8" stroke-width="2"/>
+            <!-- Curve -->
+            <path d="M 356 134 Q 400 130 436 88 Q 478 52 518 82 Q 560 112 606 124 L 606 158 L 356 158 Z" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2.5"/>
+            <!-- Max Line -->
+            <line x1="354" y1="68" x2="606" y2="68" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="556" y="62" fill="#fca5a5" font-size="10.5" font-weight="bold">最大電力 Pmax</text>
+            <!-- Avg Line -->
+            <line x1="354" y1="108" x2="606" y2="108" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="556" y="103" fill="#6ee7b7" font-size="10.5" font-weight="bold">平均電力 Pavg</text>
+            <text x="478" y="173" fill="#94a3b8" font-size="10" text-anchor="middle">0時 ─────── 12時 ─────── 24時</text>
+
+            <rect x="338" y="184" width="280" height="106" rx="10" fill="#172554" stroke="#facc15" stroke-width="1.5"/>
+            <text x="350" y="206" fill="#fde047" font-size="11.5" font-weight="bold">・需要率 ＝ 最大電力 / 設備容量（≦100%）</text>
+            <text x="350" y="228" fill="#6ee7b7" font-size="11.5" font-weight="bold">・負荷率 ＝ 平均電力 / 最大電力（≦100%）</text>
+            <text x="350" y="250" fill="#7dd3fc" font-size="11.5" font-weight="bold">・不等率 ＝ 各最大の和 / 合成最大（≧1）</text>
+            <text x="350" y="274" fill="#cbd5e1" font-size="10.5">※ピーク時間がずれるほど不等率は大きくなる！</text>
+          `,
+          [
+            '<strong>電流計の並列接続</strong>では、内部抵抗に反比例して電流が分かれます（小さい抵抗のほうへ多く流れる）。',
+            '<strong>負荷曲線</strong>の山の頂上が「最大電力」、ならした高さが「平均電力」。不等率だけが「1以上」になるのが定番ポイントです！'
+          ]
+        )
+      };
+
+      function detectConceptKey(q) {
+        if (!q) return '';
+        const text = `${q.title || ''} ${q.question || q.q || ''} ${q.explanation || q.exp || ''}`;
+        const cat = q.category || '';
+
+        // 1. Most specific equipment & cross-sections first!
+        if (/直巻|交流整流子モータ|ユニバーサルモータ/.test(text)) return 'dc_series';
+        if (/直流.*電動機|直流.*発電機|分巻|複巻|他励|整流子|電機子反作用|補極|補償巻線|ブラシ|残留磁気/.test(text)) return 'dc_shunt';
+        if (/誘導電動機|回転磁界|すべり|かご形|巻線形|比例推移|同期速度.*誘導/.test(text)) return 'induction_motor';
+        if (/同期発電機|同期電動機|同期機|同期調相機|短絡比|突極|円筒形|V曲線/.test(text)) return 'sync_machine';
+        if (/変圧器|鉄損|銅損|無負荷損|巻数比|Δ-Y|Y-Δ|Y-Y|V結線|ブッフホルツ|パーセントインピーダンス/.test(text)) return 'transformer';
+        if (/サイリスタ|インバータ|チョッパ|整流回路|ダイオード|IGBT|MOSFET|トランジスタ|オペアンプ|演算増幅器|半導体|PN接合|空乏層/.test(text)) return 'power_elec';
+        if (/静電|コンデンサ|電界|誘電体|ガウス|クーロン|導体球|導体.*内部|等電位/.test(text)) return 'electrostatic';
+        if (/磁界|磁束|ソレノイド|電磁力|電磁誘導|インダクタンス|磁気回路|フレミング|ヒステリシス|平行.*導体/.test(text)) return 'magnetism';
+        if (/水力|揚水|水車|ペルトン|フランシス|ダム|火力|ランキン|タービン|ボイラ|復水器|原子力|PWR|BWR|核分裂|太陽光|風力|燃料電池|蓄電池|二次電池/.test(text)) return 'power_gen';
+        if (/送電|架空|たるみ|コロナ|フェランチ|がいし|ケーブル|地中|シース|クロスボンド|避雷器|中性点接地/.test(text)) return 'transmission';
+        if (/遮断器|断路器|継電器|リレー|変流器|計器用変圧器|スポットネットワーク|プロテクタ|高圧受電|保護協調/.test(text)) return 'substation';
+        if (/接地|A種|B種|C種|D種|絶縁抵抗|絶縁耐力|低圧|高圧|特別高圧|保安規程|主任技術者|電気事業法|電気設備|電気工事士|報告規則|支線|離隔|埋設/.test(text)) return 'grounding_law';
+        if (/光源|光束|照度|光度|照明|熱電対|ゼーベック|ペルチェ|電熱|熱伝導|電気炉|乾燥器|融解|巻上機|はずみ車/.test(text)) return 'thermal_light';
+        if (/フィードバック|PID|制御系|論理式|論理回路|ステッピングモータ|16\s*進数|データ変換|無線通信|搬送波/.test(text)) return 'control_logic';
+        if (/電流計|電圧計|分流器|倍率器|電気計器|ブリッジ|抵抗器|温度係数|需要率|負荷率|不等率|ネガワット|予備力/.test(text)) return 'measurement_demand';
+        if (/三相|RLC|共振|インピーダンス|力率|テブナン|キルヒホッフ|重ね合わせ|交流|実効値|正弦波|フェーザ|Y結線|Δ結線/.test(text)) return 'ac_three_phase';
+
+        // Subject fallback so every question still gets a relevant diagram
+        if (cat === '機械') return 'dc_series';
+        if (cat === '電力') return 'transmission';
+        if (cat === '法規') return 'grounding_law';
+        if (cat === '理論') return 'ac_three_phase';
+        return '';
+      }
+
+      return function renderConceptDiagram(q) {
+        const key = detectConceptKey(q);
+        if (!key || !DIAGRAMS[key]) return '';
+        return DIAGRAMS[key]();
+      };
+    })();
+
     function getQuestionDiagramHtml(q) {
       if (!q) return '';
+      const conceptSvg = typeof window.renderConceptDiagram === 'function' ? window.renderConceptDiagram(q) : '';
       const mappedCardId = QUESTION_CARD_MAP[q.id] || 'fc-1';
       const imgSrc = (typeof CARD_IMAGES !== 'undefined' && CARD_IMAGES[mappedCardId])
         ? CARD_IMAGES[mappedCardId]
@@ -11252,6 +12272,7 @@
         : (q.acceptedAnswers && q.acceptedAnswers[0]) || '';
 
       return `
+        ${conceptSvg ? `<div class="mt-3">${conceptSvg}</div>` : ''}
         <div class="mt-3 grid md:grid-cols-12 gap-3.5 items-center bg-slate-950/85 border border-cyan-400/50 rounded-2xl p-3.5 shadow-inner">
           ${imgSrc ? `
             <div class="md:col-span-6 bg-white border border-cyan-300/60 rounded-xl overflow-hidden p-1 shadow-sm">
@@ -12180,6 +13201,7 @@
                   </div>
 
                   ${renderQuizFormulaCard(q)}
+                  ${typeof window.renderConceptDiagram === 'function' ? window.renderConceptDiagram(q) : ''}
 
                   <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm leading-relaxed text-slate-100">
                     <span class="font-extrabold text-cyan-400">📘 ポイント解説：</span>${escRuby(q.explanation)}
@@ -12387,6 +13409,7 @@
                         : '💥 不正解！解説を確認しよう（3問後にスピードリベンジを自動予約しました！）'}
                     </div>
                     ${renderQuizFormulaCard(q)}
+                    ${typeof window.renderConceptDiagram === 'function' ? window.renderConceptDiagram(q) : ''}
                     <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm leading-relaxed text-slate-100">
                       <span class="font-extrabold text-cyan-400">📘 解説：</span>${escRuby(q.explanation)}
                     </div>
@@ -21404,6 +22427,7 @@
                   </button>
                 </div>
                 <div class="text-xs sm:text-sm text-slate-200 leading-loose">📘 要点解説：${escGreekRuby(q.exp)}</div>
+                ${typeof window.renderConceptDiagram === 'function' ? window.renderConceptDiagram({ category: st.areaName || '', question: q.q, explanation: q.exp }) : ''}
                 ${ui.showDetailExp ? buildDetailExplanationHtml(st, q, ui.answered) : ''}
                 <button onclick="GQ.nextBattleStep()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-extrabold text-sm">
                   次へ進む →
@@ -23456,6 +24480,7 @@
 
                   ${m.formula ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(m.formula, { unitLine: m.fmId ? getFormulaUnitLine(m.fmId) : '', compact: true, accent: 'amber' }) : `<div class="font-mono text-xs font-extrabold text-amber-300">📐 公式：${escGreekRuby(m.formula)}</div>`) : ''}
                   ${m.explanation ? `<div class="text-xs text-slate-200 leading-loose bg-slate-950/60 p-3 rounded-xl border border-slate-800">💡 基本解説：${escGreekRuby(m.explanation)}</div>` : ''}
+                  ${typeof window.renderConceptDiagram === 'function' ? window.renderConceptDiagram(m) : ''}
                   ${diag ? `<div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">${diag}</div>` : ''}
                   ${/テブナン|開放電圧/.test((m.question||'') + (m.title||'') + (m.formula||'')) && typeof CARD_IMAGES !== 'undefined' && CARD_IMAGES['fc-26'] ? `
                     <div class="rounded-xl overflow-hidden border border-cyan-400/50 bg-white p-1">
