@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/12 21:43 JST';
+    const APP_UPDATED_AT = '2026/12/13 00:09 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -19635,25 +19635,25 @@
           title: '⚡ エネルギー兄弟（全部「½ × 入れ物 × 勢い²」！）',
           accent: 'amber',
           items: [
-            { label: 'コンデンサ静電エネルギー', expr: 'W = ½ × C × V² [J]', note: '入れ物 C・勢い V' },
-            { label: 'コイル磁気エネルギー', expr: 'W = ½ × L × I² [J]', note: '入れ物 L・勢い I' },
-            { label: '（参考）物理の運動エネルギー', expr: 'E = ½ × m × v² [J]', note: '全部まったく同じ形！' }
+            { label: 'コンデンサ静電エネルギー', expr: 'W = ½ × C × V² [J]', unitLine: 'C：静電容量[F] ／ V：電圧[V]', note: '入れ物 C・勢い V' },
+            { label: 'コイル磁気エネルギー', expr: 'W = ½ × L × I² [J]', unitLine: 'L：インダクタンス[H] ／ I：電流[A]', note: '入れ物 L・勢い I' },
+            { label: '（参考）物理の運動エネルギー', expr: 'E = ½ × m × v² [J]', unitLine: 'm：質量[kg] ／ v：速度[m/s]', note: '全部まったく同じ形！' }
           ]
         },
         {
           title: '🧲 オームの法則兄弟（電気と磁気は1対1対応！）',
           accent: 'cyan',
           items: [
-            { label: '電気回路のオームの法則', expr: 'V = I × R [V]', note: '電圧 ＝ 電流 × 抵抗' },
-            { label: '磁気回路のオームの法則', expr: 'NI = Φ × Rm [A]', note: '起磁力 ＝ 磁束 × 磁気抵抗' }
+            { label: '電気回路のオームの法則', expr: 'V = I × R [V]', unitLine: 'I：電流[A] ／ R：抵抗[Ω]', note: '電圧 ＝ 電流 × 抵抗' },
+            { label: '磁気回路のオームの法則', expr: 'NI = Φ × Rm [A]', unitLine: 'N：巻数 ／ I：電流[A] ／ Φ：磁束[Wb] ／ Rm：磁気抵抗[A/Wb]', note: '起磁力 ＝ 磁束 × 磁気抵抗' }
           ]
         },
         {
           title: '🔄 直列・並列の完全逆転ペア（抵抗 ⇔ コンデンサ）',
           accent: 'emerald',
           items: [
-            { label: '抵抗 R（直列＝和 ／ 並列＝和分の積）', expr: '並列：R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω]', note: '並列にすると小さくなる' },
-            { label: 'コンデンサ C（直列＝和分の積 ／ 並列＝和）', expr: '直列：C = (C₁ × C₂) ÷ (C₁ + C₂) [F]', note: '抵抗と完全に逆！' }
+            { label: '抵抗 R（直列＝和 ／ 並列＝和分の積）', expr: '直列：R = R₁ + R₂ [Ω] ／ 並列：R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω]', unitLine: 'R₁, R₂：抵抗[Ω]', note: '並列にすると小さくなる' },
+            { label: 'コンデンサ C（直列＝和分の積 ／ 並列＝和）', expr: '直列：C = (C₁ × C₂) ÷ (C₁ + C₂) [F] ／ 並列：C = C₁ + C₂ [F]', unitLine: 'C₁, C₂：静電容量[F]', note: '抵抗と完全に逆！' }
           ]
         }
       ];
@@ -19985,18 +19985,20 @@
                   <div class="text-sm sm:text-base font-extrabold text-cyan-300">🧬 似ている公式「親戚グループ」（暗記量が1/3になるまとめ！）</div>
                   <div class="grid gap-3">
                     ${SIBLING_GROUPS.map(g => `
-                      <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+                      <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5">
                         <div class="text-xs sm:text-sm font-extrabold text-amber-300">${g.title}</div>
-                        <div class="space-y-1.5">
-                          ${g.items.map(it => `
-                            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                              <div>
-                                <div class="font-bold text-slate-200">${esc(it.label)}</div>
-                                <div class="font-mono font-extrabold text-cyan-300 mt-0.5">${escRuby(it.expr)}</div>
+                        <div class="space-y-2.5">
+                          ${g.items.map(it => typeof window.renderNotebookFormula === 'function'
+                            ? window.renderNotebookFormula(it.expr, { title: it.label, unitLine: it.unitLine || '', note: it.note || '', compact: true, accent: g.accent })
+                            : `
+                              <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div>
+                                  <div class="font-bold text-slate-200">${esc(it.label)}</div>
+                                  <div class="font-mono font-extrabold text-cyan-300 mt-0.5">${escRuby(it.expr)}</div>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[10px] font-bold">${esc(it.note)}</span>
                               </div>
-                              <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[10px] font-bold">${esc(it.note)}</span>
-                            </div>
-                          `).join('')}
+                            `).join('')}
                         </div>
                       </div>
                     `).join('')}
@@ -20005,12 +20007,13 @@
 
                 <!-- 20-Formula Checklist -->
                 <div class="holo-panel rounded-3xl p-4 sm:p-5 border border-amber-400/40 space-y-3">
-                  <div class="text-sm sm:text-base font-extrabold text-amber-300">📋 最頻出20公式チェックリスト（タップで即フラッシュ／計算）</div>
-                  <div class="space-y-2.5">
+                  <div class="text-sm sm:text-base font-extrabold text-amber-300">📋 最頻出20公式チェックリスト（手書き公式＆タップで即フラッシュ／計算）</div>
+                  <div class="space-y-3">
                     ${filteredTop20.map((f, i) => {
                       const isDone = !!mastered[f.id];
+                      const fAccent = f.category === '電力' ? 'amber' : (f.category === '機械' ? 'cyan' : (f.category === '法規' ? 'emerald' : ''));
                       return `
-                        <div class="p-3 rounded-2xl bg-slate-950/85 border ${isDone ? 'border-emerald-400/50' : 'border-slate-800'} space-y-2">
+                        <div class="p-3 rounded-2xl bg-slate-950/85 border ${isDone ? 'border-emerald-400/50' : 'border-slate-800'} space-y-2.5">
                           <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
                               <button type="button" onclick="FMCOURSE.toggleMastered('${f.id}')"
@@ -20025,7 +20028,9 @@
                               <button type="button" onclick="startFormulaCalcDrill('${esc(f.category)}', '${f.id}')" class="px-2 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-cyan-300 font-bold cursor-pointer">🔢 計算</button>
                             </div>
                           </div>
-                          <div class="font-mono text-xs text-cyan-200 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-800 overflow-x-auto">${escRuby(f.fullExpr)}</div>
+                          ${typeof window.renderNotebookFormula === 'function'
+                            ? window.renderNotebookFormula(f.fullExpr, { unitLine: f.symbols || '', note: f.mnemonic || '', compact: true, accent: fAccent })
+                            : `<div class="font-mono text-xs text-cyan-200 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-800 overflow-x-auto">${escRuby(f.fullExpr)}</div>`}
                         </div>
                       `;
                     }).join('')}
