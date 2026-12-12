@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/12 18:43 JST';
+    const APP_UPDATED_AT = '2026/12/12 21:43 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -7371,6 +7371,18 @@
             previewedIds: Array.isArray(parsed.dojoStats.previewedIds) ? parsed.dojoStats.previewedIds : []
           };
         }
+        if (!parsed.formulaTop20Mastered || typeof parsed.formulaTop20Mastered !== 'object') {
+          parsed.formulaTop20Mastered = {};
+        }
+        if (!parsed.formulaReverseStats || typeof parsed.formulaReverseStats !== 'object') {
+          parsed.formulaReverseStats = { solved: 0, correct: 0, bestStreak: 0 };
+        } else {
+          parsed.formulaReverseStats = {
+            solved: Number(parsed.formulaReverseStats.solved) || 0,
+            correct: Number(parsed.formulaReverseStats.correct) || 0,
+            bestStreak: Number(parsed.formulaReverseStats.bestStreak) || 0
+          };
+        }
         parsed.stats = {
           ...structuredClone(DEFAULT_DATA.stats),
           ...(parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : {})
@@ -7849,6 +7861,8 @@
           gq: window.GQ && window.GQ._getSave ? window.GQ._getSave() : (store.gqSave || null),
           rd: window.CR && window.CR._getCompactSave ? window.CR._getCompactSave() : null,
           dj: store.dojoStats || null,
+          f20: store.formulaTop20Mastered || {},
+          frv: store.formulaReverseStats || null,
           mk: (store.mistakeLog || []).slice(0, 60),
           sm: store.studyMemory || null,
           rm: store.roadmap || null,
@@ -7872,6 +7886,8 @@
           if (obj.gq && window.GQ && window.GQ.applyExternalSave) window.GQ.applyExternalSave(obj.gq);
           if (obj.rd && window.CR && window.CR.applyExternalSave) window.CR.applyExternalSave(obj.rd);
           if (obj.dj && typeof obj.dj === 'object') store.dojoStats = obj.dj;
+          if (obj.f20 && typeof obj.f20 === 'object') store.formulaTop20Mastered = obj.f20;
+          if (obj.frv && typeof obj.frv === 'object') store.formulaReverseStats = obj.frv;
           if (Array.isArray(obj.mk)) store.mistakeLog = obj.mk;
           if (obj.sm) store.studyMemory = obj.sm;
           if (obj.rm) store.roadmap = obj.rm;
@@ -8005,6 +8021,8 @@
         if (parsed.store.studyMemory) store.studyMemory = parsed.store.studyMemory;
         if (parsed.store.roadmap) store.roadmap = parsed.store.roadmap;
         if (parsed.store.dojoStats && typeof parsed.store.dojoStats === 'object') store.dojoStats = parsed.store.dojoStats;
+        if (parsed.store.formulaTop20Mastered && typeof parsed.store.formulaTop20Mastered === 'object') store.formulaTop20Mastered = parsed.store.formulaTop20Mastered;
+        if (parsed.store.formulaReverseStats && typeof parsed.store.formulaReverseStats === 'object') store.formulaReverseStats = parsed.store.formulaReverseStats;
         if (parsed.store.radioSave && typeof parsed.store.radioSave === 'object') store.radioSave = parsed.store.radioSave;
         restoredAny = true;
       }
@@ -10328,6 +10346,8 @@
                 </div>
                 <div class="flex flex-wrap gap-1.5 pt-0.5">
                   <button onclick="setTab('quest')" class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚔️ やさしい4択クエスト</button>
+                  <button onclick="openFormulaTop20('すべて')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⭐ 最頻出20公式</button>
+                  <button onclick="openFormulaReverseQuiz('すべて', 'top20')" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🔍 記号逆引き</button>
                   <button onclick="setTab('radio')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-indigo-400/50 text-indigo-200 text-[11px] font-bold cursor-pointer">🎧 30分ラジオ</button>
                 </div>
               </div>
@@ -19597,6 +19617,563 @@
       `;
     }
 
+    // ===== ⭐ 最頻出20公式・暗記コース ＆ 🔍 記号→公式 逆引きクイズ =====
+    window.FMCOURSE = (function() {
+      const TOP20_IDS = [
+        // 理論 (5)
+        'fm-1', 'fm-3', 'fm-4', 'fm-7', 'fm-9',
+        // 電力 (5)
+        'fm-11', 'fm-14', 'fm-15', 'fm-16', 'fm-17',
+        // 機械 (5)
+        'fm-20', 'fm-21', 'fm-22', 'fm-23', 'fm-49',
+        // 法規 (5)
+        'fm-30', 'fm-31', 'fm-32', 'fm-33', 'fm-34'
+      ];
+
+      const SIBLING_GROUPS = [
+        {
+          title: '⚡ エネルギー兄弟（全部「½ × 入れ物 × 勢い²」！）',
+          accent: 'amber',
+          items: [
+            { label: 'コンデンサ静電エネルギー', expr: 'W = ½ × C × V² [J]', note: '入れ物 C・勢い V' },
+            { label: 'コイル磁気エネルギー', expr: 'W = ½ × L × I² [J]', note: '入れ物 L・勢い I' },
+            { label: '（参考）物理の運動エネルギー', expr: 'E = ½ × m × v² [J]', note: '全部まったく同じ形！' }
+          ]
+        },
+        {
+          title: '🧲 オームの法則兄弟（電気と磁気は1対1対応！）',
+          accent: 'cyan',
+          items: [
+            { label: '電気回路のオームの法則', expr: 'V = I × R [V]', note: '電圧 ＝ 電流 × 抵抗' },
+            { label: '磁気回路のオームの法則', expr: 'NI = Φ × Rm [A]', note: '起磁力 ＝ 磁束 × 磁気抵抗' }
+          ]
+        },
+        {
+          title: '🔄 直列・並列の完全逆転ペア（抵抗 ⇔ コンデンサ）',
+          accent: 'emerald',
+          items: [
+            { label: '抵抗 R（直列＝和 ／ 並列＝和分の積）', expr: '並列：R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω]', note: '並列にすると小さくなる' },
+            { label: 'コンデンサ C（直列＝和分の積 ／ 並列＝和）', expr: '直列：C = (C₁ × C₂) ÷ (C₁ + C₂) [F]', note: '抵抗と完全に逆！' }
+          ]
+        }
+      ];
+
+      function ensureMastered() {
+        if (!store.formulaTop20Mastered || typeof store.formulaTop20Mastered !== 'object') {
+          store.formulaTop20Mastered = {};
+        }
+        return store.formulaTop20Mastered;
+      }
+
+      function ensureRevStats() {
+        if (!store.formulaReverseStats || typeof store.formulaReverseStats !== 'object') {
+          store.formulaReverseStats = { solved: 0, correct: 0, bestStreak: 0 };
+        }
+        return store.formulaReverseStats;
+      }
+
+      const st = {
+        top20View: 'flash', // flash | list
+        flashQueue: [],
+        flashIdx: 0,
+        flashRevealed: false,
+        flashSessionDone: 0,
+        revScope: 'top20', // top20 | all
+        revProblem: null,  // { target, choices: [item...], correctIdx, answeredIdx, isCorrect }
+        revStreak: 0,
+        revLastCat: null
+      };
+
+      function getTop20Items(catalog, cat = 'すべて') {
+        const byId = new Map(catalog.map(f => [f.id, f]));
+        return TOP20_IDS.map(id => byId.get(id)).filter(f => f && (cat === 'すべて' || f.category === cat));
+      }
+
+      function initFlashQueue(catalog, cat = 'すべて', forceReset = false) {
+        const mastered = ensureMastered();
+        const pool = getTop20Items(catalog, cat);
+        if (!pool.length) { st.flashQueue = []; st.flashIdx = 0; return; }
+        const curValid = st.flashQueue.length > 0 && st.flashQueue.every(id => pool.some(f => f.id === id));
+        if (!forceReset && curValid) return;
+        // Put unmastered first, then mastered
+        const unm = pool.filter(f => !mastered[f.id]).map(f => f.id);
+        const mas = pool.filter(f => !!mastered[f.id]).map(f => f.id);
+        st.flashQueue = [...unm, ...mas];
+        st.flashIdx = 0;
+        st.flashRevealed = false;
+      }
+
+      function setTop20View(view) {
+        st.top20View = view === 'list' ? 'list' : 'flash';
+        render();
+      }
+
+      function jumpToFlash(fmId) {
+        const catalog = getFormulaCatalog();
+        const cat = ui.fmCategory || 'すべて';
+        const pool = getTop20Items(catalog, cat);
+        const ids = pool.map(f => f.id);
+        if (!ids.includes(fmId)) {
+          ui.fmCategory = 'すべて';
+          st.flashQueue = [...TOP20_IDS];
+        } else {
+          st.flashQueue = ids;
+        }
+        st.flashIdx = Math.max(0, st.flashQueue.indexOf(fmId));
+        st.flashRevealed = false;
+        st.top20View = 'flash';
+        render();
+      }
+
+      function revealFlash() {
+        st.flashRevealed = true;
+        render();
+      }
+
+      function gradeFlash(remembered) {
+        const fmId = st.flashQueue[st.flashIdx];
+        if (!fmId) return;
+        const mastered = ensureMastered();
+        st.flashSessionDone += 1;
+        if (remembered) {
+          mastered[fmId] = true;
+          if (window.GQ && typeof window.GQ.earnStudyCoin === 'function') window.GQ.earnStudyCoin(5);
+          triggerPraiseToast('✅ 3秒思い出し成功！長期記憶に刻まれました！', '+5 🪙');
+        } else {
+          delete mastered[fmId];
+          // Re-insert 3 cards later in this session for active recall
+          const insertAt = Math.min(st.flashQueue.length, st.flashIdx + 3);
+          st.flashQueue.splice(insertAt, 0, fmId);
+          triggerPraiseToast('🔁 あとで再出題します！思い出し直すほど記憶が濃くなります！', '3枚後に再挑戦');
+        }
+        if (typeof recordActivity === 'function') recordActivity();
+        saveStore();
+        st.flashIdx = (st.flashIdx + 1) % st.flashQueue.length;
+        st.flashRevealed = false;
+        render();
+      }
+
+      function toggleMastered(fmId) {
+        const mastered = ensureMastered();
+        if (mastered[fmId]) delete mastered[fmId];
+        else mastered[fmId] = true;
+        saveStore();
+        render();
+      }
+
+      function shuffleFlash() {
+        const catalog = getFormulaCatalog();
+        const pool = getTop20Items(catalog, ui.fmCategory || 'すべて');
+        st.flashQueue = shuffleArray(pool.map(f => f.id));
+        st.flashIdx = 0;
+        st.flashRevealed = false;
+        render();
+      }
+
+      // --- Reverse Quiz: Given Problem Symbols + Units -> Pick the Formula! ---
+      function cleanPromptTitle(title) {
+        let t = String(title || '');
+        // Remove explicit equations or numeric answers inside titles so it doesn't spoil the formula!
+        t = t.replace(/\s*[A-Za-zηεθΦΨΔ%][A-Za-z0-9_₀-₉′']*?\s*[=＝∝≦≧][^（(]*/g, '');
+        t = t.replace(/[（(][^）)]*[=＝÷×√\/0-9][^）)]*[）)]/g, '');
+        t = t.replace(/\s*\[[^\]]+\]/g, '');
+        return t.replace(/\s+/g, ' ').trim() || String(title || '');
+      }
+
+      function extractClueChips(item) {
+        const raw = String(item.symbols || '').split(/\s*／\s*/).map(s => s.trim()).filter(Boolean);
+        // Filter out descriptive prose that accidentally states the formula relationship
+        const filtered = raw.filter(ch => !/[=＝∝÷]/.test(ch) || ch.includes('：'));
+        return filtered.length ? filtered.slice(0, 5) : [`主単位：${item.unit || '-'}`];
+      }
+
+      function buildReverseProblem(catalog, cat = 'すべて', scope = st.revScope, avoidId = null) {
+        const basePool = scope === 'top20'
+          ? getTop20Items(catalog, cat)
+          : catalog.filter(f => cat === 'すべて' || f.category === cat);
+        const pool = basePool.length >= 4 ? basePool : (scope === 'top20' ? getTop20Items(catalog, 'すべて') : catalog);
+        const candidates = pool.filter(f => f.id !== avoidId);
+        const target = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
+        if (!target) return null;
+
+        // Prefer distractors from same category first so choices are genuinely educational
+        const sameCat = catalog.filter(f => f.id !== target.id && f.category === target.category);
+        const otherCat = catalog.filter(f => f.id !== target.id && f.category !== target.category);
+        const distractors = [...shuffleArray(sameCat), ...shuffleArray(otherCat)].slice(0, 3);
+        const choices = shuffleArray([target, ...distractors]);
+        const correctIdx = choices.findIndex(c => c.id === target.id);
+        return { target, choices, correctIdx, answeredIdx: null, isCorrect: null };
+      }
+
+      function setRevScope(scope) {
+        st.revScope = scope === 'all' ? 'all' : 'top20';
+        st.revProblem = buildReverseProblem(getFormulaCatalog(), ui.fmCategory || 'すべて', st.revScope, null);
+        render();
+      }
+
+      function nextReverseProblem() {
+        const prevId = st.revProblem && st.revProblem.target ? st.revProblem.target.id : null;
+        st.revProblem = buildReverseProblem(getFormulaCatalog(), ui.fmCategory || 'すべて', st.revScope, prevId);
+        st.revLastCat = ui.fmCategory || 'すべて';
+        render();
+      }
+
+      function answerReverse(choiceIdx) {
+        const prob = st.revProblem;
+        if (!prob || prob.answeredIdx !== null) return;
+        const rs = ensureRevStats();
+        prob.answeredIdx = choiceIdx;
+        prob.isCorrect = choiceIdx === prob.correctIdx;
+        rs.solved = (rs.solved || 0) + 1;
+        if (prob.isCorrect) {
+          rs.correct = (rs.correct || 0) + 1;
+          st.revStreak += 1;
+          if (st.revStreak > (rs.bestStreak || 0)) rs.bestStreak = st.revStreak;
+          if (window.GQ && typeof window.GQ.earnStudyCoin === 'function') window.GQ.earnStudyCoin(6);
+          triggerPraiseToast(`🔍 記号逆引き 正解！（${st.revStreak}連続）本番でも迷わず公式が引けます！`, '+6 🪙');
+          if (st.revStreak >= 3 && st.revStreak % 3 === 0) spawnCelebration(`🔍 ${st.revStreak}連続逆引き!!`, true);
+        } else {
+          st.revStreak = 0;
+          triggerPraiseToast('💡 記号セットと公式の結びつけを確認しよう！', '公式チェック');
+        }
+        if (typeof recordActivity === 'function') recordActivity();
+        saveStore();
+        render();
+      }
+
+      function renderTop20SubTab(catalog, curCat) {
+        const mastered = ensureMastered();
+        const allTop20 = getTop20Items(catalog, 'すべて');
+        const filteredTop20 = getTop20Items(catalog, curCat);
+        const totalMastered = allTop20.filter(f => !!mastered[f.id]).length;
+        const totalPct = Math.round((totalMastered / Math.max(1, allTop20.length)) * 100);
+        const cats = ['理論', '電力', '機械', '法規'];
+
+        initFlashQueue(catalog, curCat, false);
+        const curFmId = st.flashQueue[st.flashIdx];
+        const curItem = catalog.find(f => f.id === curFmId) || filteredTop20[0] || allTop20[0];
+        const accent = curItem ? (curItem.category === '電力' ? 'amber' : (curItem.category === '機械' ? 'cyan' : (curItem.category === '法規' ? 'emerald' : ''))) : '';
+
+        return `
+          <div class="space-y-4">
+            <!-- Header & Progress Banner -->
+            <div class="holo-panel rounded-3xl p-4 sm:p-5 border-2 border-amber-400/55 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-amber-300">⭐ 超重要20公式・暗記コース（まずはこれだけで60点土台！）</h2>
+                  <p class="text-xs text-slate-300 mt-0.5">全77本をいきなり覚えなくてOK！各科目5本×4科目＝厳選20本を「3秒思い出し」で定着させます。</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-200 font-mono text-xs font-extrabold">
+                  習得 ${totalMastered} / ${allTop20.length}本 (${totalPct}%)
+                </span>
+              </div>
+
+              <div class="w-full h-2.5 rounded-full bg-slate-950 border border-slate-700 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 transition-all" style="width:${Math.max(totalMastered ? 6 : 2, totalPct)}%"></div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
+                ${cats.map(c => {
+                  const sub = allTop20.filter(f => f.category === c);
+                  const done = sub.filter(f => !!mastered[f.id]).length;
+                  return `
+                    <div class="p-2 rounded-xl bg-slate-950/85 border border-slate-800 flex items-center justify-between">
+                      <span class="font-bold text-slate-200">${getCategoryIcon(c)} ${c}</span>
+                      <span class="${done === sub.length ? 'text-emerald-300' : 'text-amber-300'} font-extrabold">${done}/${sub.length}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Inner View Switch -->
+              <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                <button type="button" onclick="FMCOURSE.setTop20View('flash')"
+                  class="py-2.5 px-3 rounded-xl border-2 font-extrabold transition cursor-pointer ${
+                    st.top20View === 'flash' ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-950/80 text-slate-300 border-slate-700'
+                  }">
+                  ⚡ 3秒思い出しフラッシュ
+                </button>
+                <button type="button" onclick="FMCOURSE.setTop20View('list')"
+                  class="py-2.5 px-3 rounded-xl border-2 font-extrabold transition cursor-pointer ${
+                    st.top20View === 'list' ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-950/80 text-slate-300 border-slate-700'
+                  }">
+                  📋 20公式一覧＆親戚グループ
+                </button>
+              </div>
+            </div>
+
+            ${st.top20View === 'flash' && curItem ? `
+              <!-- 3-Second Active Recall Flashcard -->
+              <div class="holo-panel cyber-blueprint rounded-3xl p-4 sm:p-6 border-2 ${
+                mastered[curItem.id] ? 'border-emerald-400/70' : 'border-amber-400/60'
+              } space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-lg font-extrabold border ${getCategoryBadgeStyle(curItem.category)}">${getCategoryIcon(curItem.category)} ${esc(curItem.category)}</span>
+                    <span class="px-2 py-0.5 rounded-lg font-mono font-bold bg-slate-900 border border-slate-700 text-amber-300">${st.flashIdx + 1} / ${st.flashQueue.length}</span>
+                    ${mastered[curItem.id] ? '<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-extrabold">✅ 習得済</span>' : '<span class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 font-extrabold">⭐ 最頻出</span>'}
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="FMCOURSE.shuffleFlash()" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-[11px] font-bold cursor-pointer">🔀 シャッフル</button>
+                    <button type="button" onclick="speakStudyText('${esc(curItem.callName || curItem.title)}。${esc(curItem.readAloud || '')}。${esc(curItem.mnemonic || '')}')"
+                      class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold cursor-pointer">🔊 音声</button>
+                  </div>
+                </div>
+
+                <!-- Prompt Front -->
+                <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/40 space-y-2.5">
+                  <div class="text-[11px] font-mono font-extrabold text-cyan-300">🧠 まずは頭の中で「3秒」思い出してみよう！（紙に書かなくてOK）</div>
+                  <h3 class="text-base sm:text-xl font-extrabold text-white leading-snug">${esc(cleanPromptTitle(curItem.title))}</h3>
+                  <div class="text-xs text-amber-300 font-bold">🎯 求める量：${escRuby(curItem.lhs)}（単位：[${escRuby(curItem.unit)}]）</div>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${extractClueChips(curItem).map(ch => `
+                      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-200">${escRuby(ch)}</span>
+                    `).join('')}
+                  </div>
+                </div>
+
+                ${!st.flashRevealed ? `
+                  <button type="button" onclick="FMCOURSE.revealFlash()"
+                    class="btn-pulse w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl cursor-pointer">
+                    👀 3秒考えた！答え（手書き公式＋語呂）を見る
+                  </button>
+                ` : `
+                  <div class="space-y-3 anim-pop">
+                    ${typeof window.renderNotebookFormula === 'function'
+                      ? window.renderNotebookFormula(curItem.fullExpr, { title: '手書きノート公式（単位つき）', unitLine: curItem.symbols || '', note: curItem.mnemonic || '', compact: true, accent })
+                      : `<div class="font-mono font-extrabold text-amber-300">${escRuby(curItem.fullExpr)}</div>`}
+
+                    <div class="grid sm:grid-cols-2 gap-2 text-xs">
+                      <div class="p-2.5 rounded-xl bg-slate-950/85 border border-cyan-500/35">
+                        <span class="font-extrabold text-cyan-300">⬆️ 分子（増える側）：</span>
+                        <div class="text-slate-100 mt-0.5">${escRuby(curItem.numerator)}</div>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-slate-950/85 border border-rose-500/35">
+                        <span class="font-extrabold text-rose-300">⬇️ 分母（減る・基準側）：</span>
+                        <div class="text-slate-100 mt-0.5">${escRuby(curItem.denominator)}</div>
+                      </div>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-slate-950/85 border border-slate-800 text-xs text-slate-200 leading-relaxed">
+                      <strong class="text-amber-300">💡 なぜこの形？：</strong>${escRuby(curItem.whyShape)}
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                      <button type="button" onclick="FMCOURSE.gradeFlash(true)"
+                        class="py-3.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg cursor-pointer">
+                        ✅ 思い出した！（習得 +5🪙）
+                      </button>
+                      <button type="button" onclick="FMCOURSE.gradeFlash(false)"
+                        class="py-3.5 px-3 rounded-2xl bg-slate-900 border-2 border-amber-400/60 text-amber-200 font-extrabold text-xs sm:text-sm hover:bg-amber-500/15 cursor-pointer">
+                        🔁 まだあやしい（3枚後に再挑戦）
+                      </button>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-2 pt-1 text-[11px]">
+                      <button type="button" onclick="openFormulaInLab('${curItem.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-400/50 text-emerald-300 font-bold cursor-pointer">🧪 ラボで体感</button>
+                      <button type="button" onclick="startFormulaCalcDrill('${esc(curItem.category)}', '${curItem.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-400/50 text-amber-300 font-bold cursor-pointer">🔢 この公式で計算特訓</button>
+                      <button type="button" onclick="openFormulaReverseQuiz('${esc(curCat)}', 'top20')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-cyan-300 font-bold cursor-pointer">🔍 記号逆引きクイズへ</button>
+                    </div>
+                  </div>
+                `}
+              </div>
+            ` : `
+              <!-- Checklist + Sibling Groups View -->
+              <div class="space-y-4">
+                <!-- Sibling Formula Groups -->
+                <div class="holo-panel rounded-3xl p-4 sm:p-5 border border-cyan-400/45 space-y-3">
+                  <div class="text-sm sm:text-base font-extrabold text-cyan-300">🧬 似ている公式「親戚グループ」（暗記量が1/3になるまとめ！）</div>
+                  <div class="grid gap-3">
+                    ${SIBLING_GROUPS.map(g => `
+                      <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+                        <div class="text-xs sm:text-sm font-extrabold text-amber-300">${g.title}</div>
+                        <div class="space-y-1.5">
+                          ${g.items.map(it => `
+                            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                              <div>
+                                <div class="font-bold text-slate-200">${esc(it.label)}</div>
+                                <div class="font-mono font-extrabold text-cyan-300 mt-0.5">${escRuby(it.expr)}</div>
+                              </div>
+                              <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[10px] font-bold">${esc(it.note)}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- 20-Formula Checklist -->
+                <div class="holo-panel rounded-3xl p-4 sm:p-5 border border-amber-400/40 space-y-3">
+                  <div class="text-sm sm:text-base font-extrabold text-amber-300">📋 最頻出20公式チェックリスト（タップで即フラッシュ／計算）</div>
+                  <div class="space-y-2.5">
+                    ${filteredTop20.map((f, i) => {
+                      const isDone = !!mastered[f.id];
+                      return `
+                        <div class="p-3 rounded-2xl bg-slate-950/85 border ${isDone ? 'border-emerald-400/50' : 'border-slate-800'} space-y-2">
+                          <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
+                              <button type="button" onclick="FMCOURSE.toggleMastered('${f.id}')"
+                                class="w-6 h-6 rounded-lg border grid place-items-center text-xs cursor-pointer ${isDone ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : 'bg-slate-900 border-slate-600 text-slate-400'}">
+                                ${isDone ? '✓' : ''}
+                              </button>
+                              <span class="px-2 py-0.5 rounded-md text-[10px] border ${getCategoryBadgeStyle(f.category)}">${esc(f.category)}</span>
+                              <span class="text-white">${i + 1}. ${esc(cleanPromptTitle(f.title))}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-[11px]">
+                              <button type="button" onclick="FMCOURSE.jumpToFlash('${f.id}')" class="px-2 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold cursor-pointer">⚡ 3秒暗記</button>
+                              <button type="button" onclick="startFormulaCalcDrill('${esc(f.category)}', '${f.id}')" class="px-2 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-cyan-300 font-bold cursor-pointer">🔢 計算</button>
+                            </div>
+                          </div>
+                          <div class="font-mono text-xs text-cyan-200 bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-800 overflow-x-auto">${escRuby(f.fullExpr)}</div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderReverseQuizSubTab(catalog, curCat) {
+        const rs = ensureRevStats();
+        if (!st.revProblem || st.revLastCat !== curCat) {
+          st.revProblem = buildReverseProblem(catalog, curCat, st.revScope, null);
+          st.revLastCat = curCat;
+        }
+        const prob = st.revProblem;
+        if (!prob || !prob.target) return '<div class="p-4 text-sm">逆引き問題を準備できませんでした。</div>';
+        const target = prob.target;
+        const acc = rs.solved ? Math.round((rs.correct / rs.solved) * 100) : 0;
+        const clues = extractClueChips(target);
+
+        return `
+          <div class="space-y-4">
+            <!-- Header -->
+            <div class="holo-panel rounded-3xl p-4 sm:p-5 border-2 border-cyan-400/55 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-cyan-300">🔍 記号から公式を逆引きクイズ（本番の「どの式を使う？」を秒殺！）</h2>
+                  <p class="text-xs text-slate-300 mt-0.5">問題文に出てきた「記号・単位セット」だけを見て、使う公式を4択で瞬時に選び抜こう！</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+                  <span class="px-2.5 py-1 rounded-xl bg-slate-950 border border-emerald-400/40 text-emerald-300 font-bold">✅ ${rs.correct}/${rs.solved} (${acc}%)</span>
+                  <span class="px-2.5 py-1 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-300 font-bold">🔥 ${st.revStreak}連 (最高${rs.bestStreak || 0})</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="text-[11px] font-bold text-slate-400">出題範囲：</span>
+                <button type="button" onclick="FMCOURSE.setRevScope('top20')"
+                  class="px-3 py-1 rounded-lg font-extrabold border cursor-pointer ${
+                    st.revScope === 'top20' ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-950 text-slate-300 border-slate-700'
+                  }">⭐ 最頻出20公式（初心者おすすめ）</button>
+                <button type="button" onclick="FMCOURSE.setRevScope('all')"
+                  class="px-3 py-1 rounded-lg font-extrabold border cursor-pointer ${
+                    st.revScope === 'all' ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-950 text-slate-300 border-slate-700'
+                  }">🌐 全77公式</button>
+              </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="holo-panel cyber-blueprint rounded-3xl p-4 sm:p-6 border-2 ${
+              prob.answeredIdx === null ? 'border-cyan-400/50' : (prob.isCorrect ? 'border-emerald-400' : 'border-rose-400')
+            } space-y-4">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="px-2.5 py-0.5 rounded-lg font-extrabold border ${getCategoryBadgeStyle(target.category)}">${getCategoryIcon(target.category)} ${esc(target.category)}</span>
+                <span class="px-2 py-0.5 rounded-lg bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 font-mono font-bold text-[11px]">🎯 求める単位：[${escRuby(target.unit)}]</span>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/40 space-y-2.5">
+                <div class="text-xs font-extrabold text-amber-300">📌 問題文から見つかった記号・条件：</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${clues.map(ch => `
+                    <span class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-cyan-400/45 text-xs font-mono font-bold text-cyan-100">${escRuby(ch)}</span>
+                  `).join('')}
+                </div>
+                <div class="text-xs sm:text-sm font-extrabold text-white pt-1 border-t border-slate-800">
+                  👉 テーマ「<span class="text-amber-300">${esc(cleanPromptTitle(target.title))}</span>」を求める公式はどれ？
+                </div>
+              </div>
+
+              <!-- 4 Formula Choices -->
+              <div class="grid grid-cols-1 gap-2.5">
+                ${prob.choices.map((ch, idx) => {
+                  let cls = 'bg-slate-950/85 border-2 border-slate-700 hover:border-cyan-400 text-white';
+                  if (prob.answeredIdx !== null) {
+                    if (idx === prob.correctIdx) cls = 'border-2 border-emerald-400 bg-emerald-500/25 text-emerald-100';
+                    else if (idx === prob.answeredIdx) cls = 'border-2 border-rose-500 bg-rose-500/25 text-rose-100';
+                    else cls = 'bg-slate-950/40 border border-slate-800 opacity-45';
+                  }
+                  const badge = ['A', 'B', 'C', 'D'][idx] || String(idx + 1);
+                  return `
+                    <button type="button" onclick="FMCOURSE.answerReverse(${idx})" ${prob.answeredIdx !== null ? 'disabled' : ''}
+                      class="card-lift w-full p-3.5 rounded-2xl text-left flex items-start gap-2.5 transition cursor-pointer ${cls}">
+                      <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-700 grid place-items-center font-mono text-xs font-extrabold shrink-0 text-cyan-300">${badge}</span>
+                      <span class="font-mono text-xs sm:text-sm font-extrabold leading-relaxed min-w-0 break-words">${escRuby(ch.fullExpr)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${prob.answeredIdx !== null ? `
+                <div class="space-y-3 pt-2 border-t border-slate-800 anim-pop">
+                  <div class="p-3 rounded-2xl border text-xs sm:text-sm font-extrabold ${
+                    prob.isCorrect ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-rose-500/20 border-rose-400 text-rose-200'
+                  }">
+                    ${prob.isCorrect ? '⭕ 大正解！この記号セットを見たら即この公式を引き出せます！ (+6 🪙)' : `💥 惜しい！この記号セットで使うのは「${esc(cleanPromptTitle(target.title))}」の公式です！`}
+                  </div>
+                  ${typeof window.renderNotebookFormula === 'function'
+                    ? window.renderNotebookFormula(target.fullExpr, { title: '正解の公式（手書きノート）', unitLine: target.symbols || '', note: target.mnemonic || '', compact: true, accent: 'amber' })
+                    : ''}
+                  <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-200 leading-relaxed">
+                    <strong class="text-cyan-300">💡 結びつけポイント：</strong>${escRuby(target.whyShape)}
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="FMCOURSE.nextReverseProblem()"
+                      class="btn-pulse py-3.5 px-4 rounded-2xl bg-gradient-to-r from-cyan-400 via-emerald-400 to-teal-300 text-slate-950 font-extrabold text-sm shadow-lg cursor-pointer">
+                      ➡ 次の記号逆引きクイズへ
+                    </button>
+                    <button type="button" onclick="startFormulaCalcDrill('${esc(target.category)}', '${target.id}')"
+                      class="py-3.5 px-4 rounded-2xl bg-slate-900 border-2 border-amber-400/60 text-amber-200 font-extrabold text-sm hover:bg-amber-500/15 cursor-pointer">
+                      🔢 この公式で数値替え計算に挑戦
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      return {
+        TOP20_IDS, renderTop20SubTab, renderReverseQuizSubTab,
+        setTop20View, jumpToFlash, revealFlash, gradeFlash, toggleMastered, shuffleFlash,
+        setRevScope, nextReverseProblem, answerReverse, _getState: () => st
+      };
+    })();
+
+    function openFormulaTop20(cat = 'すべて') {
+      ui.tab = 'study';
+      ui.studyMode = 'formulas';
+      ui.fmCategory = cat || 'すべて';
+      ui.fmSubTab = 'top20';
+      render();
+    }
+    window.openFormulaTop20 = openFormulaTop20;
+
+    function openFormulaReverseQuiz(cat = 'すべて', scope = 'top20') {
+      ui.tab = 'study';
+      ui.studyMode = 'formulas';
+      ui.fmCategory = cat || 'すべて';
+      ui.fmSubTab = 'reverse';
+      if (window.FMCOURSE && scope) window.FMCOURSE.setRevScope(scope);
+      else render();
+    }
+    window.openFormulaReverseQuiz = openFormulaReverseQuiz;
+
     function renderFormulas() {
       const catalog = getFormulaCatalog();
       const categories = ['すべて', '理論', '電力', '機械', '法規'];
@@ -19731,6 +20308,10 @@
             }).join('')}
           </div>
         `;
+      } else if (subTab === 'top20') {
+        subContent = window.FMCOURSE ? window.FMCOURSE.renderTop20SubTab(catalog, curCat) : '';
+      } else if (subTab === 'reverse') {
+        subContent = window.FMCOURSE ? window.FMCOURSE.renderReverseQuizSubTab(catalog, curCat) : '';
       } else if (subTab === 'lab') {
         subContent = renderFormulaLab();
       } else if (subTab === 'builder') {
@@ -19875,6 +20456,14 @@
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">分母・分子の逆転や、√3・2乗のつけ忘れをゼロにするための全4科目（77公式）100%完全網羅図鑑です。</p>
             </div>
             <div class="flex flex-wrap gap-1.5 bg-[var(--card)] p-1.5 rounded-2xl border border-[var(--border)]">
+              <button onclick="ui.fmSubTab='top20'; render();"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${subTab === 'top20' ? 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-sm' : 'text-amber-300 hover:text-[var(--foreground)]'}">
+                ⭐ 最頻出20公式コース
+              </button>
+              <button onclick="ui.fmSubTab='reverse'; render();"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${subTab === 'reverse' ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm' : 'text-cyan-300 hover:text-[var(--foreground)]'}">
+                🔍 記号→公式 逆引きクイズ
+              </button>
               <button onclick="ui.fmSubTab='encyclopedia'; render();"
                 class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${subTab === 'encyclopedia' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
                 📖 公式図鑑（虫食いタップ）
