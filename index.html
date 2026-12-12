@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/12 09:50 JST';
+    const APP_UPDATED_AT = '2026/12/12 18:43 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -14273,7 +14273,7 @@
           unit: 'Ω',
           numerator: 'R₁ × R₂（積）',
           denominator: 'R₁ + R₂（和）',
-          fullExpr: 'R = (R₁ × R₂) ÷ (R₁ + R₂)',
+          fullExpr: 'R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω]',
           maskParts: [
             { label: '式全体', text: 'R = ' },
             { label: '分子（上）', mask: 'R₁ × R₂（積）' },
@@ -14305,7 +14305,7 @@
           unit: 'A',
           numerator: 'V₀（開放電圧）',
           denominator: 'R₀ + R_L（内部抵抗 ＋ 負荷抵抗）',
-          fullExpr: 'I = V₀ ÷ (R₀ + R_L)',
+          fullExpr: 'I = V₀ ÷ (R₀ + R_L) [A]',
           maskParts: [
             { label: '式全体', text: 'I = ' },
             { label: '分子（上）', mask: 'V₀（開放電圧）' },
@@ -14337,7 +14337,7 @@
           unit: 'N',
           numerator: 'Q₁ × Q₂',
           denominator: '4π ε r²',
-          fullExpr: 'F = (Q₁ × Q₂) ÷ (4π ε r²) ≒ 9×10⁹ × (Q₁Q₂ / r²)',
+          fullExpr: 'F = (Q₁ × Q₂) ÷ (4π ε r²) ≒ 9×10⁹ × (Q₁Q₂ / r²) [N]',
           maskParts: [
             { label: '左辺', text: 'F = ' },
             { label: '分子', mask: 'Q₁ × Q₂' },
@@ -14372,7 +14372,7 @@
           unit: 'F',
           numerator: 'ε × S（誘電率 × 極板面積）',
           denominator: 'd（極板間隔）',
-          fullExpr: 'C = ε × (S ÷ d) = ε₀ εr × (S ÷ d)',
+          fullExpr: 'C = ε × (S ÷ d) = ε₀ εr × (S ÷ d) [F]',
           maskParts: [
             { label: '左辺', text: 'C = ' },
             { label: '係数', mask: 'ε（誘電率）' },
@@ -14407,7 +14407,7 @@
           unit: 'J',
           numerator: 'C × V² （または Q×V, Q²）',
           denominator: '2 （または 2C）',
-          fullExpr: 'W = ½ C V² = ½ Q V = Q² ÷ (2C)',
+          fullExpr: 'W = ½ C V² = ½ Q V = Q² ÷ (2C) [J]',
           maskParts: [
             { label: '基本形', text: 'W = ' },
             { label: '係数', mask: '½' },
@@ -14440,7 +14440,7 @@
           unit: 'J',
           numerator: 'L × I²',
           denominator: '2',
-          fullExpr: 'W = ½ × L × I²',
+          fullExpr: 'W = ½ × L × I² [J]',
           maskParts: [
             { label: '左辺', text: 'W = ' },
             { label: '係数', mask: '½' },
@@ -14474,7 +14474,7 @@
           unit: 'Ω',
           numerator: 'XLは「2πfL」が分子 ／ XCは「1」が分子',
           denominator: 'XLは分母なし ／ XCは「2πfC」が分母',
-          fullExpr: 'XL = ωL = 2πfL  ／  XC = 1/(ωC) = 1/(2πfC)',
+          fullExpr: 'XL = ωL = 2πfL [Ω] ／ XC = 1/(ωC) = 1/(2πfC) [Ω]',
           maskParts: [
             { label: 'コイル', text: 'XL = ' },
             { label: 'XLの右辺', mask: '2πfL（分子・比例）' },
@@ -14507,7 +14507,7 @@
           unit: 'Hz',
           numerator: '1',
           denominator: '2π √(L × C)',
-          fullExpr: 'f₀ = 1 ÷ (2π √(L × C))',
+          fullExpr: 'f₀ = 1 ÷ (2π √(L × C)) [Hz]',
           maskParts: [
             { label: '左辺', text: 'f₀ = ' },
             { label: '分子', mask: '1' },
@@ -14542,7 +14542,7 @@
           unit: 'V, A, Ω',
           numerator: 'Y結線：Vl = √3 Vp ／ Δ結線：Il = √3 Ip',
           denominator: 'Δ→Y変換：RY = RΔ ÷ 3',
-          fullExpr: 'Y結線：Vl = √3 Vp, Il = Ip  ／  Δ結線：Vl = Vp, Il = √3 Ip  ／  RY = RΔ / 3',
+          fullExpr: 'Y結線：Vl = √3 Vp [V]、Il = Ip [A] ／ Δ結線：Vl = Vp [V]、Il = √3 Ip [A] ／ RY = RΔ / 3 [Ω]',
           maskParts: [
             { label: 'Y結線', text: 'Y結線：Vl = ' },
             { label: 'Yの電圧倍率', mask: '√3 × Vp（電流は Il=Ip）' },
@@ -14610,7 +14610,7 @@
           unit: 'V, N',
           numerator: '−N × ΔΦ （電磁力は B×I×L、運動起電力は B×l×v）',
           denominator: 'Δt（時間変化）',
-          fullExpr: 'e = −N × (ΔΦ ÷ Δt)  ／  電磁力 F = B I L  ／  導体起電力 e = B l v',
+          fullExpr: 'e = −N × (ΔΦ ÷ Δt) [V] ／ 電磁力 F = B I L [N] ／ 導体起電力 e = B l v [V]',
           maskParts: [
             { label: 'コイル起電力', text: 'e = ' },
             { label: '巻数と向き', mask: '−N' },
@@ -14681,7 +14681,7 @@
           unit: 'kW',
           numerator: '9.8 × Q × H（総落差＋損失落差）',
           denominator: 'ηp × ηm（ポンプ効率 × 電動機効率）',
-          fullExpr: '発電時 P_G = 9.8 Q H ηg  ／  揚水時 P_M = (9.8 Q H) ÷ ηm',
+          fullExpr: '発電時 P_G = 9.8 Q H ηg [kW] ／ 揚水時 P_M = (9.8 Q H) ÷ ηm [kW]',
           maskParts: [
             { label: '揚水電力', text: 'P_M = (' },
             { label: '分子（理論水力）', mask: '9.8 × Q × H' },
@@ -14746,7 +14746,7 @@
           unit: 'm',
           numerator: 'たるみ D の分子：W × S² ／ 実長 L の追加分分子：8 × D²',
           denominator: 'たるみ D の分母：8 × T ／ 実長 L の追加分分母：3 × S',
-          fullExpr: 'D = (W × S²) ÷ (8 × T)  ／  L = S + (8 × D²) ÷ (3 × S)',
+          fullExpr: 'D = (W × S²) ÷ (8 × T) [m] ／ L = S + (8 × D²) ÷ (3 × S) [m]',
           maskParts: [
             { label: 'たるみ', text: 'D = (' },
             { label: 'Dの分子', mask: 'W × S²（径間Sの2乗）' },
@@ -14781,7 +14781,7 @@
           unit: 'V',
           numerator: '単相2線式は「2」× I (Rcosθ + Xsinθ) ／ 三相3線式は「√3」× I (Rcosθ + Xsinθ)',
           denominator: '1（分母なし）',
-          fullExpr: '単相2線式：ΔV = 2 I (R cosθ + X sinθ)  ／  三相3線式：ΔV = √3 I (R cosθ + X sinθ)',
+          fullExpr: '単相2線式：ΔV = 2 I (R cosθ + X sinθ) [V] ／ 三相3線式：ΔV = √3 I (R cosθ + X sinθ) [V]',
           maskParts: [
             { label: '単相2線式', text: '単相2線：ΔV = ' },
             { label: '単相の係数', mask: '2' },
@@ -14814,7 +14814,7 @@
           unit: 'W',
           numerator: '3 × I² × r ＝ P² × r',
           denominator: 'V² × cos²θ',
-          fullExpr: 'Pl = 3 I² r = (P² × r) ÷ (V² × cos²θ)',
+          fullExpr: 'Pl = 3 I² r = (P² × r) ÷ (V² × cos²θ) [W]',
           maskParts: [
             { label: '電流で表す式', text: 'Pl = ' },
             { label: '3本分のジュール損', mask: '3 × I² × r' },
@@ -14849,7 +14849,7 @@
           unit: '%, A',
           numerator: '%Z定義の分子：In × Z （容量表記なら Pn × Z） ／ 短絡電流分子：100 × In',
           denominator: '%Z定義の分母：Vn （容量表記なら 10 × V²[kV]） ／ 短絡電流分母：%Z',
-          fullExpr: '%Z = (In Z / Vn)×100  ／  Is = (100 / %Z) × In  ／  %Z_base = %Z × (P_base / Pn)',
+          fullExpr: '%Z = (In Z / Vn)×100 [%] ／ Is = (100 / %Z) × In [A] ／ %Z_base = %Z × (P_base / Pn) [%]',
           maskParts: [
             { label: '短絡電流', text: 'Is = (' },
             { label: '分子', mask: '100' },
@@ -14884,7 +14884,7 @@
           unit: 'kV·A',
           numerator: '各変圧器の (定格容量 Pn ÷ 自己容量基準 %Z)',
           denominator: '共通基準容量に揃えた場合は「1 ÷ %Z」の比（逆比）',
-          fullExpr: 'PA : PB = (PnA ÷ %ZA) : (PnB ÷ %ZB)  （共通容量基準なら %ZB : %ZA の逆比）',
+          fullExpr: 'PA : PB = (PnA ÷ %ZA) : (PnB ÷ %ZB) [kV·A]（共通容量基準なら %ZB : %ZA の逆比）',
           maskParts: [
             { label: '分担比', text: 'PA : PB = (' },
             { label: 'Aの項', mask: 'PnA ÷ %ZA' },
@@ -14985,7 +14985,7 @@
           unit: '無次元, min⁻¹',
           numerator: 'Ns − N（同期速度と実速度の差）',
           denominator: 'Ns（同期速度が基準！）',
-          fullExpr: 's = (Ns − N) ÷ Ns  ／  N = Ns × (1 − s)',
+          fullExpr: 's = (Ns − N) ÷ Ns（比率） ／ N = Ns × (1 − s) [min⁻¹]',
           maskParts: [
             { label: '滑り', text: 's = (' },
             { label: '分子（遅れた分）', mask: 'Ns − N' },
@@ -15019,7 +15019,7 @@
           unit: 'W',
           numerator: 'Pc₂ = s × P₂  ／  Pm = (1 − s) × P₂',
           denominator: 'P₂ = Pc₂ ÷ s = Pm ÷ (1 − s)',
-          fullExpr: 'P₂ : Pc₂ : Pm ＝ 1 : s : (1 − s)  ／  二次効率 η₂ = Pm / P₂ = 1 − s',
+          fullExpr: 'P₂ : Pc₂ : Pm ＝ 1 : s : (1 − s) [W] ／ 二次効率 η₂ = Pm / P₂ = 1 − s',
           maskParts: [
             { label: '黄金比', text: 'P₂ : Pc₂ : Pm ＝ ' },
             { label: '二次入力', mask: '1' },
@@ -15053,7 +15053,7 @@
           unit: '%, 無次元',
           numerator: '出力：m × Pn × cosθ  ／  最大効率負荷率の分子：√Pi（鉄損）',
           denominator: '出力 ＋ 鉄損 Pi ＋ m² × 定格銅損 Pc  ／  最大効率負荷率の分母：√Pc（定格銅損）',
-          fullExpr: '最大効率条件：Pi = m² Pc  ⇒  最大効率となる負荷率 m = √(Pi ÷ Pc)',
+          fullExpr: '最大効率条件：Pi = m² Pc [W] ⇒ 最大効率となる負荷率 m = √(Pi ÷ Pc) × 100 [%]',
           maskParts: [
             { label: '最大効率条件', text: '鉄損 Pi = ' },
             { label: '負荷率mの銅損', mask: 'm² × Pc（mの2乗！）' },
@@ -15085,7 +15085,7 @@
           unit: 'V, min⁻¹',
           numerator: 'E の式：p × Z × Φ × N ／ N の式：V − Ia Ra',
           denominator: 'E の式：60 × a ／ N の式：k × Φ（磁束 Φ が分母！）',
-          fullExpr: 'E = (pZ / 60a) Φ N = k Φ N  ／  回転速度 N = (V − Ia Ra) ÷ (k Φ)',
+          fullExpr: 'E = (pZ / 60a) Φ N = k Φ N [V] ／ 回転速度 N = (V − Ia Ra) ÷ (k Φ) [min⁻¹]',
           maskParts: [
             { label: '起電力', text: 'E = (' },
             { label: '分子定数', mask: 'p × Z' },
@@ -15221,7 +15221,7 @@
           unit: '無次元',
           numerator: 'G（前向き伝達関数のみ！）',
           denominator: '1 ＋ G × H（負帰還のときは「＋」）',
-          fullExpr: 'W(s) = G ÷ (1 + G × H)  （正帰還のときは G ÷ (1 − G × H)）',
+          fullExpr: 'W(s) = G ÷ (1 + G × H)（正帰還のときは G ÷ (1 − G × H)）',
           maskParts: [
             { label: '閉ループ伝達関数', text: 'W(s) = ' },
             { label: '分子（上）', mask: 'G（前向きのみ）' },
@@ -15290,7 +15290,7 @@
           unit: '%, 無次元',
           numerator: '需要率の分子：最大需要電力 ／ 負荷率の分子：平均需要電力 ／ 不等率の分子：各最大需要電力の和',
           denominator: '需要率の分母：設備容量 ／ 負荷率の分母：最大需要電力 ／ 不等率の分母：合成最大需要電力',
-          fullExpr: '需要率 = 最大÷設備  ／  負荷率 = 平均÷最大  ／  不等率 = (各最大の和)÷合成最大 (≧1)',
+          fullExpr: '需要率 = 最大÷設備 [%] ／ 負荷率 = 平均÷最大 [%] ／ 不等率 = (各最大の和)÷合成最大 (≧1)',
           maskParts: [
             { label: '需要率', text: '需要率 = ' },
             { label: '需要率の分数', mask: '最大電力 ÷ 設備容量' },
@@ -15324,7 +15324,7 @@
           unit: 'Ω',
           numerator: '原則：150  ／  2秒以内遮断：300  ／  1秒以内遮断：600',
           denominator: 'Ig（変圧器の高圧・特高側の1線地絡電流 [A]）',
-          fullExpr: '原則 Rb ≦ 150 / Ig  ／  2秒以内 Rb ≦ 300 / Ig  ／  1秒以内 Rb ≦ 600 / Ig',
+          fullExpr: '原則 Rb ≦ 150 / Ig [Ω] ／ 2秒以内 Rb ≦ 300 / Ig [Ω] ／ 1秒以内 Rb ≦ 600 / Ig [Ω]',
           maskParts: [
             { label: '原則', text: '原則：Rb ≦ ' },
             { label: '原則の分子', mask: '150' },
@@ -15392,7 +15392,7 @@
           unit: 'V',
           numerator: '最大使用電圧の分子：公称電圧 × 1.15  ／  試験電圧：最大使用電圧 × 1.5（10分間）',
           denominator: '最大使用電圧の分母：1.1（7,000V以下の中性点非接地式高圧電路など）',
-          fullExpr: '最大使用電圧 Em = Vn × (1.15 ÷ 1.1)  ／  試験電圧 Et = Em × 1.5（直流試験はさらに×2）',
+          fullExpr: '最大使用電圧 Em = Vn × (1.15 ÷ 1.1) [V] ／ 試験電圧 Et = Em × 1.5 [V]（直流試験はさらに×2）',
           maskParts: [
             { label: '最大使用電圧', text: 'Em = 公称電圧 × (' },
             { label: '分子と分母', mask: '1.15 ÷ 1.1' },
@@ -15424,7 +15424,7 @@
           unit: 'MΩ, mA',
           numerator: '対地150V以下：0.1 MΩ ／ 300V以下：0.2 MΩ ／ 300V超：0.4 MΩ',
           denominator: '漏えい電流上限：最大供給電流の 1 ÷ 2,000（かつ 1 mA 以下）',
-          fullExpr: '絶縁抵抗：0.1 MΩ → 0.2 MΩ → 0.4 MΩ 以上  ／  漏えい電流 ≦ 1 mA（または最大電流の 1/2000）',
+          fullExpr: '絶縁抵抗：0.1 MΩ → 0.2 MΩ → 0.4 MΩ 以上 [MΩ] ／ 漏えい電流 ≦ 1 mA [mA]',
           maskParts: [
             { label: '対地150V以下', text: '対地150V以下：' },
             { label: '1段目', mask: '0.1 MΩ' },
@@ -15492,7 +15492,7 @@
           unit: 'A',
           numerator: 'V÷3 × L（ケーブル・架空線から計算した実数部）',
           denominator: '計算結果の小数点以下は「切り上げ」（＋1または＋2）',
-          fullExpr: '架空電線：Ig = 1 + [ ((V/3)×L − 100) ÷ 150 ] ／ ケーブル：1 + [ ((V/3)×L\' − 1) ÷ 2 ]（端数切上げ・最小2A）',
+          fullExpr: '架空電線：Ig = 1 + 切上げ(((V/3)×L − 100) ÷ 150) [A] ／ ケーブル：Ig = 1 + 切上げ(((V/3)×L\' − 1) ÷ 2) [A]（端数切上げ・最小2A）',
           maskParts: [
             { label: 'ケーブルのみの式', text: 'Ig = 1 + 切り上げ( (' },
             { label: '電圧項', mask: '(V ÷ 3) × L' },
@@ -15526,7 +15526,7 @@
           unit: 'A, A/Wb',
           numerator: '起磁力 NI（または磁路長 l）',
           denominator: '磁気抵抗 Rm（または 透磁率 μ × 断面積 S）',
-          fullExpr: 'NI = Φ × Rm  ／  磁気抵抗 Rm = l ÷ (μ × S)',
+          fullExpr: 'NI = Φ × Rm [A] ／ 磁気抵抗 Rm = l ÷ (μ × S) [A/Wb]',
           maskParts: [
             { label: '起磁力', text: '起磁力 ' },
             { label: '巻数×電流', mask: 'N × I' },
@@ -15596,7 +15596,7 @@
           unit: 'F, V',
           numerator: 'V₁の分子：相手側の容量 C₂ × V',
           denominator: 'C₁ + C₂（容量の和）',
-          fullExpr: '直列合成 C = (C₁C₂)/(C₁+C₂)  ／  分圧 V₁ = V × C₂ ÷ (C₁ + C₂)',
+          fullExpr: '直列合成 C = (C₁C₂)/(C₁+C₂) [F] ／ 分圧 V₁ = V × C₂ ÷ (C₁ + C₂) [V]',
           maskParts: [
             { label: '直列合成', text: 'C = ' },
             { label: '和分の積', mask: '(C₁ × C₂) ÷ (C₁ + C₂)' },
@@ -15660,7 +15660,7 @@
           unit: 'Ω',
           numerator: '分流器：計器内部抵抗 ra ／ 倍率器：(m − 1) × rv',
           denominator: '分流器：(m − 1)（割り算！） ／ 倍率器：分母なし（掛け算！）',
-          fullExpr: '分流器（並列）：Rs = ra ÷ (m − 1)  ／  倍率器（直列）：Rm = (m − 1) × rv',
+          fullExpr: '分流器（並列）：Rs = ra ÷ (m − 1) [Ω] ／ 倍率器（直列）：Rm = (m − 1) × rv [Ω]',
           maskParts: [
             { label: '電流計・分流器(並列)', text: '分流器 Rs = ' },
             { label: '割り算！', mask: 'ra ÷ (m − 1)' },
@@ -15692,7 +15692,7 @@
           unit: '倍',
           numerator: '帰還抵抗 R₂（出力側とつながる抵抗）',
           denominator: '入力側抵抗 R₁',
-          fullExpr: '反転増幅：Av = −(R₂ ÷ R₁)  ／  非反転増幅：Av = 1 + (R₂ ÷ R₁)',
+          fullExpr: '反転増幅：Av = −(R₂ ÷ R₁) [倍] ／ 非反転増幅：Av = 1 + (R₂ ÷ R₁) [倍]',
           maskParts: [
             { label: '反転増幅', text: '反転増幅 Av = ' },
             { label: 'マイナス比', mask: '−(R₂ ÷ R₁)' },
@@ -15724,7 +15724,7 @@
           unit: 'Ω, H',
           numerator: 'Z = √(R² + (XL − XC)²) ／ M = k × √(L₁ × L₂)',
           denominator: '和動接続 L = L₁ + L₂ + 2M ／ 差動接続 L = L₁ + L₂ − 2M',
-          fullExpr: 'Z = √(R² + (XL − XC)²)  ／  M = k √(L₁L₂)  ／  L = L₁ + L₂ ± 2M',
+          fullExpr: 'Z = √(R² + (XL − XC)²) [Ω] ／ M = k √(L₁L₂) [H] ／ L = L₁ + L₂ ± 2M [H]',
           maskParts: [
             { label: '直列インピーダンス', text: 'Z = ' },
             { label: 'ピタゴラス型', mask: '√(R² + (XL − XC)²)' },
@@ -15756,7 +15756,7 @@
           unit: 'm·kW',
           numerator: 'N（回転速度）× √P（水車出力のルート）',
           denominator: 'H^(5/4)（有効落差 H の 5/4 乗！）',
-          fullExpr: 'Ns = N × (√P ÷ H^(5/4))  （高落差ペルトン＝小、低落差カプラン＝大）',
+          fullExpr: 'Ns = N × (√P ÷ H^(5/4)) [m·kW]（高落差ペルトン＝小、低落差カプラン＝大）',
           maskParts: [
             { label: '比速度', text: 'Ns = N × (' },
             { label: '分子（出力のルート）', mask: '√P' },
@@ -15821,7 +15821,7 @@
           unit: 'W',
           numerator: 'Vs × Vr × sinδ（送電端電圧 × 受電端電圧 × 相差角のサイン）',
           denominator: 'X（送電線のリアクタンス）',
-          fullExpr: 'P = (Vs × Vr ÷ X) × sinδ  （δ = 90° で最大：Pmax = Vs Vr ÷ X）',
+          fullExpr: 'P = (Vs × Vr ÷ X) × sinδ [W]（δ = 90° で最大：Pmax = Vs Vr ÷ X）',
           maskParts: [
             { label: '送電電力', text: 'P = (' },
             { label: '分子（両端電圧の積）', mask: 'Vs × Vr' },
@@ -15887,7 +15887,7 @@
           unit: 'kV·A, %',
           numerator: '最大出力 Pv = √3 × P₁（1台容量の√3倍）',
           denominator: '利用率 = √3/2 = 86.6% ／ Δ-Δ比（出力比） = √3/3 = 57.7%',
-          fullExpr: '出力 Pv = √3 P₁  ／  利用率 = √3 ÷ 2 = 86.6%  ／  出力比(対Δ) = 1 ÷ √3 = 57.7%',
+          fullExpr: '出力 Pv = √3 P₁ [kV·A] ／ 利用率 = √3 ÷ 2 = 86.6% [%] ／ 出力比(対Δ) = 1 ÷ √3 = 57.7% [%]',
           maskParts: [
             { label: 'V結線出力', text: 'Pv = ' },
             { label: '1台容量の何倍？', mask: '√3 × P₁' },
@@ -15921,7 +15921,7 @@
           unit: 'N·m',
           numerator: 'p × Z × Φ × Ia ＝ k\' × Φ × Ia',
           denominator: '2π × a',
-          fullExpr: 'T = (pZ / 2πa) × Φ × Ia = k\' Φ Ia  （分巻：T ∝ Ia ／ 直巻：T ∝ Ia²）',
+          fullExpr: 'T = (pZ / 2πa) × Φ × Ia = k\' Φ Ia [N·m] ／ 分巻：T ∝ Ia [N·m] ／ 直巻：T ∝ Ia² [N·m]',
           maskParts: [
             { label: '発生トルク', text: 'T = k\' × ' },
             { label: '磁束と電流の積', mask: 'Φ × Ia' },
@@ -15956,7 +15956,7 @@
           unit: 'W',
           numerator: 'E（誘導起電力）× V（端子電圧）× sinδ（負荷角のサイン）',
           denominator: 'Xs（同期リアクタンス）',
-          fullExpr: 'P = (E × V ÷ Xs) × sinδ  （負荷角 δ = 90° で最大出力、超えると脱調！）',
+          fullExpr: 'P = (E × V ÷ Xs) × sinδ [W]（負荷角 δ = 90° で最大出力、超えると脱調！）',
           maskParts: [
             { label: '同期機出力', text: 'P = (' },
             { label: '分子（電圧の積）', mask: 'E × V' },
@@ -15990,7 +15990,7 @@
           unit: 'V',
           numerator: '降圧：α × E  ／  昇圧：E（入力電圧）',
           denominator: '降圧：1（分母なし）  ／  昇圧：1 − α（分母！）',
-          fullExpr: '通流率 α = Ton ÷ (Ton + Toff)  ／  降圧：Vo = α E  ／  昇圧：Vo = E ÷ (1 − α)',
+          fullExpr: '通流率 α = Ton ÷ (Ton + Toff) ／ 降圧：Vo = α E [V] ／ 昇圧：Vo = E ÷ (1 − α) [V]',
           maskParts: [
             { label: '降圧チョッパ', text: '降圧 Vo = ' },
             { label: '通流率×入力', mask: 'α × E（入力より低い）' },
@@ -16185,7 +16185,7 @@
           lhs: 'Pmax', unit: 'W',
           numerator: 'V₀²（開放電圧の2乗）',
           denominator: '4 × R₀（内部抵抗の4倍！）',
-          fullExpr: '最大電力条件：RL = R₀  ⇒  Pmax = V₀² ÷ (4 × R₀)  （効率はちょうど 50 %）',
+          fullExpr: '最大電力条件：RL = R₀ [Ω] ⇒ Pmax = V₀² ÷ (4 × R₀) [W]（効率はちょうど 50 %）',
           maskParts: [
             { label: '最大条件', text: '条件：RL = ' },
             { label: '内部抵抗と一致', mask: 'R₀' },
@@ -16218,7 +16218,7 @@
           lhs: 'H', unit: 'A/m',
           numerator: 'N × I（巻数 × 電流）',
           denominator: '円形コイル：2r（直径！） ／ ソレノイド：l（長さ）',
-          fullExpr: '円形コイル中心：H = (N × I) ÷ (2r)  ／  ソレノイド内部：H = (N × I) ÷ l',
+          fullExpr: '円形コイル中心：H = (N × I) ÷ (2r) [A/m] ／ ソレノイド内部：H = (N × I) ÷ l [A/m]',
           maskParts: [
             { label: '円形コイル中心', text: '円形コイル H = NI ÷ (' },
             { label: 'πなし！直径2r', mask: '2r（πはつかない！）' },
@@ -16278,7 +16278,7 @@
           lhs: 'I, 波形率, 波高率', unit: 'A, 無次元',
           numerator: '波形率 = 実効値 ÷ 平均値 = 1.11 ／ 波高率 = 最大値 ÷ 実効値 = √2 (1.414)',
           denominator: 'ひずみ波実効値 = 各周波数成分の実効値の2乗和の平方根',
-          fullExpr: 'ひずみ波：I = √(I₀² + I₁² + I₃² + …)  ／  正弦波：波形率 = 1.11、波高率 = √2 = 1.414',
+          fullExpr: 'ひずみ波：I = √(I₀² + I₁² + I₃² + …) [A] ／ 正弦波：波形率 = 1.11、波高率 = √2 = 1.414',
           maskParts: [
             { label: 'ひずみ波実効値', text: 'I = ' },
             { label: '各成分の2乗和ルート', mask: '√(I₀² + I₁² + I₃² + …)' },
@@ -16310,7 +16310,7 @@
           lhs: 'hFE, Ic', unit: '倍, A',
           numerator: 'Ic（コレクタ電流）＝ hFE × Ib',
           denominator: 'Ib（ベース電流） ／ エミッタ電流 Ie = Ib + Ic',
-          fullExpr: 'Ic = hFE × Ib  ／  Ie = Ib + Ic  （エミッタ接地：電力利得最大・位相180°反転）',
+          fullExpr: 'Ic = hFE × Ib [A] ／ Ie = Ib + Ic [A]（エミッタ接地：電力利得最大・位相180°反転）',
           maskParts: [
             { label: 'コレクタ電流', text: 'Ic = ' },
             { label: '直流電流増幅率', mask: 'hFE × Ib' },
@@ -16340,7 +16340,7 @@
           lhs: 'v, F', unit: 'm/s, N',
           numerator: '½ m v² = e × V  ⇒  v = √(2 e V ÷ m)',
           denominator: '磁界中のローレンツ力 F = q v B（速度と磁界に垂直→等速円運動）',
-          fullExpr: '½ m v² = e V  ⇒  v = √(2eV / m)  ／  ローレンツ力 F = q v B = m v² / r',
+          fullExpr: '½ m v² = e V [J] ⇒ v = √(2eV / m) [m/s] ／ ローレンツ力 F = q v B = m v² / r [N]',
           maskParts: [
             { label: '運動エネルギー', text: '½ m v² = ' },
             { label: '静電エネルギー', mask: 'e × V' },
@@ -16400,7 +16400,7 @@
           lhs: 'f (P), V (Q)', unit: 'Hz, V',
           numerator: '周波数 f の調整 ＝ 有効電力 P（需要＜供給で周波数↑、需要＞供給で周波数↓）',
           denominator: '電圧 V の調整 ＝ 無効電力 Q（コンデンサSC投入で電圧↑、分路リアクトルShRで電圧↓）',
-          fullExpr: '周波数制御(P)：ガバナフリー(数秒) → LFC(数分) → ELD(経済配分)  ／  電圧制御(Q)：LRT・SC・ShR',
+          fullExpr: '周波数制御(P)：ガバナフリー(数秒) → LFC(数分) → ELD(経済配分) [Hz] ／ 電圧制御(Q)：LRT・SC・ShR [V]',
           maskParts: [
             { label: '周波数制御の担当', text: '周波数 f ＝ ' },
             { label: '有効電力か無効電力か', mask: '有効電力 P のバランス' },
@@ -16430,7 +16430,7 @@
           lhs: 'Z₀, v', unit: 'Ω, m/s',
           numerator: 'Z₀ = √(L ÷ C)（架空線:約400Ω / ケーブル:約30Ω） ／ 透過係数 = 2Z₂ ÷ (Z₁ + Z₂)',
           denominator: '伝搬速度 v = 1 ÷ √(L × C)（架空線は光速 c = 3×10⁸ m/s、ケーブルは約半分）',
-          fullExpr: 'Z₀ = √(L/C)  ／  v = 1/√(LC)  ／  開放端(Z₂=∞)で電圧は「2倍」に跳ね返る！',
+          fullExpr: 'Z₀ = √(L/C) [Ω] ／ v = 1/√(LC) [m/s] ／ 開放端(Z₂=∞)で電圧は「2倍」に跳ね返る！',
           maskParts: [
             { label: 'サージインピーダンス', text: 'Z₀ = ' },
             { label: 'LとCの比のルート', mask: '√(L ÷ C)' },
@@ -16462,7 +16462,7 @@
           lhs: 'In, Pl', unit: 'A, W',
           numerator: '平衡負荷の単相3線式：中性線電流 In = 0 A（行き1本＋帰り1本の200V送電と同じ！）',
           denominator: '同じ電線太さで同じ電力を送ると：電力損失は単相2線式の「1/4」、電圧降下は「1/2」',
-          fullExpr: '平衡単相3線式：In = 0 A ／ 1線電圧降下 ΔV = I r ／ 電力損失は単相2線式の 1/4 倍！',
+          fullExpr: '平衡単相3線式：In = 0 A [A] ／ 1線電圧降下 ΔV = I r [V] ／ 電力損失は単相2線式の 1/4 倍！',
           maskParts: [
             { label: '平衡時の中性線', text: '平衡時：中性線電流 In = ' },
             { label: '0アンペア', mask: '0 A' },
@@ -16524,7 +16524,7 @@
           lhs: '始動トルク順', unit: '比較',
           numerator: '始動トルク大 → 小：反発始動 ＞ コンデンサ始動 ＞ 分相始動 ＞ くま取りコイル形',
           denominator: 'ステッピングモータ：入力パルス数に比例して一定角度ずつ回転（オープンループ位置決め）',
-          fullExpr: '単相始動トルク順：コンデンサ始動 ＞ 分相始動 ＞ くま取りコイル形（最小・安価）',
+          fullExpr: '単相始動トルク順：コンデンサ始動 ＞ 分相始動 ＞ くま取りコイル形 [N·m]（最小・安価）',
           maskParts: [
             { label: '単相誘導機の特徴', text: '単相だけでは始動トルク = ' },
             { label: 'ゼロ', mask: '0（交番磁界のため）' },
@@ -16554,7 +16554,7 @@
           lhs: 'Ed', unit: 'V',
           numerator: '単相全波（ブリッジ）：Ed = (2√2 ÷ π) E ≒ 0.90 E  ／  三相全波：Ed = (3√2 ÷ π) V ≒ 1.35 V',
           denominator: 'サイリスタ制御整流回路（制御遅れ角 α）のときは、さらに「× cosα」を掛ける！',
-          fullExpr: '単相全波：Ed = 0.90 E cosα  ／  三相全波（ブリッジ）：Ed = 1.35 V cosα',
+          fullExpr: '単相全波：Ed = 0.90 E cosα [V] ／ 三相全波（ブリッジ）：Ed = 1.35 V cosα [V]',
           maskParts: [
             { label: '単相全波', text: '単相全波 Ed ≒ ' },
             { label: '単相の係数', mask: '0.90 × E (2√2/π)' },
@@ -16586,7 +16586,7 @@
           lhs: 'COP, M', unit: '無次元, W/m²',
           numerator: '暖房 COPh = (QL + W) ÷ W = COPc + 1  ／  熱放射発散度 M = σ × T⁴',
           denominator: '冷房 COPc = QL ÷ W（汲み上げた熱 ÷ 圧縮機の電気仕事 W）',
-          fullExpr: 'COPh = COPc + 1  ／  ステファン・ボルツマンの法則：M = σ × T⁴（絶対温度 T の4乗！）',
+          fullExpr: 'COPh = COPc + 1 ／ ステファン・ボルツマンの法則：M = σ × T⁴ [W/m²]（絶対温度 T の4乗！）',
           maskParts: [
             { label: 'ヒートポンプ', text: '暖房 COPh = ' },
             { label: '冷房との関係', mask: '冷房 COPc ＋ 1' },
@@ -16616,7 +16616,7 @@
           lhs: 'f(∞), PID', unit: '自動制御',
           numerator: '最終値の定理：lim(t→∞) f(t) = lim(s→0) [ s × F(s) ]',
           denominator: 'P(比例)：応答を速く ／ I(積分 1/s)：定常偏差を 0 に ／ D(微分 s)：振動・行き過ぎ抑制',
-          fullExpr: '最終値の定理：f(∞) = lim(s→0) s F(s)  ／  PID伝達関数：Kp(1 + 1/(Ti s) + Td s)',
+          fullExpr: '最終値の定理：f(∞) = lim(s→0) s F(s) ／ PID伝達関数：Kp(1 + 1/(Ti s) + Td s)',
           maskParts: [
             { label: '最終値の定理', text: 'f(∞) = lim(s→0) ' },
             { label: 'sを掛ける！', mask: 's × F(s)' },
@@ -16646,7 +16646,7 @@
           lhs: '2進数・論理', unit: 'bit',
           numerator: '2の補数（負数の表現）＝ 全ビット反転（1の補数） ＋ 1',
           denominator: '半加算器（Half Adder）：和 S = A ⊕ B（XOR） ／ 桁上げ C = A ・ B（AND）',
-          fullExpr: '2の補数 = ビット反転 + 1  ／  半加算器：和 S = XOR、桁上げ C = AND',
+          fullExpr: '2の補数 = ビット反転 + 1 [bit] ／ 半加算器：和 S = XOR、桁上げ C = AND',
           maskParts: [
             { label: '2の補数', text: '2の補数 ＝ ' },
             { label: '求め方', mask: '全ビット反転 ＋ 1' },
@@ -16678,7 +16678,7 @@
           lhs: '離隔距離', unit: 'm',
           numerator: '高圧架空電線（裸/絶縁電線）と建造物：上部造営材 2.0 m 以上 ／ 側方 1.2 m 以上',
           denominator: '低圧架空電線（絶縁電線）と建造物：上部造営材 1.0 m 以上 ／ 側方 0.6 m 以上（高圧の半分！）',
-          fullExpr: '高圧×建造物：上 2.0 m・横 1.2 m  ／  低圧×建造物：上 1.0 m・横 0.6 m  ／  高圧×樹木：接触しない',
+          fullExpr: '高圧×建造物：上 2.0 m・横 1.2 m [m] ／ 低圧×建造物：上 1.0 m・横 0.6 m [m] ／ 高圧×樹木：接触しない',
           maskParts: [
             { label: '高圧・上部', text: '高圧と建造物：上部 ' },
             { label: '高圧上', mask: '2.0 m 以上' },
@@ -16710,7 +16710,7 @@
           lhs: 'ZCT, DGR', unit: '保護設備',
           numerator: '混触防止板：高圧巻線と低圧巻線の間に金属板を挟み「B種接地」する',
           denominator: '地絡検出：ZCT（零相変流器）＋ GR（地絡継電器）または DGR（方向性地絡継電器＋ZPD）',
-          fullExpr: '混触防止板 ＝ B種接地  ／  地絡保護 ＝ ZCT(零相変流器) ＋ GR / DGR（方向性はZPD併用）',
+          fullExpr: '混触防止板 ＝ B種接地 [Ω] ／ 地絡保護 ＝ ZCT(零相変流器) ＋ GR / DGR [A]（方向性はZPD併用）',
           maskParts: [
             { label: '混触防止板', text: '混触防止板の接地 ＝ ' },
             { label: '何種接地？', mask: 'B種接地工事' },
@@ -16740,7 +16740,7 @@
           lhs: 'CB形 / PF・S形', unit: '受電設備',
           numerator: 'CB形（300kVA超）：主遮断装置に「VCB（真空遮断器）＋ OCR（過電流継電器）」を使用',
           denominator: 'PF・S形（300kVA以下）：主遮断装置に「LBS（高圧負荷開閉器）＋ PF（限流ヒューズ）」を使用',
-          fullExpr: '受電設備：CB形（VCB＋OCR） ／ 300kVA以下の簡易形：PF・S形（LBS＋限流ヒューズPF）',
+          fullExpr: '受電設備：CB形（VCB＋OCR）[kV·A] ／ 300kVA以下の簡易形：PF・S形（LBS＋限流ヒューズPF）[kV·A]',
           maskParts: [
             { label: '大容量(CB形)', text: 'CB形主遮断：' },
             { label: '遮断器＋リレー', mask: 'VCB（真空遮断器）＋ OCR' },
@@ -16770,7 +16770,7 @@
           lhs: 'PSEマーク', unit: '法規知識',
           numerator: '特定電気用品（◇ひし形PSE）：電線・ヒューズ・配線器具など危険度が高く「登録検査機関の適合性検査」が必須',
           denominator: '特定電気用品以外の電気用品（○丸形PSE）：家電製品など（自主検査でOK）',
-          fullExpr: '特定電気用品 ＝ ◇ひし形PSE（第三者検査必須）  ／  特定以外 ＝ ○丸形PSE（自主検査）',
+          fullExpr: '特定電気用品 ＝ ◇ひし形PSE（第三者検査必須） ／ 特定以外 ＝ ○丸形PSE（自主検査）',
           maskParts: [
             { label: '特定電気用品', text: '特定電気用品：' },
             { label: 'マークの形', mask: '◇ ひし形 PSE（第三者適合検査）' },
@@ -17295,7 +17295,7 @@
         // ---------- 理論 (10) ----------
         {
           id: 'fm-1', category: '理論', icon: '⚡', title: '並列抵抗の合成（和分の積）',
-          formula: 'R = (R₁ × R₂) ÷ (R₁ + R₂)',
+          formula: 'R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω]',
           tip: 'R₁とR₂を同じ値にすると合成抵抗Rはちょうど「半分」になります！また合成抵抗は必ず小さい方の抵抗よりさらに小さくなります。',
           controls: [
             { key: 'r1', label: '抵抗 R₁', min: 1, max: 30, step: 1, unit: 'Ω', def: 6 },
@@ -17315,7 +17315,7 @@
         },
         {
           id: 'fm-77', category: '理論', icon: '⚡', title: 'テブナンの定理（等価回路＆最大電力）',
-          formula: 'I = V₀ ÷ (R₀ + R_L) ／ P_L = I² × R_L',
+          formula: 'I = V₀ ÷ (R₀ + R_L) [A] ／ P_L = I² × R_L [W]',
           tip: '負荷抵抗 R_L を内部抵抗 R₀ と同じ値（R_L = R₀）に合わせると、負荷が受け取る電力 P_L が最大（V₀² ÷ 4R₀）になることを体感してみよう！',
           controls: [
             { key: 'v0', label: '開放電圧 V₀', min: 6, max: 60, step: 2, unit: 'V', def: 24 },
@@ -17338,7 +17338,7 @@
         },
         {
           id: 'fm-2', category: '理論', icon: '⚡', title: 'クーロンの法則（静電気力 F）',
-          formula: 'F = 9×10⁹ × (Q₁ × Q₂) ÷ r²',
+          formula: 'F = 9×10⁹ × (Q₁ × Q₂) ÷ r² [N]',
           tip: '距離 r を 1m → 2m（2倍）にすると、分母の r² により静電気力 F は一気に「1/4倍」に減ります！',
           controls: [
             { key: 'q1', label: '電荷 Q₁', min: 1, max: 10, step: 1, unit: 'μC', def: 2 },
@@ -17358,7 +17358,7 @@
         },
         {
           id: 'fm-3', category: '理論', icon: '⚡', title: '平行板コンデンサの静電容量 C',
-          formula: 'C = ε₀ × εr × (S ÷ d)',
+          formula: 'C = ε₀ × εr × (S ÷ d) [F]',
           tip: '極板面積 S を広く（分子大）、間隔 d を狭く（分母小）、比誘電率 εr を大きくするほど容量 C が増えます！',
           controls: [
             { key: 'er', label: '比誘電率 εr', min: 1, max: 10, step: 1, unit: '倍', def: 4 },
@@ -17378,7 +17378,7 @@
         },
         {
           id: 'fm-4', category: '理論', icon: '⚡', title: 'コンデンサの静電エネルギー W',
-          formula: 'W = ½ × C × V²',
+          formula: 'W = ½ × C × V² [J]',
           tip: '電圧 V を 100V → 200V（2倍）にすると、V² の効果で蓄えられるエネルギー W は「4倍」に跳ね上がります！',
           controls: [
             { key: 'c', label: '静電容量 C', min: 10, max: 200, step: 10, unit: 'μF', def: 50 },
@@ -17398,7 +17398,7 @@
         },
         {
           id: 'fm-5', category: '理論', icon: '⚡', title: 'コイルの磁気エネルギー W',
-          formula: 'W = ½ × L × I²',
+          formula: 'W = ½ × L × I² [J]',
           tip: '電流 I を2倍にすると磁気エネルギーは4倍、3倍にすると9倍！コンデンサの ½CV² と完全なペアです。',
           controls: [
             { key: 'l', label: 'インダクタンス L', min: 0.1, max: 2.0, step: 0.1, unit: 'H', def: 0.4 },
@@ -17417,7 +17417,7 @@
         },
         {
           id: 'fm-6', category: '理論', icon: '⚡', title: 'リアクタンス XL（コイル）＆ XC（コンデンサ）',
-          formula: 'XL = 2πfL ／ XC = 1 ÷ (2πfC)',
+          formula: 'XL = 2πfL [Ω] ／ XC = 1 ÷ (2πfC) [Ω]',
           tip: '周波数 f を上げるほど、コイル XL は増え、コンデンサ XC は逆に減っていく対比を一目で体感できます！',
           controls: [
             { key: 'f', label: '周波数 f', min: 10, max: 200, step: 10, unit: 'Hz', def: 50 },
@@ -17438,7 +17438,7 @@
         },
         {
           id: 'fm-7', category: '理論', icon: '⚡', title: 'RLC直列共振周波数 f₀',
-          formula: 'f₀ = 1 ÷ (2π √(L × C))',
+          formula: 'f₀ = 1 ÷ (2π √(L × C)) [Hz]',
           tip: '周波数 f を共振周波数 f₀ にピタリと合わせると XL＝XC で打ち消し合い、電流が一気に最大（10A）へ振り切れます！',
           controls: [
             { key: 'f', label: '電源周波数 f', min: 100, max: 1500, step: 10, unit: 'Hz', def: 500 },
@@ -17463,7 +17463,7 @@
         },
         {
           id: 'fm-8', category: '理論', icon: '⚡', title: 'Y結線・Δ結線の √3 倍 ＆ Δ→Y変換(1/3)',
-          formula: 'Y: Vl=√3Vp ／ Δ: Il=√3Ip ／ RY = RΔ ÷ 3',
+          formula: 'Y: Vl = √3 Vp [V] ／ Δ: Il = √3 Ip [A] ／ RY = RΔ ÷ 3 [Ω]',
           tip: 'Y結線は「電圧が√3倍」、Δ結線は「電流が√3倍」！ ΔからYに等価変換すると抵抗は必ず 1/3 になります。',
           controls: [
             { key: 'vp', label: 'Y結線の相電圧 Vp', min: 100, max: 400, step: 10, unit: 'V', def: 115 },
@@ -17483,7 +17483,7 @@
         },
         {
           id: 'fm-9', category: '理論', icon: '⚡', title: '三相交流電力 P・Q・S（電力三角形）',
-          formula: 'P = √3 V I cosθ ／ Q = √3 V I sinθ',
+          formula: 'P = √3 V I cosθ [W] ／ Q = √3 V I sinθ [var]',
           tip: '力率 cosθ を 1.0 に近づけるほど無効電力 Q が 0 に近づき、同じ電流 I でもより多くの有効電力 P を送れます！',
           controls: [
             { key: 'v', label: '線間電圧 V', min: 100, max: 6600, step: 100, unit: 'V', def: 200 },
@@ -17590,7 +17590,7 @@
         },
         {
           id: 'fm-14', category: '電力', icon: '🗼', title: '架空送電線のたるみ D ＆ 実長 L',
-          formula: 'D = (W × S²) ÷ (8 × T) ／ L = S + 8D²/(3S)',
+          formula: 'D = (W × S²) ÷ (8 × T) [m] ／ L = S + 8D²/(3S) [m]',
           tip: '径間 S を 100m → 200m（2倍）に広げると、S² の効果でたるみ D は「4倍」に急増します！',
           customType: 'sag',
           controls: [
@@ -17612,7 +17612,7 @@
         },
         {
           id: 'fm-15', category: '電力', icon: '🗼', title: '配電線の電圧降下 ΔV（単相2線 vs 三相3線）',
-          formula: '三相：ΔV = √3 I (Rcosθ + Xsinθ) ／ 単相：係数 2',
+          formula: '三相：ΔV = √3 I (Rcosθ + Xsinθ) [V] ／ 単相：ΔV = 2 I (Rcosθ + Xsinθ) [V]',
           tip: '後ろの I(Rcosθ+Xsinθ) は共通！先頭が三相3線なら「√3」、単相2線なら「2」になる違いをリアルタイム比較！',
           controls: [
             { key: 'i', label: '線電流 I', min: 20, max: 200, step: 10, unit: 'A', def: 100 },
@@ -17635,7 +17635,7 @@
         },
         {
           id: 'fm-16', category: '電力', icon: '🗼', title: '三相3線式の送電損失 Pl ∝ 1/(V²cos²θ)',
-          formula: 'Pl = 3 I² r = P² r ÷ (V² cos²θ)',
+          formula: 'Pl = 3 I² r = P² r ÷ (V² cos²θ) [W]',
           tip: '送電電圧 V を 2倍 に昇圧すると送電損失は一気に「25%（1/4）」、3倍で「11%（1/9）」へ激減します！',
           controls: [
             { key: 'v', label: '送電電圧 V の倍率', min: 1, max: 5, step: 0.5, unit: '倍', def: 2 },
@@ -17655,7 +17655,7 @@
         },
         {
           id: 'fm-17', category: '電力', icon: '🗼', title: '百分率インピーダンス %Z ＆ 三相短絡電流 Is',
-          formula: 'Is = (100 ÷ %Z) × In ／ %Z_base = %Z × (P_base/Pn)',
+          formula: 'Is = (100 ÷ %Z) × In [A] ／ %Z_base = %Z × (P_base/Pn) [%]',
           tip: '%Z が小さいほど短絡電流 Is は大きくなります（例：%Z=5% なら定格電流の 20倍）！',
           controls: [
             { key: 'pz', label: '百分率インピーダンス %Z', min: 2, max: 20, step: 1, unit: '%', def: 5 },
@@ -17675,7 +17675,7 @@
         },
         {
           id: 'fm-18', category: '電力', icon: '🗼', title: '変圧器並行運転の負荷分担 PA : PB',
-          formula: 'PA : PB = (PnA ÷ %ZA) : (PnB ÷ %ZB)',
+          formula: 'PA : PB = (PnA ÷ %ZA) : (PnB ÷ %ZB) [kV·A]',
           tip: '同じ容量の2台なら「%Z が小さい変圧器」ほど多くの負荷を背負います（逆比）！',
           controls: [
             { key: 'za', label: '変圧器A の %ZA', min: 2, max: 10, step: 1, unit: '%', def: 4 },
@@ -17697,7 +17697,7 @@
         },
         {
           id: 'fm-19', category: '電力', icon: '🗼', title: '送電線の充電電流 Ic ＆ 三相充電容量 Qc',
-          formula: 'Ic = 2πfC(V/√3) ／ Qc = 2πf C V²',
+          formula: 'Ic = 2πfC(V/√3) [A] ／ Qc = 2πf C V² [var]',
           tip: '3相充電容量 Qc = 2πfCV² では √3 が約分で消え、電圧 V の「2乗」に比例して充電容量が急増します！',
           controls: [
             { key: 'v', label: '線間電圧 V', min: 6.6, max: 154, step: 6.6, unit: 'kV', def: 66 },
@@ -17740,7 +17740,7 @@
         },
         {
           id: 'fm-21', category: '機械', icon: '⚙️', title: '誘導電動機の滑り s ＆ 実速度 N',
-          formula: 's = (Ns − N) ÷ Ns ／ N = Ns(1 − s)',
+          formula: 's = (Ns − N) ÷ Ns（比率） ／ N = Ns(1 − s) [min⁻¹]',
           tip: '滑りの分母は必ず同期速度 Ns！ s = 0% で同期速度、s = 100%（s=1）で停止（始動時）です。',
           controls: [
             { key: 'ns', label: '同期速度 Ns', options: [1500, 1800, 1000, 1200], unit: 'min⁻¹', def: 1500 },
@@ -17759,7 +17759,7 @@
         },
         {
           id: 'fm-22', category: '機械', icon: '⚙️', title: '誘導機の黄金比 P₂ : Pc₂ : Pm = 1 : s : (1−s)',
-          formula: 'Pc₂ = s × P₂ ／ Pm = (1 − s) × P₂',
+          formula: 'Pc₂ = s × P₂ [W] ／ Pm = (1 − s) × P₂ [W]',
           tip: '二次入力 P₂ のうち「滑った分 s が銅損（熱ロス）」「残った (1−s) が機械的出力」になる黄金比を体感！',
           controls: [
             { key: 'p2', label: '二次入力 P₂', min: 5, max: 50, step: 5, unit: 'kW', def: 20 },
@@ -17780,7 +17780,7 @@
         },
         {
           id: 'fm-23', category: '機械', icon: '⚙️', title: '変圧器の最大効率負荷率 m = √(Pi ÷ Pc)',
-          formula: 'Pi = m² × Pc ⇒ m = √(Pi ÷ Pc)',
+          formula: 'Pi = m² × Pc [W] ⇒ m = √(Pi ÷ Pc) × 100 [%]',
           tip: '鉄損 Pi（固定）と銅損 m²Pc（負荷率の2乗に比例）が等しくなる負荷率 m で効率が最大になります！',
           controls: [
             { key: 'pi', label: '鉄損 Pi（無負荷損）', min: 100, max: 800, step: 100, unit: 'W', def: 200 },
@@ -17800,7 +17800,7 @@
         },
         {
           id: 'fm-24', category: '機械', icon: '⚙️', title: '直流電動機の逆起電力 E ＆ 弱め界磁速度制御 N',
-          formula: 'E = V − Ia Ra ／ N ∝ E ÷ Φ（磁束Φに反比例！）',
+          formula: 'E = V − Ia Ra [V] ／ N ∝ E ÷ Φ [min⁻¹]（磁束Φに反比例！）',
           tip: '界磁磁束 Φ を 100% → 50% に弱めると、分母の Φ が半分になるため回転速度 N は逆に「2倍」に跳ね上がります！',
           controls: [
             { key: 'ia', label: '電機子電流 Ia (V=200V, Ra=0.2Ω)', min: 10, max: 100, step: 10, unit: 'A', def: 50 },
@@ -17840,7 +17840,7 @@
         },
         {
           id: 'fm-26', category: '機械', icon: '⚙️', title: '同期発電機の短絡比 K = 100 ÷ %Zs',
-          formula: 'K = Is ÷ In = 100 ÷ %Zs',
+          formula: 'K = Is ÷ In = 100 ÷ %Zs（短絡比・無次元）',
           tip: '短絡比 K と %Zs は逆数の関係！ K が大きいほど同期インピーダンスが小さく安定度の高い「鉄機械」になります。',
           controls: [
             { key: 'pzs', label: '百分率同期インピーダンス %Zs', min: 40, max: 200, step: 10, unit: '%', def: 80 }
@@ -17880,7 +17880,7 @@
         },
         {
           id: 'fm-28', category: '機械', icon: '⚙️', title: '負帰還制御系の閉ループ伝達関数 W = G/(1+GH)',
-          formula: 'W(s) = G ÷ (1 + G × H)',
+          formula: 'W(s) = G ÷ (1 + G × H)（伝達関数・無次元）',
           tip: '負帰還（−）のとき分母は「1 ＋ GH」！ G がとても大きいと W ≈ 1/H に近づき、帰還 H だけで出力を安定制御できます。',
           controls: [
             { key: 'g', label: '前向き伝達関数 G', min: 1, max: 50, step: 1, unit: '', def: 10 },
@@ -17922,7 +17922,7 @@
         // ---------- 法規 (7) ----------
         {
           id: 'fm-30', category: '法規', icon: '⚖️', title: '需要率・負荷率・不等率 ＆ 合成最大電力',
-          formula: '合成最大 ＝ (各設備容量×需要率の和) ÷ 不等率',
+          formula: '合成最大 ＝ (各設備容量×需要率の和) ÷ 不等率 [kW]',
           tip: '不等率は常に 1 以上（≧1）！ 不等率が大きいほどピークが分散して、必要な変圧器容量（合成最大電力）が小さくなります。',
           controls: [
             { key: 'sumMax', label: '各需要家の最大電力の和', min: 100, max: 600, step: 30, unit: 'kW', def: 330 },
@@ -17983,7 +17983,7 @@
         },
         {
           id: 'fm-33', category: '法規', icon: '⚖️', title: '最大使用電圧 ＆ 交流・直流絶縁耐力試験電圧',
-          formula: '最大使用 Em = Vn × (1.15/1.1) ／ 試験 Et = Em × 1.5',
+          formula: '最大使用 Em = Vn × (1.15/1.1) [V] ／ 試験 Et = Em × 1.5 [V]',
           tip: '公称電圧 6,600V → 最大使用 6,900V → 交流試験 10,350V（10分間）→ 直流試験 20,700V（2倍）を即確認！',
           controls: [
             { key: 'vn', label: '公称電圧 Vn', options: [3300, 6600], unit: 'V', def: 6600 }
@@ -18003,7 +18003,7 @@
         },
         {
           id: 'fm-34', category: '法規', icon: '⚖️', title: '低圧電路の絶縁抵抗値 3区分判定',
-          formula: '対地150V以下:0.1MΩ ／ 300V以下:0.2MΩ ／ 300V超:0.4MΩ',
+          formula: '対地150V以下：0.1 MΩ ／ 300V以下：0.2 MΩ ／ 300V超：0.4 MΩ [MΩ]',
           tip: '「0.1 → 0.2 → 0.4 MΩ」の倍々リズム！単相3線100/200Vは対地電圧が100Vなので 0.1 MΩ 以上になります。',
           controls: [
             { key: 'v', label: '電路の対地電圧（使用電圧）', options: [100, 200, 400], unit: 'V', def: 200 }
@@ -18042,7 +18042,7 @@
         },
         {
           id: 'fm-36', category: '法規', icon: '⚖️', title: '高圧電路の1線地絡電流 Ig（端数切り上げ）',
-          formula: '架空電線：Ig = 1 + 切上げ(((V/3)L−100)÷150)（最小2A ／ ケーブルは (V/3L\'−1)÷2）',
+          formula: '架空電線：Ig = 1 + 切上げ(((V/3)L−100)÷150) [A]（最小2A） ／ ケーブル：Ig = 1 + 切上げ(((V/3)L\'−1)÷2) [A]',
           tip: '6.6kVなら V/3 = 2.2！カッコ内の割り算で出た小数点以下は四捨五入ではなく必ず「切り上げ」て安全側にします。',
           controls: [
             { key: 'l', label: '高圧架空電線（ケーブル以外）の電線延長 L (V=6.6kV)', min: 20, max: 400, step: 10, unit: 'km', def: 120 }
@@ -18063,7 +18063,7 @@
         // ---------- 追加20公式のインタラクティブ実験ラボ（fm-37〜fm-56） ----------
         {
           id: 'fm-37', category: '理論', icon: '⚡', title: '磁気回路のオームの法則（NI = ΦRm）',
-          formula: 'NI = Φ × Rm ／ Rm = l ÷ (μ × S)',
+          formula: 'NI = Φ × Rm [A] ／ Rm = l ÷ (μ × S) [A/Wb]',
           tip: '磁路長 l が長いほど（分子大）、断面積 S が狭いほど（分母小）磁気抵抗 Rm が大きくなり、磁束 Φ が減ります！',
           controls: [
             { key: 'ni', label: '起磁力 NI (巻数×電流)', min: 100, max: 2000, step: 100, unit: 'A', def: 500 },
@@ -18085,7 +18085,7 @@
         },
         {
           id: 'fm-38', category: '理論', icon: '⚡', title: '直線電流の磁界 H = I/(2πr) ＆ 平行導体間力',
-          formula: 'H = I ÷ (2π r) ／ F = (μ₀ I₁ I₂ l) ÷ (2π r)',
+          formula: 'H = I ÷ (2π r) [A/m] ／ F = (μ₀ I₁ I₂ l) ÷ (2π r) [N]',
           tip: '分母は円周「2πr（1乗）」！ 距離 r を2倍にすると磁界 H は 1/2（半分）になります（クーロン力の 1/4 と比較しよう）。',
           controls: [
             { key: 'i', label: '電流 I', min: 10, max: 200, step: 10, unit: 'A', def: 62.8 },
@@ -18105,7 +18105,7 @@
         },
         {
           id: 'fm-39', category: '理論', icon: '⚡', title: 'コンデンサ直列合成 C ＆ 逆比分圧 V₁, V₂',
-          formula: 'C = (C₁C₂)/(C₁+C₂) ／ V₁ = V × C₂/(C₁+C₂)',
+          formula: 'C = (C₁C₂)/(C₁+C₂) [F] ／ V₁ = V × C₂/(C₁+C₂) [V]',
           tip: 'C₁ を小さくするほど、C₁ 側にかかる電圧 V₁ がどんどん高くなる（容量の逆比）様子を体感しよう！',
           controls: [
             { key: 'c1', label: 'コンデンサ C₁', min: 1, max: 12, step: 1, unit: 'μF', def: 3 },
@@ -18126,7 +18126,7 @@
         },
         {
           id: 'fm-40', category: '理論', icon: '⚡', title: '過渡現象の時定数 τ（RC=CR vs RL=L/R）',
-          formula: 'RC回路：τ = C × R ／ RL回路：τ = L ÷ R',
+          formula: 'RC回路：τ = C × R [s] ／ RL回路：τ = L ÷ R [s]',
           tip: '抵抗 R を大きくすると、RC回路の時定数は「長く」なり、RL回路の時定数は逆に「短く」なります！',
           controls: [
             { key: 'r', label: '抵抗 R（RCは分子、RLは分母！）', min: 10, max: 200, step: 10, unit: 'Ω', def: 50 },
@@ -18147,7 +18147,7 @@
         },
         {
           id: 'fm-41', category: '理論', icon: '⚡', title: '分流器 Rs = ra/(m−1) ＆ 倍率器 Rm = (m−1)rv',
-          formula: '分流器(並列)：ra÷(m−1) ／ 倍率器(直列)：(m−1)×rv',
+          formula: '分流器(並列)：Rs = ra ÷ (m−1) [Ω] ／ 倍率器(直列)：Rm = (m−1) × rv [Ω]',
           tip: '倍率 m を大きくするほど、電流計の分流器 Rs は小さく（割り算）、電圧計の倍率器 Rm は大きく（掛け算）なります！',
           controls: [
             { key: 'm', label: '測定範囲の拡大倍率 m', min: 2, max: 10, step: 1, unit: '倍', def: 5 },
@@ -18167,7 +18167,7 @@
         },
         {
           id: 'fm-42', category: '理論', icon: '⚡', title: 'オペアンプ増幅率（反転 −R₂/R₁ vs 非反転 1+R₂/R₁）',
-          formula: '反転：−(R₂/R₁) ／ 非反転：1 + (R₂/R₁)',
+          formula: '反転：Av = −(R₂/R₁) [倍] ／ 非反転：Av = 1 + (R₂/R₁) [倍]',
           tip: '帰還抵抗 R₂ が分子、入力抵抗 R₁ が分母！非反転増幅は常に反転より「1だけ大きく（＋符号）」なります。',
           controls: [
             { key: 'r1', label: '入力抵抗 R₁（分母）', min: 5, max: 50, step: 5, unit: 'kΩ', def: 10 },
@@ -18187,7 +18187,7 @@
         },
         {
           id: 'fm-43', category: '理論', icon: '⚡', title: 'RLC直列インピーダンス Z ＆ 相互インダクタンス M',
-          formula: 'Z = √(R² + (XL − XC)²) ／ M = k√(L₁L₂)',
+          formula: 'Z = √(R² + (XL − XC)²) [Ω] ／ M = k√(L₁L₂) [H]',
           tip: 'XL と XC を同じ値にすると (XL−XC) = 0 となって、Z が最小値 R にピタリと一致します！',
           controls: [
             { key: 'r', label: '抵抗 R', min: 2, max: 20, step: 2, unit: 'Ω', def: 6 },
@@ -18209,7 +18209,7 @@
         },
         {
           id: 'fm-44', category: '電力', icon: '🗼', title: '水車の比速度 Ns = N√P ÷ H^(5/4)',
-          formula: 'Ns = N × √P ÷ H^(5/4)',
+          formula: 'Ns = N × √P ÷ H^(5/4) [m·kW]',
           tip: '落差 H が高くなるほど比速度 Ns が小さくなり（ペルトン向き）、落差 H が低いほど Ns が大きくなります（カプラン向き）！',
           controls: [
             { key: 'h', label: '有効落差 H（分母の5/4乗！）', min: 10, max: 400, step: 10, unit: 'm', def: 100 },
@@ -18252,7 +18252,7 @@
         },
         {
           id: 'fm-46', category: '電力', icon: '🗼', title: '送電線の安定極限電力 P = (VsVr/X)sinδ',
-          formula: 'P = (Vs × Vr ÷ X) × sinδ',
+          formula: 'P = (Vs × Vr ÷ X) × sinδ [W]',
           tip: '相差角 δ を 90° にすると sin90° = 1 で送電電力が最大（安定極限）になります！また電圧Vを上げ・Xを下げるほど大電力を送れます。',
           controls: [
             { key: 'deg', label: '相差角 δ（90°で最大！）', min: 0, max: 90, step: 5, unit: '°', def: 30 },
@@ -18292,7 +18292,7 @@
         },
         {
           id: 'fm-48', category: '機械', icon: '⚙️', title: '変圧器2台の V結線（出力 √3 P₁・86.6%・57.7%）',
-          formula: 'Pv = √3 P₁ ／ 利用率 86.6% ／ Δ比 57.7%',
+          formula: 'Pv = √3 P₁ [kV·A] ／ 利用率 86.6% ／ Δ比 57.7%',
           tip: '1台容量 P₁ を変えても、利用率（86.6%）と Δ-Δ結線に対する出力比（57.7%）は常に一定になります！',
           controls: [
             { key: 'p1', label: '単相変圧器1台の定格容量 P₁', min: 10, max: 500, step: 10, unit: 'kV·A', def: 100 }
@@ -18310,7 +18310,7 @@
         },
         {
           id: 'fm-49', category: '機械', icon: '⚙️', title: '直流機のトルク T = k\'ΦIa（分巻 vs 直巻）',
-          formula: '分巻：T ∝ Ia ／ 直巻：T ∝ Ia²（2乗！）',
+          formula: '分巻：T ∝ Ia [N·m] ／ 直巻：T ∝ Ia² [N·m]（2乗！）',
           tip: '電流 Ia を 2倍 にすると、分巻電動機はトルク 2倍、直巻電動機は「4倍（2乗）」に跳ね上がる違いを体感しよう！',
           controls: [
             { key: 'ia', label: '電機子電流 Ia の倍率', min: 0.5, max: 3.0, step: 0.5, unit: '倍', def: 2.0 }
@@ -18329,7 +18329,7 @@
         },
         {
           id: 'fm-50', category: '機械', icon: '⚙️', title: '同期発電機の出力 P = (EV / Xs) sinδ',
-          formula: 'P = (E × V ÷ Xs) × sinδ（δ=90°で脱調限界）',
+          formula: 'P = (E × V ÷ Xs) × sinδ [W]（δ=90°で脱調限界）',
           tip: '負荷角 δ = 90° で最大出力に達します！誘導起電力 E（界磁電流）を大きくするほど脱調しにくく安定します。',
           controls: [
             { key: 'deg', label: '負荷角 δ（90°で最大！）', min: 0, max: 90, step: 5, unit: '°', def: 30 },
@@ -18349,7 +18349,7 @@
         },
         {
           id: 'fm-51', category: '機械', icon: '⚙️', title: '直流チョッパ（降圧 αE vs 昇圧 E/(1−α)）',
-          formula: '降圧：Vo = α E ／ 昇圧：Vo = E ÷ (1 − α)',
+          formula: '降圧：Vo = α E [V] ／ 昇圧：Vo = E ÷ (1 − α) [V]',
           tip: '通流率 α を 0.8 にすると、降圧は 80V、昇圧は 100 ÷ 0.2 ＝「500V」に一気に昇圧されます！',
           controls: [
             { key: 'e', label: '直流入力電圧 E', min: 50, max: 200, step: 50, unit: 'V', def: 100 },
@@ -18411,7 +18411,7 @@
         },
         {
           id: 'fm-54', category: '法規', icon: '⚖️', title: '変圧器の全日効率（鉄損は常に 24h 分！）',
-          formula: 'η_day = 全出力 ÷ (全出力 + 24Pi + Σm²Pc t)',
+          formula: 'η_day = 全出力 ÷ (全出力 + 24Pi + Σm²Pc t) × 100 [%]',
           tip: '稼働時間 t が短くても、鉄損 Pi は常に「24時間分（×24）」かかるため、無負荷時間が長いほど全日効率が下がります！',
           controls: [
             { key: 'h', label: '1日の定格運転時間 (残り無負荷)', min: 2, max: 24, step: 2, unit: '時間', def: 12 },
@@ -18434,7 +18434,7 @@
         },
         {
           id: 'fm-55', category: '法規', icon: '⚖️', title: '電柱の支線張力 T = Th ÷ sinθ（＆安全率1.5）',
-          formula: '張力 T = Th ÷ sinθ ／ 必要強度 ≧ 1.5 × T',
+          formula: '張力 T = Th ÷ sinθ [kN] ／ 必要強度 ≧ 1.5 × T [kN]',
           tip: '電柱と支線の角度 θ が狭くなる（30°など）ほど sinθ が小さくなり、支線には水平荷重の 2 倍もの張力がかかります！',
           controls: [
             { key: 'th', label: '電柱の水平荷重 Th', min: 2, max: 20, step: 1, unit: 'kN', def: 10 },
@@ -18455,7 +18455,7 @@
         },
         {
           id: 'fm-56', category: '法規', icon: '⚖️', title: '風力発電の出力 P = ½ ρ A v³ Cp（風速の3乗！）',
-          formula: 'P = ½ × ρ × πr² × v³ × Cp',
+          formula: 'P = ½ × ρ × πr² × v³ × Cp [W]',
           tip: '風速 v を 5m/s → 10m/s（2倍）にすると、v³（3乗）の威力で発電出力は一気に「8倍」に爆増します！',
           controls: [
             { key: 'v', label: '風速 v（3乗で効く！）', min: 3, max: 15, step: 1, unit: 'm/s', def: 8 },
@@ -18477,7 +18477,7 @@
         // ---------- 100%過去問カバー追加20公式の実験ラボ（fm-57〜fm-76） ----------
         {
           id: 'fm-57', category: '理論', icon: '⚡', title: '最大電力供給の定理（RL = R₀ で最大！）',
-          formula: 'P = RL × (V₀ ÷ (R₀ + RL))² ／ Pmax = V₀² ÷ 4R₀',
+          formula: 'P = RL × (V₀ ÷ (R₀ + RL))² [W] ／ Pmax = V₀² ÷ 4R₀ [W]',
           tip: '負荷抵抗 RL を内部抵抗 R₀（5Ω）にピタリと一致させた瞬間、消費電力 P が最大値（20W）に到達します！',
           controls: [
             { key: 'rl', label: '負荷抵抗 RL（R₀=5Ωに合わせてみよう！）', min: 1, max: 15, step: 1, unit: 'Ω', def: 5 },
@@ -18500,7 +18500,7 @@
         },
         {
           id: 'fm-58', category: '理論', icon: '⚡', title: '円形コイル H=NI/2r ＆ ソレノイド H=NI/l',
-          formula: '円形コイル：NI ÷ 2r（πなし！） ／ ソレノイド：NI ÷ l',
+          formula: '円形コイル：H = NI ÷ 2r [A/m]（πなし！） ／ ソレノイド：H = NI ÷ l [A/m]',
           tip: '円形コイルには π がつきません！ 巻数 N を増やすほど、半径 r を小さくするほど中心の磁界 H が強くなります。',
           controls: [
             { key: 'n', label: '巻数 N', min: 1, max: 50, step: 1, unit: '回', def: 10 },
@@ -18521,7 +18521,7 @@
         },
         {
           id: 'fm-59', category: '理論', icon: '⚡', title: '導体球 C=4πεa ＆ 同軸ケーブル C=2πε/ln(b/a)',
-          formula: '導体球：C = 4πεa ／ 同軸：2πε ÷ ln(b/a)',
+          formula: '導体球：C = 4πεa [F] ／ 同軸：C = 2πε ÷ ln(b/a) [F/m]',
           tip: '同軸ケーブルの外径 b と内径 a の比 (b/a) が 1 に近づくほど対数分母 ln(b/a) が小さくなり、容量 C が急増します！',
           controls: [
             { key: 'a', label: '導体半径 a', min: 1, max: 10, step: 1, unit: 'cm', def: 2 },
@@ -18542,7 +18542,7 @@
         },
         {
           id: 'fm-60', category: '理論', icon: '⚡', title: 'ひずみ波交流の実効値 I = √(I₀² + I₁² + I₃²)',
-          formula: 'I = √(I₀² + I₁² + I₃²)',
+          formula: 'I = √(I₀² + I₁² + I₃²) [A]',
           tip: '直流 3A ＋ 基本波 4A → 7A ではなく「√(3²+4²) ＝ 5A」になることをスライダーで確認しよう！',
           controls: [
             { key: 'i0', label: '直流分 I₀', min: 0, max: 10, step: 1, unit: 'A', def: 3 },
@@ -18562,7 +18562,7 @@
         },
         {
           id: 'fm-61', category: '理論', icon: '⚡', title: 'トランジスタ電流増幅 Ic = hFE × Ib',
-          formula: 'Ic = hFE × Ib ／ Ie = Ib + Ic',
+          formula: 'Ic = hFE × Ib [A] ／ Ie = Ib + Ic [A]',
           tip: 'わずかなベース電流 Ib を変えるだけで、コレクタ電流 Ic が hFE 倍（数十〜数百倍）に大きく増幅されます！',
           controls: [
             { key: 'hfe', label: '電流増幅率 hFE (β)', min: 20, max: 200, step: 10, unit: '倍', def: 100 },
@@ -18583,7 +18583,7 @@
         },
         {
           id: 'fm-62', category: '理論', icon: '⚡', title: '電子の加速エネルギー ½mv² = eV',
-          formula: 'v = √(2 e V ÷ m)（速度は √V に比例！）',
+          formula: 'v = √(2 e V ÷ m) [m/s]（速度は √V に比例！）',
           tip: '加速電圧 V を 100V → 400V（4倍）にすると、速度 v は √4 ＝「2倍」になります！',
           controls: [
             { key: 'v', label: '加速電圧 V', min: 100, max: 1600, step: 100, unit: 'V', def: 400 }
@@ -18601,7 +18601,7 @@
         },
         {
           id: 'fm-63', category: '電力', icon: '🗼', title: 'コンバインドサイクル総合熱効率 η_cc',
-          formula: 'η_cc = η_g + (1 − η_g) × η_s',
+          formula: 'η_cc = (η_g + (1 − η_g) × η_s) × 100 [%]',
           tip: 'ガスタービン(η_g)の排熱を蒸気タービン(η_s)で回収するため、総合効率が 50〜60% 超へ跳ね上がります！',
           controls: [
             { key: 'eg', label: 'ガスタービン効率 η_g', min: 25, max: 45, step: 5, unit: '%', def: 35 },
@@ -18640,7 +18640,7 @@
         },
         {
           id: 'fm-65', category: '電力', icon: '🗼', title: '進行波のサージインピーダンス Z₀ ＆ 透過電圧',
-          formula: 'Z₀ = √(L/C) ／ 透過電圧 = E × 2Z₂ ÷ (Z₁ + Z₂)',
+          formula: 'Z₀ = √(L/C) [Ω] ／ 透過電圧 = E × 2Z₂ ÷ (Z₁ + Z₂) [V]',
           tip: '架空線(400Ω)から開放端(∞)へ入ると電圧は「2倍」に跳ね上がり、地中ケーブル(30Ω)へ入ると急減衰します！',
           controls: [
             { key: 'z2', label: '接続先のサージインピーダンス Z₂', options: [30, 400, 100000], unit: 'Ω', def: 100000 }
@@ -18660,7 +18660,7 @@
         },
         {
           id: 'fm-66', category: '電力', icon: '🗼', title: '単相3線式の不平衡時の中性線電流 In',
-          formula: '中性線電流 In = |I₁ − I₂|（平衡時 In = 0 A！）',
+          formula: '中性線電流 In = |I₁ − I₂| [A]（平衡時 In = 0 A！）',
           tip: '上側 I₁ と下側 I₂ を同じ値にすると中性線電流 In がピタリと 0 A になり、線路損失が単相2線式の 1/4 になります！',
           controls: [
             { key: 'i1', label: '上側 100V 負荷電流 I₁', min: 0, max: 30, step: 2, unit: 'A', def: 20 },
@@ -18679,7 +18679,7 @@
         },
         {
           id: 'fm-67', category: '電力', icon: '🗼', title: '地中ケーブルの誘電体損 Wd = ωCV²tanδ',
-          formula: 'Wd = 2πf × C × V² × tanδ',
+          formula: 'Wd = 2πf × C × V² × tanδ [W]',
           tip: '電圧 V の2乗と誘電正接 tanδ に比例！ 絶縁劣化で tanδ が増えると発熱（誘電体損）が急増します。',
           controls: [
             { key: 'v', label: '印加電圧 V', min: 6.6, max: 66, step: 6.6, unit: 'kV', def: 22 },
@@ -18699,7 +18699,7 @@
         },
         {
           id: 'fm-68', category: '機械', icon: '⚙️', title: 'ステッピングモータの回転角（パルス数 × ステップ角）',
-          formula: '回転角度 θ = ステップ角 × 入力パルス数',
+          formula: '回転角度 θ = ステップ角 × 入力パルス数 [°]',
           tip: 'パルス数に比例して正確に角度決めができるオープンループ制御！ 1ステップ 1.8° なら 200 パルスでちょうど 1 回転(360°)！',
           controls: [
             { key: 'step', label: 'ステップ角（1パルスあたり）', options: [1.8, 3.6, 7.5], unit: '°', def: 1.8 },
@@ -18719,7 +18719,7 @@
         },
         {
           id: 'fm-69', category: '機械', icon: '⚙️', title: '整流回路の平均直流電圧（単相0.90E / 三相1.35V × cosα）',
-          formula: '単相全波：0.90 E cosα ／ 三相全波：1.35 V cosα',
+          formula: '単相全波：Ed = 0.90 E cosα [V] ／ 三相全波：Ed = 1.35 V cosα [V]',
           tip: 'サイリスタの制御遅れ角 α を 0° → 90° へ増やすと、直流出力電圧が cosα に比例して 0 V まで滑らかに絞れます！',
           controls: [
             { key: 'v', label: '交流入力電圧 V', min: 100, max: 400, step: 100, unit: 'V', def: 200 },
@@ -18740,7 +18740,7 @@
         },
         {
           id: 'fm-70', category: '機械', icon: '⚙️', title: 'ヒートポンプ COP（暖房 = 冷房 + 1）＆ 熱放射 T⁴',
-          formula: 'COPh = COPc + 1 ／ 熱放射 M ∝ T⁴（絶対温度4乗）',
+          formula: 'COPh = COPc + 1（成績係数） ／ 熱放射 M = σ × T⁴ [W/m²]',
           tip: '暖房時は圧縮機の電気仕事 W も部屋の熱に足されるため、暖房COPは必ず「冷房COP ＋ 1」になります！',
           controls: [
             { key: 'copc', label: '冷房成績係数 COPc', min: 1.5, max: 6.0, step: 0.5, unit: '', def: 4.0 },
@@ -18760,7 +18760,7 @@
         },
         {
           id: 'fm-71', category: '機械', icon: '⚙️', title: '最終値の定理（lim sF(s)）＆ PID制御',
-          formula: 'ステップ応答最終値 = W(0) = G(0) ÷ (1 + G(0)H(0))',
+          formula: 'ステップ応答最終値 = W(0) = G(0) ÷ (1 + G(0)H(0))（無次元）',
           tip: 'P制御（ゲイン Kp）だけだと定常偏差が残りますが、I（積分）動作を入れると定常偏差が完全に 0 になります！',
           controls: [
             { key: 'kp', label: '比例ゲイン Kp（H=1の負帰還）', min: 1, max: 20, step: 1, unit: '', def: 4 }
@@ -18779,7 +18779,7 @@
         },
         {
           id: 'fm-72', category: '機械', icon: '⚙️', title: '2進数 ⇄ 10進数 ⇄ 16進数 ＆ 2の補数変換',
-          formula: '2の補数 ＝ 全ビット反転 ＋ 1 ／ 2進数4桁 ＝ 16進数1桁',
+          formula: '2の補数 ＝ 全ビット反転 ＋ 1 [bit] ／ 2進数4桁 ＝ 16進数1桁',
           tip: 'スライダーを動かすと、10進数・2進数(8bit)・16進数・2の補数（負数）が一瞬で変換されて確認できます！',
           controls: [
             { key: 'n', label: '10進数の値 (0〜127)', min: 0, max: 127, step: 1, unit: '(10進)', def: 42 }
@@ -18799,7 +18799,7 @@
         },
         {
           id: 'fm-73', category: '法規', icon: '⚖️', title: '架空電線と建造物の離隔距離（高圧 vs 低圧）',
-          formula: '高圧：上2.0m・横1.2m ／ 低圧：上1.0m・横0.6m',
+          formula: '高圧：上 2.0 m・横 1.2 m [m] ／ 低圧：上 1.0 m・横 0.6 m [m]',
           tip: '電圧区分を切り替えると、建造物の上部・側方に必要な離隔距離が一発でわかります！',
           controls: [
             { key: 'kv', label: '電圧区分 (1:低圧 / 2:高圧 / 3:高圧ケーブル)', options: [1, 2, 3], unit: '', def: 2 }
@@ -18821,7 +18821,7 @@
         },
         {
           id: 'fm-74', category: '法規', icon: '⚖️', title: '地絡保護（ZCT）＆ 混触防止板の接地',
-          formula: '混触防止板＝B種接地 ／ ZCT＋GR(DGR)で構内地絡遮断',
+          formula: '混触防止板＝B種接地 [Ω] ／ ZCT＋GR(DGR)で構内地絡遮断 [A]',
           tip: '3線の合計電流（零相電流）を監視するZCTの仕組みを確認！地絡電流が整定値(0.2A等)を超えると即遮断します。',
           controls: [
             { key: 'ig', label: '構内1線地絡電流（ZCT検出）', min: 0, max: 1.0, step: 0.1, unit: 'A', def: 0.3 }
@@ -18839,7 +18839,7 @@
         },
         {
           id: 'fm-75', category: '法規', icon: '⚖️', title: '高圧受電設備の方式判定（CB形 vs PF・S形）',
-          formula: '300 kVA以下：PF・S形可 ／ 300 kVA超：CB形必須',
+          formula: '300 kVA以下：PF・S形可 [kV·A] ／ 300 kVA超：CB形必須 [kV·A]',
           tip: '受電設備容量のスライダーを 300 kVA 前後で動かして、CB形とPF・S形の境界を確認しよう！',
           controls: [
             { key: 'kva', label: '高圧受電設備の設備容量', min: 50, max: 600, step: 50, unit: 'kVA', def: 250 }
@@ -18857,7 +18857,7 @@
         },
         {
           id: 'fm-76', category: '法規', icon: '⚖️', title: '電気用品安全法（PSEマーク）＆ 電気工事士法',
-          formula: '特定電気用品＝◇ひし形PSE ／ 第一種工事士＝500kW未満',
+          formula: '特定電気用品＝◇ひし形PSE ／ 第一種工事士＝500 kW未満 [kW]',
           tip: '最大電力 500 kW を境に第一種電気工事士の作業範囲が切り替わります！',
           controls: [
             { key: 'kw', label: '自家用電気工作物の最大電力', min: 100, max: 800, step: 100, unit: 'kW', def: 400 }
@@ -19503,7 +19503,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <div class="w-full sm:w-auto">
                   ${typeof window.renderNotebookFormula === 'function'
-                    ? window.renderNotebookFormula(cfg.formula, { compact: true, accent: 'amber', autoUnits: false })
+                    ? window.renderNotebookFormula(cfg.formula, { compact: true, accent: 'amber', unitLine: getFormulaUnitLine(cfg.id) || '' })
                     : `<div class="text-xs sm:text-sm font-mono font-extrabold text-amber-300">${escRuby(cfg.formula)}</div>`}
                 </div>
                 <button onclick="startFormulaCalcDrill(cfg.category, cfg.id)"
