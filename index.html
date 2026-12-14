@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/14 17:13 JST';
+    const APP_UPDATED_AT = '2026/12/14 18:24 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -26167,6 +26167,282 @@
       initCyberElectricVisuals();
     }
     window.render = render;
+
+
+    // ===== 🧮 電験三種 本番準拠「ルート付き電卓」フローティングウィジェット =====
+    window.D3CALC = (function() {
+      let open = false;
+      let display = '0';
+      let acc = null;
+      let pendingOp = null;
+      let fresh = true;
+      let exprLine = '';
+      let memory = 0;
+
+      function fmtNum(n) {
+        if (!Number.isFinite(n)) return 'エラー';
+        if (Math.abs(n) < 1e-12) n = 0;
+        const cleaned = Number(n.toPrecision(10));
+        const str = String(cleaned);
+        if (str.length > 13) return cleaned.toExponential(6);
+        return str;
+      }
+
+      function curVal() {
+        const v = Number(display);
+        return Number.isFinite(v) ? v : 0;
+      }
+
+      function applyBin(a, b, op) {
+        if (op === '+') return a + b;
+        if (op === '-') return a - b;
+        if (op === '*') return a * b;
+        if (op === '/') return b === 0 ? NaN : a / b;
+        return b;
+      }
+
+      function opSym(op) {
+        return op === '*' ? '×' : op === '/' ? '÷' : op === '-' ? '−' : '+';
+      }
+
+      function pressDigit(d) {
+        if (display === 'エラー') { display = '0'; acc = null; pendingOp = null; exprLine = ''; }
+        if (fresh) {
+          display = d === '.' ? '0.' : d;
+          fresh = false;
+        } else {
+          if (d === '.' && display.includes('.')) return;
+          if (display === '0' && d !== '.') display = d;
+          else if (display.length < 13) display += d;
+        }
+        renderCalc();
+      }
+
+      function pressOp(op) {
+        if (display === 'エラー') return;
+        const val = curVal();
+        if (acc === null) {
+          acc = val;
+        } else if (pendingOp && !fresh) {
+          acc = applyBin(acc, val, pendingOp);
+          display = fmtNum(acc);
+          if (display === 'エラー') { acc = null; pendingOp = null; fresh = true; exprLine = '0除算エラー'; renderCalc(); return; }
+        }
+        pendingOp = op;
+        exprLine = `${fmtNum(acc)} ${opSym(op)}`;
+        fresh = true;
+        renderCalc();
+      }
+
+      function pressEq() {
+        if (display === 'エラー') return;
+        if (pendingOp !== null && acc !== null) {
+          const val = curVal();
+          exprLine = `${fmtNum(acc)} ${opSym(pendingOp)} ${fmtNum(val)} =`;
+          const res = applyBin(acc, val, pendingOp);
+          display = fmtNum(res);
+          acc = null;
+          pendingOp = null;
+          fresh = true;
+          renderCalc();
+        }
+      }
+
+      function pressUnary(kind) {
+        if (display === 'エラー') return;
+        const val = curVal();
+        let res = val;
+        if (kind === 'sqrt') {
+          if (val < 0) { display = 'エラー'; exprLine = '負の√エラー'; fresh = true; renderCalc(); return; }
+          exprLine = `√(${fmtNum(val)})`;
+          res = Math.sqrt(val);
+        } else if (kind === 'sq') {
+          exprLine = `(${fmtNum(val)})²`;
+          res = val * val;
+        } else if (kind === 'inv') {
+          if (val === 0) { display = 'エラー'; exprLine = '0除算エラー'; fresh = true; renderCalc(); return; }
+          exprLine = `1 / ${fmtNum(val)}`;
+          res = 1 / val;
+        } else if (kind === 'sign') {
+          res = -val;
+        } else if (kind === 'kilo') {
+          exprLine = `${fmtNum(val)} × 10³`;
+          res = val * 1000;
+        } else if (kind === 'milli') {
+          exprLine = `${fmtNum(val)} × 10⁻³`;
+          res = val / 1000;
+        }
+        display = fmtNum(res);
+        fresh = true;
+        renderCalc();
+      }
+
+      function insertConst(name, val) {
+        if (display === 'エラー') { acc = null; pendingOp = null; }
+        display = fmtNum(val);
+        if (!pendingOp) exprLine = `${name} 入力`;
+        fresh = false;
+        renderCalc();
+      }
+
+      function pressBack() {
+        if (fresh || display === 'エラー') return;
+        display = display.length > 1 ? display.slice(0, -1) : '0';
+        if (display === '-') display = '0';
+        renderCalc();
+      }
+
+      function pressC() {
+        display = '0';
+        fresh = true;
+        renderCalc();
+      }
+
+      function pressAC() {
+        display = '0';
+        acc = null;
+        pendingOp = null;
+        fresh = true;
+        exprLine = '';
+        renderCalc();
+      }
+
+      function pressMem(cmd) {
+        const val = curVal();
+        if (cmd === 'MC') memory = 0;
+        else if (cmd === 'MR') { display = fmtNum(memory); fresh = true; exprLine = `MR = ${fmtNum(memory)}`; }
+        else if (cmd === 'M+') { memory += val; fresh = true; exprLine = `M+ → ${fmtNum(memory)}`; }
+        else if (cmd === 'M-') { memory -= val; fresh = true; exprLine = `M− → ${fmtNum(memory)}`; }
+        renderCalc();
+      }
+
+      function toggle(forceState) {
+        open = typeof forceState === 'boolean' ? forceState : !open;
+        renderCalc();
+      }
+
+      function ensureHost() {
+        let host = document.getElementById('d3-calc-host');
+        if (!host) {
+          host = document.createElement('div');
+          host.id = 'd3-calc-host';
+          document.body.appendChild(host);
+        }
+        return host;
+      }
+
+      function renderCalc() {
+        const host = ensureHost();
+        if (!open) {
+          host.innerHTML = `
+            <button id="d3-calc-fab" type="button" onclick="D3CALC.toggle(true)"
+              aria-label="電験三種ルート電卓を開く"
+              style="position:fixed;left:12px;bottom:14px;z-index:9400;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border:2px solid rgba(186,230,253,0.85);font-weight:800;font-size:12px;box-shadow:0 8px 24px rgba(2,6,23,0.65);cursor:pointer;">
+              <span>🧮</span><span>電卓</span>${memory !== 0 ? '<span style="background:#facc15;color:#020617;padding:0 5px;border-radius:999px;font-size:10px;">M</span>' : ''}
+            </button>
+          `;
+          return;
+        }
+
+        const kBtn = (label, onclick, bg, fg, extraStyle = '') => `
+          <button type="button" onclick="${onclick}"
+            style="height:40px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:${bg};color:${fg};font-weight:800;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-tap-highlight-color:transparent;${extraStyle}">
+            ${label}
+          </button>
+        `;
+        const qBtn = (label, onclick) => `
+          <button type="button" onclick="${onclick}"
+            style="height:30px;border-radius:8px;border:1px solid rgba(56,189,248,0.45);background:rgba(14,165,233,0.16);color:#bae6fd;font-weight:800;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;">
+            ${label}
+          </button>
+        `;
+        const mBtn = (label, onclick) => `
+          <button type="button" onclick="${onclick}"
+            style="height:28px;border-radius:8px;border:1px solid rgba(148,163,184,0.28);background:#1e293b;color:#cbd5e1;font-weight:700;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;">
+            ${label}
+          </button>
+        `;
+
+        host.innerHTML = `
+          <div id="d3-calc-sheet"
+            style="position:fixed;left:0;right:0;bottom:0;z-index:9500;display:flex;justify-content:center;padding:0 8px 10px;pointer-events:none;box-sizing:border-box;">
+            <div style="pointer-events:auto;width:100%;max-width:344px;background:rgba(15,23,42,0.97);border:2px solid rgba(56,189,248,0.75);border-radius:20px;padding:10px 10px 12px;box-shadow:0 -8px 36px rgba(2,6,23,0.85);color:#f8fafc;box-sizing:border-box;">
+              <!-- Header -->
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                <div style="font-size:11px;font-weight:800;color:#7dd3fc;display:flex;align-items:center;gap:5px;">
+                  <span>🧮 電験三種ルート電卓</span>
+                  ${memory !== 0 ? `<span style="background:#facc15;color:#020617;padding:1px 6px;border-radius:999px;font-size:10px;">M=${fmtNum(memory)}</span>` : ''}
+                </div>
+                <button type="button" onclick="D3CALC.toggle(false)"
+                  style="padding:3px 10px;border-radius:8px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;font-size:11px;font-weight:800;cursor:pointer;">
+                  ✕ 閉じる
+                </button>
+              </div>
+
+              <!-- Display -->
+              <div style="background:#020617;border:1px solid #334155;border-radius:12px;padding:7px 10px;margin-bottom:7px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+                <div id="d3-calc-expr" style="font-size:10px;color:#94a3b8;min-height:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${exprLine || '上の問題を見ながら計算できます'}</div>
+                <div id="d3-calc-disp" style="font-size:24px;font-weight:800;color:#f8fafc;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${display}</div>
+              </div>
+
+              <!-- Denken3 Quick Constants & Powers -->
+              <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:5px;">
+                ${qBtn('√3', "D3CALC.insertConst('√3', 1.7320508)")}
+                ${qBtn('√2', "D3CALC.insertConst('√2', 1.4142136)")}
+                ${qBtn('π', "D3CALC.insertConst('π', 3.1415927)")}
+                ${qBtn('x²', "D3CALC.pressUnary('sq')")}
+                ${qBtn('1/x', "D3CALC.pressUnary('inv')")}
+              </div>
+
+              <!-- Memory & Unit Row -->
+              <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:6px;">
+                ${mBtn('MC', "D3CALC.pressMem('MC')")}
+                ${mBtn('MR', "D3CALC.pressMem('MR')")}
+                ${mBtn('M−', "D3CALC.pressMem('M-')")}
+                ${mBtn('M+', "D3CALC.pressMem('M+')")}
+                ${mBtn('⌫', "D3CALC.pressBack()")}
+              </div>
+
+              <!-- Main Keypad -->
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+                ${kBtn('AC', 'D3CALC.pressAC()', '#7f1d1d', '#fecaca')}
+                ${kBtn('C', 'D3CALC.pressC()', '#334155', '#f1f5f9')}
+                ${kBtn('√', "D3CALC.pressUnary('sqrt')", '#1e3a8a', '#bfdbfe')}
+                ${kBtn('÷', "D3CALC.pressOp('/')", '#0369a1', '#ffffff', 'font-size:17px;')}
+
+                ${kBtn('7', "D3CALC.pressDigit('7')", '#1e293b', '#f8fafc')}
+                ${kBtn('8', "D3CALC.pressDigit('8')", '#1e293b', '#f8fafc')}
+                ${kBtn('9', "D3CALC.pressDigit('9')", '#1e293b', '#f8fafc')}
+                ${kBtn('×', "D3CALC.pressOp('*')", '#0369a1', '#ffffff', 'font-size:17px;')}
+
+                ${kBtn('4', "D3CALC.pressDigit('4')", '#1e293b', '#f8fafc')}
+                ${kBtn('5', "D3CALC.pressDigit('5')", '#1e293b', '#f8fafc')}
+                ${kBtn('6', "D3CALC.pressDigit('6')", '#1e293b', '#f8fafc')}
+                ${kBtn('−', "D3CALC.pressOp('-')", '#0369a1', '#ffffff', 'font-size:17px;')}
+
+                ${kBtn('1', "D3CALC.pressDigit('1')", '#1e293b', '#f8fafc')}
+                ${kBtn('2', "D3CALC.pressDigit('2')", '#1e293b', '#f8fafc')}
+                ${kBtn('3', "D3CALC.pressDigit('3')", '#1e293b', '#f8fafc')}
+                ${kBtn('＋', "D3CALC.pressOp('+')", '#0369a1', '#ffffff', 'font-size:17px;')}
+
+                ${kBtn('±', "D3CALC.pressUnary('sign')", '#334155', '#e2e8f0')}
+                ${kBtn('0', "D3CALC.pressDigit('0')", '#1e293b', '#f8fafc')}
+                ${kBtn('.', "D3CALC.pressDigit('.')", '#1e293b', '#f8fafc')}
+                ${kBtn('＝', 'D3CALC.pressEq()', 'linear-gradient(90deg,#f59e0b,#eab308)', '#020617', 'font-size:18px;')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Initialize FAB on load
+      setTimeout(renderCalc, 0);
+
+      return {
+        toggle, pressDigit, pressOp, pressEq, pressUnary,
+        insertConst, pressBack, pressC, pressAC, pressMem
+      };
+    })();
 
     render();
     hydrateMainStoreFromIdb();
