@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/14 09:25 JST';
+    const APP_UPDATED_AT = '2026/12/14 16:38 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -8010,6 +8010,276 @@
     }
     window.exportAllBackupJson = exportAllBackupJson;
 
+    // ===== 🤖 Meta AIエージェント「Muse (muse.ai)」連携ブリッジ（ワンタップ質問＆Googleドライブ用レポート出力） =====
+    window.MUSE_BRIDGE = (function() {
+      const MUSE_URL = 'https://muse.ai';
+
+      function copyTextSafe(str) {
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            return navigator.clipboard.writeText(str).then(() => true).catch(() => fallbackCopy(str));
+          }
+        } catch {}
+        return Promise.resolve(fallbackCopy(str));
+      }
+
+      function fallbackCopy(str) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = str;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return !!ok;
+        } catch {
+          return false;
+        }
+      }
+
+      function closeModal() {
+        const el = document.getElementById('muse-bridge-modal');
+        if (el) el.remove();
+      }
+
+      function openModal(title, subtitle, promptText, copied) {
+        closeModal();
+        const wrap = document.createElement('div');
+        wrap.id = 'muse-bridge-modal';
+        wrap.className = 'fixed inset-0 z-[9999] bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-3';
+        wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.86);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;';
+        wrap.innerHTML = `
+          <div class="w-full max-w-lg rounded-3xl bg-slate-900 border-2 border-indigo-400/70 shadow-2xl p-4 sm:p-5 space-y-3 text-slate-100 max-h-[88vh] overflow-y-auto" style="width:100%;max-width:32rem;max-height:88vh;overflow-y:auto;background:#0f172a;border:2px solid rgba(129,140,248,0.7);border-radius:20px;padding:16px;color:#f1f5f9;box-sizing:border-box;">
+            <div class="flex items-start justify-between gap-2" style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+              <div>
+                <div class="text-sm sm:text-base font-extrabold text-indigo-200">🤖 ${esc(title)}</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">${esc(subtitle)}</div>
+              </div>
+              <button type="button" onclick="MUSE_BRIDGE.closeModal()"
+                class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-2.5 rounded-xl border text-xs font-extrabold ${
+              copied ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-amber-500/20 border-amber-400 text-amber-200'
+            }" style="margin-top:10px;padding:10px;border-radius:12px;font-size:12px;">
+              ${copied
+                ? '✅ Muse用の質問・レポート文をコピーしました！下のボタンで Muse を開いてそのまま貼り付けて送信してください。'
+                : '📋 下の「全文コピー」を押してから、Muse を開いて貼り付けてください。'}
+            </div>
+
+            <textarea id="muse-bridge-textarea" readonly rows="8"
+              class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-[11px] font-mono text-slate-200 leading-relaxed resize-none" style="width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border-radius:12px;background:#020617;color:#e2e8f0;border:1px solid #334155;font-size:11px;line-height:1.5;"></textarea>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a href="${MUSE_URL}" target="_blank" rel="noopener noreferrer"
+                class="py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm text-center shadow-lg block">
+                🚀 Muse（muse.ai）を開いて貼り付ける
+              </a>
+              <button type="button" onclick="MUSE_BRIDGE.recopyFromModal()"
+                class="py-3 px-4 rounded-2xl bg-slate-800 border border-indigo-400/60 text-indigo-200 font-extrabold text-xs sm:text-sm cursor-pointer">
+                📋 もう一度コピーする
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800 text-[11px]">
+              <span class="text-slate-400">Googleドライブ連携でMuseに読ませる場合：</span>
+              <button type="button" onclick="MUSE_BRIDGE.downloadDriveReport()"
+                class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold cursor-pointer">
+                💾 Drive用レポート(.md)保存
+              </button>
+            </div>
+          </div>
+        `;
+        wrap.addEventListener('click', (e) => { if (e.target === wrap) closeModal(); });
+        document.body.appendChild(wrap);
+        const ta = document.getElementById('muse-bridge-textarea');
+        if (ta) ta.value = promptText;
+      }
+
+      function recopyFromModal() {
+        const ta = document.getElementById('muse-bridge-textarea');
+        if (!ta) return;
+        copyTextSafe(ta.value).then((ok) => {
+          if (typeof triggerPraiseToast === 'function') {
+            triggerPraiseToast(ok ? '📋 Muse用テキストをコピーしました！' : 'テキスト欄を長押ししてコピーしてください', 'Muse連携');
+          }
+        });
+      }
+
+      function launchPrompt(title, subtitle, promptText) {
+        copyTextSafe(promptText).then((copied) => {
+          openModal(title, subtitle, promptText, copied);
+          if (copied && typeof triggerPraiseToast === 'function') {
+            triggerPraiseToast('🤖 Muse用の質問をコピーしました！', '貼り付けて送信');
+          }
+        });
+      }
+
+      function askQuestion(qId, yourAnsText = '') {
+        const q = (store.questions || []).find(x => x.id === qId);
+        if (!q) return;
+        const choicesTxt = q.type === 'multiple-choice' && Array.isArray(q.choices)
+          ? q.choices.map((c, i) => `(${i + 1}) ${c}`).join('\n')
+          : '';
+        const correctTxt = q.type === 'multiple-choice'
+          ? `(${q.correctChoiceIndex + 1}) ${(q.choices && q.choices[q.correctChoiceIndex]) || ''}`
+          : ((q.acceptedAnswers && q.acceptedAnswers[0]) || '');
+        const lines = [
+          '電験三種の家庭教師として、次の過去問を初心者にもイメージできるよう超わかりやすく教えてください！',
+          '',
+          `【科目・出典】${q.category}${q.sourceExam ? ' / ' + q.sourceExam : ''}`,
+          `【問題文】\n${q.question}`,
+          choicesTxt ? `【選択肢】\n${choicesTxt}` : '',
+          yourAnsText ? `【自分の解答】${yourAnsText}` : '',
+          `【正解】${correctTxt}`,
+          q.formula ? `【関連公式】${q.formula}` : '',
+          q.explanation ? `【アプリの解説】${q.explanation}` : '',
+          '',
+          '【教えてほしいこと】',
+          '1. 中学生でもわかる身近なたとえ・構造イメージ',
+          '2. なぜこの公式・答えになるのかのステップ解説（単位つき）',
+          '3. 本番で引っかかりやすいポイントと、練習用の超簡単な類題を1問'
+        ].filter(Boolean).join('\n');
+        launchPrompt('Muse家庭教師に質問（過去問）', `${q.category} ${q.sourceExam || q.id}`, lines);
+      }
+
+      function askFormula(fmId) {
+        const cat = typeof getFormulaCatalog === 'function' ? getFormulaCatalog() : [];
+        const f = cat.find(x => x.id === fmId);
+        if (!f) return;
+        const lines = [
+          '電験三種の家庭教師として、次の公式を忘れずに本番で使いこなせるように教えてください！',
+          '',
+          `【科目】${f.category}`,
+          `【公式名】${f.title}`,
+          `【公式】${f.fullExpr}`,
+          f.symbols ? `【記号と単位】${f.symbols}` : '',
+          f.mnemonic ? `【語呂】${f.mnemonic}` : '',
+          '',
+          '【教えてほしいこと】',
+          '1. 分子と分母を絶対に逆転しない物理イメージ',
+          '2. 極端な値（0や2倍）を入れたときの直感的な検算方法',
+          '3. この公式を使う超基本の練習問題（数字が簡単なもの）を1問'
+        ].filter(Boolean).join('\n');
+        launchPrompt('Muse家庭教師に質問（公式）', `${f.category} / ${f.title}`, lines);
+      }
+
+      function askMistake(mistakeId) {
+        const m = (store.mistakeLog || []).find(x => x.id === mistakeId);
+        if (!m) return;
+        const reasonObj = (typeof MISTAKE_REASONS !== 'undefined' && m.reason)
+          ? MISTAKE_REASONS.find(r => r.id === m.reason) : null;
+        const lines = [
+          '電験三種の勉強で間違えた「弱点問題」です。同じミスを二度としないように徹底的に教えてください！',
+          '',
+          `【科目】${m.category || ''}（${m.source || '演習'}）`,
+          `【問題】\n${m.question || m.title || ''}`,
+          m.yourAnswer ? `【自分の誤答】${m.yourAnswer}` : '',
+          m.correctAnswer ? `【正解】${m.correctAnswer}` : '',
+          reasonObj ? `【つまずき原因】${reasonObj.icon}${reasonObj.short}` : '',
+          m.formula ? `【公式】${m.formula}` : '',
+          '',
+          '【お願い】',
+          '1. なぜ自分の誤答をしてしまいやすいのか、原因を1行で指摘',
+          '2. 図やたとえ話を使った分かりやすい解説',
+          '3. 似た数値替え確認問題を1問出してください（答えは私が答えてから教えてください）'
+        ].filter(Boolean).join('\n');
+        launchPrompt('Muse家庭教師に質問（弱点ノート）', `${m.category || ''} / ${m.title || '弱点問題'}`, lines);
+      }
+
+      function buildProgressReport() {
+        const nowStr = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
+        const qs = store.questions || [];
+        const cats = ['理論', '電力', '機械', '法規'];
+        const ds = store.dojoStats || {};
+        const dojoSummary = window.DOJO && window.DOJO.getSummary ? window.DOJO.getSummary() : null;
+        const top20Mastered = Object.values(store.formulaTop20Mastered || {}).filter(Boolean).length;
+        const activeMistakes = (store.mistakeLog || []).filter(m => !m.mastered);
+        const revStats = store.formulaReverseStats || { solved: 0, correct: 0 };
+
+        const catLines = cats.map(c => {
+          const sub = qs.filter(q => q.category === c);
+          const mastered = sub.filter(q => q.lastResult === 'correct' && !q.guessFlag).length;
+          const wrong = sub.filter(q => q.lastResult === 'wrong').length;
+          const pct = sub.length ? Math.round((mastered / sub.length) * 100) : 0;
+          return `- ${c}：習得 ${mastered}/${sub.length}問 (${pct}%) ／ 直近誤答 ${wrong}問`;
+        }).join('\n');
+
+        const weakLines = activeMistakes.slice(0, 10).map((m, idx) => {
+          const reasonObj = (typeof MISTAKE_REASONS !== 'undefined' && m.reason)
+            ? MISTAKE_REASONS.find(r => r.id === m.reason) : null;
+          const rTag = reasonObj ? ` [${reasonObj.short}]` : '';
+          const qShort = String(m.question || m.title || '').replace(/\s+/g, ' ').slice(0, 85);
+          return `${idx + 1}. [${m.category || '-'}]${rTag} ${qShort}\n   - 自分の誤答：${m.yourAnswer || '記録なし'} ／ 正解：${m.correctAnswer || '-'}`;
+        }).join('\n');
+
+        return [
+          `# 電験三種 ALL-IN-ONE 学習進捗＆弱点レポート（Muse連携用）`,
+          `- 更新日時：${nowStr} (JST)`,
+          `- 学習アプリURL：https://abchox-tech.github.io/denken3-ultimate-app/`,
+          '',
+          '## 📊 現在の学習サマリー',
+          `- 連続学習：${(store.stats && store.stats.streakDays) || 0}日`,
+          `- バンバン過去問道場：今日 ${dojoSummary ? dojoSummary.todaySolved : 0}問 ／ 累計 ${ds.totalSolved || 0}問 ／ 60点合格 ${ds.examPasses || 0}回`,
+          `- 最頻出20公式・暗記コース：習得 ${top20Mastered} / 20本`,
+          `- 記号→公式 逆引きクイズ：${revStats.correct || 0} / ${revStats.solved || 0}問正解`,
+          `- 未克服の弱点ノート：${activeMistakes.length}問`,
+          '',
+          '## 📚 4科目別・公式過去問（全' + qs.length + '問）制覇状況',
+          catLines,
+          '',
+          '## 📕 未克服の弱点ノート（優先TOP10）',
+          weakLines || '（現在、未克服の弱点はありません！素晴らしいです！）',
+          '',
+          '---',
+          '## 🤖 Museへのお願い（このまま送信OK！）',
+          '上記の私の電験三種の進捗と弱点をもとに、次の3つをお願いします：',
+          '1. **最優先で潰すべき弱点TOP3**の超かみ砕き解説と覚え方',
+          '2. **明日の15分学習メニュー**（どの科目・どのモードを何分やるか）の作成',
+          '3. 無理なく続けられる**毎日の復習リマインド提案**'
+        ].join('\n');
+      }
+
+      function shareReport() {
+        const report = buildProgressReport();
+        launchPrompt(
+          'Museへ学習・弱点レポートを連携',
+          '進捗・4科目制覇率・弱点TOP10を自動作成しました',
+          report
+        );
+      }
+
+      function downloadDriveReport() {
+        const report = buildProgressReport();
+        try {
+          const blob = new Blob([report], { type: 'text/markdown;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'denken3_muse_report.md';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          if (typeof triggerPraiseToast === 'function') {
+            triggerPraiseToast('💾 Googleドライブ連携用レポートを保存しました！', 'denken3_muse_report.md');
+          }
+        } catch {
+          shareReport();
+        }
+      }
+
+      return {
+        MUSE_URL, askQuestion, askFormula, askMistake,
+        buildProgressReport, shareReport, downloadDriveReport,
+        closeModal, recopyFromModal
+      };
+    })();
+
+
     function applyImportedBackupObject(parsed) {
       if (!parsed || typeof parsed !== 'object') return false;
       let restoredAny = false;
@@ -10476,6 +10746,23 @@
                     ? `聴了 ${radioSummary.uniqueCount}話・累計 ${radioSummary.totalPlays}回${radioSummary.todayPlays > 0 ? `（今日${radioSummary.todayPlays}回）` : ''}`
                     : 'たとえ話28話・癒しBGM付'
                 }</div>
+              </button>
+            </div>
+          </div>
+          <!-- 🤖 Meta AI Agent Muse Integration Bar -->
+          <div class="holo-panel rounded-2xl p-3.5 sm:p-4 border border-indigo-400/50 bg-gradient-to-r from-indigo-950/60 via-slate-950/85 to-cyan-950/50 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="space-y-0.5 min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-indigo-200">🤖 AIエージェント「Muse」連携（家庭教師＆復習計画）</div>
+              <div class="text-[11px] text-slate-300">弱点ノート・制覇率をワンタップでMuseへ渡して解説や学習リマインドを任せられます</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <button type="button" onclick="MUSE_BRIDGE.shareReport()"
+                class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-400 to-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer shadow-sm">
+                🤖 弱点レポートをMuseへ
+              </button>
+              <button type="button" onclick="MUSE_BRIDGE.downloadDriveReport()"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-emerald-400/50 text-emerald-200 text-xs font-bold cursor-pointer">
+                💾 Drive用(.md)
               </button>
             </div>
           </div>
@@ -13240,6 +13527,10 @@
                       🔁 まだ不安（あとでテスト +2🪙）
                     </button>
                   </div>
+                  <button type="button" onclick="MUSE_BRIDGE.askQuestion('${q.id}')"
+                    class="w-full py-2 px-3 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 font-extrabold text-xs hover:bg-indigo-500/30 cursor-pointer">
+                    🤖 この問題をMuse家庭教師に詳しく聞く（コピー＆起動）
+                  </button>
                 </div>
               </div>
             `;
@@ -13439,6 +13730,10 @@
                     <button type="button" onclick="DOJO.nextQuestion()"
                       class="btn-pulse w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-emerald-400 to-teal-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg cursor-pointer">
                       ${st.curIdx + 1 < st.queue.length ? `➡ 次の問題へ（${st.curIdx + 2} / ${st.queue.length}）` : '🏆 スプリント結果を見る →'}
+                    </button>
+                    <button type="button" onclick="MUSE_BRIDGE.askQuestion('${q.id}', '${esc(q.type === 'multiple-choice' && st.selectedChoice !== null && q.choices[st.selectedChoice] ? q.choices[st.selectedChoice] : (st.selectedWord || ''))}')"
+                      class="w-full py-2 px-3 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 font-extrabold text-xs hover:bg-indigo-500/30 cursor-pointer">
+                      🤖 この問題をMuse家庭教師に詳しく聞く（コピー＆起動）
                     </button>
                     ${(st.lastStatus === 'wrong' || st.lastStatus === 'high_wrong' || st.lastStatus === 'pass') ? `
                       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">
@@ -13896,7 +14191,11 @@
                       </div>
                       ${getQuestionDiagramHtml(q)}
                       ${ui.quizResult === 'wrong' && ui.lastMistakeId ? renderPersonalCoachWidget(ui.lastMistakeId, true) : ''}
-                      <div class="flex justify-end pt-1">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <button type="button" onclick="MUSE_BRIDGE.askQuestion('${q.id}')"
+                          class="px-3 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold hover:bg-indigo-500/30 cursor-pointer">
+                          🤖 Muse家庭教師に聞く
+                        </button>
                         <button onclick="nextQuiz()"
                           class="btn-pulse px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg">
                           次のミッションへ進む →
@@ -19418,9 +19717,14 @@
                   <div class="text-base font-extrabold ${cd.result === 'correct' ? 'text-emerald-300' : 'text-rose-300'}">
                     ${cd.result === 'correct' ? '🎉 正解！素晴らしい計算力です！ (+8 🪙)' : `💥 惜しい！正解は ${esc(p.ansStr)} ${esc(p.mainUnit)} です`}
                   </div>
-                  <button onclick="openFormulaInLab('${p.fmId}')" class="px-2.5 py-1 rounded-xl bg-slate-900 border border-cyan-400/50 text-xs font-bold text-cyan-300 cursor-pointer">
-                    🧪 ラボで動きを確認
-                  </button>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="MUSE_BRIDGE.askFormula('${p.fmId}')" class="px-2.5 py-1 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-xs font-extrabold text-indigo-200 cursor-pointer">
+                      🤖 Museに聞く
+                    </button>
+                    <button onclick="openFormulaInLab('${p.fmId}')" class="px-2.5 py-1 rounded-xl bg-slate-900 border border-cyan-400/50 text-xs font-bold text-cyan-300 cursor-pointer">
+                      🧪 ラボで動きを確認
+                    </button>
+                  </div>
                 </div>
                 ${typeof window.renderNotebookFormula === 'function'
                   ? window.renderNotebookFormula(p.formula, { unitLine: getFormulaUnitLine(p.fmId) || '', compact: true, accent: 'amber' })
@@ -19532,6 +19836,10 @@
                 <button onclick="startFormulaCalcDrill(cfg.category, cfg.id)"
                   class="px-2.5 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer shadow-sm">
                   🔢 この公式で計算特訓
+                </button>
+                <button type="button" onclick="MUSE_BRIDGE.askFormula(cfg.id)"
+                  class="px-2.5 py-1 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold cursor-pointer">
+                  🤖 Museに聞く
                 </button>
               </div>
             </div>
@@ -19976,6 +20284,7 @@
                       <button type="button" onclick="openFormulaInLab('${curItem.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-400/50 text-emerald-300 font-bold cursor-pointer">🧪 ラボで体感</button>
                       <button type="button" onclick="startFormulaCalcDrill('${esc(curItem.category)}', '${curItem.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-400/50 text-amber-300 font-bold cursor-pointer">🔢 この公式で計算特訓</button>
                       <button type="button" onclick="openFormulaReverseQuiz('${esc(curCat)}', 'top20')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-cyan-300 font-bold cursor-pointer">🔍 記号逆引きクイズへ</button>
+                      <button type="button" onclick="MUSE_BRIDGE.askFormula('${curItem.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 font-extrabold cursor-pointer">🤖 Museに覚え方を聞く</button>
                     </div>
                   </div>
                 `}
@@ -22453,7 +22762,7 @@
                   <div class="text-[11px] text-slate-300">スマホ・PCのダウンロードに保存しておけば、チャットを閉じても更新しても1タップで完全復元できます！</div>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                  <button onclick="exportAllBackupJson()" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold cursor-pointer">💾 ファイル保存</button>
+                  <button onclick="exportAllBackupJson()" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold cursor-pointer">💾 ファイル保存</button> <button type="button" onclick="MUSE_BRIDGE.downloadDriveReport()" class="px-3 py-1.5 rounded-xl bg-indigo-400 hover:bg-indigo-300 text-slate-950 text-xs font-extrabold cursor-pointer">🤖 Muse用(.md)保存</button>
                   <button onclick="triggerImportBackupFile()" class="px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold cursor-pointer">📂 ファイルから復元</button>
                 </div>
               </div>
@@ -24928,6 +25237,16 @@
                 }">${lbl}</button>
             `).join('')}
           </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/80 text-[11px]">
+            <button type="button" onclick="MUSE_BRIDGE.shareReport()"
+              class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-400 to-cyan-400 text-slate-950 font-extrabold cursor-pointer">
+              🤖 弱点まとめをMuseへ送る
+            </button>
+            <button type="button" onclick="MUSE_BRIDGE.downloadDriveReport()"
+              class="px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-400/50 text-emerald-200 font-bold cursor-pointer">
+              💾 Drive用レポート(.md)保存
+            </button>
+          </div>
         </div>
       `;
 
@@ -25031,6 +25350,7 @@
                       ${nextBtnLabel}
                     </button>
                     ${m.fmId ? `<button onclick="openFormulaInLab('${m.fmId}')" class="px-3 py-2 rounded-xl bg-slate-900 border border-cyan-400/50 text-cyan-300 text-xs font-bold cursor-pointer">🧪 ラボで実験</button>` : ''}
+                    <button type="button" onclick="MUSE_BRIDGE.askMistake('${m.id}')" class="px-3 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold cursor-pointer">🤖 Museに聞く</button>
                   </div>
                 </div>
               ` : ''}
@@ -25086,6 +25406,7 @@
                   ` : ''}
 
                   <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="MUSE_BRIDGE.askMistake('${m.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/50 text-[11px] font-extrabold text-indigo-200 cursor-pointer">🤖 Museに聞く</button>
                     ${m.fmId ? `
                       <button onclick="openFormulaInLab('${m.fmId}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-[11px] font-bold text-cyan-300 cursor-pointer">🧪 ラボで実験</button>
                       <button onclick="startFormulaCalcDrill('${esc(m.category)}', '${m.fmId}')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🔢 この公式で数値替え再挑戦</button>
