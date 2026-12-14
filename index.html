@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/14 16:56 JST';
+    const APP_UPDATED_AT = '2026/12/14 17:13 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -8318,9 +8318,13 @@
         }
       }
 
+      function openCustomPrompt(title, subtitle, promptText) {
+        launchPrompt(title, subtitle, promptText);
+      }
+
       return {
         MUSE_URL, MUSE_ANDROID_PKG, MUSE_ANDROID_INTENT,
-        getMuseLaunchInfo, shareToApp,
+        getMuseLaunchInfo, shareToApp, openCustomPrompt,
         askQuestion, askFormula, askMistake,
         buildProgressReport, shareReport, downloadDriveReport,
         closeModal, recopyFromModal
@@ -10668,6 +10672,7 @@
                 <div class="flex flex-wrap gap-1.5 pt-0.5">
                   <button onclick="setTab('quest')" class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚔️ やさしい4択クエスト</button>
                   <button onclick="openFormulaTop20('すべて')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⭐ 最頻出20公式</button>
+                  <button onclick="openPctzMaster()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚡ %Z完全マスター</button>
                   <button onclick="openFormulaReverseQuiz('すべて', 'top20')" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🔍 記号逆引き</button>
                   <button onclick="setTab('radio')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-indigo-400/50 text-indigo-200 text-[11px] font-bold cursor-pointer">🎧 30分ラジオ</button>
                 </div>
@@ -20539,6 +20544,613 @@
     }
     window.openFormulaReverseQuiz = openFormulaReverseQuiz;
 
+
+    // ===== ⚡ ％Z（パーセントインピーダンス）完全マスター道場 =====
+    window.PCTZ_DOJO = (function() {
+      const STAGES = [
+        {
+          id: 's1',
+          num: 1,
+          title: '定義式（Z[Ω] ⇔ %Z）',
+          short: '① 定義式',
+          badge: '基礎',
+          formula: '%Z = (P_n Z / V^2) × 100 [%]',
+          unitLine: 'P_n: 基準容量[MVA], Z: インピーダンス[Ω], V: 線間電圧[kV]（MVAとkVなら10⁶が消えてそのまま代入！）',
+          mnemonic: '語呂：「パーセントゼットは、ピーゼット割るブイ2乗 × 100！」（MVAとkVなら単位変換ゼロ）'
+        },
+        {
+          id: 's2',
+          num: 2,
+          title: '基準容量の換算（★最頻出）',
+          short: '② 容量換算',
+          badge: '最頻出',
+          formula: '%Z_new = %Z_old × (P_new / P_old) [%]',
+          unitLine: '%Z_new: 新基準容量での%Z[%], P_new: 新基準容量[MVA], P_old: 旧基準容量[MVA]',
+          mnemonic: '鉄則：「%Zは基準容量に比例！」（容量を2倍にしたら%Zも2倍）'
+        },
+        {
+          id: 's3',
+          num: 3,
+          title: '三相短絡容量 Ps（合成つき）',
+          short: '③ 短絡容量',
+          badge: '頻出',
+          formula: 'P_s = (100 / %Z) × P_B [MVA]',
+          unitLine: 'P_s: 三相短絡容量[MVA], %Z: 合計%Z[%], P_B: 基準容量[MVA]',
+          mnemonic: '直列は足し算、並列は和分の積！合計%Zを出したら「100/%Z 倍」するだけ！'
+        },
+        {
+          id: 's4',
+          num: 4,
+          title: '三相短絡電流 Is ＆ 遮断器',
+          short: '④ 短絡電流',
+          badge: '本番級',
+          formula: 'I_s = (100 / %Z) × I_n [A]  ／  I_n = P_B / (√3 V_n) [A]',
+          unitLine: 'I_s: 三相短絡電流[A], I_n: 基準電流[A], P_B: 基準容量[VA], V_n: 定格線間電圧[V]',
+          mnemonic: 'まず基準電流 In = PB/(√3 Vn) を出し、最後に (100/%Z) 倍！遮断器は Is 以上の定格を選ぶ！'
+        },
+        {
+          id: 's5',
+          num: 5,
+          title: '変圧器2台の並行運転（負荷分担）',
+          short: '⑤ 並行運転',
+          badge: '総仕上げ',
+          formula: 'S_A = S × {%Z_B\' / (%Z_A\' + %Z_B\')} [kVA]',
+          unitLine: '%Z_A\', %Z_B\': 共通基準容量に換算した%Z[%], S: 総負荷[kVA], S_A: 変圧器Aの分担[kVA]',
+          mnemonic: '①まず基準容量統一 → ②%Zの逆比で分担！自己容量%Zが小さい変圧器が先に過負荷！'
+        }
+      ];
+
+      let view = 'drill'; // 'drill' | 'map' | 'sim'
+      let stageId = 's1';
+      let simPB = 20;   // MVA
+      let simVn = 6.6;  // kV
+      let simPctZ = 10; // %
+      let currentProb = null;
+      let showHint = false;
+
+      function getMastery() {
+        if (!store.stats) store.stats = {};
+        if (!store.stats.pctzMastery || typeof store.stats.pctzMastery !== 'object') {
+          store.stats.pctzMastery = { s1: 0, s2: 0, s3: 0, s4: 0, s5: 0 };
+        }
+        return store.stats.pctzMastery;
+      }
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function makeChoices(correctVal, distractors, unit, digits = 1) {
+        const fmt = (v) => `${Number(v).toFixed(digits)} ${unit}`.trim();
+        const correctStr = fmt(correctVal);
+        const set = new Map();
+        set.set(correctStr, { text: correctStr, correct: true });
+        for (const d of distractors) {
+          if (!Number.isFinite(d) || d <= 0) continue;
+          const s = fmt(d);
+          if (!set.has(s)) set.set(s, { text: s, correct: false });
+          if (set.size >= 4) break;
+        }
+        let mult = 1.25;
+        while (set.size < 4) {
+          const s = fmt(correctVal * mult);
+          if (!set.has(s)) set.set(s, { text: s, correct: false });
+          mult += 0.25;
+        }
+        const arr = Array.from(set.values());
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function generateProblem(sid) {
+        if (sid === 's1') {
+          const V = pick([6.6, 11, 22, 66]);
+          const P = pick([10, 20, 50, 100]);
+          const targetPct = pick([4, 5, 6, 8, 10, 12]);
+          const Z = Number(((targetPct * V * V) / (100 * P)).toFixed(3));
+          const ans = (P * Z / (V * V)) * 100;
+          return {
+            stageId: 's1',
+            question: `基準容量 P_n = ${P} MV・A、定格線間電圧 V = ${V} kV の三相回路で、1相あたりのインピーダンスが Z = ${Z} Ω である。百分率インピーダンス %Z [％] はいくらか。`,
+            hint: 'MVA と kV の組み合わせなら 10⁶ 同士が打ち消し合うので、%Z = (P_n × Z / V²) × 100 にそのまま代入できます！',
+            formula: '%Z = (P_n × Z / V²) × 100 [%]',
+            choices: makeChoices(ans, [ans / 10, ans * 2, (P * Z / V) * 100, ans * 0.5], '%', 1),
+            steps: [
+              `① MVA と kV なので 10⁶ が相殺： %Z = (${P} × ${Z}) / ${V}² × 100`,
+              `② ${V}² = ${(V * V).toFixed(2)}、分子 = ${(P * Z).toFixed(3)}`,
+              `③ %Z = ${ans.toFixed(1)} %`
+            ],
+            answeredIdx: null
+          };
+        }
+        if (sid === 's2') {
+          const pOld = pick([10, 15, 20, 25, 30, 50]);
+          const pNew = pick([10, 20, 50, 100].filter(x => x !== pOld));
+          const zOld = pick([4, 5, 6, 7.5, 8, 10, 12]);
+          const ans = zOld * (pNew / pOld);
+          const inv = zOld * (pOld / pNew);
+          return {
+            stageId: 's2',
+            question: `自己容量 ${pOld} MV・A 基準で %Z = ${zOld} ％ の変圧器がある。これを共通基準容量 ${pNew} MV・A に換算した %Z [％] はいくらか。`,
+            hint: '%Z は基準容量に「比例」します！新基準容量 ÷ 旧基準容量 を掛けましょう（逆比にしないよう注意！）。',
+            formula: '%Z_new = %Z_old × (P_new / P_old) [%]',
+            choices: makeChoices(ans, [inv, zOld + (pNew - pOld) * 0.1, ans * 2, ans * 0.5], '%', 1),
+            steps: [
+              `① 基準容量換算： %Z_new = %Z_old × (P_new / P_old)`,
+              `② %Z_new = ${zOld} × (${pNew} / ${pOld}) = ${ans.toFixed(1)} %`,
+              `💡 検算：基準容量が ${pNew > pOld ? '増えた' : '減った'} ので、%Z も ${pNew > pOld ? '大きく' : '小さく'} なればOK！`
+            ],
+            answeredIdx: null
+          };
+        }
+        if (sid === 's3') {
+          const isParallel = Math.random() < 0.4;
+          const PB = pick([10, 20, 50, 100]);
+          if (!isParallel) {
+            const z1 = pick([2, 3, 4, 5]);
+            const z2 = pick([5, 6, 7, 8, 10]);
+            const zTot = z1 + z2;
+            const ans = (100 / zTot) * PB;
+            return {
+              stageId: 's3',
+              question: `基準容量 ${PB} MV・A において、電源側の %Z₁ = ${z1} ％、変圧器の %Z₂ = ${z2} ％ が直列につながっている。変圧器二次側で三相短絡が起きたときの三相短絡容量 P_s [MV・A] はいくらか。`,
+              hint: '直列の %Z はそのまま足し算！合計 %Z が出たら P_s = (100 / %Z) × P_B で一発です。',
+              formula: '%Z = %Z₁ + %Z₂ [%]  ／  P_s = (100 / %Z) × P_B [MVA]',
+              choices: makeChoices(ans, [(100 / z2) * PB, (zTot / 100) * PB, ans * 0.5, ans * 1.5], 'MV・A', 0),
+              steps: [
+                `① 直列合成： %Z = ${z1} + ${z2} = ${zTot} %`,
+                `② 短絡容量： P_s = (100 / ${zTot}) × ${PB} = ${ans.toFixed(1)} MV・A`,
+                `💡 「%Zが${zTot}% → 短絡容量は基準容量の${(100 / zTot).toFixed(1)}倍」と直感チェック！`
+              ],
+              answeredIdx: null
+            };
+          } else {
+            const zLine = pick([2, 4]);
+            const zTr = pick([8, 12, 16]);
+            const zPar = zTr / 2;
+            const zTot = zLine + zPar;
+            const ans = (100 / zTot) * PB;
+            return {
+              stageId: 's3',
+              question: `基準容量 ${PB} MV・A において、送電線（%Z = ${zLine} ％）の先に、同じ仕様の変圧器（各 %Z = ${zTr} ％）が 2 台並列につながっている。二次側の三相短絡容量 P_s [MV・A] はいくらか。`,
+              hint: '同じ変圧器が 2 台並列なら、並列部分の %Z はちょうど「半分（1/2）」になります！それに送電線の %Z を足しましょう。',
+              formula: '%Z_合成 = %Z_線 + (%Z_Tr / 2) [%]  ／  P_s = (100 / %Z_合成) × P_B [MVA]',
+              choices: makeChoices(ans, [(100 / (zLine + zTr)) * PB, (100 / (zLine + zTr * 2)) * PB, ans * 0.5, ans * 1.5], 'MV・A', 0),
+              steps: [
+                `① 変圧器2台並列： ${zTr} ÷ 2 = ${zPar} %`,
+                `② 送電線と直列合成： %Z = ${zLine} + ${zPar} = ${zTot} %`,
+                `③ 短絡容量： P_s = (100 / ${zTot}) × ${PB} = ${ans.toFixed(1)} MV・A`
+              ],
+              answeredIdx: null
+            };
+          }
+        }
+        if (sid === 's4') {
+          const PB = pick([10, 20, 30, 50]);
+          const Vn = pick([6.6, 11, 22, 66]);
+          const zTot = pick([5, 8, 10, 12.5, 20]);
+          const In = (PB * 1e6) / (Math.sqrt(3) * Vn * 1e3); // A
+          const Is_kA = ((100 / zTot) * In) / 1000;
+          const noRoot3 = ((100 / zTot) * ((PB * 1e6) / (Vn * 1e3))) / 1000;
+          const stdCB = [12.5, 20, 25, 31.5, 40, 50, 63].find(x => x >= Is_kA) || Math.ceil(Is_kA / 10) * 10;
+          return {
+            stageId: 's4',
+            question: `基準容量 P_B = ${PB} MV・A、定格線間電圧 V_n = ${Vn} kV の変電所で、合計百分率インピーダンスが %Z = ${zTot} ％ である。三相短絡電流 I_s [kA] はいくらか。`,
+            hint: 'まず基準電流 I_n = P_B / (√3 × V_n) を求め（√3を忘れずに！）、最後に (100 / %Z) 倍します。',
+            formula: 'I_n = P_B / (√3 V_n) [A]  ／  I_s = (100 / %Z) × I_n [A]',
+            choices: makeChoices(Is_kA, [noRoot3, Is_kA / Math.sqrt(3), (zTot / 100) * In / 1000 + 2, Is_kA * 0.5], 'kA', 1),
+            steps: [
+              `① 基準電流： I_n = (${PB} × 10⁶) / (√3 × ${Vn} × 10³) ≒ ${In.toFixed(1)} A`,
+              `② 短絡倍率： 100 / ${zTot} = ${(100 / zTot).toFixed(1)} 倍`,
+              `③ 三相短絡電流： I_s = ${(100 / zTot).toFixed(1)} × ${In.toFixed(1)} ≒ ${(Is_kA * 1000).toFixed(0)} A ≒ ${Is_kA.toFixed(1)} kA`,
+              `💡 遮断器を選定するなら I_s 以上（例：定格遮断電流 ${stdCB} kA）を選びます！`
+            ],
+            answeredIdx: null
+          };
+        }
+        // s5: 変圧器2台の並行運転
+        const SA = pick([4000, 5000, 6000]);
+        const SB = pick([2000, 2500, 3000]);
+        const zA = pick([8, 9, 10]);
+        const zB = pick([5, 6, 7.5]);
+        const load = Math.round((SA + SB) * 0.8 / 500) * 500;
+        const zB_conv = zB * (SA / SB);
+        const shareB = load * (zA / (zA + zB_conv));
+        const shareA = load - shareB;
+        const wrongDirect = load * (zB_conv / (zA + zB_conv));
+        const wrongNoConv = load * (zA / (zA + zB));
+        return {
+          stageId: 's5',
+          question: `変圧器A（${SA} kV・A、自己容量 %Z_A = ${zA} ％）と変圧器B（${SB} kV・A、自己容量 %Z_B = ${zB} ％）を並行運転し、総負荷 ${load} kV・A を供給する。変圧器Bの分担負荷 S_B [kV・A] はいくらか。`,
+          hint: `まず基準容量を ${SA} kV・A に統一して %Z_B' = %Z_B × (${SA}/${SB}) を求め、そのあと「%Zの逆比」で分担を計算します！`,
+          formula: '%Z_B\' = %Z_B × (S_A / S_B) [%]  ／  S_B = S × {%Z_A / (%Z_A + %Z_B\')} [kVA]',
+          choices: makeChoices(shareB, [shareA, wrongDirect, wrongNoConv, load * (SB / (SA + SB))], 'kV・A', 0),
+          steps: [
+            `① 基準容量を ${SA} kV・A に統一： %Z_A = ${zA} %、%Z_B' = ${zB} × (${SA} / ${SB}) = ${zB_conv.toFixed(1)} %`,
+            `② 分担は共通基準%Zの逆比： S_B = ${load} × {${zA} / (${zA} + ${zB_conv.toFixed(1)})} ≒ ${shareB.toFixed(0)} kV・A`,
+            `③ （参考）変圧器Aは ${shareA.toFixed(0)} kV・A。自己容量%Zが小さい変圧器B（${zB}% < ${zA}%）の方が先に過負荷になります！`
+          ],
+          answeredIdx: null
+        };
+      }
+
+      function ensureProb() {
+        if (!currentProb || currentProb.stageId !== stageId) {
+          currentProb = generateProblem(stageId);
+          showHint = false;
+        }
+        return currentProb;
+      }
+
+      function setView(v) {
+        view = v;
+        render();
+      }
+
+      function selectStage(sid) {
+        stageId = sid;
+        currentProb = generateProblem(sid);
+        showHint = false;
+        view = 'drill';
+        render();
+      }
+
+      function nextProblem() {
+        currentProb = generateProblem(stageId);
+        showHint = false;
+        render();
+      }
+
+      function toggleHint() {
+        showHint = !showHint;
+        render();
+      }
+
+      function answer(idx) {
+        const p = ensureProb();
+        if (p.answeredIdx !== null) return;
+        p.answeredIdx = idx;
+        const ok = Boolean(p.choices[idx] && p.choices[idx].correct);
+        if (ok) {
+          const m = getMastery();
+          m[stageId] = (m[stageId] || 0) + 1;
+          saveStore();
+          if (typeof triggerPraiseToast === 'function') {
+            if (m[stageId] === 2) {
+              triggerPraiseToast(`🏆 Stage ${STAGES.find(s => s.id === stageId).num} をマスターしました！`, '%Z完全マスター');
+            } else {
+              triggerPraiseToast('⚡ 正解！その調子で%Zを体に染み込ませよう！', '%Z特訓');
+            }
+          }
+        }
+        render();
+      }
+
+      function updateSim(field, val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return;
+        if (field === 'pb') simPB = num;
+        if (field === 'vn') simVn = num;
+        if (field === 'pctz') simPctZ = num;
+        render();
+      }
+
+      function askCurrentInMuse() {
+        const p = ensureProb();
+        if (!window.MUSE_BRIDGE) return;
+        const st = STAGES.find(s => s.id === stageId) || STAGES[0];
+        const prompt = [
+          '電験三種の「％Z（パーセントインピーダンス）」を完璧にするために特訓中です。以下の問題を初心者にも一発で腑に落ちるように教えてください！',
+          '',
+          `【単元】${st.title}`,
+          `【問題】\n${p.question}`,
+          `【使う公式】${p.formula}`,
+          `【計算ステップ】\n${p.steps.join('\n')}`,
+          '',
+          '【お願い】',
+          '1. なぜこの式になるのか、イメージで1〜2行解説',
+          '2. 計算ミスしやすいポイント（単位・√3・逆比など）',
+          '3. 似た数値替え練習問題を1問だけ出してください（答えは私が答えてから教えてください）'
+        ].join('\n');
+        if (typeof window.MUSE_BRIDGE.shareReport === 'function') {
+          // Use internal clipboard + modal via askFormula-style direct launch if exposed, else copy + open modal
+          const taTmp = document.createElement('textarea');
+          taTmp.value = prompt;
+          document.body.appendChild(taTmp);
+          taTmp.select();
+          try { document.execCommand('copy'); } catch {}
+          document.body.removeChild(taTmp);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(prompt).catch(() => {});
+          }
+          // Open Muse modal directly using askFormula or custom modal helper
+          if (typeof window.MUSE_BRIDGE.openCustomPrompt === 'function') {
+            window.MUSE_BRIDGE.openCustomPrompt('Muse家庭教師に質問（%Z特訓）', st.title, prompt);
+          } else {
+            window.MUSE_BRIDGE.askFormula('fm-28');
+          }
+        }
+      }
+
+      function renderSubTab() {
+        const m = getMastery();
+        const masteredCount = STAGES.filter(s => (m[s.id] || 0) >= 2).length;
+        const curStage = STAGES.find(s => s.id === stageId) || STAGES[0];
+        const p = ensureProb();
+
+        const renderNb = (expr, unitLine, mnem) => {
+          if (typeof window.renderNotebookFormula === 'function') {
+            return window.renderNotebookFormula(expr, { unitLine, mnemonic: mnem, compact: true });
+          }
+          return `<div class="p-3 rounded-xl bg-slate-950 font-mono text-xs text-cyan-200">${esc(expr)}</div>`;
+        };
+
+        // Simulator calculations
+        const simIn = (simPB * 1e6) / (Math.sqrt(3) * simVn * 1e3);
+        const simMult = 100 / simPctZ;
+        const simIs_kA = (simMult * simIn) / 1000;
+        const simPs = simMult * simPB;
+        const simCB = [12.5, 20, 25, 31.5, 40, 50, 63, 80].find(x => x >= simIs_kA) || Math.ceil(simIs_kA / 10) * 10;
+
+        let bodyHtml = '';
+
+        if (view === 'map') {
+          bodyHtml = `
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-indigo-950/60 border border-indigo-400/50 space-y-1.5 text-xs">
+                <div class="font-extrabold text-indigo-200">🧭 試験本番の「3ステップ必勝フロー」</div>
+                <div class="text-slate-200 leading-relaxed">
+                  <b>Step 1（基準容量統一）</b>：全部の機器を1つの基準容量 P_B に換算（<code>%Z × P_B/P_旧</code>）<br/>
+                  <b>Step 2（合成）</b>：直列は足し算、並列は和分の積（同じ2台並列なら半分！）<br/>
+                  <b>Step 3（仕上げ）</b>：合計%Zで <b>100/%Z 倍</b> して短絡電流 I_s や短絡容量 P_s を求める！
+                </div>
+              </div>
+              ${STAGES.map(s => `
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="font-extrabold text-xs sm:text-sm text-amber-300">
+                      ${esc(s.short)}：${esc(s.title)}
+                      ${(m[s.id] || 0) >= 2 ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">✅習得済</span>' : ''}
+                    </div>
+                    <button type="button" onclick="PCTZ_DOJO.selectStage('${s.id}')"
+                      class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">
+                      🔥 この型を特訓
+                    </button>
+                  </div>
+                  ${renderNb(s.formula, s.unitLine, s.mnemonic)}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (view === 'sim') {
+          bodyHtml = `
+            <div class="p-4 rounded-2xl bg-slate-900/90 border-2 border-cyan-400/50 space-y-4">
+              <div>
+                <div class="text-sm font-extrabold text-cyan-200">🧪 ％Z 体感シミュレーター</div>
+                <div class="text-[11px] text-slate-300 mt-0.5">％Zを半分にすると短絡電流・短絡容量がピッタリ2倍になる感覚をスライダーで体感できます！</div>
+              </div>
+
+              <div class="space-y-3 text-xs">
+                <div>
+                  <div class="flex justify-between font-bold">
+                    <span>基準容量 P_B</span>
+                    <span class="text-amber-300 font-mono">${simPB} MV・A</span>
+                  </div>
+                  <input type="range" min="10" max="100" step="10" value="${simPB}"
+                    oninput="PCTZ_DOJO.updateSim('pb', this.value)" class="w-full accent-amber-400 cursor-pointer" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-bold mb-1">
+                    <span>定格線間電圧 V_n</span>
+                    <span class="text-cyan-300 font-mono">${simVn} kV</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    ${[6.6, 11, 22, 66].map(v => `
+                      <button type="button" onclick="PCTZ_DOJO.updateSim('vn', ${v})"
+                        class="py-1.5 rounded-lg text-xs font-extrabold border cursor-pointer ${simVn === v ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-950 text-slate-300 border-slate-700'}">
+                        ${v} kV
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-bold">
+                    <span>合計百分率インピーダンス %Z</span>
+                    <span class="text-rose-300 font-mono">${simPctZ} %</span>
+                  </div>
+                  <input type="range" min="2" max="25" step="1" value="${simPctZ}"
+                    oninput="PCTZ_DOJO.updateSim('pctz', this.value)" class="w-full accent-rose-400 cursor-pointer" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-700">
+                  <div class="text-[10px] text-slate-400">基準電流 I_n</div>
+                  <div class="text-base font-extrabold font-mono text-slate-100">${simIn.toFixed(0)} A</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-amber-400/50">
+                  <div class="text-[10px] text-amber-300">短絡倍率 (100/%Z)</div>
+                  <div class="text-base font-extrabold font-mono text-amber-300">${simMult.toFixed(1)} 倍</div>
+                </div>
+                <div class="p-3 rounded-xl bg-rose-950/50 border border-rose-400/60">
+                  <div class="text-[10px] text-rose-200">三相短絡電流 I_s</div>
+                  <div class="text-lg font-extrabold font-mono text-rose-300">${simIs_kA.toFixed(1)} kA</div>
+                  <div class="text-[10px] text-slate-300">遮断器目安：${simCB} kA以上</div>
+                </div>
+                <div class="p-3 rounded-xl bg-cyan-950/50 border border-cyan-400/60">
+                  <div class="text-[10px] text-cyan-200">三相短絡容量 P_s</div>
+                  <div class="text-lg font-extrabold font-mono text-cyan-300">${simPs.toFixed(0)} MVA</div>
+                  <div class="text-[10px] text-slate-300">電圧 V_n に無関係！</div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          // Drill view
+          const answered = p.answeredIdx !== null;
+          const isOk = answered && p.choices[p.answeredIdx] && p.choices[p.answeredIdx].correct;
+          bodyHtml = `
+            <div class="space-y-3">
+              <!-- 5 Stage Selector -->
+              <div class="grid grid-cols-5 gap-1">
+                ${STAGES.map(s => {
+                  const cnt = m[s.id] || 0;
+                  const done = cnt >= 2;
+                  const active = s.id === stageId;
+                  return `
+                    <button type="button" onclick="PCTZ_DOJO.selectStage('${s.id}')"
+                      class="p-1.5 rounded-xl border text-center cursor-pointer transition ${
+                        active
+                          ? 'bg-amber-400 text-slate-950 border-amber-300 font-extrabold shadow-sm'
+                          : done
+                            ? 'bg-emerald-950/60 text-emerald-200 border-emerald-400/60 font-bold'
+                            : 'bg-slate-900 text-slate-300 border-slate-700 font-bold'
+                      }">
+                      <div class="text-[10px] leading-tight">${done ? '✅' : `S${s.num}`}</div>
+                      <div class="text-[10px] leading-tight mt-0.5 truncate">${esc(s.short.replace(/^.\s*/, ''))}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Problem Card -->
+              <div class="p-4 rounded-2xl bg-slate-900/95 border-2 border-amber-400/50 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/60 text-amber-200 text-[11px] font-extrabold">
+                    Stage ${curStage.num}：${esc(curStage.title)}
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-300">
+                    クリア ${Math.min(m[stageId] || 0, 2)} / 2 回 ${(m[stageId] || 0) >= 2 ? '🏆' : ''}
+                  </span>
+                </div>
+
+                <div class="text-sm font-bold leading-relaxed text-slate-100">${esc(p.question)}</div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="PCTZ_DOJO.toggleHint()"
+                    class="px-3 py-1.5 rounded-xl bg-slate-800 border border-cyan-400/50 text-cyan-200 text-xs font-bold cursor-pointer">
+                    ${showHint ? '🙈 ヒントを隠す' : '💡 計算のコツ・公式ヒント'}
+                  </button>
+                  <button type="button" onclick="PCTZ_DOJO.nextProblem()"
+                    class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
+                    🔄 数値替え
+                  </button>
+                </div>
+
+                ${showHint ? `
+                  <div class="p-3 rounded-xl bg-cyan-950/50 border border-cyan-400/40 text-xs text-cyan-100 space-y-2">
+                    <div>💡 ${esc(p.hint)}</div>
+                    ${renderNb(curStage.formula, curStage.unitLine, curStage.mnemonic)}
+                  </div>
+                ` : ''}
+
+                <!-- 4 Choices -->
+                <div class="grid grid-cols-2 gap-2">
+                  ${p.choices.map((c, idx) => {
+                    let cls = 'bg-slate-950 border-slate-700 text-slate-100 hover:border-amber-400';
+                    if (answered) {
+                      if (c.correct) cls = 'bg-emerald-500/25 border-emerald-400 text-emerald-100 ring-2 ring-emerald-400/60';
+                      else if (idx === p.answeredIdx) cls = 'bg-rose-500/25 border-rose-400 text-rose-100';
+                      else cls = 'bg-slate-950/50 border-slate-800 text-slate-400 opacity-70';
+                    }
+                    return `
+                      <button type="button" onclick="PCTZ_DOJO.answer(${idx})" ${answered ? 'disabled' : ''}
+                        class="p-3 rounded-xl border-2 font-mono font-extrabold text-sm text-center cursor-pointer transition ${cls}">
+                        (${idx + 1}) ${esc(c.text)}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${answered ? `
+                  <div class="p-3.5 rounded-2xl border-2 space-y-2.5 ${isOk ? 'bg-emerald-950/50 border-emerald-400/60' : 'bg-rose-950/50 border-rose-400/60'}">
+                    <div class="text-sm font-extrabold ${isOk ? 'text-emerald-300' : 'text-rose-300'}">
+                      ${isOk ? '🎉 正解！完璧な計算です！' : '💪 惜しい！計算ステップを1行ずつ確認しよう！'}
+                    </div>
+                    ${renderNb(curStage.formula, curStage.unitLine, curStage.mnemonic)}
+                    <div class="text-xs text-slate-100 space-y-1 leading-relaxed">
+                      ${p.steps.map(st => `<div>${esc(st)}</div>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                      <button type="button" onclick="PCTZ_DOJO.nextProblem()"
+                        class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-extrabold text-xs cursor-pointer">
+                        🔥 数値替えでもう1問！
+                      </button>
+                      ${curStage.num < 5 ? `
+                        <button type="button" onclick="PCTZ_DOJO.selectStage('s${curStage.num + 1}')"
+                          class="py-2.5 px-3 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-xs cursor-pointer">
+                          ➡️ 次の Stage ${curStage.num + 1} へ
+                        </button>
+                      ` : `
+                        <button type="button" onclick="PCTZ_DOJO.setView('sim')"
+                          class="py-2.5 px-3 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-xs cursor-pointer">
+                          🧪 シミュレーターで体感する
+                        </button>
+                      `}
+                    </div>
+                    <button type="button" onclick="PCTZ_DOJO.askCurrentInMuse()"
+                      class="w-full py-2 px-3 rounded-xl bg-indigo-500/20 border border-indigo-400/60 text-indigo-200 text-xs font-extrabold cursor-pointer">
+                      🤖 この％Z問題をMuseアプリに詳しく聞く
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="space-y-4">
+            <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-950/70 via-slate-900 to-cyan-950/60 border-2 border-amber-400/60 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-base sm:text-lg font-extrabold text-amber-300">⚡ ％Z（パーセントインピーダンス）完全マスター</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">電験三種で超頻出の5パターン（定義→換算→短絡容量→短絡電流→並行運転）を無限数値替えで完全制覇！</div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-slate-950 border border-amber-400/60 text-amber-300 text-xs font-extrabold">
+                  ${masteredCount === 5 ? '🏆 5/5 完全マスター!' : `進捗 ${masteredCount} / 5 ステージ`}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="PCTZ_DOJO.setView('drill')"
+                  class="py-2 px-2 rounded-xl text-xs font-extrabold border cursor-pointer ${view === 'drill' ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-950 text-slate-300 border-slate-700'}">
+                  🔥 5段階特訓
+                </button>
+                <button type="button" onclick="PCTZ_DOJO.setView('map')"
+                  class="py-2 px-2 rounded-xl text-xs font-extrabold border cursor-pointer ${view === 'map' ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-950 text-slate-300 border-slate-700'}">
+                  📖 5大公式マップ
+                </button>
+                <button type="button" onclick="PCTZ_DOJO.setView('sim')"
+                  class="py-2 px-2 rounded-xl text-xs font-extrabold border cursor-pointer ${view === 'sim' ? 'bg-emerald-400 text-slate-950 border-emerald-300' : 'bg-slate-950 text-slate-300 border-slate-700'}">
+                  🧪 体感シミュ
+                </button>
+              </div>
+            </div>
+
+            ${bodyHtml}
+          </div>
+        `;
+      }
+
+      return {
+        renderSubTab, setView, selectStage, nextProblem, toggleHint, answer, updateSim, askCurrentInMuse
+      };
+    })();
+
+    function openPctzMaster() {
+      ui.tab = 'formulas';
+      ui.fmSubTab = 'pctz';
+      render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {}
+    }
+    window.openPctzMaster = openPctzMaster;
+
     function renderFormulas() {
       const catalog = getFormulaCatalog();
       const categories = ['すべて', '理論', '電力', '機械', '法規'];
@@ -20677,6 +21289,8 @@
         subContent = window.FMCOURSE ? window.FMCOURSE.renderTop20SubTab(catalog, curCat) : '';
       } else if (subTab === 'reverse') {
         subContent = window.FMCOURSE ? window.FMCOURSE.renderReverseQuizSubTab(catalog, curCat) : '';
+      } else if (subTab === 'pctz') {
+        subContent = window.PCTZ_DOJO ? window.PCTZ_DOJO.renderSubTab() : '';
       } else if (subTab === 'lab') {
         subContent = renderFormulaLab();
       } else if (subTab === 'builder') {
@@ -20828,6 +21442,10 @@
               <button onclick="ui.fmSubTab='reverse'; render();"
                 class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${subTab === 'reverse' ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm' : 'text-cyan-300 hover:text-[var(--foreground)]'}">
                 🔍 記号→公式 逆引きクイズ
+              </button>
+              <button onclick="ui.fmSubTab='pctz'; render();"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${subTab === 'pctz' ? 'bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-slate-950 shadow-sm' : 'text-orange-300 hover:text-[var(--foreground)]'}">
+                ⚡ %Z完全マスター
               </button>
               <button onclick="ui.fmSubTab='encyclopedia'; render();"
                 class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${subTab === 'encyclopedia' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
