@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/14 16:38 JST';
+    const APP_UPDATED_AT = '2026/12/14 16:56 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -8012,7 +8012,35 @@
 
     // ===== 🤖 Meta AIエージェント「Muse (muse.ai)」連携ブリッジ（ワンタップ質問＆Googleドライブ用レポート出力） =====
     window.MUSE_BRIDGE = (function() {
-      const MUSE_URL = 'https://muse.ai';
+      const MUSE_URL = 'https://muse.ai/';
+      const MUSE_ANDROID_PKG = 'com.facebook.aura';
+      const MUSE_ANDROID_INTENT = `intent://muse.ai/#Intent;scheme=https;package=${MUSE_ANDROID_PKG};S.browser_fallback_url=${encodeURIComponent(MUSE_URL)};end`;
+
+      function getMuseLaunchInfo() {
+        const ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+        if (/Android/i.test(ua)) {
+          return {
+            href: MUSE_ANDROID_INTENT,
+            targetAttr: '',
+            label: '📱 Museアプリを開いて貼り付ける',
+            hint: 'Android版 Muse from Meta アプリを直接起動します（未導入時はWeb版へ）'
+          };
+        }
+        if (/iPhone|iPad|iPod/i.test(ua)) {
+          return {
+            href: MUSE_URL,
+            targetAttr: '',
+            label: '📱 Museアプリを開いて貼り付ける',
+            hint: 'iOSのUniversal LinkでMuseアプリを起動します'
+          };
+        }
+        return {
+          href: MUSE_URL,
+          targetAttr: 'target="_blank" rel="noopener noreferrer"',
+          label: '🚀 Muse（muse.ai）を開いて貼り付ける',
+          hint: 'PCブラウザでは muse.ai を新しいタブで開きます'
+        };
+      }
 
       function copyTextSafe(str) {
         try {
@@ -8047,6 +8075,8 @@
 
       function openModal(title, subtitle, promptText, copied) {
         closeModal();
+        const launch = getMuseLaunchInfo();
+        const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
         const wrap = document.createElement('div');
         wrap.id = 'muse-bridge-modal';
         wrap.className = 'fixed inset-0 z-[9999] bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-3';
@@ -8066,26 +8096,36 @@
               copied ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-amber-500/20 border-amber-400 text-amber-200'
             }" style="margin-top:10px;padding:10px;border-radius:12px;font-size:12px;">
               ${copied
-                ? '✅ Muse用の質問・レポート文をコピーしました！下のボタンで Muse を開いてそのまま貼り付けて送信してください。'
-                : '📋 下の「全文コピー」を押してから、Muse を開いて貼り付けてください。'}
+                ? '✅ Muse用の質問・レポート文をコピーしました！下のボタンで Museアプリを開いてそのまま貼り付けて送信してください。'
+                : '📋 下の「もう一度コピー」を押してから、Museアプリを開いて貼り付けてください。'}
             </div>
 
             <textarea id="muse-bridge-textarea" readonly rows="8"
               class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-[11px] font-mono text-slate-200 leading-relaxed resize-none" style="width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border-radius:12px;background:#020617;color:#e2e8f0;border:1px solid #334155;font-size:11px;line-height:1.5;"></textarea>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <a href="${MUSE_URL}" target="_blank" rel="noopener noreferrer"
-                class="py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm text-center shadow-lg block">
-                🚀 Muse（muse.ai）を開いて貼り付ける
+            <div class="grid grid-cols-1 gap-2" style="display:grid;gap:8px;margin-top:10px;">
+              <a id="muse-app-launch-link" href="${launch.href}" ${launch.targetAttr}
+                class="py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm text-center shadow-lg block" style="display:block;text-align:center;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,#818cf8,#22d3ee,#6ee7b7);color:#020617;font-weight:800;text-decoration:none;">
+                ${launch.label}
               </a>
-              <button type="button" onclick="MUSE_BRIDGE.recopyFromModal()"
-                class="py-3 px-4 rounded-2xl bg-slate-800 border border-indigo-400/60 text-indigo-200 font-extrabold text-xs sm:text-sm cursor-pointer">
-                📋 もう一度コピーする
-              </button>
+              <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                ${canNativeShare ? `
+                  <button type="button" onclick="MUSE_BRIDGE.shareToApp()"
+                    class="py-2.5 px-3 rounded-2xl bg-indigo-500/25 border border-indigo-400/70 text-indigo-100 font-extrabold text-xs cursor-pointer">
+                    📤 共有からMuseへ送る
+                  </button>
+                ` : ''}
+                <button type="button" onclick="MUSE_BRIDGE.recopyFromModal()"
+                  class="py-2.5 px-3 rounded-2xl bg-slate-800 border border-indigo-400/60 text-indigo-200 font-extrabold text-xs cursor-pointer ${canNativeShare ? '' : 'col-span-2'}">
+                  📋 もう一度コピーする
+                </button>
+              </div>
+              <div class="text-[10px] text-slate-400 text-center">${esc(launch.hint)}</div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800 text-[11px]">
-              <span class="text-slate-400">Googleドライブ連携でMuseに読ませる場合：</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-[11px]" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;margin-top:8px;border-top:1px solid #1e293b;">
+              <a href="${MUSE_URL}" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 underline hover:text-slate-200">🌐 ブラウザ版(muse.ai)で開く</a>
               <button type="button" onclick="MUSE_BRIDGE.downloadDriveReport()"
                 class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold cursor-pointer">
                 💾 Drive用レポート(.md)保存
@@ -8097,6 +8137,12 @@
         document.body.appendChild(wrap);
         const ta = document.getElementById('muse-bridge-textarea');
         if (ta) ta.value = promptText;
+      }
+
+      function shareToApp() {
+        const ta = document.getElementById('muse-bridge-textarea');
+        if (!ta || !navigator.share) return;
+        navigator.share({ title: '電験三種 Muse家庭教師', text: ta.value }).catch(() => {});
       }
 
       function recopyFromModal() {
@@ -8273,7 +8319,9 @@
       }
 
       return {
-        MUSE_URL, askQuestion, askFormula, askMistake,
+        MUSE_URL, MUSE_ANDROID_PKG, MUSE_ANDROID_INTENT,
+        getMuseLaunchInfo, shareToApp,
+        askQuestion, askFormula, askMistake,
         buildProgressReport, shareReport, downloadDriveReport,
         closeModal, recopyFromModal
       };
