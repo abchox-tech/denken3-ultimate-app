@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/15 18:54 JST';
+    const APP_UPDATED_AT = '2026/12/15 19:24 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -10586,12 +10586,299 @@
     // ===== 🗺️ 合格への現実的3ステップ・ロードマップ（永続保存つき） =====
     function ensureRoadmap() {
       if (!store.roadmap || typeof store.roadmap !== 'object') {
-        store.roadmap = { step3Checks: { theory: false, power: false, machine: false, law: false }, memo: '', collapsed: false };
+        store.roadmap = { step3Checks: { theory: false, power: false, machine: false, law: false }, memo: '', collapsed: false, plan7Checks: {}, plan7Collapsed: false };
       }
       if (!store.roadmap.step3Checks) {
         store.roadmap.step3Checks = { theory: false, power: false, machine: false, law: false };
       }
+      if (!store.roadmap.plan7Checks || typeof store.roadmap.plan7Checks !== 'object') {
+        store.roadmap.plan7Checks = {};
+      }
+      if (typeof store.roadmap.plan7Collapsed !== 'boolean') {
+        store.roadmap.plan7Collapsed = false;
+      }
       return store.roadmap;
+    }
+
+    function togglePlan7PhaseCheck(phaseId) {
+      const rm = ensureRoadmap();
+      rm.plan7Checks[phaseId] = !rm.plan7Checks[phaseId];
+      saveStore();
+      if (rm.plan7Checks[phaseId] && typeof triggerPraiseToast === 'function') {
+        triggerPraiseToast('🗓️ 7ヶ月作戦フェーズの完了を記録しました！', '4科目合格へ前進！');
+      }
+      render();
+    }
+    window.togglePlan7PhaseCheck = togglePlan7PhaseCheck;
+
+    function togglePlan7Collapse() {
+      const rm = ensureRoadmap();
+      rm.plan7Collapsed = !rm.plan7Collapsed;
+      saveStore();
+      render();
+    }
+    window.togglePlan7Collapse = togglePlan7Collapse;
+
+    function setSevenMonthExamDate() {
+      if (!store.stats) store.stats = {};
+      store.stats.examDate = '2027-07-15';
+      saveStore();
+      if (typeof triggerPraiseToast === 'function') {
+        triggerPraiseToast('🎯 目標試験日を「2027年7月15日」に設定しました！', '4科目チャレンジ始動！');
+      }
+      render();
+    }
+    window.setSevenMonthExamDate = setSevenMonthExamDate;
+
+    function renderSevenMonthPlan() {
+      const rm = ensureRoadmap();
+      const targetIso = (store.stats && store.stats.examDate && /^2027-07-/.test(store.stats.examDate))
+        ? store.stats.examDate
+        : '2027-07-15';
+      const isSynced = !!(store.stats && store.stats.examDate && /^2027-07-/.test(store.stats.examDate));
+      const targetTs = new Date(targetIso + 'T00:00:00').getTime();
+      const daysToJuly = Math.max(0, Math.ceil((targetTs - Date.now()) / MS_PER_DAY));
+
+      const top20Mastered = (store.formulaTop20Mastered && typeof store.formulaTop20Mastered === 'object') ? store.formulaTop20Mastered : {};
+      const top20ByCat = {
+        '理論': ['fm-1', 'fm-3', 'fm-4', 'fm-7', 'fm-9'],
+        '電力': ['fm-11', 'fm-14', 'fm-15', 'fm-16', 'fm-17'],
+        '機械': ['fm-20', 'fm-21', 'fm-22', 'fm-23', 'fm-49'],
+        '法規': ['fm-30', 'fm-31', 'fm-32', 'fm-33', 'fm-34']
+      };
+      const countTop20 = (cat) => (top20ByCat[cat] || []).filter(id => !!top20Mastered[id]).length;
+
+      const countTierCleared = (cat, tierKey) => {
+        const list = (store.questions || []).filter(q => (cat === 'すべて' || q.category === cat) && getQuestionTier(q).key === tierKey);
+        const done = list.filter(q => q.correctCount > 0 && q.lastResult === 'correct').length;
+        return { done, total: list.length };
+      };
+
+      const mTheory = countTierCleared('理論', 'must');
+      const mPower = countTierCleared('電力', 'must');
+      const mMachine = countTierCleared('機械', 'must');
+      const mLaw = countTierCleared('法規', 'must');
+      const mAll = countTierCleared('すべて', 'must');
+      const bAll = countTierCleared('すべて', 'border');
+
+      const pctzM = (store.stats && store.stats.pctzMastery) ? store.stats.pctzMastery : {};
+      const pctzDone = ['s1', 's2', 's3', 's4', 's5'].filter(k => (pctzM[k] || 0) >= 2).length;
+      const radar = getSubjectPassRadar();
+      const passedSubjs = radar.filter(r => r.passed).length;
+      const s3Done = ['theory', 'power', 'machine', 'law'].filter(k => rm.step3Checks && rm.step3Checks[k]).length;
+      const radioSummary = window.CR && window.CR.getSummary ? window.CR.getSummary() : null;
+      const radioUnique = radioSummary ? radioSummary.uniqueCount : 0;
+
+      // Auto-detect current phase based on calendar month (Dec 2026 -> Jul 2027)
+      const nowD = new Date();
+      const ym = nowD.getFullYear() * 100 + (nowD.getMonth() + 1);
+      let activePhaseId = 'p1';
+      if (ym <= 202701) activePhaseId = 'p1';
+      else if (ym === 202702) activePhaseId = 'p2';
+      else if (ym === 202703) activePhaseId = 'p3';
+      else if (ym === 202704) activePhaseId = 'p4';
+      else if (ym <= 202706) activePhaseId = 'p5';
+      else activePhaseId = 'p6';
+
+      const pct = (a, b) => b ? Math.min(100, Math.round((a / b) * 100)) : 0;
+
+      const phases = [
+        {
+          id: 'p1',
+          period: '12月〜1月',
+          main: '⚡ 理論（全科目のエンジン）',
+          goal: '理論の超重要5公式＋🟢必取29問を制覇して交流・三相√3に慣れる！',
+          metric: `公式 ${countTop20('理論')}/5 ・ 🟢必取 ${mTheory.done}/${mTheory.total}`,
+          autoPct: Math.round(pct(countTop20('理論'), 5) * 0.35 + pct(mTheory.done, mTheory.total) * 0.65),
+          actions: [
+            { label: '⭐ 理論5公式', fn: "openFormulaTop20('理論')", cls: 'bg-amber-400 text-slate-950' },
+            { label: '👀 理論Lv.1答え見', fn: "launchPastExamDojo(5, '理論', 'lv1', 'preview')", cls: 'bg-indigo-400 text-slate-950' },
+            { label: '🟢 理論必取', fn: "launchPassStrategy('must', '理論')", cls: 'bg-emerald-400 text-slate-950' }
+          ]
+        },
+        {
+          id: 'p2',
+          period: '2月',
+          main: '🗼 電力（＋理論5分メンテ）',
+          goal: '電力の🟢必取31問＋⚡％Z完全マスター（図解→特訓）を仕上げる！',
+          metric: `🟢必取 ${mPower.done}/${mPower.total} ・ ⚡%Z ${pctzDone}/5`,
+          autoPct: Math.round(pct(mPower.done, mPower.total) * 0.7 + pct(pctzDone, 5) * 0.3),
+          actions: [
+            { label: '🎨 ％Z図解', fn: "openPctzMaster('guide')", cls: 'bg-cyan-400 text-slate-950' },
+            { label: '👀 電力Lv.1答え見', fn: "launchPastExamDojo(5, '電力', 'lv1', 'preview')", cls: 'bg-indigo-400 text-slate-950' },
+            { label: '🟢 電力必取', fn: "launchPassStrategy('must', '電力')", cls: 'bg-emerald-400 text-slate-950' }
+          ]
+        },
+        {
+          id: 'p3',
+          period: '3月',
+          main: '⚙️ 機械（4大機器集中＋2科目メンテ）',
+          goal: '直流・誘導・同期・変圧器を中心に🟢必取32問を制覇！（難解なパワエレ等は後回し）',
+          metric: `公式 ${countTop20('機械')}/5 ・ 🟢必取 ${mMachine.done}/${mMachine.total}`,
+          autoPct: Math.round(pct(countTop20('機械'), 5) * 0.35 + pct(mMachine.done, mMachine.total) * 0.65),
+          actions: [
+            { label: '⭐ 機械5公式', fn: "openFormulaTop20('機械')", cls: 'bg-amber-400 text-slate-950' },
+            { label: '👀 機械Lv.1答え見', fn: "launchPastExamDojo(5, '機械', 'lv1', 'preview')", cls: 'bg-indigo-400 text-slate-950' },
+            { label: '🟢 機械必取', fn: "launchPassStrategy('must', '機械')", cls: 'bg-emerald-400 text-slate-950' }
+          ]
+        },
+        {
+          id: 'p4',
+          period: '4月',
+          main: '⚖️ 法規 ＆ 全4科目🟢必取コンプ！',
+          goal: '法規の定番数値32問を一気に暗記 → 全4科目の🟢必取124問を仕上げて50点土台完成！',
+          metric: `法規必取 ${mLaw.done}/${mLaw.total} ・ 全科目必取 ${mAll.done}/${mAll.total}`,
+          autoPct: Math.round(pct(mLaw.done, mLaw.total) * 0.5 + pct(mAll.done, mAll.total) * 0.5),
+          actions: [
+            { label: '⭐ 法規5公式', fn: "openFormulaTop20('法規')", cls: 'bg-amber-400 text-slate-950' },
+            { label: '👀 法規Lv.1答え見', fn: "launchPastExamDojo(5, '法規', 'lv1', 'preview')", cls: 'bg-indigo-400 text-slate-950' },
+            { label: '🟢 全科目必取', fn: "launchPassStrategy('must', 'すべて')", cls: 'bg-emerald-400 text-slate-950' }
+          ]
+        },
+        {
+          id: 'p5',
+          period: '5月〜6月',
+          main: '🌐 4科目 🟡合否分け特訓（65点突破）',
+          goal: '道場🌿Lv.2標準を4科目ローテで回し全科目65点超へ！（※5月末で40点未満が2科目以上なら伸びた2〜3科目へ集中切替）',
+          metric: `🟡合否分け ${bAll.done}/${bAll.total} ・ 合格圏 ${passedSubjs}/4科目`,
+          autoPct: Math.round(pct(bAll.done, bAll.total) * 0.6 + pct(passedSubjs, 4) * 0.4),
+          actions: [
+            { label: '🌿 Lv.2標準道場', fn: "launchPastExamDojo(10, 'すべて', 'lv2', 'test')", cls: 'bg-cyan-400 text-slate-950' },
+            { label: '📕 弱点リベンジ', fn: "launchPassStrategy('weak')", cls: 'bg-rose-400 text-slate-950' }
+          ]
+        },
+        {
+          id: 'p6',
+          period: '7月（本番）',
+          main: '🎯 本試験90分リハーサル＆🔴難問捨て',
+          goal: '直近過去問を時間計測で解き「🔴難問は3分で捨てる」を徹底！耳ラジオで法規数値を総復習！',
+          metric: `本試験チェック ${s3Done}/4 ・ 🎧聴了 ${radioUnique}/28`,
+          autoPct: Math.round(pct(s3Done, 4) * 0.7 + pct(Math.min(28, radioUnique), 28) * 0.3),
+          actions: [
+            { label: '🎯 10問(60点模擬)', fn: "launchPastExamDojo(10, 'すべて', 'all', 'test')", cls: 'bg-amber-400 text-slate-950' },
+            { label: '🎧 30分ラジオ', fn: "setTab('radio')", cls: 'bg-indigo-400 text-slate-950' }
+          ]
+        }
+      ];
+
+      const activePhase = phases.find(p => p.id === activePhaseId) || phases[0];
+      const checkedCount = phases.filter(p => !!rm.plan7Checks[p.id]).length;
+
+      return `
+        <div class="holo-panel rounded-3xl p-4 sm:p-5 border-2 border-amber-400/60 bg-gradient-to-br from-amber-950/35 via-slate-950/90 to-indigo-950/45 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-sm sm:text-base font-extrabold text-amber-300">🗓️ 2027年7月・4科目一発チャレンジ（7ヶ月作戦）</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/60 text-rose-200 font-mono text-[11px] font-extrabold">
+                  あと ${daysToJuly} 日
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5">
+                鉄則は「雪だるま式」：1科目ずつ🟢必取を立ち上げ、終わった科目は1日5分メンテ！目安：平日60分＋休日120分（忙しい日は5分最低ラインでOK）
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${!isSynced ? `
+                <button type="button" onclick="setSevenMonthExamDate()"
+                  class="px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer shadow">
+                  🎯 試験日を2027/07/15にセット
+                </button>
+              ` : `
+                <span class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] font-mono font-bold">
+                  ✅ 目標日 ${esc(targetIso)}
+                </span>
+              `}
+              <button type="button" onclick="togglePlan7Collapse()"
+                class="px-2.5 py-1 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-300 hover:border-amber-400 cursor-pointer">
+                ${rm.plan7Collapsed ? '▼ 作戦表を開く' : '▲ 折りたたむ'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Current Month Spotlight -->
+          <div class="p-3.5 rounded-2xl bg-slate-950/90 border-2 border-cyan-400/60 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-cyan-400 text-slate-950 text-[10px] font-extrabold">🔥 いま注力すべきフェーズ（${esc(activePhase.period)}）</span>
+                <span class="font-extrabold text-white">${esc(activePhase.main)}</span>
+              </div>
+              <span class="font-mono text-[11px] font-extrabold text-cyan-300">${activePhase.autoPct}% (${esc(activePhase.metric)})</span>
+            </div>
+            <div class="text-xs text-slate-200 leading-relaxed">${esc(activePhase.goal)}</div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-400 via-cyan-400 to-emerald-400 transition-all" style="width:${Math.max(4, activePhase.autoPct)}%"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${activePhase.actions.map(a => `
+                <button type="button" onclick="${a.fn}"
+                  class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer shadow ${a.cls}">${a.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${!rm.plan7Collapsed ? `
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+              ${phases.map(p => {
+                const isCur = p.id === activePhaseId;
+                const isChecked = !!rm.plan7Checks[p.id];
+                return `
+                  <div class="p-3 rounded-2xl border-2 space-y-2 ${
+                    isChecked
+                      ? 'bg-emerald-950/35 border-emerald-400/60'
+                      : isCur
+                        ? 'bg-cyan-950/40 border-cyan-400/75 shadow'
+                        : 'bg-slate-950/80 border-slate-800'
+                  }">
+                    <div class="flex items-start justify-between gap-1.5">
+                      <div>
+                        <div class="flex flex-wrap items-center gap-1">
+                          <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-[10px] font-extrabold ${isCur ? 'text-cyan-300' : 'text-amber-300'}">${esc(p.period)}</span>
+                          ${isCur ? '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[10px] font-extrabold">今ここ</span>' : ''}
+                        </div>
+                        <div class="font-extrabold text-white mt-1 leading-snug">${esc(p.main)}</div>
+                      </div>
+                      <button type="button" onclick="togglePlan7PhaseCheck('${p.id}')"
+                        title="完了チェック"
+                        class="shrink-0 px-2 py-0.5 rounded-lg border text-[10px] font-extrabold cursor-pointer ${
+                          isChecked ? 'bg-emerald-500/30 border-emerald-400 text-emerald-200' : 'bg-slate-900 border-slate-600 text-slate-300 hover:border-emerald-400'
+                        }">${isChecked ? '✅ 完了' : '⬜ 未完'}</button>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">${esc(p.goal)}</p>
+                    <div class="space-y-1">
+                      <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                        <span>${esc(p.metric)}</span>
+                        <span class="font-bold text-amber-300">${p.autoPct}%</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                        <div class="h-full ${isChecked ? 'bg-emerald-400' : 'bg-gradient-to-r from-amber-400 to-cyan-400'}" style="width:${Math.max(4, p.autoPct)}%"></div>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      ${p.actions.map(a => `
+                        <button type="button" onclick="${a.fn}"
+                          class="px-2 py-1 rounded-lg text-[10px] font-extrabold cursor-pointer ${a.cls}">${a.label}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="p-2.5 rounded-2xl bg-slate-950/85 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="text-slate-300">
+                <strong class="text-amber-300">🛡️ 忙しい日の最低ライン（計5分）：</strong>超重要20公式3枚＋道場5問で「0日」を防ぐ！
+                <span class="font-mono text-emerald-300 ml-1">完了フェーズ ${checkedCount}/6</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="openFormulaTop20('すべて')" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 font-extrabold cursor-pointer">⭐ 3秒公式</button>
+                <button type="button" onclick="launchPastExamDojo(5, 'すべて', 'lv1', 'preview')" class="px-2.5 py-1 rounded-lg bg-indigo-400/20 border border-indigo-400/50 text-indigo-200 font-extrabold cursor-pointer">👀 5問答え見</button>
+                <button type="button" onclick="setTab('radio')" class="px-2.5 py-1 rounded-lg bg-cyan-400/20 border border-cyan-400/50 text-cyan-200 font-extrabold cursor-pointer">🎧 聴き流し</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
     }
 
     function toggleRoadmapCheck(subjKey) {
@@ -10771,6 +11058,7 @@
         <section class="space-y-5">
           ${window.GQ && window.GQ.renderLivePowerGrid ? `<div class="gq-root">${window.GQ.renderLivePowerGrid()}</div>` : ''}
           ${renderPersonalStudyNavigator()}
+          ${renderSevenMonthPlan()}
           ${renderPassRoadmap()}
           ${renderPassStrategySection()}
 
