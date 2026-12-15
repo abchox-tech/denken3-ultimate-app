@@ -684,7 +684,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/15 13:33 JST';
+    const APP_UPDATED_AT = '2026/12/15 18:30 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -8474,39 +8474,51 @@
     }
 
     // ===== 電験三種・合格必勝法エンジン（①60点合格レーダー＆必取/捨て問 ②1日15分ミッション） =====
-    function getQuestionTier(q) {
-      if (!q) return { key: 'must', label: '🟢 必取（落とせない）', shortLabel: '🟢 必取', badgeCls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50', tip: '定番の得点源！ここを確実に取れば合格ライン60点に直結します。' };
-      const text = `${q.question || ''} ${q.explanation || ''}`;
-      // Hard / skip-allowed indicators (complex multi-step, transient, Laplace, advanced control, deep reactance calc)
-      const isHard = /過渡現象|ラプラス|伝達関数|ボード線図|ナイキスト|パーセントインピーダンス.*短絡容量|百分率.*降下.*力率|対称座標|フェランチ|鉄共振|ひずみ波|フーリエ|サイリスタ.*制御遅れ角/.test(text);
-      if (isHard) {
-        return {
-          key: 'skip',
-          label: '🔴 難問（本番は後回しOK）',
-          shortLabel: '🔴 難問',
-          badgeCls: 'bg-rose-500/20 text-rose-300 border-rose-400/50',
-          tip: '💡 必勝法：本番で3分以上かかりそうなら即スキップ！まず🟢必取問題で60点を確保してから戻ろう。'
-        };
-      }
-      // Borderline indicators (3-phase √3, transformer efficiency, slip/torque, voltage drop calc, harmonic/relay)
-      const isBorder = /√3|すべり|同期速度|電圧変動率|効率.*最大|負荷率|不等率|需要率|短絡比|V結線|Δ-Y|Y-Δ|力率改善|コンデンサ容量|絶縁耐力試験|接地抵抗.*種/.test(text);
-      if (isBorder) {
-        return {
-          key: 'border',
-          label: '🟡 合否分け（ここで差がつく）',
-          shortLabel: '🟡 合否分け',
-          badgeCls: 'bg-amber-500/20 text-amber-300 border-amber-400/50',
-          tip: '💡 必勝法：頻出の合否ライン問題！公式1本で解けるパターンを型として覚えると一気に得点源になります。'
-        };
-      }
-      return {
+    // 全269問 1問ずつ精査済み「必取 / 合否分け / 難問」明示マップ（道場難易度と完全整合）
+    const PAST_EXAM_TIER_MAP = {"q-1": "skip", "q-2": "skip", "q-3": "border", "q-4": "border", "q-5": "border", "q-6": "must", "q-7": "border", "q-8": "skip", "q-9": "border", "q-10": "must", "q-11": "must", "q-12": "must", "q-13": "must", "q-14": "skip", "q-15": "border", "q-16": "border", "q-17": "border", "q-18": "skip", "q-19": "must", "q-20": "must", "q-21": "border", "q-22": "border", "q-23": "border", "q-24": "must", "q-25": "border", "q-26": "border", "q-27": "skip", "q-28": "must", "q-29": "must", "q-30": "must", "q-31": "must", "q-32": "border", "q-33": "must", "q-34": "must", "q-35": "must", "q-36": "must", "q-37": "must", "q-38": "must", "q-39": "must", "q-40": "must", "q-41": "must", "q-42": "must", "q-43": "must", "q-44": "must", "q-45": "must", "q-46": "must", "q-47": "border", "q-48": "border", "q-49": "border", "q-50": "border", "q-51": "must", "q-52": "border", "q-53": "border", "q-54": "must", "q-55": "border", "q-56": "skip", "q-57": "border", "q-58": "must", "q-59": "must", "q-60": "border", "q-61": "must", "q-62": "border", "q-63": "must", "q-64": "must", "q-65": "skip", "q-66": "must", "q-67": "border", "q-68": "must", "q-69": "border", "q-70": "border", "q-71": "border", "q-72": "border", "q-73": "skip", "q-74": "must", "q-75": "must", "q-76": "must", "q-77": "must", "q-78": "must", "q-79": "must", "q-80": "must", "q-81": "must", "q-82": "must", "q-83": "must", "q-84": "must", "q-85": "border", "q-86": "border", "q-87": "border", "q-88": "border", "q-89": "skip", "q-90": "must", "q-91": "border", "q-92": "skip", "q-93": "must", "q-94": "must", "q-95": "must", "q-96": "must", "q-97": "must", "q-98": "must", "q-99": "must", "q-100": "must", "q-101": "must", "q-102": "skip", "q-103": "border", "q-104": "border", "q-105": "must", "q-106": "border", "q-107": "border", "q-108": "border", "q-109": "must", "q-110": "border", "q-111": "must", "q-112": "must", "q-113": "must", "q-114": "must", "q-115": "must", "q-116": "must", "q-117": "border", "q-118": "must", "q-119": "must", "q-120": "must", "q-121": "must", "q-122": "border", "q-123": "border", "q-124": "border", "q-125": "border", "q-126": "skip", "q-127": "must", "q-128": "must", "q-129": "border", "q-130": "border", "q-131": "must", "q-132": "must", "q-133": "border", "q-134": "skip", "q-135": "border", "q-136": "border", "q-137": "must", "q-138": "must", "q-139": "border", "q-140": "skip", "q-141": "skip", "q-142": "border", "q-143": "border", "q-144": "border", "q-145": "border", "q-146": "must", "q-147": "border", "q-148": "must", "q-149": "border", "q-150": "must", "q-151": "must", "q-152": "must", "q-153": "must", "q-154": "must", "q-155": "border", "q-156": "must", "q-157": "must", "q-158": "must", "q-159": "border", "q-160": "must", "q-161": "must", "q-162": "border", "q-163": "must", "q-164": "must", "q-165": "border", "q-166": "must", "q-167": "skip", "q-168": "skip", "q-169": "must", "q-170": "must", "q-171": "must", "q-172": "border", "q-173": "must", "q-174": "must", "q-175": "must", "q-176": "must", "q-177": "must", "q-178": "must", "q-179": "border", "q-180": "must", "q-181": "skip", "q-182": "border", "q-183": "must", "q-184": "border", "q-185": "border", "q-186": "skip", "q-187": "must", "q-188": "must", "q-189": "border", "q-190": "must", "q-191": "border", "q-192": "must", "q-193": "border", "q-194": "border", "q-195": "skip", "q-196": "border", "q-197": "skip", "q-198": "border", "q-199": "border", "q-200": "border", "q-201": "skip", "q-202": "border", "q-203": "border", "q-204": "must", "q-205": "border", "q-206": "must", "q-207": "border", "q-208": "must", "q-209": "border", "q-210": "skip", "q-211": "border", "q-212": "must", "q-213": "border", "q-214": "border", "q-215": "border", "q-216": "skip", "q-217": "border", "q-218": "must", "q-219": "border", "q-220": "skip", "q-221": "skip", "q-222": "border", "q-223": "border", "q-224": "border", "q-225": "border", "q-226": "border", "q-227": "skip", "q-228": "must", "q-229": "must", "q-230": "must", "q-231": "border", "q-232": "border", "q-233": "must", "q-234": "border", "q-235": "skip", "q-236": "must", "q-237": "skip", "q-238": "skip", "q-239": "must", "q-240": "must", "q-241": "must", "q-242": "border", "q-243": "border", "q-244": "skip", "q-245": "skip", "q-246": "skip", "q-247": "border", "q-248": "skip", "q-249": "skip", "q-250": "border", "q-251": "must", "q-252": "border", "q-253": "skip", "q-254": "skip", "q-255": "skip", "q-256": "border", "q-257": "must", "q-258": "must", "q-259": "border", "q-260": "must", "q-261": "must", "q-262": "skip", "q-263": "border", "q-264": "border", "q-265": "skip", "q-266": "skip", "q-267": "skip", "q-268": "must", "q-269": "must"};
+    window.PAST_EXAM_TIER_MAP = PAST_EXAM_TIER_MAP;
+
+    const QUESTION_TIER_META = {
+      must: {
         key: 'must',
         label: '🟢 必取（落とせない）',
         shortLabel: '🟢 必取',
         badgeCls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50',
-        tip: '💡 必勝法：電験三種は60点で合格！この🟢必取問題を100%にすれば合格圏に届きます。'
-      };
+        tip: '💡 必勝法：電験三種は60点で合格！この🟢必取問題を100%にすれば合格圏に直結します。'
+      },
+      border: {
+        key: 'border',
+        label: '🟡 合否分け（ここで差がつく）',
+        shortLabel: '🟡 合否分け',
+        badgeCls: 'bg-amber-500/20 text-amber-300 border-amber-400/50',
+        tip: '💡 必勝法：合否を分ける本試験A問題の中核！解法ステップを型として押さえれば一気に合格安全圏へ。'
+      },
+      skip: {
+        key: 'skip',
+        label: '🔴 難問（本番は後回しOK）',
+        shortLabel: '🔴 難問',
+        badgeCls: 'bg-rose-500/20 text-rose-300 border-rose-400/50',
+        tip: '💡 必勝法：B問題級の複合計算・高難度問題！本番で3分以上かかりそうなら即スキップして🟢必取・🟡合否分けを先に確保しよう。'
+      }
+    };
+
+    function getQuestionTier(q) {
+      if (!q) return QUESTION_TIER_META.must;
+      if (q.id && PAST_EXAM_TIER_MAP[q.id]) {
+        return QUESTION_TIER_META[PAST_EXAM_TIER_MAP[q.id]] || QUESTION_TIER_META.must;
+      }
+      // Fallback for user-added custom questions
+      const text = `${q.question || ''} ${q.explanation || ''}`;
+      if (q.type === 'fill-blank' && (q.question || '').length < 95) {
+        return QUESTION_TIER_META.must;
+      }
+      const isHard = /過渡現象|ラプラス|ボード線図|ナイキスト|対称座標|鉄共振|ひずみ波|フーリエ|サイリスタ.*制御遅れ角|問1[567]\(b\)|トップランナー|氷雪.*風圧|速度調定率/.test(text);
+      if (isHard) return QUESTION_TIER_META.skip;
+      const isBorder = /√3|すべり|電圧変動率|負荷率|短絡比|V結線|力率改善|コンデンサ容量|絶縁耐力試験|B種接地|誤っているもの|正しくないもの/.test(text);
+      if (isBorder) return QUESTION_TIER_META.border;
+      return QUESTION_TIER_META.must;
     }
+    window.getQuestionTier = getQuestionTier;
 
     function getSubjectPassRadar() {
       const categories = [
@@ -12361,37 +12373,34 @@
         return Object.fromEntries(entries);
       }
 
+      // 全269問 精査済み道場難易度マップ（必取/合否分け/難問と完全整合・矛盾ゼロ）
+      const PAST_EXAM_DOJO_LEVEL_MAP = {"q-1": "lv3", "q-2": "lv3", "q-3": "lv3", "q-4": "lv3", "q-5": "lv2", "q-6": "lv2", "q-7": "lv3", "q-8": "lv3", "q-9": "lv2", "q-10": "lv1", "q-11": "lv1", "q-12": "lv1", "q-13": "lv2", "q-14": "lv3", "q-15": "lv3", "q-16": "lv2", "q-17": "lv2", "q-18": "lv3", "q-19": "lv2", "q-20": "lv1", "q-21": "lv3", "q-22": "lv2", "q-23": "lv2", "q-24": "lv1", "q-25": "lv3", "q-26": "lv2", "q-27": "lv3", "q-28": "lv1", "q-29": "lv1", "q-30": "lv1", "q-31": "lv1", "q-32": "lv2", "q-33": "lv1", "q-34": "lv1", "q-35": "lv1", "q-36": "lv1", "q-37": "lv1", "q-38": "lv1", "q-39": "lv1", "q-40": "lv1", "q-41": "lv1", "q-42": "lv1", "q-43": "lv1", "q-44": "lv1", "q-45": "lv2", "q-46": "lv2", "q-47": "lv3", "q-48": "lv3", "q-49": "lv3", "q-50": "lv2", "q-51": "lv2", "q-52": "lv2", "q-53": "lv3", "q-54": "lv2", "q-55": "lv3", "q-56": "lv3", "q-57": "lv3", "q-58": "lv1", "q-59": "lv1", "q-60": "lv2", "q-61": "lv1", "q-62": "lv2", "q-63": "lv1", "q-64": "lv2", "q-65": "lv3", "q-66": "lv2", "q-67": "lv2", "q-68": "lv2", "q-69": "lv2", "q-70": "lv2", "q-71": "lv2", "q-72": "lv3", "q-73": "lv3", "q-74": "lv1", "q-75": "lv1", "q-76": "lv1", "q-77": "lv1", "q-78": "lv1", "q-79": "lv1", "q-80": "lv1", "q-81": "lv1", "q-82": "lv1", "q-83": "lv2", "q-84": "lv2", "q-85": "lv2", "q-86": "lv3", "q-87": "lv2", "q-88": "lv2", "q-89": "lv3", "q-90": "lv2", "q-91": "lv2", "q-92": "lv3", "q-93": "lv1", "q-94": "lv1", "q-95": "lv1", "q-96": "lv1", "q-97": "lv1", "q-98": "lv1", "q-99": "lv1", "q-100": "lv1", "q-101": "lv1", "q-102": "lv3", "q-103": "lv3", "q-104": "lv2", "q-105": "lv2", "q-106": "lv2", "q-107": "lv2", "q-108": "lv3", "q-109": "lv2", "q-110": "lv3", "q-111": "lv2", "q-112": "lv1", "q-113": "lv1", "q-114": "lv1", "q-115": "lv1", "q-116": "lv1", "q-117": "lv2", "q-118": "lv1", "q-119": "lv1", "q-120": "lv1", "q-121": "lv2", "q-122": "lv3", "q-123": "lv2", "q-124": "lv2", "q-125": "lv2", "q-126": "lv3", "q-127": "lv1", "q-128": "lv2", "q-129": "lv3", "q-130": "lv2", "q-131": "lv2", "q-132": "lv2", "q-133": "lv2", "q-134": "lv3", "q-135": "lv2", "q-136": "lv2", "q-137": "lv1", "q-138": "lv2", "q-139": "lv2", "q-140": "lv3", "q-141": "lv3", "q-142": "lv2", "q-143": "lv3", "q-144": "lv2", "q-145": "lv2", "q-146": "lv1", "q-147": "lv2", "q-148": "lv2", "q-149": "lv2", "q-150": "lv2", "q-151": "lv1", "q-152": "lv1", "q-153": "lv2", "q-154": "lv2", "q-155": "lv2", "q-156": "lv2", "q-157": "lv2", "q-158": "lv1", "q-159": "lv3", "q-160": "lv2", "q-161": "lv2", "q-162": "lv3", "q-163": "lv1", "q-164": "lv1", "q-165": "lv2", "q-166": "lv2", "q-167": "lv3", "q-168": "lv3", "q-169": "lv1", "q-170": "lv2", "q-171": "lv1", "q-172": "lv2", "q-173": "lv1", "q-174": "lv1", "q-175": "lv2", "q-176": "lv2", "q-177": "lv1", "q-178": "lv1", "q-179": "lv2", "q-180": "lv2", "q-181": "lv3", "q-182": "lv2", "q-183": "lv1", "q-184": "lv2", "q-185": "lv2", "q-186": "lv3", "q-187": "lv1", "q-188": "lv1", "q-189": "lv2", "q-190": "lv1", "q-191": "lv2", "q-192": "lv1", "q-193": "lv2", "q-194": "lv2", "q-195": "lv3", "q-196": "lv2", "q-197": "lv3", "q-198": "lv3", "q-199": "lv2", "q-200": "lv2", "q-201": "lv3", "q-202": "lv3", "q-203": "lv2", "q-204": "lv1", "q-205": "lv2", "q-206": "lv2", "q-207": "lv2", "q-208": "lv2", "q-209": "lv2", "q-210": "lv3", "q-211": "lv2", "q-212": "lv2", "q-213": "lv2", "q-214": "lv2", "q-215": "lv2", "q-216": "lv3", "q-217": "lv2", "q-218": "lv2", "q-219": "lv3", "q-220": "lv3", "q-221": "lv3", "q-222": "lv2", "q-223": "lv2", "q-224": "lv2", "q-225": "lv2", "q-226": "lv2", "q-227": "lv3", "q-228": "lv1", "q-229": "lv2", "q-230": "lv2", "q-231": "lv2", "q-232": "lv2", "q-233": "lv2", "q-234": "lv3", "q-235": "lv3", "q-236": "lv2", "q-237": "lv3", "q-238": "lv3", "q-239": "lv2", "q-240": "lv2", "q-241": "lv2", "q-242": "lv2", "q-243": "lv2", "q-244": "lv3", "q-245": "lv3", "q-246": "lv3", "q-247": "lv3", "q-248": "lv3", "q-249": "lv3", "q-250": "lv2", "q-251": "lv2", "q-252": "lv3", "q-253": "lv3", "q-254": "lv3", "q-255": "lv3", "q-256": "lv3", "q-257": "lv2", "q-258": "lv2", "q-259": "lv3", "q-260": "lv2", "q-261": "lv2", "q-262": "lv3", "q-263": "lv3", "q-264": "lv3", "q-265": "lv3", "q-266": "lv3", "q-267": "lv3", "q-268": "lv2", "q-269": "lv2"};
+
       function getDojoDifficulty(q) {
         if (!q) {
           return { level: 1, key: 'lv1', score: 0, shortBadge: '🌱 Lv.1 超入門', badgeCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50' };
         }
         const qtext = q.question || '';
-        const exp = q.explanation || '';
         const qlen = qtext.length;
-        if (q.type === 'fill-blank') {
-          return {
-            level: 1, key: 'lv1', score: qlen * 0.05,
-            shortBadge: '🌱 Lv.1 超入門',
-            badgeCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50'
-          };
-        }
-        let score = 20 + Math.min(65, qlen * 0.22);
-        const choices = Array.isArray(q.choices) ? q.choices : [];
-        const avgClen = choices.length ? choices.reduce((s, c) => s + String(c).length, 0) / choices.length : 0;
-        score += Math.min(30, avgClen * 0.55);
-        if (/過渡現象|ラプラス|伝達関数|ボード線図|ナイキスト|対称座標|ひずみ波|フーリエ|サイリスタ|フェランチ|鉄共振|パーセントインピーダンス.*短絡/.test(qtext + ' ' + exp)) {
-          score += 35;
-        }
-        if (/誤っているもの|正しくないもの|不適切/.test(qtext)) score += 10;
-        if (/[0-9]+\s*(Ω|kW|kV|Hz|μF|mH|Wb|N・m|V|A|％|%)/.test(qtext)) score += 14;
-        if (/最も近い|計算|求めよ|値はいくら|何倍/.test(qtext)) score += 10;
+        const tierKey = getQuestionTier(q).key;
 
-        if (score <= 68) {
+        let lvKey = (q.id && PAST_EXAM_DOJO_LEVEL_MAP[q.id]) ? PAST_EXAM_DOJO_LEVEL_MAP[q.id] : null;
+        if (!lvKey) {
+          // Fallback for custom questions: always keep consistent with tierKey
+          if (tierKey === 'skip') lvKey = 'lv3';
+          else if (tierKey === 'must') lvKey = (q.type === 'fill-blank' || qlen <= 90) ? 'lv1' : 'lv2';
+          else lvKey = qlen >= 180 ? 'lv3' : 'lv2';
+        }
+
+        if (lvKey === 'lv1') {
+          const score = 10 + (q.type === 'fill-blank' ? 0 : 12) + Math.min(18, qlen * 0.12);
           return { level: 1, key: 'lv1', score, shortBadge: '🌱 Lv.1 超入門', badgeCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50' };
         }
-        if (score <= 95) {
+        if (lvKey === 'lv2') {
+          const score = 50 + (tierKey === 'must' ? 0 : 12) + Math.min(20, qlen * 0.08);
           return { level: 2, key: 'lv2', score, shortBadge: '🌿 Lv.2 標準', badgeCls: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/50' };
         }
+        const score = 90 + (tierKey === 'border' ? 0 : 15) + Math.min(25, qlen * 0.08);
         return { level: 3, key: 'lv3', score, shortBadge: '🔥 Lv.3 本試験', badgeCls: 'bg-rose-500/20 text-rose-200 border-rose-400/50' };
       }
 
@@ -13020,7 +13029,7 @@
                   <div class="p-3 rounded-xl bg-slate-950 border border-cyan-400/50 space-y-2 text-xs">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <span class="font-mono font-extrabold text-indigo-200">🏛️ ${esc(inspectedQ.sourceExam || inspectedQ.id)}</span>
-                      <span class="font-bold text-cyan-300">${getDojoDifficulty(inspectedQ).shortBadge} / ${statusText[inspectedStatus]}</span>
+                      <span class="font-bold text-cyan-300">${getDojoDifficulty(inspectedQ).shortBadge} / ${getQuestionTier(inspectedQ).shortLabel} / ${statusText[inspectedStatus]}</span>
                     </div>
                     <div class="text-slate-200 line-clamp-2">${escRuby(inspectedQ.question)}</div>
                     <div class="flex flex-wrap gap-2">
@@ -13182,6 +13191,7 @@
             return renderView();
           }
           const qDiff = getDojoDifficulty(q);
+          const qTier = getQuestionTier(q);
           const formatQHtml = (raw) => escRuby(raw).replace(/（\s*[？\?]\s*）|\[\s*[？\?]\s*\]/g,
             '<span class="inline-flex items-center px-2.5 py-0.5 mx-1 rounded-lg bg-amber-500/20 border-2 border-dashed border-amber-400 text-amber-300 font-mono font-extrabold">⚡ [ 空欄 ]</span>'
           );
@@ -13214,6 +13224,7 @@
                   <div class="flex flex-wrap items-center gap-1.5 text-xs">
                     <span class="px-2.5 py-0.5 rounded-lg font-extrabold border ${getCategoryBadgeStyle(q.category)}">${getCategoryIcon(q.category)} ${esc(q.category)}</span>
                     <span class="px-2 py-0.5 rounded-lg font-extrabold border ${qDiff.badgeCls}">${qDiff.shortBadge}</span>
+                    <span class="px-2 py-0.5 rounded-lg font-extrabold border ${qTier.badgeCls}">${qTier.shortLabel}</span>
                     ${q.sourceExam ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50">🏛️ ${esc(q.sourceExam)}</span>` : ''}
                   </div>
 
@@ -13307,6 +13318,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 text-xs">
                   <span class="px-2.5 py-0.5 rounded-lg font-extrabold border ${getCategoryBadgeStyle(q.category)}">${getCategoryIcon(q.category)} ${esc(q.category)}</span>
                   <span class="px-2 py-0.5 rounded-lg font-extrabold border ${qDiff.badgeCls}">${qDiff.shortBadge}</span>
+                  <span class="px-2 py-0.5 rounded-lg font-extrabold border ${qTier.badgeCls}">${qTier.shortLabel}</span>
                   ${q.sourceExam ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50">🏛️ ${esc(q.sourceExam)}</span>` : ''}
                 </div>
 
@@ -13601,7 +13613,7 @@
         renderView, startSprint, setConfig, setConfidence, toggleHint, useFiftyFifty,
         answerChoice, answerFill, markPreviewed, testPreviewedSet, switchToPreviewCurrent,
         skipHardQuestion, nextQuestion, backToLobby, toggleHeatmap, inspectTile,
-        getDojoDifficulty, getLevelCounts, getSummary, _getState: () => st
+        getDojoDifficulty, getLevelCounts, getSummary, _getState: () => st, _getDojoLevelMap: () => PAST_EXAM_DOJO_LEVEL_MAP
       };
     })();
 
@@ -22514,7 +22526,7 @@
     function loadNextTaQuestion() {
       if (ui.taPool.length === 0) {
         const allQs = [];
-        STAGES.forEach(s => s.questions.forEach(q => allQs.push({ ...q, stageTitle: s.title })));
+        STAGES.forEach(s => s.questions.forEach((q, idx) => allQs.push({ ...pickQuestVariant(s.id, idx, q), stageTitle: s.title })));
         ui.taPool = shuffle(allQs);
       }
       ui.taCurQ = ui.taPool.pop();
@@ -23431,33 +23443,45 @@
       `;
     }
 
-    function getQuestQuestionTier(q, st = null) {
-      const text = `${q?.q || ''} ${q?.exp || ''}`;
-      const isHard = /過渡現象|ラプラス|伝達関数|ボード線図|ナイキスト|パーセントインピーダンス|短絡容量|百分率|対称座標|フェランチ|鉄共振|ひずみ波|フーリエ|サイリスタ|インバータ.*高調波|同期調相機/.test(text)
-        || (st && st.id === 'FINAL' && /√3|計算|求め/.test(text));
-      if (isHard) {
-        return {
-          key: 'skip',
-          label: '🔴 難問（本番は後回しOK）',
-          badgeCls: 'bg-rose-500/20 text-rose-300 border-rose-400/60',
-          tip: '🔴 難問！本番なら後回しOK → クエストでは 🔍50/50スキャン や 🛡️シールド を使うのがおすすめ！'
-        };
-      }
-      const isBorder = /√3|すべり|同期速度|電圧変動率|最大効率|負荷率|不等率|需要率|短絡比|V結線|Δ|Y結線|力率改善|コンデンサ|絶縁耐力|接地抵抗|テブナン|直並列/.test(text);
-      if (isBorder) {
-        return {
-          key: 'border',
-          label: '🟡 合否分け（差がつく）',
-          badgeCls: 'bg-amber-500/20 text-amber-300 border-amber-400/60',
-          tip: '🟡 合否を分ける頻出問題！公式に当てはめれば確実に得点できます。'
-        };
-      }
-      return {
+    // クエスト全74問 1問ずつ精査済み「必取 / 合否分け / 難問」明示マップ
+    const QUEST_TIER_MAP = {"1-1-0": "must", "1-1-1": "border", "1-1-2": "border", "1-1-3": "border", "1-2-0": "must", "1-2-1": "must", "1-2-2": "border", "1-2-3": "must", "1-3-0": "must", "1-3-1": "border", "1-3-2": "skip", "1-3-3": "must", "1-4-0": "must", "1-4-1": "skip", "1-4-2": "border", "1-4-3": "skip", "1-4-4": "must", "2-1-0": "must", "2-1-1": "must", "2-1-2": "must", "2-1-3": "border", "2-2-0": "border", "2-2-1": "must", "2-2-2": "skip", "2-2-3": "must", "2-3-0": "must", "2-3-1": "skip", "2-3-2": "must", "2-3-3": "must", "2-4-0": "must", "2-4-1": "border", "2-4-2": "border", "2-4-3": "must", "2-4-4": "must", "3-1-0": "border", "3-1-1": "border", "3-1-2": "border", "3-1-3": "must", "3-2-0": "must", "3-2-1": "border", "3-2-2": "border", "3-2-3": "skip", "3-3-0": "skip", "3-3-1": "skip", "3-3-2": "border", "3-3-3": "border", "3-4-0": "border", "3-4-1": "must", "3-4-2": "must", "3-4-3": "border", "3-4-4": "must", "4-1-0": "must", "4-1-1": "border", "4-1-2": "must", "4-1-3": "must", "4-2-0": "border", "4-2-1": "must", "4-2-2": "border", "4-2-3": "skip", "4-3-0": "border", "4-3-1": "border", "4-3-2": "must", "4-3-3": "must", "4-4-0": "must", "4-4-1": "must", "4-4-2": "must", "4-4-3": "must", "4-4-4": "must", "FINAL-0": "border", "FINAL-1": "border", "FINAL-2": "must", "FINAL-3": "border", "FINAL-4": "border", "FINAL-5": "must"};
+    const QUEST_TIER_META = {
+      must: {
         key: 'must',
         label: '🟢 必取（落とせない）',
         badgeCls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60',
         tip: '🟢 必取問題！60点合格のための絶対的な得点源です。'
-      };
+      },
+      border: {
+        key: 'border',
+        label: '🟡 合否分け（差がつく）',
+        badgeCls: 'bg-amber-500/20 text-amber-300 border-amber-400/60',
+        tip: '🟡 合否を分ける頻出問題！公式に当てはめれば確実に得点できます。'
+      },
+      skip: {
+        key: 'skip',
+        label: '🔴 難問（本番は後回しOK）',
+        badgeCls: 'bg-rose-500/20 text-rose-300 border-rose-400/60',
+        tip: '🔴 難問！本番なら後回しOK → クエストでは 🔍50/50スキャン や 🛡️シールド を使うのがおすすめ！'
+      }
+    };
+
+    function getQuestQuestionTier(q, st = null, qIdx = null) {
+      let qKey = (q && (q._key || q.questKey)) || null;
+      if (!qKey && st && q) {
+        const idx = typeof qIdx === 'number' ? qIdx : (Array.isArray(st.questions) ? st.questions.indexOf(q) : -1);
+        if (idx >= 0) qKey = `${st.id}-${idx}`;
+      }
+      if (qKey && QUEST_TIER_MAP[qKey]) {
+        return QUEST_TIER_META[QUEST_TIER_MAP[qKey]] || QUEST_TIER_META.must;
+      }
+      // Fallback for unmapped questions
+      const text = `${q?.q || ''} ${q?.exp || ''}`;
+      const isHard = /過渡現象|時定数|オペアンプ|進行波|サージ|チョッパ|三相全波|支線.*張力|ひずみ波|フーリエ/.test(text);
+      if (isHard) return QUEST_TIER_META.skip;
+      const isBorder = /√3|すべり|電圧変動率|最大効率|負荷率|不等率|需要率|短絡比|V結線|力率改善|絶縁耐力|B種接地|テブナン|ブリッジ|たるみ/.test(text);
+      if (isBorder) return QUEST_TIER_META.border;
+      return QUEST_TIER_META.must;
     }
 
     function renderStageBrief() {
@@ -23465,7 +23489,7 @@
       const atkPct = getAttackBonusPercent();
       const baseDmg = getBaseDamage();
       const tierCounts = { must: 0, border: 0, skip: 0 };
-      st.questions.forEach(qq => { tierCounts[getQuestQuestionTier(qq, st).key] += 1; });
+      st.questions.forEach((qq, idx) => { tierCounts[getQuestQuestionTier(qq, st, idx).key] += 1; });
       return `
         <section class="max-w-3xl mx-auto panel rounded-3xl p-5 sm:p-7 space-y-5 border-2 border-cyan-400/60 anim-pop">
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -23908,7 +23932,7 @@
       _getUi: () => ui,
       _getStages: () => STAGES,
       _getGachaItems: () => GACHA_ITEMS,
-      applyExternalSave, isEphemeralPreview, _getVariants: () => QUEST_VARIANTS, _getStep1Map: () => QUEST_STEP1_MAP
+      applyExternalSave, isEphemeralPreview, _getVariants: () => QUEST_VARIANTS, _getStep1Map: () => QUEST_STEP1_MAP, getQuestQuestionTier, _getQuestTierMap: () => QUEST_TIER_MAP
     };
 
     })();
