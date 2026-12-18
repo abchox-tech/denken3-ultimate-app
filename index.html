@@ -717,7 +717,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/16 20:50 JST';
+    const APP_UPDATED_AT = '2026/12/18 12:53 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -10857,10 +10857,11 @@
           id: 'p2',
           period: '2月',
           main: '🗼 電力（＋理論5分メンテ）',
-          goal: '電力の🟢必取31問＋⚡％Z完全マスター（図解→特訓）を仕上げる！',
-          metric: `🟢必取 ${mPower.done}/${mPower.total} ・ ⚡%Z ${pctzDone}/5`,
-          autoPct: Math.round(pct(mPower.done, mPower.total) * 0.7 + pct(pctzDone, 5) * 0.3),
+          goal: '電力の超重要5公式＋🟢必取31問＋⚡％Z完全マスター（図解→特訓）を仕上げる！',
+          metric: `公式 ${countTop20('電力')}/5 ・ 🟢必取 ${mPower.done}/${mPower.total} ・ ⚡%Z ${pctzDone}/5`,
+          autoPct: Math.round(pct(countTop20('電力'), 5) * 0.25 + pct(mPower.done, mPower.total) * 0.5 + pct(pctzDone, 5) * 0.25),
           actions: [
+            { label: '⭐ 電力5公式', fn: "openFormulaTop20('電力')", cls: 'bg-amber-400 text-slate-950' },
             { label: '🎨 ％Z図解', fn: "openPctzMaster('guide')", cls: 'bg-cyan-400 text-slate-950' },
             { label: '👀 電力Lv.1答え見', fn: "launchPastExamDojo(5, '電力', 'lv1', 'preview')", cls: 'bg-indigo-400 text-slate-950' },
             { label: '🟢 電力必取', fn: "launchPassStrategy('must', '電力')", cls: 'bg-emerald-400 text-slate-950' }
@@ -11024,7 +11025,7 @@
 
             <div class="p-2.5 rounded-2xl bg-slate-950/85 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <div class="text-slate-300">
-                <strong class="text-amber-300">🛡️ 忙しい日の最低ライン（計5分）：</strong>超重要20公式3枚＋道場5問で「0日」を防ぐ！
+                <strong class="text-amber-300">🛡️ 忙しい日の最低ライン（計5分）：</strong>超重要25公式3枚＋道場5問で「0日」を防ぐ！
                 <span class="font-mono text-emerald-300 ml-1">完了フェーズ ${checkedCount}/6</span>
               </div>
               <div class="flex flex-wrap gap-1.5">
@@ -20201,6 +20202,7 @@
         flashIdx: 0,
         flashRevealed: false,
         flashSessionDone: 0,
+        flashLastCat: null,
         revScope: 'top20', // top20 | all
         revProblem: null,  // { target, choices: [item...], correctIdx, answeredIdx, isCorrect }
         revStreak: 0,
@@ -20215,8 +20217,8 @@
       function initFlashQueue(catalog, cat = 'すべて', forceReset = false) {
         const mastered = ensureMastered();
         const pool = getTop20Items(catalog, cat);
-        if (!pool.length) { st.flashQueue = []; st.flashIdx = 0; return; }
-        const curValid = st.flashQueue.length > 0 && st.flashQueue.every(id => pool.some(f => f.id === id));
+        if (!pool.length) { st.flashQueue = []; st.flashIdx = 0; st.flashLastCat = cat; return; }
+        const curValid = st.flashLastCat === cat && st.flashQueue.length > 0 && st.flashQueue.every(id => pool.some(f => f.id === id));
         if (!forceReset && curValid) return;
         // Put unmastered first, then mastered
         const unm = pool.filter(f => !mastered[f.id]).map(f => f.id);
@@ -20224,6 +20226,7 @@
         st.flashQueue = [...unm, ...mas];
         st.flashIdx = 0;
         st.flashRevealed = false;
+        st.flashLastCat = cat;
       }
 
       function setTop20View(view) {
@@ -20704,6 +20707,7 @@
       ui.fmCategory = cat || 'すべて';
       ui.fmSubTab = 'top20';
       render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {}
     }
     window.openFormulaTop20 = openFormulaTop20;
 
