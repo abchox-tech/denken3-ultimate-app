@@ -717,7 +717,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/18 12:53 JST';
+    const APP_UPDATED_AT = '2026/12/20 19:17 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -20196,6 +20196,31 @@
         return store.formulaReverseStats;
       }
 
+      const FLASH_FRONT_MAP = {"fm-1": {"topic": "2つの並列抵抗の合成抵抗", "goals": [{"lhs": "R", "unit": "Ω", "label": "並列合成抵抗"}], "parts": [{"sym": "R₁", "desc": "抵抗1 [Ω]"}, {"sym": "R₂", "desc": "抵抗2 [Ω]"}], "scene": "1車線から2車線に増えた高速道路！道が増えるほど渋滞（抵抗）は減る！", "examPrompts": ["2本の抵抗 R₁・R₂ を並列につないだときの合成抵抗 R [Ω] は？", "試験で「並列2抵抗の合成抵抗 R [Ω] を求めよ」と言われたら？"]}, "fm-2": {"topic": "クーロンの法則（静電気力）・電界・電位", "goals": [{"lhs": "F", "unit": "N", "label": "静電気力（クーロン力）"}, {"lhs": "E", "unit": "V/m", "label": "点電荷の電界"}, {"lhs": "V", "unit": "V", "label": "点電荷の電位"}], "parts": [{"sym": "Q₁, Q₂", "desc": "電荷 [C]"}, {"sym": "ε", "desc": "誘電率 [F/m]"}, {"sym": "r", "desc": "距離 [m]"}], "scene": "電球の光が「球の表面」にふわっと広がるイメージ！（距離の何乗で弱まる？）", "examPrompts": ["距離 r 離れた2つの電荷 Q₁・Q₂ の間に働く静電気力 F [N] は？", "点電荷がつくる「力 F」「電界 E」「電位 V」の3公式を思い出そう！"]}, "fm-3": {"topic": "平行板コンデンサの静電容量", "goals": [{"lhs": "C", "unit": "F", "label": "静電容量"}], "parts": [{"sym": "ε", "desc": "誘電率 [F/m]"}, {"sym": "S", "desc": "極板の面積 [m²]"}, {"sym": "d", "desc": "極板の間隔 [m]"}], "scene": "＋と−が向かい合って停まる「2階建て電気駐車場」！広いほど＆近いほど多く入る！", "examPrompts": ["面積 S・間隔 d・誘電率 ε の平行板コンデンサの静電容量 C [F] は？", "コンデンサの容量を大きくするには、面積 S と間隔 d をどう変える式だった？"]}, "fm-4": {"topic": "コンデンサの静電エネルギー（3変形）", "goals": [{"lhs": "W", "unit": "J", "label": "静電エネルギー"}], "parts": [{"sym": "C", "desc": "静電容量 [F]"}, {"sym": "V", "desc": "電圧 [V]"}, {"sym": "Q", "desc": "電荷 [C]"}], "scene": "水（電荷）をためるほど水位（電圧）が斜めに上がるタンク！三角形の面積がポイント！", "examPrompts": ["静電容量 C・電圧 V のコンデンサに蓄えられるエネルギー W [J] は？", "コンデンサの静電エネルギー W [J] を「CとV」「QとV」「QとC」の3形で思い出そう！"]}, "fm-6": {"topic": "誘導性リアクタンス と 容量性リアクタンス", "goals": [{"lhs": "XL", "unit": "Ω", "label": "コイルのリアクタンス"}, {"lhs": "XC", "unit": "Ω", "label": "コンデンサのリアクタンス"}], "parts": [{"sym": "f", "desc": "周波数 [Hz]"}, {"sym": "L", "desc": "インダクタンス [H]"}, {"sym": "C", "desc": "静電容量 [F]"}], "scene": "コイルは「急な変化（高周波）が嫌い」、コンデンサは「直流（低周波）が通れない」！", "examPrompts": ["周波数 f の交流回路で、コイル L とコンデンサ C の抵抗分（XL・XC [Ω]）は？", "周波数 f が高くなると大きくなるのが XL、小さくなるのが XC！それぞれの式は？"]}, "fm-7": {"topic": "RLC共振回路の共振周波数", "goals": [{"lhs": "f₀", "unit": "Hz", "label": "共振周波数"}], "parts": [{"sym": "L", "desc": "インダクタンス [H]"}, {"sym": "C", "desc": "静電容量 [F]"}], "scene": "ブランコの揺れと押すリズムがピッタリ一致して、コイルとコンデンサが打ち消し合う瞬間！", "examPrompts": ["コイル L とコンデンサ C が共振する周波数 f₀ [Hz] を求める公式は？", "RLC直列回路でインピーダンスが最小になる共振周波数 f₀ [Hz] は？"]}, "fm-8": {"topic": "三相交流 Y（スター）結線 ＆ Δ（デルタ）結線の関係", "goals": [{"lhs": "VL, IL", "unit": "V, A", "label": "Y・Δの線間値と相値の関係"}, {"lhs": "RY", "unit": "Ω", "label": "Δ→Yの抵抗変換"}], "parts": [{"sym": "VL, Vp", "desc": "線間電圧・相電圧 [V]"}, {"sym": "IL, Ip", "desc": "線電流・相電流 [A]"}, {"sym": "RY, RΔ", "desc": "Y・Δの1相抵抗 [Ω]"}], "scene": "Y結線は「1本道で電流が同じ」、Δ結線は「並列つなぎで電圧が同じ」！", "examPrompts": ["Y結線とΔ結線で、線間と相の電圧・電流はどう関係する？さらにΔ→Y抵抗変換は？", "三相交流で「どっちが線間と相で同じで、どっちが何倍？」を一発で思い出そう！"]}, "fm-9": {"topic": "三相交流の有効電力・無効電力・皮相電力", "goals": [{"lhs": "P", "unit": "W", "label": "有効電力"}, {"lhs": "Q", "unit": "var", "label": "無効電力"}, {"lhs": "S", "unit": "V·A", "label": "皮相電力"}], "parts": [{"sym": "V", "desc": "線間電圧 [V]"}, {"sym": "I", "desc": "線電流 [A]"}, {"sym": "cosθ", "desc": "力率"}, {"sym": "sinθ", "desc": "無効率"}], "scene": "生ビールジョッキ全体（皮相）＝ 実際に飲める液体（有効）＋ 場所を取る泡（無効）！", "examPrompts": ["線間電圧 V・線電流 I・力率 cosθ から三相の有効電力 P・無効電力 Q・皮相電力 S は？", "三相交流の電力3兄弟（P [W]・Q [var]・S [V·A]）！頭に付ける係数も忘れずに！"]}, "fm-10": {"topic": "ファラデー電磁誘導 ＆ フレミング左・右手", "goals": [{"lhs": "e", "unit": "V", "label": "コイルの誘導起電力"}, {"lhs": "F", "unit": "N", "label": "電磁力（左手）"}, {"lhs": "e", "unit": "V", "label": "導体起電力（右手）"}], "parts": [{"sym": "N, ΔΦ, Δt", "desc": "巻数・磁束変化・時間"}, {"sym": "B", "desc": "磁束密度 [T]"}, {"sym": "I", "desc": "電流 [A]"}, {"sym": "ℓ, L", "desc": "導体長 [m]"}, {"sym": "v", "desc": "速度 [m/s]"}], "scene": "磁石を速く動かすほど高電圧！「左手＝モーター（力）」「右手＝発電機（電圧）」！", "examPrompts": ["コイル誘導起電力 e [V]、磁界中の導体の力 F [N]、動く導体の発電電圧 e [V] の3式は？", "電磁気の3大公式（ファラデー・フレミング左手・右手）を3秒で並べよう！"]}, "fm-38": {"topic": "直線電流がつくる磁界 ＆ 平行2導体間の電磁力", "goals": [{"lhs": "H", "unit": "A/m", "label": "直線電流の磁界"}, {"lhs": "F", "unit": "N", "label": "平行2導体間の電磁力"}], "parts": [{"sym": "I, I₁, I₂", "desc": "電流 [A]"}, {"sym": "r", "desc": "距離 [m]"}, {"sym": "μ", "desc": "透磁率 [H/m]"}, {"sym": "ℓ", "desc": "導体長 [m]"}], "scene": "電線のまわりに丸い円周の磁界リングが広がる！同じ向きの平行2導体は仲良く引き合う！", "examPrompts": ["無限長直線導体から距離 r 離れた点の磁界 H [A/m] と、平行2導体間の力 F [N] は？", "クーロン力と混同注意！「直線電流の磁界 H」と「平行導体の力 F」の公式（分母の違いに注意！）は？"]}, "fm-11": {"topic": "水力発電の理論水力・発電機出力", "goals": [{"lhs": "P", "unit": "kW", "label": "発電機出力（理論水力）"}], "parts": [{"sym": "Q", "desc": "流量 [m³/s]"}, {"sym": "H", "desc": "有効落差 [m]"}, {"sym": "ηt", "desc": "水車効率"}, {"sym": "ηg", "desc": "発電機効率"}], "scene": "高い滝から大量の水を落として水車＆発電機を回す！（単位がそのまま kW に出る！）", "examPrompts": ["流量 Q [m³/s]・有効落差 H [m]・効率 ηt, ηg の水力発電機出力 P [kW] は？", "水力発電の出力 P [kW] を求める超定番公式！（揚水ポンプ時の効率の扱いも意識！）"]}, "fm-14": {"topic": "架空送電線のたるみ（弛度）＆ 電線実長", "goals": [{"lhs": "D", "unit": "m", "label": "たるみ（弛度）"}, {"lhs": "L", "unit": "m", "label": "電線の実長"}], "parts": [{"sym": "W", "desc": "電線1mの荷重 [N/m]"}, {"sym": "S", "desc": "径間（鉄塔間距離）[m]"}, {"sym": "T", "desc": "水平張力 [N]"}], "scene": "洗濯ロープに重い布団を干したときの「たわみ」！柱が遠いほど・重いほど大きく垂れる！", "examPrompts": ["径間 S・荷重 W・水平張力 T から送電線のたるみ D [m] と電線実長 L [m] は？", "試験で「たるみ D [m]」と「電線実長 L [m]」を求めよと言われたら？（係数の数字も！）"]}, "fm-15": {"topic": "配電線の電圧降下（単相2線 vs 三相3線）", "goals": [{"lhs": "ΔV", "unit": "V", "label": "線路の電圧降下"}], "parts": [{"sym": "I", "desc": "線電流 [A]"}, {"sym": "R, X", "desc": "1線あたりの抵抗・リアクタンス [Ω]"}, {"sym": "cosθ, sinθ", "desc": "力率・無効率"}], "scene": "長いホースで水を届けるときの「途中で削られる圧力ダウン」！（単相と三相の頭の係数がカギ）", "examPrompts": ["単相2線式と三相3線式、それぞれの配電線の電圧降下 ΔV [V] の近似公式は？", "電圧降下 ΔV [V] の式！頭の係数が単相2線と三相3線でどう違った？"]}, "fm-16": {"topic": "三相3線式の送電損失 と 送電電力の関係", "goals": [{"lhs": "PL", "unit": "W", "label": "3本合計の送電損失"}], "parts": [{"sym": "I", "desc": "線電流 [A]"}, {"sym": "r", "desc": "1線の抵抗 [Ω]"}, {"sym": "P", "desc": "送電電力 [W]"}, {"sym": "V, cosθ", "desc": "線間電圧 [V]・力率"}], "scene": "電線3本がヒーターみたいに発熱するムダ電力！電圧を上げると劇的に減る理由は？", "examPrompts": ["三相3線式の全線路損失 PL [W] を「電流 I で表す式」と「電力 P・電圧 V で表す式」で！", "送電電圧 V を2倍にすると送電損失 PL は何分の1になる？元の公式を思い出そう！"]}, "fm-17": {"topic": "百分率インピーダンス %Z ＆ 三相短絡電流・容量換算", "goals": [{"lhs": "%Z", "unit": "%", "label": "百分率インピーダンス"}, {"lhs": "Is", "unit": "A", "label": "三相短絡電流"}], "parts": [{"sym": "In", "desc": "定格電流 [A]"}, {"sym": "Z, Vn", "desc": "インピーダンス [Ω]・定格電圧 [V]"}, {"sym": "Pn, P_base", "desc": "自己定格容量・基準容量"}], "scene": "蛇口の抵抗を％表示したもの！普段の目減りが小さいほど、短絡全開時に激流が噴き出す！", "examPrompts": ["%Z の定義式、基準容量換算、そして三相短絡電流 Is [A] を求める公式は？", "短絡事故時の大電流 Is [A] を %Z と定格電流 In から一発で出す式は？"]}, "fm-20": {"topic": "誘導機・同期機の同期速度", "goals": [{"lhs": "Ns", "unit": "min⁻¹", "label": "同期速度（毎分回転数）"}], "parts": [{"sym": "f", "desc": "電源周波数 [Hz]"}, {"sym": "p", "desc": "磁極の数（極数）"}], "scene": "見えない磁石のメリーゴーランド（回転磁界）が1分間に何回転するか！極が多いほどゆっくり！", "examPrompts": ["周波数 f [Hz]・極数 p のモーターの同期速度 Ns [min⁻¹] を求める公式は？", "電源周波数 f と極数 p から回転磁界のスピード Ns [min⁻¹] を一発で出そう！"]}, "fm-21": {"topic": "誘導電動機の滑り ＆ 回転速度", "goals": [{"lhs": "s", "unit": "無次元", "label": "滑り"}, {"lhs": "N", "unit": "min⁻¹", "label": "回転子の実速度"}], "parts": [{"sym": "Ns", "desc": "同期速度 [min⁻¹]"}, {"sym": "N", "desc": "回転子の実速度 [min⁻¹]"}], "scene": "先頭ランナー（回転磁界）を追いかける回転子の「遅れ割合」！", "examPrompts": ["同期速度 Ns と実速度 N から滑り s を求める式、および実速度 N を表す式は？", "誘導電動機の「滑り s」の定義式（分母はどっち？）と「実速度 N」の式を思い出そう！"]}, "fm-22": {"topic": "誘導電動機の二次入力・二次銅損・機械的出力の比", "goals": [{"lhs": "P₂ : Pc₂ : Pm", "unit": "W", "label": "二次側パワーの黄金比"}], "parts": [{"sym": "P₂", "desc": "二次入力 [W]"}, {"sym": "Pc₂", "desc": "二次銅損 [W]"}, {"sym": "Pm", "desc": "機械的出力 [W]"}, {"sym": "s", "desc": "滑り"}], "scene": "1万円の給料（二次入力）から税金（銅損）を引いた残りが手取り（機械的出力）！", "examPrompts": ["誘導電動機の「二次入力 P₂：二次銅損 Pc₂：機械的出力 Pm」の黄金比は？", "滑り s を使って P₂・Pc₂・Pm の比率を3秒で言ってみよう！"]}, "fm-23": {"topic": "変圧器の効率 ＆ 最大効率となる負荷率", "goals": [{"lhs": "η", "unit": "%", "label": "変圧器の効率"}, {"lhs": "m", "unit": "無次元", "label": "最大効率の負荷率"}], "parts": [{"sym": "m", "desc": "負荷率（0〜1）"}, {"sym": "Pi", "desc": "鉄損（無負荷損）[W]"}, {"sym": "Pc", "desc": "定格負荷時の銅損 [W]"}], "scene": "お店の「固定費（家賃＝鉄損）」と「変動費（材料費＝銅損）」が並ぶ瞬間がコスパ最高！", "examPrompts": ["鉄損 Pi と定格銅損 Pc から、変圧器の効率が最大になる負荷率 m を求める式は？", "変圧器の「最大効率条件（鉄損と銅損の関係）」と「最大効率負荷率 m」の公式は？"]}, "fm-49": {"topic": "直流電動機の発生トルク（他励・分巻 vs 直巻）", "goals": [{"lhs": "T", "unit": "N·m", "label": "発生トルク"}], "parts": [{"sym": "Φ", "desc": "1極あたりの磁束 [Wb]"}, {"sym": "Ia", "desc": "電機子電流 [A]"}, {"sym": "K_T", "desc": "比例定数"}], "scene": "「磁石の強さ × 電流」＝回す力！直巻電動機では電流が増えると磁石も同時に強まる！", "examPrompts": ["直流電動機の発生トルク T [N·m] の基本式と、直巻電動機での電流との比例関係は？", "直流電動機が回転を生むトルク T [N·m] の公式！（直巻だと電流の何乗に比例？）"]}, "fm-30": {"topic": "需要率・負荷率・不等率の3大公式", "goals": [{"lhs": "需要率", "unit": "%", "label": "設備のうち最大どれだけ使ったか"}, {"lhs": "負荷率", "unit": "%", "label": "最大に対して平均どれくらいか"}, {"lhs": "不等率", "unit": "無次元", "label": "ピークのズレ具合（1以上）"}], "parts": [{"sym": "設備容量", "desc": "全体の定格合計 [kW]"}, {"sym": "最大需要電力", "desc": "ピーク時の電力 [kW]"}, {"sym": "平均需要電力", "desc": "期間の平均電力 [kW]"}], "scene": "「設備容量 ＞ 最大需要 ＞ 平均需要」の3段ピラミッド！不等率だけは1以上になる！", "examPrompts": ["需要率・負荷率・不等率、それぞれの「分子 ÷ 分母」を迷わず思い出せる？", "法規の超頻出！「需要率」「負荷率」「不等率」の3公式をセットで組み立てよう！"]}, "fm-31": {"topic": "B種接地工事の接地抵抗値（3段階ルール）", "goals": [{"lhs": "Rb", "unit": "Ω", "label": "B種接地抵抗の上限値"}], "parts": [{"sym": "Ig", "desc": "高圧・特高側の1線地絡電流 [A]"}, {"sym": "遮断時間", "desc": "原則 / 2秒以内 / 1秒以内"}], "scene": "オームの法則の「感電ガード版」！危険な事故を早く遮断できるほど許容の分子がアップ！", "examPrompts": ["1線地絡電流 Ig [A] から B種接地抵抗値 Rb [Ω] を決める3段階の公式は？", "B種接地抵抗 Rb [Ω]！原則・2秒以内・1秒以内で分子の数字がどう変わる？"]}, "fm-32": {"topic": "力率改善用 進相コンデンサ容量", "goals": [{"lhs": "Qc", "unit": "kvar", "label": "必要なコンデンサ容量"}], "parts": [{"sym": "P", "desc": "負荷の有効電力 [kW]"}, {"sym": "cosθ₁", "desc": "改善前の力率"}, {"sym": "cosθ₂", "desc": "改善後の力率"}], "scene": "高すぎたビールの泡（無効電力）を、進相コンデンサで押し下げて小さくする差額！", "examPrompts": ["有効電力 P [kW] の負荷の力率を cosθ₁ → cosθ₂ へ改善するコンデンサ容量 Qc [kvar] は？", "力率改善の定番計算！進相コンデンサ容量 Qc [kvar] の公式（三角関数は何を使う？）"]}, "fm-33": {"topic": "最大使用電圧 ＆ 交流・直流の絶縁耐力試験電圧", "goals": [{"lhs": "Em", "unit": "V", "label": "最大使用電圧"}, {"lhs": "Et", "unit": "V", "label": "絶縁耐力試験電圧（交流・直流）"}], "parts": [{"sym": "Vn", "desc": "公称電圧 [V]（例：6,600V）"}, {"sym": "試験時間", "desc": "連続10分間"}], "scene": "高圧設備の耐圧テスト「3段ステップアップ階段」！公称電圧→最大使用→交流試験（直流はその倍）！", "examPrompts": ["公称電圧 Vn から最大使用電圧 Em、さらに交流・直流の試験電圧 Et を出す倍率は？", "高圧6,600Vの耐圧試験で定番！Em と交流・直流の Et を求める計算ステップは？"]}, "fm-34": {"topic": "低圧電路の絶縁抵抗基準値（3区分）＆ 漏えい電流上限", "goals": [{"lhs": "R_ins", "unit": "MΩ", "label": "絶縁抵抗の最小基準（3区分）"}, {"lhs": "I_leak", "unit": "mA", "label": "漏えい電流の上限"}], "parts": [{"sym": "対地電圧", "desc": "150V以下 / 150V超〜300V以下"}, {"sym": "使用電圧", "desc": "300V超（低圧）"}], "scene": "漏電をせき止める「電圧の高さに応じた3段階の防波堤」＋ 漏えい電流の上限ルール！", "examPrompts": ["低圧電路の3つの電圧区分に対する絶縁抵抗基準値 [MΩ] と、漏えい電流の上限 [mA] は？", "法規の必取数値！低圧の絶縁抵抗3区分（[MΩ]）と漏えい電流（[mA]）を3秒で言おう！"]}};
+
+      const FLASH_LEADS_BY_MODE = [
+        [
+          '頭の中で「3秒」組み立ててみよう！（紙に書かなくてOK）',
+          'まずは左辺＝右辺のかたちをパッと思い浮かべて！',
+          '右辺の［？？？］に何が入るか、頭の中で完成させよう！'
+        ],
+        [
+          '本試験ではこの記号が問題文に並びます！どの公式を引く？',
+          '手元の材料だけで3秒以内に公式を組み立ててみよう！',
+          '与えられたパーツから、一発で公式を連想できる？'
+        ],
+        [
+          'このイメージから、パッと公式に変換してみよう！',
+          '物理の情景を頭に浮かべて、式のかたちを引き出そう！',
+          'イメージで覚えると忘れない！この現象を表す公式は？'
+        ],
+        [
+          '本番の試験でこう聞かれたら、3秒で式が出てくる？',
+          '実戦モード！問題文の聞き方から公式をすぐ引き出そう！',
+          '単位［ ］も大きな手がかり！どんな式を立てる？'
+        ]
+      ];
+
       const st = {
         top20View: 'flash', // flash | list
         flashQueue: [],
@@ -20203,11 +20228,179 @@
         flashRevealed: false,
         flashSessionDone: 0,
         flashLastCat: null,
+        flashVariant: 0,           // 0: ゴール先出し / 1: パーツ先出し / 2: イメージ連想 / 3: 試験問いかけ
+        flashLeadIdx: 0,
+        flashExamPromptIdx: 0,
+        flashPartOrder: [],
+        flashCardToken: '',
+        flashLastVariantById: {},
         revScope: 'top20', // top20 | all
         revProblem: null,  // { target, choices: [item...], correctIdx, answeredIdx, isCorrect }
         revStreak: 0,
         revLastCat: null
       };
+
+      function getFlashFrontSpec(item) {
+        const custom = item && FLASH_FRONT_MAP[item.id];
+        if (custom) return custom;
+        const rawChips = extractClueChips(item || {});
+        return {
+          topic: cleanPromptTitle((item && item.title) || ''),
+          goals: [{ lhs: (item && item.lhs) || '?', unit: (item && item.unit) || '-', label: '' }],
+          parts: rawChips.map(ch => {
+            const idx = ch.indexOf('：');
+            return idx > 0
+              ? { sym: ch.slice(0, idx).trim(), desc: ch.slice(idx + 1).trim() }
+              : { sym: ch, desc: '' };
+          }),
+          scene: cleanPromptTitle((item && item.title) || ''),
+          examPrompts: [`${cleanPromptTitle((item && item.title) || '')}を求める公式は？`]
+        };
+      }
+
+      function rollFlashPresentation(fmId, forcedVariant = null) {
+        const spec = FLASH_FRONT_MAP[fmId];
+        const partCount = spec && spec.parts ? spec.parts.length : 4;
+        const prev = st.flashLastVariantById[fmId];
+        let nextVar;
+        if (typeof forcedVariant === 'number') {
+          nextVar = ((forcedVariant % 4) + 4) % 4;
+        } else {
+          const candidates = [0, 1, 2, 3].filter(v => v !== prev);
+          nextVar = candidates[Math.floor(Math.random() * candidates.length)];
+        }
+        st.flashVariant = nextVar;
+        st.flashLastVariantById[fmId] = nextVar;
+        const leads = FLASH_LEADS_BY_MODE[nextVar] || FLASH_LEADS_BY_MODE[0];
+        st.flashLeadIdx = Math.floor(Math.random() * leads.length);
+        const epLen = (spec && spec.examPrompts && spec.examPrompts.length) ? spec.examPrompts.length : 1;
+        st.flashExamPromptIdx = Math.floor(Math.random() * epLen);
+        const idxs = Array.from({ length: partCount }, (_, i) => i);
+        st.flashPartOrder = shuffleArray(idxs);
+        st.flashCardToken = `${fmId}:${st.flashIdx}:${st.flashSessionDone}`;
+      }
+
+      function cycleFlashStyle() {
+        const fmId = st.flashQueue[st.flashIdx];
+        if (!fmId) return;
+        rollFlashPresentation(fmId, (st.flashVariant + 1) % 4);
+        render();
+      }
+
+      function renderFlashPromptFront(item) {
+        const spec = getFlashFrontSpec(item);
+        const curToken = `${item.id}:${st.flashIdx}:${st.flashSessionDone}`;
+        if (st.flashCardToken !== curToken || !st.flashPartOrder.length) {
+          rollFlashPresentation(item.id, null);
+        }
+        const mode = st.flashVariant % 4;
+        const leads = FLASH_LEADS_BY_MODE[mode] || FLASH_LEADS_BY_MODE[0];
+        const leadText = leads[st.flashLeadIdx % leads.length];
+        const orderedParts = st.flashPartOrder
+          .filter(i => i < spec.parts.length)
+          .map(i => spec.parts[i]);
+        const finalParts = orderedParts.length === spec.parts.length ? orderedParts : spec.parts;
+
+        const renderGoalBoxes = (compact = false) => `
+          <div class="space-y-1.5">
+            ${spec.goals.map(g => `
+              <div class="${compact ? 'px-3 py-2' : 'px-3.5 py-2.5'} rounded-xl bg-slate-900/95 border border-amber-400/50 flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="${compact ? 'text-sm' : 'text-base'} font-mono font-extrabold text-amber-300">${escRuby(g.lhs)}</span>
+                  <span class="text-slate-400 font-extrabold">＝</span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 border border-dashed border-amber-300/75 text-amber-200 font-mono font-extrabold ${compact ? 'text-xs' : 'text-sm'}">？？？</span>
+                  ${g.unit && g.unit !== '無次元' ? `<span class="px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-mono text-[10px] font-bold">[${escRuby(g.unit)}]</span>` : ''}
+                </div>
+                ${g.label ? `<span class="text-[11px] font-bold text-slate-300">${esc(g.label)}</span>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        const renderPartsGrid = (titleText, accentBorder = 'border-slate-700') => `
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-extrabold text-slate-300">${titleText}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${finalParts.map(pt => `
+                <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/95 border ${accentBorder} flex items-center gap-1.5 text-[11px]">
+                  <span class="font-mono font-extrabold text-cyan-200">${escRuby(pt.sym)}</span>
+                  ${pt.desc ? `<span class="text-slate-300">${escRuby(pt.desc)}</span>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        if (mode === 1) {
+          // Mode 1: 🧩 パーツ先出し型（本試験と同じ「材料→公式」の連想順！）
+          return `
+            <div class="p-4 rounded-2xl bg-slate-950/90 border-2 border-emerald-400/50 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[10px] font-extrabold">🧩 パーツ先出し</span>
+                <span class="text-[10px] text-slate-400 font-bold">並び順ランダム</span>
+              </div>
+              <div class="text-xs font-extrabold text-emerald-300 leading-snug">🧠 ${esc(leadText)}</div>
+              ${renderPartsGrid('📦 問題文に並んだ材料（順不同）', 'border-emerald-500/40')}
+              <div class="text-center text-[11px] font-extrabold text-amber-300">⬇ これらを組み合わせて求める公式は？</div>
+              ${renderGoalBoxes(true)}
+              <div class="text-[11px] text-slate-400 font-bold text-right">テーマ：${esc(spec.topic)}</div>
+            </div>
+          `;
+        }
+
+        if (mode === 2) {
+          // Mode 2: 🎨 イメージ連想型（ネタバレなしの情景→公式！）
+          return `
+            <div class="p-4 rounded-2xl bg-slate-950/90 border-2 border-purple-400/50 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-purple-500/20 border border-purple-400/50 text-purple-200 text-[10px] font-extrabold">🎨 イメージ連想</span>
+                <span class="text-[10px] text-slate-400 font-bold">${esc(spec.topic)}</span>
+              </div>
+              <div class="text-xs font-extrabold text-purple-200 leading-snug">🧠 ${esc(leadText)}</div>
+              <div class="p-3 rounded-xl bg-purple-950/45 border border-purple-400/45 text-sm font-extrabold text-white leading-relaxed">
+                🎨 「${esc(spec.scene)}」
+              </div>
+              ${renderGoalBoxes(true)}
+              ${renderPartsGrid('🔤 登場する記号（順不同）', 'border-purple-500/35')}
+            </div>
+          `;
+        }
+
+        if (mode === 3) {
+          // Mode 3: ⚡ 試験問いかけ型（実戦風の問いかけ＋単位強調！）
+          const prompts = spec.examPrompts && spec.examPrompts.length ? spec.examPrompts : [`${spec.topic}を求める公式は？`];
+          const examQ = prompts[st.flashExamPromptIdx % prompts.length];
+          const unitBadge = spec.goals.map(g => g.unit).filter(u => u && u !== '無次元').join(' / ');
+          return `
+            <div class="p-4 rounded-2xl bg-slate-950/90 border-2 border-rose-400/50 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-extrabold">⚡ 試験問いかけ</span>
+                ${unitBadge ? `<span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/50 text-amber-200 font-mono text-[10px] font-extrabold">答えの単位：[${escRuby(unitBadge)}]</span>` : ''}
+              </div>
+              <div class="text-[11px] font-extrabold text-rose-300 leading-snug">🧠 ${esc(leadText)}</div>
+              <div class="p-3 rounded-xl bg-rose-950/35 border border-rose-400/40 text-sm sm:text-base font-extrabold text-white leading-snug">
+                Q. ${escRuby(examQ)}
+              </div>
+              ${renderPartsGrid('🔧 使える記号（順不同）', 'border-slate-700')}
+              ${renderGoalBoxes(true)}
+            </div>
+          `;
+        }
+
+        // Mode 0 (default): 🎯 ゴール先出し型（3秒でゴールがわかる王道レイアウト）
+        return `
+          <div class="p-4 rounded-2xl bg-slate-950/90 border-2 border-cyan-400/50 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-[10px] font-extrabold">🎯 ゴール先出し</span>
+              <span class="text-[10px] text-slate-400 font-bold">パーツ順シャッフル</span>
+            </div>
+            <div class="text-xs font-extrabold text-cyan-300 leading-snug">🧠 ${esc(leadText)}</div>
+            <h3 class="text-base sm:text-xl font-extrabold text-white leading-snug">${esc(spec.topic)}</h3>
+            ${renderGoalBoxes(false)}
+            ${renderPartsGrid('🧩 使うパーツ（順不同）', 'border-slate-700')}
+          </div>
+        `;
+      }
 
       function getTop20Items(catalog, cat = 'すべて') {
         const byId = new Map(catalog.map(f => [f.id, f]));
@@ -20227,6 +20420,7 @@
         st.flashIdx = 0;
         st.flashRevealed = false;
         st.flashLastCat = cat;
+        if (st.flashQueue[0]) rollFlashPresentation(st.flashQueue[0], null);
       }
 
       function setTop20View(view) {
@@ -20248,6 +20442,7 @@
         st.flashIdx = Math.max(0, st.flashQueue.indexOf(fmId));
         st.flashRevealed = false;
         st.top20View = 'flash';
+        rollFlashPresentation(fmId, null);
         render();
       }
 
@@ -20270,12 +20465,14 @@
           // Re-insert 3 cards later in this session for active recall
           const insertAt = Math.min(st.flashQueue.length, st.flashIdx + 3);
           st.flashQueue.splice(insertAt, 0, fmId);
-          triggerPraiseToast('🔁 あとで再出題します！思い出し直すほど記憶が濃くなります！', '3枚後に再挑戦');
+          triggerPraiseToast('🔁 次回は別の切り口で再出題します！思い出すほど記憶が濃くなります！', '3枚後に再挑戦');
         }
         if (typeof recordActivity === 'function') recordActivity();
         saveStore();
         st.flashIdx = (st.flashIdx + 1) % st.flashQueue.length;
         st.flashRevealed = false;
+        const nextId = st.flashQueue[st.flashIdx];
+        if (nextId) rollFlashPresentation(nextId, null);
         render();
       }
 
@@ -20293,6 +20490,7 @@
         st.flashQueue = shuffleArray(pool.map(f => f.id));
         st.flashIdx = 0;
         st.flashRevealed = false;
+        if (st.flashQueue[0]) rollFlashPresentation(st.flashQueue[0], null);
         render();
       }
 
@@ -20439,29 +20637,21 @@
                     <span class="px-2 py-0.5 rounded-lg font-mono font-bold bg-slate-900 border border-slate-700 text-amber-300">${st.flashIdx + 1} / ${st.flashQueue.length}</span>
                     ${mastered[curItem.id] ? '<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-extrabold">✅ 習得済</span>' : (NEW_ADDED_IDS.has(curItem.id) ? '<span class="px-2 py-0.5 rounded-lg bg-cyan-500/25 border border-cyan-400/60 text-cyan-200 font-extrabold">🆕 理論ステップアップ追加</span>' : '<span class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 font-extrabold">⭐ 最頻出</span>')}
                   </div>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="FMCOURSE.cycleFlashStyle()" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 text-[11px] font-extrabold cursor-pointer">🎲 切り口</button>
                     <button type="button" onclick="FMCOURSE.shuffleFlash()" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-[11px] font-bold cursor-pointer">🔀 シャッフル</button>
                     <button type="button" onclick="speakStudyText('${esc(curItem.callName || curItem.title)}。${esc(curItem.readAloud || '')}。${esc(curItem.mnemonic || '')}')"
                       class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold cursor-pointer">🔊 音声</button>
                   </div>
                 </div>
 
-                <!-- Prompt Front -->
-                <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/40 space-y-2.5">
-                  <div class="text-[11px] font-mono font-extrabold text-cyan-300">🧠 まずは頭の中で「3秒」思い出してみよう！（紙に書かなくてOK）</div>
-                  <h3 class="text-base sm:text-xl font-extrabold text-white leading-snug">${esc(cleanPromptTitle(curItem.title))}</h3>
-                  <div class="text-xs text-amber-300 font-bold">🎯 求める量：${escRuby(curItem.lhs)}（単位：[${escRuby(curItem.unit)}]）</div>
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${extractClueChips(curItem).map(ch => `
-                      <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-200">${escRuby(ch)}</span>
-                    `).join('')}
-                  </div>
-                </div>
+                <!-- Prompt Front (4 Dynamic Variations, Spoiler-Free & Scannable) -->
+                ${renderFlashPromptFront(curItem)}
 
                 ${!st.flashRevealed ? `
                   <button type="button" onclick="FMCOURSE.revealFlash()"
                     class="btn-pulse w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl cursor-pointer">
-                    👀 3秒考えた！答え（公式＋図解・イメージ・覚え方）を見る
+                    👀 答えを見る（手書き公式・図解・イメージ・覚え方）
                   </button>
                 ` : `
                   <div class="space-y-3 anim-pop">
@@ -20696,7 +20886,7 @@
 
       return {
         TOP20_IDS, renderTop20SubTab, renderReverseQuizSubTab, renderTop20Guide,
-        setTop20View, jumpToFlash, revealFlash, gradeFlash, toggleMastered, shuffleFlash,
+        setTop20View, jumpToFlash, revealFlash, gradeFlash, toggleMastered, shuffleFlash, cycleFlashStyle,
         setRevScope, nextReverseProblem, answerReverse, _getState: () => st, _getGuideMap: () => TOP20_GUIDE_MAP
       };
     })();
