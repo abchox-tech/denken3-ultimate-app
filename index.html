@@ -709,15 +709,462 @@
       background: linear-gradient(transparent 58%, rgba(253, 224, 71, 0.65) 58%);
       padding: 0 2px;
     }
+
+    /* =========================================================================
+       🎨 5-THEME DESIGN OVERHAUL (pop / paper / meter / modern / dark)
+          + 3D Tactile Push-Buttons + One-Hand Bottom Thumb Nav Bar
+       ========================================================================= */
+
+    /* --- Theme 1: 🎮 POP (New Default — Duolingo-style 3D Pop Game UI) --- */
+    html[data-theme="pop"] {
+      --background: #131f24;
+      --foreground: #f8fafc;
+      --card: #1c2e36;
+      --border: #2f4956;
+      --primary: #58cc02;
+      --primary-foreground: #052e16;
+      --muted-foreground: #93b4c4;
+      --success: #58cc02;
+      --warning: #ffc800;
+      --error: #ff4b4b;
+      --glow: rgba(88, 204, 2, 0.35);
+      --nav-bg: rgba(15, 25, 30, 0.96);
+      --nav-border: #2f4956;
+      --nav-active-bg: #1cb0f6;
+      --nav-active-fg: #082f49;
+      --nav-muted: #8ea9b8;
+    }
+    html[data-theme="pop"] body {
+      background-color: #131f24;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(28, 176, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(88, 204, 2, 0.11), transparent 34%);
+    }
+    html[data-theme="pop"] #bg-electric-canvas { opacity: 0.12; }
+    html[data-theme="pop"] .holo-panel {
+      background: #1c2e36;
+      border: 2px solid #2f4956;
+      box-shadow: 0 5px 0 #0c1519, 0 12px 24px -10px rgba(0, 0, 0, 0.45);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    html[data-theme="pop"] .holo-panel::before,
+    html[data-theme="pop"] .holo-panel::after { display: none; }
+    html[data-theme="pop"] .cyber-blueprint {
+      background-image: radial-gradient(rgba(28, 176, 246, 0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    html[data-theme="pop"] .reactor-hero {
+      background: linear-gradient(135deg, #1b3440 0%, #15262e 100%);
+      border: 2px solid #1cb0f6;
+      box-shadow: 0 5px 0 #0c1519;
+    }
+
+    /* --- Theme 2: ☕ PAPER (Warm Stationery & Cafe Study Notebook) --- */
+    html[data-theme="paper"] {
+      --background: #f8f3e8;
+      --foreground: #1e293b;
+      --card: #fffdf8;
+      --border: #dfd3bc;
+      --primary: #d97706;
+      --primary-foreground: #ffffff;
+      --muted-foreground: #645a4a;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --glow: rgba(217, 119, 6, 0.25);
+      --nav-bg: rgba(255, 253, 248, 0.97);
+      --nav-border: #dfd3bc;
+      --nav-active-bg: #fef3c7;
+      --nav-active-fg: #92400e;
+      --nav-muted: #786c5a;
+    }
+    html[data-theme="paper"] body {
+      background-color: #f8f3e8;
+      background-image: radial-gradient(rgba(161, 136, 102, 0.22) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    html[data-theme="paper"] #bg-electric-canvas { display: none !important; }
+    html[data-theme="paper"] .holo-panel {
+      background: #fffdf8 !important;
+      background-image: none !important;
+      border: 2px solid #dfd3bc !important;
+      box-shadow: 0 4px 0 #e5d9c3, 0 8px 20px -10px rgba(92, 68, 32, 0.16) !important;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      color: #1e293b;
+    }
+    html[data-theme="paper"] .holo-panel::before,
+    html[data-theme="paper"] .holo-panel::after { display: none; }
+    html[data-theme="paper"] .cyber-blueprint {
+      background-image:
+        linear-gradient(rgba(180, 145, 95, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 145, 95, 0.08) 1px, transparent 1px) !important;
+      background-size: 20px 20px !important;
+    }
+    html[data-theme="paper"] .holo-scanner::after { display: none; }
+
+    /* --- Theme 3: 🎛️ METER (Electrical Tester / Control Panel Gadget) --- */
+    html[data-theme="meter"] {
+      --background: #14171a;
+      --foreground: #edf2f7;
+      --card: #1f2429;
+      --border: #3d4650;
+      --primary: #f59e0b;
+      --primary-foreground: #111827;
+      --muted-foreground: #9ca3af;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --glow: rgba(245, 158, 11, 0.32);
+      --nav-bg: rgba(18, 21, 24, 0.97);
+      --nav-border: #3d4650;
+      --nav-active-bg: #f59e0b;
+      --nav-active-fg: #111827;
+      --nav-muted: #9ca3af;
+    }
+    html[data-theme="meter"] body {
+      background-color: #14171a;
+      background-image:
+        linear-gradient(rgba(245, 158, 11, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    html[data-theme="meter"] #bg-electric-canvas { opacity: 0.1; }
+    html[data-theme="meter"] .holo-panel {
+      background: #1f2429;
+      border: 2px solid #3d4650;
+      box-shadow: 0 4px 0 #0a0c0e, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: none;
+    }
+    html[data-theme="meter"] .holo-panel::before {
+      border-top-color: #f59e0b;
+      border-left-color: #f59e0b;
+      width: 10px;
+      height: 10px;
+    }
+    html[data-theme="meter"] .holo-panel::after {
+      border-bottom-color: #22c55e;
+      border-right-color: #22c55e;
+      width: 10px;
+      height: 10px;
+    }
+    html[data-theme="meter"] .cyber-blueprint {
+      background-image:
+        linear-gradient(rgba(34, 197, 94, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 197, 94, 0.055) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    html[data-theme="meter"] .reactor-hero {
+      background: linear-gradient(180deg, #1b221e 0%, #14181b 100%);
+      border: 2px solid #22c55e;
+      box-shadow: 0 4px 0 #0a0c0e, inset 0 0 24px rgba(34, 197, 94, 0.12);
+    }
+    html[data-theme="meter"] .h-full.bg-gradient-to-r {
+      background-image: repeating-linear-gradient(90deg, #22c55e 0 9px, #14532d 9px 11px) !important;
+    }
+
+    /* --- Theme 4: 🫧 MODERN (Clean High-Contrast Light Mobile App) --- */
+    html[data-theme="modern"] {
+      --background: #f3f6fb;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --border: #dbe3ef;
+      --primary: #4f46e5;
+      --primary-foreground: #ffffff;
+      --muted-foreground: #475569;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #e11d48;
+      --glow: rgba(79, 70, 229, 0.2);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --nav-border: #dbe3ef;
+      --nav-active-bg: #eef2ff;
+      --nav-active-fg: #4338ca;
+      --nav-muted: #64748b;
+    }
+    html[data-theme="modern"] body {
+      background-color: #f3f6fb;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.08), transparent 40%),
+        radial-gradient(circle at 100% 10%, rgba(6, 182, 212, 0.08), transparent 36%);
+    }
+    html[data-theme="modern"] #bg-electric-canvas { display: none !important; }
+    html[data-theme="modern"] .holo-panel {
+      background: #ffffff !important;
+      background-image: none !important;
+      border: 1.5px solid #dbe3ef !important;
+      box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.14), 0 2px 0 #e2e8f0 !important;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      color: #0f172a;
+    }
+    html[data-theme="modern"] .holo-panel::before,
+    html[data-theme="modern"] .holo-panel::after { display: none; }
+    html[data-theme="modern"] .cyber-blueprint { background-image: none !important; }
+    html[data-theme="modern"] .holo-scanner::after { display: none; }
+
+    /* Classic dark nav defaults */
+    html[data-theme="dark"], :root {
+      --nav-bg: rgba(7, 13, 31, 0.95);
+      --nav-border: rgba(56, 189, 248, 0.35);
+      --nav-active-bg: #22d3ee;
+      --nav-active-fg: #020617;
+      --nav-muted: #94a3b8;
+    }
+
+    /* =========================================================================
+       🛡️ LIGHT THEME CONTRAST PROTECTION (paper & modern)
+          Guarantees 100% readable WCAG contrast across ALL dark-authored cards
+          while keeping SVGs & handwritten notebooks crisp!
+       ========================================================================= */
+    html[data-theme="paper"] #app :is(.bg-slate-950, .bg-slate-950\/95, .bg-slate-950\/90, .bg-slate-950\/85, .bg-slate-950\/80, .bg-slate-950\/75, .bg-slate-950\/70, .bg-slate-950\/60, .bg-slate-900, .bg-slate-900\/95, .bg-slate-900\/90, .bg-slate-900\/85, .bg-slate-900\/80, .bg-slate-900\/70, .bg-slate-900\/60, .gq-panel, .gq-root .panel):not(svg):not(.d3-keep-dark),
+    html[data-theme="paper"] #app [class*="from-indigo-950"],
+    html[data-theme="paper"] #app [class*="from-amber-950"],
+    html[data-theme="paper"] #app [class*="from-emerald-950"],
+    html[data-theme="paper"] #app [class*="from-cyan-950"],
+    html[data-theme="paper"] #app [class*="bg-indigo-950"],
+    html[data-theme="paper"] #app [class*="bg-amber-950"],
+    html[data-theme="paper"] #app [class*="bg-emerald-950"],
+    html[data-theme="paper"] #app [class*="bg-cyan-950"],
+    html[data-theme="paper"] #app [class*="bg-purple-950"],
+    html[data-theme="paper"] #app [class*="bg-rose-950"] {
+      background-color: #faf5ea !important;
+      background-image: none !important;
+      border-color: #dfd3bc !important;
+      color: #1e293b !important;
+    }
+    html[data-theme="modern"] #app :is(.bg-slate-950, .bg-slate-950\/95, .bg-slate-950\/90, .bg-slate-950\/85, .bg-slate-950\/80, .bg-slate-950\/75, .bg-slate-950\/70, .bg-slate-950\/60, .bg-slate-900, .bg-slate-900\/95, .bg-slate-900\/90, .bg-slate-900\/85, .bg-slate-900\/80, .bg-slate-900\/70, .bg-slate-900\/60, .gq-panel, .gq-root .panel):not(svg):not(.d3-keep-dark),
+    html[data-theme="modern"] #app [class*="from-indigo-950"],
+    html[data-theme="modern"] #app [class*="from-amber-950"],
+    html[data-theme="modern"] #app [class*="from-emerald-950"],
+    html[data-theme="modern"] #app [class*="from-cyan-950"],
+    html[data-theme="modern"] #app [class*="bg-indigo-950"],
+    html[data-theme="modern"] #app [class*="bg-amber-950"],
+    html[data-theme="modern"] #app [class*="bg-emerald-950"],
+    html[data-theme="modern"] #app [class*="bg-cyan-950"],
+    html[data-theme="modern"] #app [class*="bg-purple-950"],
+    html[data-theme="modern"] #app [class*="bg-rose-950"] {
+      background-color: #f8fafc !important;
+      background-image: none !important;
+      border-color: #dbe3ef !important;
+      color: #0f172a !important;
+    }
+
+    /* Keep dark SVG canvases rich dark so all 96 SVGs stay crisp & high-contrast! */
+    html[data-theme="paper"] #app svg,
+    html[data-theme="modern"] #app svg {
+      background-color: #0b1324 !important;
+      border-color: #334155 !important;
+    }
+    html[data-theme="paper"] #app .bg-\[\#071124\],
+    html[data-theme="modern"] #app .bg-\[\#071124\] {
+      background-color: #0b1324 !important;
+    }
+
+    /* Progress bar empty track on light themes */
+    html[data-theme="paper"] #app .bg-slate-800 { background-color: #e6dcc8 !important; }
+    html[data-theme="modern"] #app .bg-slate-800 { background-color: #e2e8f0 !important; }
+    html[data-theme="paper"] #app .border-slate-800,
+    html[data-theme="paper"] #app .border-slate-700 { border-color: #dfd3bc !important; }
+    html[data-theme="modern"] #app .border-slate-800,
+    html[data-theme="modern"] #app .border-slate-700 { border-color: #cbd5e1 !important; }
+
+    /* High-contrast ink remapping for light themes (excluding solid saturated buttons & dark keeps) */
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-white:not(.bg-rose-500):not(.bg-rose-600):not(.bg-emerald-500):not(.bg-emerald-600):not(.bg-indigo-500):not(.bg-indigo-600):not(.bg-blue-500):not(.bg-blue-600):not(.bg-sky-500):not(.bg-orange-500):not(.bg-amber-600):not(.bg-cyan-600):not(.bg-purple-600):not(.d3-solid-btn),
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-slate-100,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-slate-200 {
+      color: #0f172a !important;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-slate-300 { color: #334155 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-slate-400 { color: #475569 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-cyan-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-cyan-300 { color: #0369a1 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-amber-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-amber-300 { color: #b45309 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-emerald-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-emerald-300 { color: #047857 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-indigo-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-indigo-300 { color: #4338ca !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-rose-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-rose-300 { color: #be123c !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-purple-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-purple-300 { color: #6d28d9 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-orange-300 { color: #c2410c !important; }
+
+    /* Keep text inside solid dark/colored badges or buttons readable (even offline) */
+    .d3-keep-dark { background-color: #0f172a !important; color: #f8fafc !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .d3-keep-dark,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .d3-keep-dark * { color: #f8fafc !important; }
+    @media (max-width: 639px) { .d3-desktop-nav { display: none !important; } }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-gradient-to-r.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-amber-400.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-cyan-400.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-emerald-400.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-indigo-400.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-rose-400.text-slate-950 { color: #0f172a !important; }
+
+    /* Reactor hero on light themes */
+    html[data-theme="paper"] #app .reactor-hero {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+      border: 2px solid #f59e0b !important;
+      box-shadow: 0 4px 0 #d97706 !important;
+    }
+    html[data-theme="modern"] #app .reactor-hero {
+      background: linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%) !important;
+      border: 1.5px solid #a5b4fc !important;
+      box-shadow: 0 8px 24px -10px rgba(79, 70, 229, 0.2) !important;
+    }
+
+    /* Math I / ℓ and Ruby contrast on light themes (crimson I & blue ℓ!) */
+    :is(html[data-theme="paper"], html[data-theme="modern"]) .math-I { color: #b91c1c !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) .math-ell { color: #0369a1 !important; }
+    html[data-theme="paper"] ruby.sym-ruby > rt {
+      color: #92400e !important;
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+    }
+    html[data-theme="modern"] ruby.sym-ruby > rt {
+      color: #0369a1 !important;
+      background: #e0f2fe !important;
+      border-color: #7dd3fc !important;
+    }
+    html[data-theme="pop"] ruby.sym-ruby > rt {
+      color: #bae6fd;
+      background: rgba(28, 176, 246, 0.2);
+      border-color: rgba(28, 176, 246, 0.45);
+    }
+    html[data-theme="meter"] ruby.sym-ruby > rt {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    /* =========================================================================
+       👆 3D TACTILE PUSH-BUTTONS (Chunky press feel on mobile!)
+       ========================================================================= */
+    #app button,
+    #d3-bottom-nav button,
+    #d3-calc-fab {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #app button:active:not(:disabled),
+    #d3-bottom-nav button:active,
+    #d3-calc-fab:active {
+      transform: translateY(2.5px) scale(0.985) !important;
+    }
+    :is(html[data-theme="pop"], html[data-theme="paper"], html[data-theme="meter"], html[data-theme="modern"]) #app button:is(.bg-gradient-to-r, .bg-amber-400, .bg-cyan-400, .bg-emerald-400, .bg-indigo-400, .bg-rose-400, .bg-sky-500, .bg-rose-500, .bg-emerald-500) {
+      box-shadow: 0 3.5px 0 rgba(0, 0, 0, 0.34), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
+    }
+    :is(html[data-theme="pop"], html[data-theme="paper"], html[data-theme="meter"], html[data-theme="modern"]) #app button:is(.bg-gradient-to-r, .bg-amber-400, .bg-cyan-400, .bg-emerald-400, .bg-indigo-400, .bg-rose-400, .bg-sky-500, .bg-rose-500, .bg-emerald-500):active:not(:disabled) {
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28) !important;
+    }
+    html[data-theme="pop"] #app .btn-pulse {
+      background: linear-gradient(180deg, #6ee000 0%, #58cc02 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #3f9600, 0 10px 20px -8px rgba(88, 204, 2, 0.55) !important;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    }
+    html[data-theme="pop"] #app .btn-pulse:active {
+      box-shadow: 0 1px 0 #3f9600 !important;
+    }
+    html[data-theme="paper"] #app .btn-pulse {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 0 #92400e !important;
+    }
+    html[data-theme="meter"] #app .btn-pulse {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 0 #14532d !important;
+    }
+    html[data-theme="modern"] #app .btn-pulse {
+      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 0 #312e81, 0 8px 18px -6px rgba(79, 70, 229, 0.45) !important;
+    }
+
+    /* =========================================================================
+       📱 ONE-HAND THUMB FIXED BOTTOM NAVIGATION BAR
+       ========================================================================= */
+    #d3-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9300;
+      background: var(--nav-bg);
+      border-top: 2px solid var(--nav-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -6px 24px -8px rgba(0, 0, 0, 0.35);
+    }
+    #d3-bottom-nav .d3-bnav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    #d3-bottom-nav .d3-bnav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--nav-muted);
+      font-weight: 800;
+      font-size: 10px;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+    #d3-bottom-nav .d3-bnav-btn .d3-bnav-ico {
+      font-size: 17px;
+      line-height: 1.1;
+    }
+    #d3-bottom-nav .d3-bnav-btn.active {
+      background: var(--nav-active-bg);
+      color: var(--nav-active-fg);
+      box-shadow: 0 2.5px 0 rgba(0, 0, 0, 0.22);
+    }
+    #d3-bottom-nav .d3-bnav-badge {
+      position: absolute;
+      top: 1px;
+      right: 4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes d3PopBounce {
+      0% { transform: scale(0.97); }
+      55% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    .anim-pop { animation: d3PopBounce 0.22s ease-out; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
   <canvas id="bg-electric-canvas"></canvas>
-  <div id="app" class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6"></div>
+  <div id="app" class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-6 pb-28 sm:pb-24 space-y-5"></div>
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/20 19:53 JST';
+    const APP_UPDATED_AT = '2026/12/21 00:15 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -9797,6 +10244,7 @@
       }
       ui.statusMsg = '';
       render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
     }
 
     function startFlashcardSession(category = ui.fcCategory, dueOnly = ui.fcDueOnly) {
@@ -10194,17 +10642,73 @@
       requestAnimationFrame(animateLoop);
     }
 
+    const APP_THEMES = [
+      { id: 'pop',    icon: '🎮', name: 'ポップ',   desc: '厚底3Dボタン＆ビタミンカラーでゲーム感覚！', bar: '#131f24' },
+      { id: 'paper',  icon: '☕', name: '紙ノート', desc: '生成り紙×付箋トーンで長時間でも目がラク！', bar: '#f8f3e8' },
+      { id: 'meter',  icon: '🎛️', name: '計器',     desc: 'LEDバー＆物理スイッチ感の電気テスター風！', bar: '#14171a' },
+      { id: 'modern', icon: '🫧', name: 'モダン',   desc: '白基調＆高コントラストの今どき洗練UI！', bar: '#f3f6fb' },
+      { id: 'dark',   icon: '⚡', name: 'サイバー', desc: '従来の黒×ネオン・コックピットデザイン', bar: '#040814' }
+    ];
+
+    window.D3HAPTIC = (function() {
+      let enabled = true;
+      try {
+        const sv = localStorage.getItem('denken3_haptic_v1');
+        if (sv === 'off') enabled = false;
+      } catch (_) {}
+      function vib(pat) {
+        if (!enabled) return;
+        try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pat); } catch (_) {}
+      }
+      function toggle() {
+        enabled = !enabled;
+        try { localStorage.setItem('denken3_haptic_v1', enabled ? 'on' : 'off'); } catch (_) {}
+        if (enabled) vib([12, 24, 16]);
+        if (typeof render === 'function') render();
+      }
+      if (typeof document !== 'undefined' && !window._d3HapticBound) {
+        window._d3HapticBound = true;
+        document.addEventListener('pointerdown', (e) => {
+          if (!enabled) return;
+          const btn = e.target && e.target.closest ? e.target.closest('button, [role="button"]') : null;
+          if (btn && !btn.disabled) vib(9);
+        }, { passive: true });
+      }
+      return {
+        isEnabled: () => enabled,
+        tap: () => vib(9),
+        success: () => vib([14, 28, 20]),
+        error: () => vib([26, 22, 26]),
+        toggle
+      };
+    })();
+
+    function _syncThemeMeta(theme) {
+      const found = APP_THEMES.find(t => t.id === theme) || APP_THEMES[0];
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && found) meta.setAttribute('content', found.bar);
+    }
+
     function setAppTheme(theme) {
-      ui.theme = theme;
-      document.documentElement.setAttribute('data-theme', theme);
-      try { localStorage.setItem('kakustudy_theme', theme); } catch (_) {}
+      const valid = APP_THEMES.some(t => t.id === theme) ? theme : 'pop';
+      ui.theme = valid;
+      document.documentElement.setAttribute('data-theme', valid);
+      _syncThemeMeta(valid);
+      try {
+        localStorage.setItem('denken3_skin_v2', valid);
+        localStorage.setItem('kakustudy_theme', valid);
+      } catch (_) {}
+      if (window.D3HAPTIC) window.D3HAPTIC.success();
       render();
     }
 
     (function initSavedTheme() {
       try {
-        const saved = localStorage.getItem('kakustudy_theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', saved);
+        const saved = localStorage.getItem('denken3_skin_v2') || 'pop';
+        const valid = APP_THEMES.some(t => t.id === saved) ? saved : 'pop';
+        ui.theme = valid;
+        document.documentElement.setAttribute('data-theme', valid);
+        _syncThemeMeta(valid);
       } catch (_) {}
     })();
 
@@ -10370,14 +10874,42 @@
     }
 
     function triggerPraiseToast(msg, sub = '+15 XP 獲得！') {
+      if (window.D3HAPTIC) window.D3HAPTIC.success();
       ui.praiseToast = { msg, sub, ts: Date.now() };
     }
 
     // Renderers
+    function renderBottomThumbNav(dueCount) {
+      const activeId = (ui.tab === 'study')
+        ? (ui.studyMode === 'formulas' ? 'formulas' : 'quiz')
+        : (ui.tab === 'dashboard' || ui.tab === 'quest' || ui.tab === 'radio' ? ui.tab : '');
+      const items = [
+        { id: 'dashboard', ico: '🏠', label: 'ホーム',   fn: "setTab('dashboard')" },
+        { id: 'quest',     ico: '⚔️', label: 'クエスト', fn: "setTab('quest')" },
+        { id: 'formulas',  ico: '📐', label: '公式',     fn: "setTab('formulas')" },
+        { id: 'quiz',      ico: '✍️', label: '過去問',   fn: "setTab('quiz')", badge: dueCount > 0 ? dueCount : 0 },
+        { id: 'radio',     ico: '🎧', label: 'ラジオ',   fn: "setTab('radio')" }
+      ];
+      return `
+        <nav id="d3-bottom-nav" aria-label="メインナビゲーション">
+          <div class="d3-bnav-inner">
+            ${items.map(it => `
+              <button type="button" onclick="${it.fn}" class="d3-bnav-btn ${activeId === it.id ? 'active' : ''}">
+                <span class="d3-bnav-ico">${it.ico}</span>
+                <span>${it.label}</span>
+                ${it.badge ? `<span class="d3-bnav-badge">${it.badge > 99 ? '99+' : it.badge}</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+        </nav>
+      `;
+    }
+
     function renderHeader(dueCount) {
       const prof = getPlayerProfile();
-      const curTheme = ui.theme || document.documentElement.getAttribute('data-theme') || 'dark';
+      const curTheme = ui.theme || document.documentElement.getAttribute('data-theme') || 'pop';
       const gq = window.GQ ? window.GQ.getSummary() : { clearedCount: 0, totalStages: 17, coins: 0, atkPct: 0, baseDmg: 100 };
+      const hapticOn = !window.D3HAPTIC || window.D3HAPTIC.isEnabled();
       const tabs = [
         { id: 'dashboard', label: '🏠 ホーム' },
         { id: 'quest', label: `⚔️ クエスト (${gq.clearedCount}/${gq.totalStages})` },
@@ -10385,43 +10917,58 @@
         { id: 'radio', label: '🎧 30分ラジオ' }
       ];
       return `
-        <header class="holo-panel rounded-2xl p-3 sm:p-4 space-y-3">
+        <header class="holo-panel rounded-2xl p-3 sm:p-4 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-xl bg-slate-950 border-2 border-cyan-400 text-cyan-300 font-extrabold grid place-items-center text-xl">⚡</div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-extrabold text-base sm:text-lg">電験三種 ALL-IN-ONE</span>
-                  <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 to-cyan-400 text-slate-950 font-extrabold grid place-items-center text-lg shadow">⚡</div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-extrabold text-sm sm:text-lg leading-tight">電験三種 ALL-IN-ONE</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
                     ${prof.badge} Lv.${prof.level}
                   </span>
-                  <span class="hidden sm:inline text-xs font-mono text-amber-400 font-bold">🔥 ${store.stats.streakDays}日 / 🪙 ${gq.coins} / ⚔️+${gq.atkPct}%</span>
                 </div>
-                <div class="text-[11px] font-mono text-[var(--muted-foreground)] mt-0.5">🕒 更新: ${APP_UPDATED_AT}</div>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono mt-0.5">
+                  <span class="font-extrabold text-amber-300">🔥${store.stats.streakDays}日</span>
+                  <span class="font-extrabold text-emerald-300">🪙${gq.coins}</span>
+                  <span class="text-[var(--muted-foreground)]">🕒 ${APP_UPDATED_AT}</span>
+                </div>
               </div>
             </div>
 
-            <div class="flex items-center gap-1.5">
-              <div class="hidden md:flex items-center gap-1.5 bg-slate-950/80 border border-cyan-500/30 rounded-lg px-2 py-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <div class="hidden md:flex items-center gap-1.5 bg-slate-950/80 border border-cyan-500/30 rounded-lg px-2 py-1 d3-keep-dark">
                 <canvas id="three-phase-osc" width="90" height="24" class="rounded"></canvas>
               </div>
-              <div class="flex items-center bg-slate-950/80 border border-slate-700 rounded-xl p-0.5 gap-0.5 text-white">
-                <button onclick="setAppTheme('dark')" title="ダーク" class="px-2 py-1 rounded-lg text-[11px] font-bold ${curTheme === 'dark' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}">⚡</button>
-                <button onclick="setAppTheme('sunset')" title="サンセット" class="px-2 py-1 rounded-lg text-[11px] font-bold ${curTheme === 'sunset' ? 'bg-orange-500 text-white' : 'text-slate-400'}">🔥</button>
-                <button onclick="setAppTheme('light')" title="ライト" class="px-2 py-1 rounded-lg text-[11px] font-bold ${curTheme === 'light' ? 'bg-sky-500 text-white' : 'text-slate-400'}">☀️</button>
+              <div class="flex items-center bg-[var(--background)] border border-[var(--border)] rounded-xl p-0.5 gap-0.5" title="デザイン着せ替え">
+                ${APP_THEMES.map(t => `
+                  <button type="button" onclick="setAppTheme('${t.id}')" title="${t.name}：${t.desc}"
+                    class="px-2 py-1 rounded-lg text-xs font-extrabold cursor-pointer ${
+                      curTheme === t.id
+                        ? 'bg-amber-400 text-slate-950 shadow-sm'
+                        : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                    }">${t.icon}</button>
+                `).join('')}
               </div>
-              <button onclick="setTab('manage')" title="設定・データ管理"
+              <button type="button" onclick="D3HAPTIC.toggle()" title="タップ振動のON/OFF"
+                class="px-2 py-1.5 rounded-xl text-[11px] font-extrabold border cursor-pointer ${
+                  hapticOn
+                    ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
+                    : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'
+                }">${hapticOn ? '📳' : '🔕'}</button>
+              <button type="button" onclick="setTab('manage')" title="設定・データ管理"
                 class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
                   ui.tab === 'manage'
-                    ? 'bg-cyan-400 text-slate-950 border-cyan-300'
-                    : 'bg-slate-950/80 border-slate-700 text-slate-300 hover:border-cyan-400'
+                    ? 'bg-amber-400 text-slate-950 border-amber-300'
+                    : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)]'
                 }">
-                ⚙️ 設定
+                ⚙️
               </button>
             </div>
           </div>
 
-          <nav class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <!-- Desktop top nav (on mobile, fixed bottom thumb nav frees 90px of screen!) -->
+          <nav class="d3-desktop-nav hidden sm:grid sm:grid-cols-4 gap-1.5">
             ${tabs.map(t => `
               <button onclick="setTab('${t.id}')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 ui.tab === t.id
@@ -10429,13 +10976,13 @@
                   : 'bg-[var(--background)]/75 border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
               }">
                 <span>${t.label}</span>
-                ${t.badge > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[11px] font-mono ${ui.tab === t.id ? 'bg-slate-950 text-cyan-300' : 'bg-[var(--primary)] text-white'}">${t.badge}</span>` : ''}
+                ${t.badge > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[11px] font-mono ${ui.tab === t.id ? 'bg-slate-950 text-cyan-300 d3-keep-dark' : 'bg-[var(--primary)] text-white d3-solid-btn'}">${t.badge}</span>` : ''}
               </button>
             `).join('')}
           </nav>
 
           ${ui.praiseToast ? `
-            <div class="animate-pop flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-400/60 text-cyan-300 text-xs font-extrabold">
+            <div class="anim-pop flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-400/60 text-cyan-300 text-xs font-extrabold">
               <span>⚡ ${esc(ui.praiseToast.msg)}</span>
               <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono text-[11px]">${esc(ui.praiseToast.sub)}</span>
             </div>
@@ -14486,6 +15033,35 @@
             <h1 class="text-xl font-bold">問題・設定管理</h1>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">自分の資格試験に合わせてカードや問題を追加・バックアップできます。</p>
             <div class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-slate-900/70 border border-cyan-500/40 text-[11px] font-mono text-cyan-300">🕒 アプリ最終更新：${APP_UPDATED_AT}</div>
+            <div class="mt-3 holo-panel rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs sm:text-sm font-extrabold">🎨 デザイン着せ替え ＆ 手触り設定</div>
+                <button type="button" onclick="D3HAPTIC.toggle()"
+                  class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border cursor-pointer ${
+                    (!window.D3HAPTIC || window.D3HAPTIC.isEnabled())
+                      ? 'bg-emerald-400 text-slate-950 border-emerald-300'
+                      : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]'
+                  }">
+                  ${(!window.D3HAPTIC || window.D3HAPTIC.isEnabled()) ? '📳 タップ振動 ON' : '🔕 タップ振動 OFF'}
+                </button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                ${APP_THEMES.map(t => {
+                  const active = (ui.theme || 'pop') === t.id;
+                  return `
+                    <button type="button" onclick="setAppTheme('${t.id}')"
+                      class="p-2.5 rounded-xl border-2 text-left space-y-0.5 cursor-pointer ${
+                        active
+                          ? 'bg-amber-400 text-slate-950 border-amber-300'
+                          : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'
+                      }">
+                      <div class="text-sm font-extrabold">${t.icon} ${t.name}</div>
+                      <div class="text-[10px] leading-snug ${active ? 'text-slate-900 font-bold' : 'text-[var(--muted-foreground)]'}">${t.desc}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
             <div class="mt-2 p-2.5 rounded-xl bg-slate-900/60 border border-indigo-400/35 text-[11px] text-slate-300 leading-relaxed">
               🏛️ <strong class="text-indigo-200">過去問題出典：</strong>一般財団法人 電気技術者試験センター 公表の第三種電気主任技術者試験問題（過去問演習 全${store.questions.length}問：各問題に年度・期・科目・問番号を明記／穴埋め問題は一部改変。クエストRPGは基礎定着用のオリジナル4択問題）
             </div>
@@ -26619,7 +27195,7 @@
           const rList = window.CR.getPlaylist();
           const rCur = rList[rs.idx] || rList[0];
           radioMiniBar = `
-            <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-950/95 border-2 border-amber-400 shadow-2xl text-xs">
+            <div class="fixed bottom-[76px] right-3 z-[9400] flex items-center gap-2 px-3 py-2 rounded-2xl bg-slate-950/95 border-2 border-amber-400 shadow-2xl text-xs d3-keep-dark">
               <span class="inline-flex items-end gap-0.5 h-4">
                 <span class="w-1 bg-amber-400 rounded-full eq-bar" style="animation-delay:0s"></span>
                 <span class="w-1 bg-cyan-400 rounded-full eq-bar" style="animation-delay:0.2s"></span>
@@ -26632,7 +27208,7 @@
           `;
         }
       }
-      app.innerHTML = renderHeader(dueCount) + body + radioMiniBar;
+      app.innerHTML = renderHeader(dueCount) + body + radioMiniBar + renderBottomThumbNav(dueCount);
       initCyberElectricVisuals();
     }
     window.render = render;
@@ -26806,7 +27382,7 @@
           host.innerHTML = `
             <button id="d3-calc-fab" type="button" onclick="D3CALC.toggle(true)"
               aria-label="電験三種ルート電卓を開く"
-              style="position:fixed;left:12px;bottom:14px;z-index:9400;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border:2px solid rgba(186,230,253,0.85);font-weight:800;font-size:12px;box-shadow:0 8px 24px rgba(2,6,23,0.65);cursor:pointer;">
+              style="position:fixed;left:12px;bottom:76px;z-index:9400;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border:2px solid rgba(186,230,253,0.85);font-weight:800;font-size:12px;box-shadow:0 4px 0 rgba(30,58,138,0.8),0 8px 20px rgba(2,6,23,0.5);cursor:pointer;">
               <span>🧮</span><span>電卓</span>${memory !== 0 ? '<span style="background:#facc15;color:#020617;padding:0 5px;border-radius:999px;font-size:10px;">M</span>' : ''}
             </button>
           `;
