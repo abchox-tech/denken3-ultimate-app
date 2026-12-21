@@ -1102,11 +1102,11 @@
       box-shadow: 0 -6px 24px -8px rgba(0, 0, 0, 0.35);
     }
     #d3-bottom-nav .d3-bnav-inner {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
     }
     #d3-bottom-nav .d3-bnav-btn {
       position: relative;
@@ -1115,19 +1115,87 @@
       align-items: center;
       justify-content: center;
       gap: 1px;
-      padding: 5px 2px;
-      border-radius: 12px;
+      padding: 5px 1px;
+      border-radius: 11px;
       border: 1.5px solid transparent;
       background: transparent;
       color: var(--nav-muted);
       font-weight: 800;
-      font-size: 10px;
+      font-size: 9.5px;
       line-height: 1.15;
+      white-space: nowrap;
       cursor: pointer;
     }
     #d3-bottom-nav .d3-bnav-btn .d3-bnav-ico {
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.1;
+    }
+    @keyframes d3TreeFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    .d3-tree-flow {
+      stroke-dasharray: 8 6;
+      animation: d3TreeFlow 1.15s linear infinite;
+    }
+    .d3-tree-node {
+      cursor: pointer;
+      transition: filter 0.14s ease;
+    }
+    .d3-tree-node:hover {
+      filter: brightness(1.1);
+    }
+    .d3-no-scrollbar::-webkit-scrollbar { display: none; }
+    .d3-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .d3-tree-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .d3-tree-tabs > button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+    #d3-tree-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9950;
+      background: rgba(2, 6, 23, 0.68);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      #d3-tree-sheet-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+    #d3-tree-sheet-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--foreground);
+      border-top: 2px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 16px 16px 26px;
+      box-sizing: border-box;
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.45);
+    }
+    @media (min-width: 640px) {
+      #d3-tree-sheet-panel {
+        border: 2px solid var(--border);
+        border-radius: 24px;
+        padding: 20px;
+      }
     }
     #d3-bottom-nav .d3-bnav-btn.active {
       background: var(--nav-active-bg);
@@ -1164,7 +1232,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 02:06 JST';
+    const APP_UPDATED_AT = '2026/12/22 08:40 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -10894,10 +10962,11 @@
     function renderBottomThumbNav(dueCount) {
       const activeId = (ui.tab === 'study')
         ? (ui.studyMode === 'formulas' ? 'formulas' : 'quiz')
-        : (ui.tab === 'dashboard' || ui.tab === 'quest' || ui.tab === 'radio' ? ui.tab : '');
+        : (ui.tab === 'dashboard' || ui.tab === 'quest' || ui.tab === 'tree' || ui.tab === 'radio' ? ui.tab : '');
       const items = [
         { id: 'dashboard', ico: '🏠', label: 'ホーム',   fn: "setTab('dashboard')" },
         { id: 'quest',     ico: '⚔️', label: 'クエスト', fn: "setTab('quest')" },
+        { id: 'tree',      ico: '🔗', label: 'つながり', fn: "setTab('tree')" },
         { id: 'formulas',  ico: '📐', label: '公式',     fn: "setTab('formulas')" },
         { id: 'quiz',      ico: '✍️', label: '過去問',   fn: "setTab('quiz')", badge: dueCount > 0 ? dueCount : 0 },
         { id: 'radio',     ico: '🎧', label: 'ラジオ',   fn: "setTab('radio')" }
@@ -10925,6 +10994,7 @@
       const tabs = [
         { id: 'dashboard', label: '🏠 ホーム' },
         { id: 'quest', label: `⚔️ クエスト (${gq.clearedCount}/${gq.totalStages})` },
+        { id: 'tree', label: '🔗 4科目つながり' },
         { id: 'study', label: '📚 学習・計算', badge: dueCount },
         { id: 'radio', label: '🎧 30分ラジオ' }
       ];
@@ -10980,7 +11050,7 @@
           </div>
 
           <!-- Desktop top nav (on mobile, fixed bottom thumb nav frees 90px of screen!) -->
-          <nav class="d3-desktop-nav hidden sm:grid sm:grid-cols-4 gap-1.5">
+          <nav class="d3-desktop-nav hidden sm:grid sm:grid-cols-5 gap-1.5">
             ${tabs.map(t => `
               <button onclick="setTab('${t.id}')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 ui.tab === t.id
@@ -11692,6 +11762,7 @@
                 </div>
                 <div class="flex flex-wrap gap-1.5 pt-0.5">
                   <button onclick="setTab('quest')" class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚔️ やさしい4択クエスト</button>
+                  <button onclick="setTab('tree')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-400 to-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🔗 4科目つながりマップ</button>
                   <button onclick="openFormulaTop20('すべて')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⭐ 最頻出30公式</button>
                   <button onclick="openPctzMaster()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚡ %Z完全マスター</button>
                   <button onclick="openFormulaReverseQuiz('すべて', 'top20')" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🔍 記号逆引き</button>
@@ -27569,12 +27640,856 @@
       return switcher + renderFormulas();
     }
 
+
+    // ===== 🔗 4科目つながりマップ（電験ツリー図鑑：全9ルート・36駅・進捗通電＆1タップ直行） =====
+    window.D3TREE = (function() {
+      const SUBJ_META = {
+        '理論': { icon: '⚡', label: '理論（根っこ）', color: '#3b82f6', accent: '',        bg: 'rgba(59,130,246,0.16)',  border: '#3b82f6' },
+        '電力': { icon: '🗼', label: '電力（送配電）', color: '#06b6d4', accent: 'amber',   bg: 'rgba(6,182,212,0.16)',   border: '#06b6d4' },
+        '機械': { icon: '⚙️', label: '機械（変換機）', color: '#f59e0b', accent: 'cyan',    bg: 'rgba(245,158,11,0.16)',  border: '#f59e0b' },
+        '法規': { icon: '⚖️', label: '法規（安全枠）', color: '#10b981', accent: 'emerald', bg: 'rgba(16,185,129,0.16)',  border: '#10b981' }
+      };
+
+      const ROUTES = [
+        {
+          id: 'r3', icon: '🧲', short: '磁気→四機', name: '③ 磁気・電磁誘導 → 四機モーター線',
+          color: '#f59e0b',
+          summary: '理論の「フレミング・電磁誘導」がそのまま機械の4大電気機器（直流機・変圧器・誘導機・同期機）へ変身する最重要ルート！',
+          nodes: [
+            {
+              id: 'r3-t', subj: '理論', title: '電磁誘導＆フレミング', short: 'フレミング・誘導',
+              formula: 'F = B × I × ℓ [N] ／ e = B × ℓ × v [V] ／ e = N × (ΔΦ ÷ Δt) [V]',
+              morph: '【始発】すべてのモーター＆発電機のタネ！磁界×電流で力、磁界×速度で電圧が生まれる！',
+              image: '🧲 磁界の中で電気を流せば「力（モーター＝左手）」、電線を動かせば「電圧（発電機＝右手）」が生まれる！',
+              fmIds: ['fm-10', 'fm-38', 'fm-37'], primaryFm: 'fm-10', fmLabel: '電磁誘導＆フレミング',
+              stageIds: ['1-3', '1-4', 'P1-3'], primaryStage: 'P1-3', questLabel: 'Stage P1-3（磁気・電磁誘導）',
+              quizCategory: '理論', quizPattern: '磁束|電磁誘導|フレミング|インダクタンス|導体'
+            },
+            {
+              id: 'r3-p', subj: '電力', title: '水力・火力の発電機＆鉄心', short: '発電機・鉄心',
+              formula: 'P = 9.8 × Q × H × η [kW]',
+              morph: '理論の e = B ℓ v → 巨大な水車・蒸気タービンで磁石を連続回転させて大電力を生む！',
+              image: '🌋 自転車のダイナモライトを超巨大にしたものがダムや火力発電所のタービン発電機！',
+              fmIds: ['fm-11', 'fm-13', 'fm-44'], primaryFm: 'fm-11', fmLabel: '水力発電の出力 P=9.8QHη',
+              stageIds: ['2-1', 'P2-1', 'P2-6'], primaryStage: 'P2-1', questLabel: 'Stage P2-1（水力・火力・原子力）',
+              quizCategory: '電力', quizPattern: '水力|水車|発電|タービン|ダム|復水器'
+            },
+            {
+              id: 'r3-m', subj: '機械', title: '直流機・変圧器・誘導機・同期機', short: '四機モーター変身',
+              formula: 'T = K_T × Φ × I_a [N·m] ／ N_s = (120 × f) ÷ p [min⁻¹]',
+              morph: '理論の F=BIℓ → 直流機トルク T=K_T Φ I_a、e=NΔΦ/Δt → 変圧器 E=4.44fNΦ に記号が変わっただけ！',
+              image: '⚙️ 機械の公式は新しく覚えるのではなく、理論の「Bℓ→Φ」「v→N」に名前が変わっただけ！',
+              fmIds: ['fm-20', 'fm-24', 'fm-49'], primaryFm: 'fm-20', fmLabel: '同期速度 Ns=120f/p',
+              stageIds: ['3-1', '3-2', 'P3-1', 'P3-2'], primaryStage: 'P3-1', questLabel: 'Stage P3-1（直流機・変圧器基礎）',
+              quizCategory: '機械', quizPattern: '直流|直巻|分巻|誘導電動機|同期|変圧器|磁束'
+            },
+            {
+              id: 'r3-l', subj: '法規', title: '混触防止板＆電磁誘導障害', short: '混触・誘導防止',
+              formula: 'R_B ≦ 150 ÷ I_g [Ω]',
+              morph: '変圧器の鉄心＆巻線構造（機械）→ 高圧と低圧が触れぬよう法律で「B種接地」を義務化！',
+              image: '🛡️ 高圧と低圧のコイルの間に「アース付きの金属の盾（混触防止板）」を挟んで家庭を守るルール！',
+              fmIds: ['fm-74', 'fm-31'], primaryFm: 'fm-74', fmLabel: '混触防止措置＆B種接地',
+              stageIds: ['4-1', '4-4', 'P4-2'], primaryStage: 'P4-2', questLabel: 'Stage P4-2（工事士法と接地）',
+              quizCategory: '法規', quizPattern: '混触|B種|地絡|誘導障害|接地'
+            }
+          ]
+        },
+        {
+          id: 'r5', icon: '🔺', short: '三相√3・Y/Δ', name: '⑤ 三相交流・√3・Y/Δ結線線',
+          color: '#3b82f6',
+          summary: '理論で悩む「YとΔの√3倍」が、電力の送電計算・機械のV結線＆Y-Δ始動・法規の受電規定まで一直線に貫く王道ルート！',
+          nodes: [
+            {
+              id: 'r5-t', subj: '理論', title: 'Y結線・Δ結線と三相電力', short: 'Y/Δ結線・√3',
+              formula: 'V_L = √3 × V_p [V] ／ P = √3 × V × I × cosθ [W]',
+              morph: '【始発】120°ずれた3本の波 → ベクトル合成で「√3倍」と「Δ→Y 抵抗 1/3倍」が出現！',
+              image: '🚴 3人が120°ずらしてペダルを漕ぐタンデム自転車！「Yは電圧√3、Δは電流√3」！',
+              fmIds: ['fm-8', 'fm-9'], primaryFm: 'fm-8', fmLabel: '三相 Y/Δ結線の√3と1/3',
+              stageIds: ['1-3', 'FINAL', 'P1-4'], primaryStage: '1-3', questLabel: 'Stage 1-3（磁気・交流・三相）',
+              quizCategory: '理論', quizPattern: '三相|Y結線|Δ結線|線間|相電圧|√3'
+            },
+            {
+              id: 'r5-p', subj: '電力', title: '三相3線式 電圧降下＆損失', short: '三相送電降下',
+              formula: 'ΔV = √3 × I × (R × cosθ + X × sinθ) [V] ／ P_L = 3 × I² × R [W]',
+              morph: '理論の線間√3倍 → そのまま送電線の線間電圧降下「√3倍」と3本分の損失「3I²R」に直結！',
+              image: '🗼 電線が3本あるから熱ロスは3倍、線間電圧の落ち幅は√3倍！単相2線式は係数2！',
+              fmIds: ['fm-15', 'fm-16', 'fm-66'], primaryFm: 'fm-15', fmLabel: '配電線の電圧降下 ΔV',
+              stageIds: ['2-4', 'P2-9'], primaryStage: 'P2-9', questLabel: 'Stage P2-9（電圧降下・力率改善）',
+              quizCategory: '電力', quizPattern: '電圧降下|三相3線|単相3線|送電損失|中性線'
+            },
+            {
+              id: 'r5-m', subj: '機械', title: 'V結線(√3)＆Y-Δ始動(1/3)', short: 'V結線・Y-Δ始動',
+              formula: 'P_v = √3 × P_1 [kVA] ／ 利用率 = √3 ÷ 2',
+              morph: '理論の「Yは相電圧が1/√3」→ 始動時だけYに切り替えると始動電流・トルクが(1/√3)²＝1/3に激減！',
+              image: '🚗 重いトラックを発進時だけ1速（Y結線）で優しくスタートさせるのがY-Δ始動法！',
+              fmIds: ['fm-48', 'fm-21'], primaryFm: 'fm-48', fmLabel: '変圧器のV結線 (√3・86.6%)',
+              stageIds: ['3-1', '3-2', 'P3-2'], primaryStage: 'P3-2', questLabel: 'Stage P3-2（変圧器結線と誘導機）',
+              quizCategory: '機械', quizPattern: 'V-V|V結線|Y-Δ|始動|三相誘導'
+            },
+            {
+              id: 'r5-l', subj: '法規', title: '単相3線・三相高圧の絶縁基準', short: '配線方式・絶縁',
+              formula: '対地150V以下 ≧ 0.1 [MΩ] ／ 300V以下 ≧ 0.2 [MΩ] ／ 300V超 ≧ 0.4 [MΩ]',
+              morph: '結線方式（中性点接地など）で「対地電圧」が決まる → 法規の絶縁抵抗基準(0.1/0.2/0.4MΩ)が分岐！',
+              image: '🧤 単相3線100/200Vは対地100Vだから0.1MΩ、三相200Vは対地200Vだから0.2MΩ！',
+              fmIds: ['fm-34', 'fm-75'], primaryFm: 'fm-34', fmLabel: '低圧絶縁抵抗基準 0.1/0.2/0.4',
+              stageIds: ['4-2', 'P4-3'], primaryStage: 'P4-3', questLabel: 'Stage P4-3（絶縁抵抗・耐力試験）',
+              quizCategory: '法規', quizPattern: '絶縁抵抗|単相3線|対地電圧|漏えい電流'
+            }
+          ]
+        },
+        {
+          id: 'r6', icon: '🍺', short: '力率・調相', name: '⑥ 力率・有効/無効電力・調相線',
+          color: '#06b6d4',
+          summary: '理論の「生ビール（有効・無効・皮相）」が、電力の送電ロス削減・機械の同期調相機・法規のコンデンサ容量計算に直結！',
+          nodes: [
+            {
+              id: 'r6-t', subj: '理論', title: '有効・無効・皮相電力と力率', short: '生ビール電力',
+              formula: 'P = V × I × cosθ [W] ／ Q = V × I × sinθ [var] ／ S = V × I [VA]',
+              morph: '【始発】仕事する液体(P)・泡(Q)・ジョッキ全体(S)の直角三角形！',
+              image: '🍺 ビールの泡（無効電力Q）が多いほど、同じジョッキでも中身（有効電力P）が減ってしまう！',
+              fmIds: ['fm-9', 'fm-43'], primaryFm: 'fm-9', fmLabel: '有効電力P・無効電力Q・皮相S',
+              stageIds: ['1-4', 'P1-8'], primaryStage: 'P1-8', questLabel: 'Stage P1-8（交流波形とRLC）',
+              quizCategory: '理論', quizPattern: '力率|有効電力|無効電力|皮相電力|cosθ'
+            },
+            {
+              id: 'r6-p', subj: '電力', title: '力率改善で送電損失1/cos²θ減', short: '調相設備(SC/ShR)',
+              formula: 'P_L = (P² × R) ÷ (V² × cos²θ) [W]',
+              morph: '理論の I = P÷(√3Vcosθ) を P_L=3I²R へ代入 → 力率が悪いとロスが2乗で爆発！',
+              image: '🚚 昼は進相コンデンサ(SC)で泡を消し、夜は分路リアクトル(ShR)でフェランチ上昇にブレーキ！',
+              fmIds: ['fm-16', 'fm-64'], primaryFm: 'fm-16', fmLabel: '送電損失と電圧・力率',
+              stageIds: ['2-2', '2-4', 'P2-8'], primaryStage: 'P2-8', questLabel: 'Stage P2-8（ケーブルと電線路）',
+              quizCategory: '電力', quizPattern: '力率|フェランチ|分路リアクトル|進相コンデンサ|調相'
+            },
+            {
+              id: 'r6-m', subj: '機械', title: '同期調相機＆変圧器電圧変動率', short: 'V曲線・変動率',
+              formula: 'ε = p × cosθ + q × sinθ [%]',
+              morph: '理論の進み/遅れ位相 → 同期電動機は「過励磁＝進み（コンデンサ役）」に自在変身！',
+              image: '🎛️ 界磁ツマミひとつで系統の力率を操る「回転する巨大コンデンサ」が同期調相機！',
+              fmIds: ['fm-45', 'fm-50', 'fm-26'], primaryFm: 'fm-45', fmLabel: '変圧器の百分率電圧変動率',
+              stageIds: ['3-2', 'P3-8', 'P3-9'], primaryStage: 'P3-8', questLabel: 'Stage P3-8（同期機の並列特性）',
+              quizCategory: '機械', quizPattern: '過励磁|不足励磁|V曲線|電圧変動率|同期調相機|同期電動機'
+            },
+            {
+              id: 'r6-l', subj: '法規', title: '力率改善コンデンサ容量計算', short: 'Qc=P(tan₁−tan₂)',
+              formula: 'Q_c = P × (tanθ₁ − tanθ₂) [kvar]',
+              morph: '理論の直角三角形 Q = P tanθ → 改善前と改善後の「泡の高さの差」を引き算するだけ！',
+              image: '📐 法規B問題の超定番！cosθからtanθを出して引き算すれば確実に得点源！',
+              fmIds: ['fm-32'], primaryFm: 'fm-32', fmLabel: '力率改善コンデンサ容量 Qc',
+              stageIds: ['4-3', 'P4-9'], primaryStage: '4-3', questLabel: 'Stage 4-3（力率改善・需要率）',
+              quizCategory: '法規', quizPattern: '力率|コンデンサ|無効電力|tan'
+            }
+          ]
+        },
+        {
+          id: 'r7', icon: '💥', short: '%Z・短絡保護', name: '⑦ %Z・短絡電流・保護リレー線',
+          color: '#ef4444',
+          summary: '理論のオームの法則を「％表示」にした%Zが、電力の短絡事故・機械の短絡比＆並行運転・法規のPAS波及防止へ繋がる！',
+          nodes: [
+            {
+              id: 'r7-t', subj: '理論', title: 'オームの法則の百分率化(%Z)', short: 'オーム→%Z化',
+              formula: '%Z = ((I_n × Z) ÷ V_p) × 100 [%]',
+              morph: '【始発】定格電流を流したとき、内部インピーダンスで電圧が何％落ちるかという割合！',
+              image: '🚰 水道管の「詰まり具合（％）」！数字が小さいほどスッカスカで事故時に水が噴き出す！',
+              fmIds: ['fm-17'], primaryFm: 'PCTZ', fmLabel: '⚡ %Z完全マスター図解',
+              stageIds: ['1-1', 'FINAL'], primaryStage: '1-1', questLabel: 'Stage 1-1（直流回路の基礎）',
+              quizCategory: '理論', quizPattern: 'オーム|短絡|インピーダンス|抵抗'
+            },
+            {
+              id: 'r7-p', subj: '電力', title: '短絡電流・基準換算・遮断器CB', short: '短絡電流・CB/DS',
+              formula: 'I_s = (100 ÷ %Z) × I_n [A] ／ %Z₂ = %Z₁ × (P₂ ÷ P₁) [%]',
+              morph: '理論の I = V/Z を%Zで書き換え → %Zが5%なら定格の 100÷5＝20倍 の大電流が噴出！',
+              image: '🚒 何万Aもの事故電流を消弧室で切る消防士が遮断器(CB)、無負荷整備ゲートが断路器(DS)！',
+              fmIds: ['fm-17', 'fm-18'], primaryFm: 'fm-17', fmLabel: '%Zと三相短絡電流・基準換算',
+              stageIds: ['2-3', 'P2-5', 'P2-10'], primaryStage: 'P2-10', questLabel: 'Stage P2-10（%Z短絡・電力BOSS）',
+              quizCategory: '電力', quizPattern: '短絡|百分率インピーダンス|%Z|遮断器|断路器|継電器'
+            },
+            {
+              id: 'r7-m', subj: '機械', title: '同期機短絡比＆変圧器並行運転', short: '短絡比K・分担',
+              formula: 'K = 100 ÷ %Z_s ／ P_A = P × (%Z_B ÷ (%Z_A + %Z_B)) [kVA]',
+              morph: '同じ%Zが機械では「同期機の体格(短絡比K)」と「変圧器2台の負荷分担（%Zの逆比）」に変身！',
+              image: '⚖️ 通りやすい管（%Zが小さい変圧器）ほどたくさんの負荷を背負う！',
+              fmIds: ['fm-26', 'fm-18'], primaryFm: 'fm-26', fmLabel: '同期発電機の短絡比 K',
+              stageIds: ['2-3', '3-2', 'P3-7'], primaryStage: '3-2', questLabel: 'Stage 3-2（誘導機・同期機）',
+              quizCategory: '機械', quizPattern: '短絡比|並行運転|同期インピーダンス|短絡試験'
+            },
+            {
+              id: 'r7-l', subj: '法規', title: 'PAS波及防止＆事故報告規則', short: 'PAS・事故報告',
+              formula: '速報 ≦ 24 [時間] ／ 詳報 ≦ 30 [日]',
+              morph: '3,000V以上の波及事故・感電死傷を敷地入口（PAS+GR+ZCT）で食い止め、法律の報告期限を守る！',
+              image: '🚧 近所中を巻き込む「もらい停電（波及事故）」を敷地入口でシャットアウトする番人がPAS！',
+              fmIds: ['fm-74', 'fm-75'], primaryFm: 'fm-75', fmLabel: '高圧受電設備＆PAS保護',
+              stageIds: ['4-4', 'P4-2', 'P4-4'], primaryStage: 'P4-2', questLabel: 'Stage P4-2（事故報告・工事士法）',
+              quizCategory: '法規', quizPattern: '波及|報告|PAS|開閉器|遮断器|感電'
+            }
+          ]
+        },
+        {
+          id: 'r2', icon: '🔌', short: '静電・絶縁', name: '② 静電気・コンデンサ・絶縁安全線',
+          color: '#8b5cf6',
+          summary: '理論のコンデンサと電界が、電力のケーブル充電電流＆コロナ放電・機械の誘電加熱・法規の絶縁耐力試験にそのまま繋がる！',
+          nodes: [
+            {
+              id: 'r2-t', subj: '理論', title: '電界・コンデンサ・静電エネルギー', short: 'C=εS/d・W=½CV²',
+              formula: 'C = (ε × S) ÷ d [F] ／ E = V ÷ d [V/m] ／ W = ½ × C × V² [J]',
+              morph: '【始発】距離 d が近いほど電界 E は強く、静電容量 C は大きくなる！',
+              image: '🪣 2枚の鉄板で作る「電気のバケツ」。隙間の絶縁体が電界に耐えられないと火花が飛ぶ！',
+              fmIds: ['fm-2', 'fm-3', 'fm-4', 'fm-39', 'fm-59'], primaryFm: 'fm-3', fmLabel: '平行板コンデンサ C=εS/d',
+              stageIds: ['1-2', 'P1-1', 'P1-6'], primaryStage: 'P1-6', questLabel: 'Stage P1-6（コンデンサ・静電）',
+              quizCategory: '理論', quizPattern: 'コンデンサ|静電|電界|誘電|クーロン'
+            },
+            {
+              id: 'r2-p', subj: '電力', title: 'ケーブル充電電流＆コロナ放電', short: 'ケーブル・コロナ',
+              formula: 'I_c = 2π × f × C × V [A] ／ W_d = ω × C × V² × tanδ [W]',
+              morph: '地中ケーブルは導体と大地が近い(d小)巨大なコンデンサ → 充電電流が増えてフェランチ発生！',
+              image: '⚡ 細い電線は表面に電界が集中してジジジと放電（コロナ）するから太線・多導体にする！',
+              fmIds: ['fm-19', 'fm-67'], primaryFm: 'fm-19', fmLabel: '送電線の充電電流 Ic・容量',
+              stageIds: ['2-2', 'P2-3', 'P2-8'], primaryStage: 'P2-8', questLabel: 'Stage P2-8（地中ケーブル応用）',
+              quizCategory: '電力', quizPattern: 'ケーブル|コロナ|充電電流|クロスボンド|誘電|避雷器'
+            },
+            {
+              id: 'r2-m', subj: '機械', title: '電気二重層キャパシタ＆誘電加熱', short: 'キャパシタ・誘電',
+              formula: 'W_d = ω × C × V² × tanδ [W]',
+              morph: '理論のコンデンサの「ロス（誘電体損）」を逆手にとって食品・木材を内部加熱するのが誘電加熱！',
+              image: '🔥 絶縁体をコンデンサの間に挟んで高周波電界で揺さぶり温めるのが電子レンジ（誘電加熱）！',
+              fmIds: ['fm-29', 'fm-70'], primaryFm: 'fm-29', fmLabel: '電熱・加熱の計算公式',
+              stageIds: ['3-4', 'P3-4', 'P3-10'], primaryStage: 'P3-10', questLabel: 'Stage P3-10（照明・電熱BOSS）',
+              quizCategory: '機械', quizPattern: 'キャパシタ|誘電加熱|誘導加熱|熱|蓄電池'
+            },
+            {
+              id: 'r2-l', subj: '法規', title: '絶縁耐力試験(1.5倍・10分)＆離隔', short: '耐力試験・離隔',
+              formula: 'E_m = V_n × (1.15 ÷ 1.1) [V] ／ E_t = 1.5 × E_m [V]',
+              morph: '理論の絶縁破壊(E=V/d)を防ぐため、法規で「1.5倍電圧テスト」と「最低離隔距離」を厳密規定！',
+              image: '🌉 新しい橋に1.5倍の重りを10分間載せて壊れないか試す安全テストが絶縁耐力試験！',
+              fmIds: ['fm-33', 'fm-73'], primaryFm: 'fm-33', fmLabel: '最大使用電圧＆絶縁耐力試験',
+              stageIds: ['4-2', 'P4-3', 'P4-6'], primaryStage: 'P4-6', questLabel: 'Stage P4-6（接地・絶縁応用）',
+              quizCategory: '法規', quizPattern: '絶縁耐力|最大使用電圧|離隔|埋設'
+            }
+          ]
+        },
+        {
+          id: 'r1', icon: '⚡', short: 'オーム・回路', name: '① オーム・並列・ブリッジ回路線',
+          color: '#2563eb',
+          summary: '一番最初の「V=IR・並列抵抗・テブナン」が、電力の電線抵抗・機械の電機子回路・法規の感電防止接地へ繋がる土台ルート！',
+          nodes: [
+            {
+              id: 'r1-t', subj: '理論', title: '並列抵抗(和分の積)＆テブナン', short: '和分の積・テブナン',
+              formula: 'R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω] ／ I = V₀ ÷ (R₀ + R_L) [A]',
+              morph: '【始発】電気の渋滞（抵抗）と押し出す力（電圧）のすべての基本ルール！',
+              image: '🚗 並列はバイパス車線！道が増えるほど渋滞（合成抵抗）は必ず小さくなる！',
+              fmIds: ['fm-1', 'fm-77', 'fm-57'], primaryFm: 'fm-1', fmLabel: '和分の積＆テブナンの定理',
+              stageIds: ['1-1', 'P1-1'], primaryStage: '1-1', questLabel: 'Stage 1-1（直流回路の起動）',
+              quizCategory: '理論', quizPattern: '抵抗|ブリッジ|テブナン|並列|直列|合成'
+            },
+            {
+              id: 'r1-p', subj: '電力', title: '電線抵抗＆送電線のたるみ・損失', short: '電線抵抗・たるみ',
+              formula: 'R = (ρ × ℓ) ÷ S [Ω] ／ D = (W × S²) ÷ (8 × T) [m]',
+              morph: '理論の抵抗Rが実際の送電線（長さℓ・断面積S）の熱ロスと機械設計（たるみD）に直結！',
+              image: '🛣️ 電線が長く細いほど渋滞(抵抗)が増えて電気が熱として逃げてしまう！',
+              fmIds: ['fm-14', 'fm-16'], primaryFm: 'fm-14', fmLabel: '送電線のたるみ D と実長',
+              stageIds: ['2-2', 'P2-4'], primaryStage: 'P2-4', questLabel: 'Stage P2-4（たるみ・送電線）',
+              quizCategory: '電力', quizPattern: 'たるみ|弛度|電線|抵抗|径間'
+            },
+            {
+              id: 'r1-m', subj: '機械', title: '直流機電機子＆変圧器等価回路', short: 'E=V−IaRa・等価',
+              formula: 'E = V − I_a × R_a [V] ／ R = P_s ÷ I_s² [Ω]',
+              morph: '複雑に見えるモーターや変圧器の中身も、実は理論の「電池＋抵抗1本」の直列回路！',
+              image: '🔋 内部抵抗による電圧の目減り（I_a R_a）を引き算するだけのオームの法則！',
+              fmIds: ['fm-24', 'fm-23'], primaryFm: 'fm-24', fmLabel: '直流機の起電力 E と速度 N',
+              stageIds: ['3-1', 'P3-1', 'P3-6'], primaryStage: 'P3-6', questLabel: 'Stage P3-6（直流・変圧器計算）',
+              quizCategory: '機械', quizPattern: '電機子|短絡試験|巻線抵抗|等価回路|分巻'
+            },
+            {
+              id: 'r1-l', subj: '法規', title: '接地抵抗＆感電時の人体分流', short: 'A〜D種接地分流',
+              formula: 'R_p = (R_D × R_h) ÷ (R_D + R_h) [Ω]',
+              morph: '漏電時に「人体」と「接地線」が並列回路になる → 和分の積で接地抵抗を下げて電流を逃がす！',
+              image: '🌧️ 人間より圧倒的に流れやすい「太い排水溝（低い接地抵抗）」を横に並べる仕組み！',
+              fmIds: ['fm-31', 'fm-36', 'fm-35', 'fm-55'], primaryFm: 'fm-31', fmLabel: 'B種接地＆A〜D種接地工事',
+              stageIds: ['4-1', '4-2', 'P4-2'], primaryStage: '4-1', questLabel: 'Stage 4-1（電圧区分・接地）',
+              quizCategory: '法規', quizPattern: '接地|漏電遮断器|感電|風圧|支線'
+            }
+          ]
+        },
+        {
+          id: 'r4', icon: '🌊', short: 'RLC・共振', name: '④ 交流RLC・共振・インピーダンス線',
+          color: '#0ea5e9',
+          summary: 'コイルとコンデンサの綱引き（共振・リアクタンス）が、電力の消弧リアクトル・機械の漏れリアクタンス・法規の充電電流へ繋がる！',
+          nodes: [
+            {
+              id: 'r4-t', subj: '理論', title: 'リアクタンス＆直列共振', short: 'XL・XC・共振f₀',
+              formula: 'X_L = 2π × f × L [Ω] ／ X_C = 1 ÷ (2π × f × C) [Ω] ／ f₀ = 1 ÷ (2π × √(L × C)) [Hz]',
+              morph: '【始発】遅らせるLと進ませるCがピッタリ釣り合うと互いを打ち消し合う！',
+              image: '🎢 ブランコの揺れにピッタリ合わせて押すと最小の力で最大に揺れるのが「共振」！',
+              fmIds: ['fm-6', 'fm-7', 'fm-43', 'fm-40'], primaryFm: 'fm-7', fmLabel: 'RLC直列共振周波数 f₀',
+              stageIds: ['1-3', '1-4', 'P1-8'], primaryStage: '1-4', questLabel: 'Stage 1-4（インピーダンスBOSS）',
+              quizCategory: '理論', quizPattern: 'リアクタンス|共振|インピーダンス|時定数|過渡|正弦波'
+            },
+            {
+              id: 'r4-p', subj: '電力', title: '消弧リアクトル接地＆直列SR', short: '消弧L・第5調波SR',
+              formula: 'Z₀ = √(L ÷ C) [Ω]',
+              morph: '理論の並列共振（インピーダンス∞）を応用し、地絡事故の電流を共振でゼロ近くまで消す！',
+              image: '🛡️ コンデンサの進み電流をコイルの遅れ電流で相殺してアークを自然消火！',
+              fmIds: ['fm-65', 'fm-19'], primaryFm: 'fm-65', fmLabel: '進行波サージ＆リアクトル',
+              stageIds: ['2-2', '2-3', 'P2-3'], primaryStage: 'P2-3', questLabel: 'Stage P2-3（雷保護・中性点接地）',
+              quizCategory: '電力', quizPattern: '中性点接地|消弧|リアクトル|高調波|進行波|サージ'
+            },
+            {
+              id: 'r4-m', subj: '機械', title: '誘導機・変圧器の漏れリアクタンス', short: '等価回路X・比例推移',
+              formula: 'r₂ ÷ s = 一定 ／ Z = √(R² + X²) [Ω]',
+              morph: '理論のRL直列インピーダンスそのまま！変圧器も誘導機も「RとXの直角三角形」で解ける！',
+              image: '📐 3:4:5の直角三角形（理論）がそのまま変圧器・誘導機の計算で復活！',
+              fmIds: ['fm-21', 'fm-68'], primaryFm: 'fm-21', fmLabel: '誘導機の滑り s と比例推移',
+              stageIds: ['3-2', 'P3-7'], primaryStage: 'P3-7', questLabel: 'Stage P3-7（変圧器・誘導機応用）',
+              quizCategory: '機械', quizPattern: '比例推移|すべり|滑り|スリップリング|漏れリアクタンス'
+            },
+            {
+              id: 'r4-l', subj: '法規', title: '対地静電容量による充電電流計算', short: '高圧充電電流Ic',
+              formula: 'I_c = 2π × f × C × V_t [A] ／ S = V_t × I_c [VA]',
+              morph: '理論の I = V ÷ X_C = 2πfCV が、法規の「絶縁耐力試験に必要な電源容量(kVA)」計算に化ける！',
+              image: '🔋 試験のときケーブルに流れる充電電流を理論のX_Cから逆算して試験装置を選ぶ！',
+              fmIds: ['fm-36', 'fm-33'], primaryFm: 'fm-36', fmLabel: '高圧電路の1線地絡電流 Ig',
+              stageIds: ['4-2', 'P4-6'], primaryStage: '4-2', questLabel: 'Stage 4-2（絶縁・耐力試験）',
+              quizCategory: '法規', quizPattern: '静電容量|充電電流|試験電圧|地絡電流'
+            }
+          ]
+        },
+        {
+          id: 'r8', icon: '🔋', short: '効率・損失', name: '⑧ エネルギー・効率・損失・負荷率線',
+          color: '#10b981',
+          summary: '理論の電力と熱の式が、電力の発電効率・機械の変圧器最大効率（鉄損＝銅損）・法規の全日効率＆需要率/不等率へ一直線！',
+          nodes: [
+            {
+              id: 'r8-t', subj: '理論', title: '電力・電力量・ジュール熱', short: 'P=I²R・W=Pt',
+              formula: 'P = I² × R [W] ／ W = P × t [J]',
+              morph: '【始発】電流の2乗に比例する「銅損(I²R)」と、時間に比例する「電力量(Pt)」！',
+              image: '🔥 電流が2倍になると熱ロス(I²R)は4倍！これが全科目の効率計算のカギ！',
+              fmIds: ['fm-5', 'fm-57'], primaryFm: 'fm-57', fmLabel: '最大電力・電力と熱の基本',
+              stageIds: ['1-1', 'P1-9'], primaryStage: 'P1-9', questLabel: 'Stage P1-9（電子・電力応用）',
+              quizCategory: '理論', quizPattern: '消費電力|熱量|エネルギー|ジュール|効率'
+            },
+            {
+              id: 'r8-p', subj: '電力', title: 'コンバインド熱効率＆原子力E=mc²', short: '発電効率・熱回収',
+              formula: 'η = η₁ + (1 − η₁) × η₂ ／ E = Δm × c² [J]',
+              morph: '1kW·h = 3,600kJ を使って「燃料の熱エネルギー → 電気エネルギー」の歩留まりを計算！',
+              image: '✈️ ジェット排気でお湯を沸かす二毛作で熱効率を50〜60%まで引き上げる！',
+              fmIds: ['fm-13', 'fm-63', 'fm-47', 'fm-12'], primaryFm: 'fm-63', fmLabel: 'コンバインドサイクル熱効率',
+              stageIds: ['2-1', '2-4', 'P2-1', 'P2-6'], primaryStage: 'P2-6', questLabel: 'Stage P2-6（発電効率の応用）',
+              quizCategory: '電力', quizPattern: '熱効率|コンバインド|質量欠損|揚水|原子力|燃料'
+            },
+            {
+              id: 'r8-m', subj: '機械', title: '変圧器最大効率＆誘導機電力比', short: '鉄損=銅損・1:s:1-s',
+              formula: 'P_i = m² × P_cn [W] ／ P₂ : P_c2 : P_m = 1 : s : (1 − s)',
+              morph: '理論のI²Rより負荷率mで銅損がm²倍 → 「固定ロス(鉄損)＝変動ロス(銅損)」で効率MAX！',
+              image: '🚗 アイドリング燃料（鉄損）と走行燃料（銅損）が釣り合う瞬間が一番低燃費！',
+              fmIds: ['fm-23', 'fm-22', 'fm-25', 'fm-27', 'fm-52'], primaryFm: 'fm-23', fmLabel: '変圧器最大効率 (鉄損＝銅損)',
+              stageIds: ['3-1', '3-2', '3-4', 'P3-6'], primaryStage: '3-1', questLabel: 'Stage 3-1（変圧器の極意）',
+              quizCategory: '機械', quizPattern: '最大効率|鉄損|銅損|二次入力|巻上機|照度'
+            },
+            {
+              id: 'r8-l', subj: '法規', title: '全日効率＆需要率・不等率・負荷率', short: '全日効率・3兄弟',
+              formula: '全鉄損 = P_i × 24 [kW·h] ／ 不等率 = 各最大の和 ÷ 合成最大',
+              morph: '機械の「鉄損は常時発生」＋理論の W=Pt → 法規の「1日24時間の全日効率＆負荷曲線計算」へ！',
+              image: '🏢 マンション全員が同時にドライヤーを使わないから「不等率は必ず1以上」！',
+              fmIds: ['fm-30', 'fm-54', 'fm-56'], primaryFm: 'fm-30', fmLabel: '需要率・負荷率・不等率3兄弟',
+              stageIds: ['4-3', '4-4', 'P4-5', 'P4-9'], primaryStage: 'P4-9', questLabel: 'Stage P4-9（需要率・不等率計算）',
+              quizCategory: '法規', quizPattern: '需要率|負荷率|不等率|全日効率|風力|供給予備力'
+            }
+          ]
+        },
+        {
+          id: 'r9', icon: '💻', short: '半導体・制御', name: '⑨ 半導体・パワエレ・計測・連系線',
+          color: '#ec4899',
+          summary: '理論のダイオード・オペアンプが、電力の直流送電＆太陽光連系・機械のインバータ＆制御・法規の系統連系規定へ進化する最新ルート！',
+          nodes: [
+            {
+              id: 'r9-t', subj: '理論', title: '半導体・オペアンプ・電気計器', short: 'p/n・アンプ・計器',
+              formula: 'A_v = 1 + (R₂ ÷ R₁) ／ R_m = (m − 1) × r_v [Ω]',
+              morph: '【始発】電気を一方向に流す弁（ダイオード）と、信号を増幅・測定する頭脳！',
+              image: '🚰 p形(3価)とn形(5価)を貼り合わせた一方通行の逆止弁が半導体スイッチの原点！',
+              fmIds: ['fm-41', 'fm-42', 'fm-61', 'fm-62', 'fm-60'], primaryFm: 'fm-42', fmLabel: 'オペアンプ＆計器倍率器',
+              stageIds: ['1-4', 'P1-4', 'P1-5', 'P1-10'], primaryStage: 'P1-4', questLabel: 'Stage P1-4（半導体・オペアンプ）',
+              quizCategory: '理論', quizPattern: '半導体|ダイオード|トランジスタ|FET|オペアンプ|電圧計|電流計|計器'
+            },
+            {
+              id: 'r9-p', subj: '電力', title: '直流送電(HVDC)＆再エネSVR制御', short: 'HVDC・SVR・NAS',
+              formula: 'V_DC = V_m ÷ √2 [V]',
+              morph: '理論の半導体を巨大化 → 交流⇔直流を変換し、最大電圧 1/√2 で絶縁低減＆異周波数間の非同期連系へ！',
+              image: '🔌 太陽光からの逆潮流で電圧が上がったら、配電線のSVRが自動でタップ調整！',
+              fmIds: ['fm-64'], primaryFm: 'fm-64', fmLabel: '周波数制御Pと電圧制御Q',
+              stageIds: ['P2-2', 'P2-4', 'P2-5'], primaryStage: 'P2-2', questLabel: 'Stage P2-2（再エネ・蓄電池）',
+              quizCategory: '電力', quizPattern: '直流送電|SVR|ナトリウム|NAS|逆潮流|太陽光|スポットネットワーク'
+            },
+            {
+              id: 'r9-m', subj: '機械', title: 'パワエレ3兄弟・V/f制御・PID制御', short: '整流・インバータ・PID',
+              formula: 'V_o = E ÷ (1 − α) [V] ／ W = G ÷ (1 + G × H)',
+              morph: 'ダイオード→整流器、高速スイッチ→インバータ(V/f一定制御)＆チョッパへ大変身！',
+              image: '🎛️ 蛇口を毎秒何千回もON/OFFして電圧や周波数を自在に操るDJミキサー！',
+              fmIds: ['fm-51', 'fm-69', 'fm-28', 'fm-71', 'fm-72', 'fm-53'], primaryFm: 'fm-51', fmLabel: 'チョッパ＆パワエレ・制御',
+              stageIds: ['3-3', '3-4', 'P3-4', 'P3-5'], primaryStage: '3-3', questLabel: 'Stage 3-3（パワエレ・制御）',
+              quizCategory: '機械', quizPattern: 'サイリスタ|IGBT|MOSFET|インバータ|チョッパ|整流|PID|フィードバック|16進|論理'
+            },
+            {
+              id: 'r9-l', subj: '法規', title: '系統連系(単独運転)＆サイバー保安', short: '単独運転・サイバー',
+              formula: 'P_PV ≧ 10 [kW] ／ 選任不要上限 = 50 [kW]',
+              morph: '太陽光 10 kW 以上 50 kW 未満は小規模事業用（主任技術者選任不要）！パワコン(PCS)の単独運転防止＆制御用電子計算機のサイバー保安が最新頻出！',
+              image: '☀️ 令和の最新頻出分野！停電を検知したら即切り離す系統連系＆セキュリティ規定！',
+              fmIds: ['fm-76'], primaryFm: 'fm-76', fmLabel: '電気事業法・工事士法・PSE',
+              stageIds: ['4-1', '4-3', 'P4-1', 'P4-8', 'P4-10'], primaryStage: 'P4-8', questLabel: 'Stage P4-8（標準電圧・系統連系）',
+              quizCategory: '法規', quizPattern: '小規模事業用|一般用|電子計算機|サイバー|単独運転|逆変換|標準電圧|PSE'
+            }
+          ]
+        }
+      ];
+
+      let treeUi = {
+        activeRouteId: 'r3',
+        selectedRouteId: null,
+        selectedNodeId: null
+      };
+
+      function getStationProgress(node) {
+        const reasons = [];
+        try {
+          const gqSave = (window.GQ && typeof window.GQ._getSave === 'function') ? window.GQ._getSave() : null;
+          if (gqSave && Array.isArray(node.stageIds)) {
+            const clearedAny = node.stageIds.some(sid => (gqSave.cleared && gqSave.cleared[sid]) || (gqSave.totalClearsByStage && gqSave.totalClearsByStage[sid] > 0));
+            if (clearedAny) reasons.push('⚔️クエスト制覇');
+          }
+        } catch (_) {}
+        try {
+          const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+          if (Array.isArray(node.fmIds) && node.fmIds.some(fid => !!f20[fid])) {
+            reasons.push('⭐公式習得');
+          }
+        } catch (_) {}
+        try {
+          if (typeof store !== 'undefined' && store && Array.isArray(store.questions) && node.quizPattern) {
+            const re = new RegExp(node.quizPattern);
+            const solvedCnt = store.questions.filter(q => q.category === node.quizCategory && (q.correctCount || 0) > 0 && re.test(`${q.question || ''} ${q.explanation || ''}`)).length;
+            if (solvedCnt > 0) reasons.push(`✍️過去問${solvedCnt}問`);
+          }
+        } catch (_) {}
+        return { lit: reasons.length > 0, reasons };
+      }
+
+      function getAllLitStats() {
+        let lit = 0, total = 0;
+        ROUTES.forEach(r => r.nodes.forEach(n => {
+          total++;
+          if (getStationProgress(n).lit) lit++;
+        }));
+        return { lit, total };
+      }
+
+      function selectRoute(id) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.activeRouteId = id;
+        render();
+      }
+
+      function openStation(routeId, nodeId) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.selectedRouteId = routeId;
+        treeUi.selectedNodeId = nodeId;
+        render();
+      }
+
+      function closeStation() {
+        treeUi.selectedRouteId = null;
+        treeUi.selectedNodeId = null;
+        render();
+      }
+
+      function findNode(routeId, nodeId) {
+        const r = ROUTES.find(x => x.id === routeId);
+        if (!r) return null;
+        const idx = r.nodes.findIndex(n => n.id === nodeId);
+        if (idx < 0) return null;
+        return { route: r, node: r.nodes[idx], idx };
+      }
+
+      function launchFormula(routeId, nodeId) {
+        const found = findNode(routeId, nodeId);
+        if (!found) return;
+        closeStation();
+        const fid = found.node.primaryFm;
+        if (fid === 'PCTZ' && typeof window.openPctzMaster === 'function') {
+          window.openPctzMaster('guide');
+          return;
+        }
+        if (fid && typeof openFormulaInLab === 'function') {
+          openFormulaInLab(fid);
+          return;
+        }
+        setTab('formulas');
+      }
+
+      function launchQuest(routeId, nodeId) {
+        const found = findNode(routeId, nodeId);
+        if (!found || !window.GQ) return;
+        closeStation();
+        const stages = window.GQ._getStages ? window.GQ._getStages() : [];
+        const candidates = [found.node.primaryStage, ...(found.node.stageIds || [])].filter(Boolean);
+        let target = null;
+        for (const sid of candidates) {
+          const st = stages.find(s => s.id === sid);
+          if (st && window.GQ.isStageUnlocked(st)) { target = st; break; }
+        }
+        if (!target) {
+          // Fallback to the first unlocked stage of the same subject (Past-Exam Light preferred)
+          const areaBySubj = { '理論': [11, 1], '電力': [12, 2], '機械': [13, 3], '法規': [14, 4] }[found.node.subj] || [11, 1];
+          const gqSave = window.GQ._getSave ? window.GQ._getSave() : { cleared: {} };
+          for (const aid of areaBySubj) {
+            const areaSts = stages.filter(s => s.area === aid);
+            const nextOpen = areaSts.find(s => !gqSave.cleared[s.id] && window.GQ.isStageUnlocked(s)) || areaSts.find(s => window.GQ.isStageUnlocked(s));
+            if (nextOpen) { target = nextOpen; break; }
+          }
+        }
+        setTab('quest');
+        if (target) {
+          window.GQ.openStage(target.id);
+          if (target.id !== found.node.primaryStage) {
+            triggerPraiseToast(`Stage ${found.node.primaryStage} は未解放のため、解放済みの Stage ${target.id} を開きました！（全解放モードで直接挑戦もOK）`, '🔗 つながり出撃');
+            render();
+          }
+        }
+      }
+
+      function launchQuiz(routeId, nodeId) {
+        const found = findNode(routeId, nodeId);
+        if (!found) return;
+        closeStation();
+        const n = found.node;
+        ui.tab = 'study';
+        ui.studyMode = 'quiz';
+        ui.quizMode = 'all';
+        ui.quizCategory = n.quizCategory;
+        const catQs = (store.questions || []).filter(q => q.category === n.quizCategory);
+        let priority = [];
+        let rest = [];
+        const re = n.quizPattern ? new RegExp(n.quizPattern) : null;
+        catQs.forEach(q => {
+          if (re && re.test(`${q.question || ''} ${q.explanation || ''}`)) priority.push(q.id);
+          else rest.push(q.id);
+        });
+        ui.quizOrder = [...shuffleArray(priority), ...shuffleArray(rest)];
+        ui.quizIndex = 0;
+        ui.quizSelectedChoice = null;
+        ui.quizFillInput = '';
+        ui.quizShowHint = false;
+        ui.quizShowDiagramHint = false;
+        ui.quizResult = null;
+        if (priority.length > 0) {
+          triggerPraiseToast(`🔗「${n.title}」に関連する${n.quizCategory}過去問（${priority.length}問）を先頭にセットしました！`, 'つながり過去問');
+        }
+        render();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+      }
+
+      function renderSvgTree() {
+        if (treeUi.activeRouteId === 'ALL') {
+          const colW = 112;
+          const padX = 14;
+          const svgW = padX * 2 + ROUTES.length * colW;
+          const rowY = [68, 176, 284, 392];
+          const subjs = ['理論', '電力', '機械', '法規'];
+
+          const laneBg = subjs.map((s, idx) => {
+            const m = SUBJ_META[s];
+            const y = rowY[idx] - 40;
+            return `
+              <rect x="4" y="${y}" width="${svgW - 8}" height="82" rx="14" fill="${m.bg}" stroke="${m.border}" stroke-opacity="0.4" stroke-width="1"/>
+              <text x="14" y="${y + 18}" font-size="12" font-weight="800" fill="${m.color}">${m.icon} ${m.label}</text>
+            `;
+          }).join('');
+
+          let linesSvg = '';
+          let nodesSvg = '';
+          ROUTES.forEach((r, cIdx) => {
+            const cx = padX + cIdx * colW + colW / 2;
+            const anyLit = r.nodes.some(n => getStationProgress(n).lit);
+            nodesSvg += `
+              <g class="d3-tree-node" onclick="D3TREE.selectRoute('${r.id}')">
+                <rect x="${cx - 48}" y="4" width="96" height="22" rx="11" fill="${r.color}" opacity="0.94"/>
+                <text x="${cx}" y="19" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${r.icon}${esc(r.short.slice(0, 5))}</text>
+              </g>
+            `;
+            linesSvg += `
+              <line x1="${cx}" y1="${rowY[0]}" x2="${cx}" y2="${rowY[3]}" stroke="${r.color}" stroke-opacity="0.28" stroke-width="5" stroke-linecap="round"/>
+              <line class="d3-tree-flow" x1="${cx}" y1="${rowY[0]}" x2="${cx}" y2="${rowY[3]}" stroke="${r.color}" stroke-opacity="${anyLit ? 0.92 : 0.45}" stroke-width="2.5" stroke-linecap="round"/>
+            `;
+            r.nodes.forEach((n, rIdx) => {
+              const cy = rowY[rIdx] + 8;
+              const prog = getStationProgress(n);
+              const sm = SUBJ_META[n.subj];
+              nodesSvg += `
+                <g class="d3-tree-node" onclick="D3TREE.openStation('${r.id}', '${n.id}')">
+                  <rect x="${cx - 48}" y="${cy - 20}" width="96" height="44" rx="12"
+                    fill="${prog.lit ? '#064e3b' : '#0f172a'}" fill-opacity="0.94"
+                    stroke="${prog.lit ? '#34d399' : sm.border}" stroke-width="${prog.lit ? 2.4 : 1.5}"
+                    stroke-dasharray="${prog.lit ? '' : '4 3'}"/>
+                  <text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="12" font-weight="800" fill="${prog.lit ? '#a7f3d0' : '#f8fafc'}">${prog.lit ? '💡' : '🔌'}${esc(n.short.slice(0, 5))}</text>
+                  <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cbd5e1">${esc(n.short.length > 5 ? n.short.slice(5, 11) : 'タップ詳細')}</text>
+                </g>
+              `;
+            });
+          });
+
+          return `
+            <div class="w-full overflow-x-auto bg-slate-950 p-2 d3-keep-dark">
+              <svg width="${svgW}" height="452" viewBox="0 0 ${svgW} 452" class="block select-none" role="img" aria-label="電験三種 4科目9路線ネットワーク図">
+                ${laneBg}
+                ${linesSvg}
+                ${nodesSvg}
+              </svg>
+            </div>
+          `;
+        }
+
+        const r = ROUTES.find(x => x.id === treeUi.activeRouteId) || ROUTES[0];
+        const ys = [64, 184, 304, 424];
+        const arrowLabels = [
+          '⚡ 現場の送配電へ！',
+          '🗼 機械(機器)へ変身！',
+          '⚙️ 法規ルールへ接続！'
+        ];
+
+        let connectors = '';
+        for (let i = 0; i < 3; i++) {
+          const y1 = ys[i] + 38;
+          const y2 = ys[i + 1] - 38;
+          const litFrom = getStationProgress(r.nodes[i]).lit;
+          const midY = (y1 + y2) / 2;
+          connectors += `
+            <line x1="168" y1="${y1}" x2="168" y2="${y2}" stroke="${r.color}" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+            <line class="d3-tree-flow" x1="168" y1="${y1}" x2="168" y2="${y2}" stroke="${litFrom ? '#34d399' : r.color}" stroke-width="3.2" stroke-linecap="round"/>
+            <polygon points="168,${y2 + 2} 161,${y2 - 8} 175,${y2 - 8}" fill="${litFrom ? '#34d399' : r.color}"/>
+            <rect x="180" y="${midY - 12}" width="146" height="24" rx="8" fill="#0f172a" fill-opacity="0.92" stroke="${r.color}" stroke-opacity="0.55" stroke-width="1"/>
+            <text x="253" y="${midY + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e2e8f0">${esc(arrowLabels[i])}</text>
+          `;
+        }
+
+        const nodesSvg = r.nodes.map((n, idx) => {
+          const cy = ys[idx];
+          const sm = SUBJ_META[n.subj];
+          const prog = getStationProgress(n);
+          const isSel = treeUi.selectedNodeId === n.id;
+          const cleanFormula = n.formula.replace(/\[[^\]]+\]/g, '').trim();
+          const fShort = cleanFormula.length > 22 ? cleanFormula.slice(0, 22) + '…' : cleanFormula;
+          const tShort = n.title.length > 13 ? n.title.slice(0, 13) + '…' : n.title;
+          return `
+            <g class="d3-tree-node" onclick="D3TREE.openStation('${r.id}', '${n.id}')">
+              ${(prog.lit || isSel) ? `<rect x="6" y="${cy - 39}" width="324" height="78" rx="18" fill="none" stroke="${prog.lit ? '#34d399' : r.color}" stroke-opacity="0.45" stroke-width="4"/>` : ''}
+              <rect x="8" y="${cy - 37}" width="320" height="74" rx="16"
+                fill="${prog.lit ? '#062c24' : '#0f172a'}" fill-opacity="0.96"
+                stroke="${prog.lit ? '#34d399' : sm.border}" stroke-width="${prog.lit ? 2.4 : 1.8}"
+                stroke-dasharray="${prog.lit ? '' : '6 4'}"/>
+              <rect x="18" y="${cy - 25}" width="60" height="50" rx="12" fill="${sm.color}" fill-opacity="0.22" stroke="${sm.color}" stroke-width="1.2"/>
+              <text x="48" y="${cy - 4}" text-anchor="middle" font-size="17">${sm.icon}</text>
+              <text x="48" y="${cy + 16}" text-anchor="middle" font-size="12" font-weight="800" fill="${sm.color}">${n.subj}</text>
+              <text x="88" y="${cy - 10}" font-size="13.5" font-weight="800" fill="#ffffff">${esc(tShort)}</text>
+              <text x="88" y="${cy + 11}" font-size="12" font-weight="700" fill="#93c5fd">${esc(fShort)}</text>
+              <rect x="268" y="${cy - 27}" width="52" height="22" rx="8" fill="${prog.lit ? 'rgba(16,185,129,0.24)' : 'rgba(148,163,184,0.18)'}" stroke="${prog.lit ? '#34d399' : '#64748b'}" stroke-width="1"/>
+              <text x="294" y="${cy - 12}" text-anchor="middle" font-size="12" font-weight="800" fill="${prog.lit ? '#6ee7b7' : '#cbd5e1'}">${prog.lit ? '💡済' : '🔌未'}</text>
+              <text x="294" y="${cy + 24}" text-anchor="middle" font-size="12" font-weight="800" fill="#fbbf24">詳細 ▶</text>
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <div class="w-full bg-slate-950 p-2 d3-keep-dark">
+            <svg viewBox="0 0 336 488" class="w-full h-auto block select-none" role="img" aria-label="${esc(r.name)}">
+              ${connectors}
+              ${nodesSvg}
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderDetailSheet() {
+        if (!treeUi.selectedRouteId || !treeUi.selectedNodeId) return '';
+        const found = findNode(treeUi.selectedRouteId, treeUi.selectedNodeId);
+        if (!found) return '';
+        const { route: r, node: n, idx } = found;
+        const sm = SUBJ_META[n.subj];
+        const prog = getStationProgress(n);
+        const prevNode = idx > 0 ? r.nodes[idx - 1] : null;
+        const nextNode = idx < r.nodes.length - 1 ? r.nodes[idx + 1] : null;
+        const nbHtml = (typeof window.renderNotebookFormula === 'function')
+          ? window.renderNotebookFormula(n.formula, { title: 'この駅の公式（手書きノート）', note: `🔄 ${n.morph}`, compact: true, accent: sm.accent })
+          : `<div class="p-3 rounded-xl bg-slate-950 border border-amber-400/50 text-xs font-mono text-amber-200">${esc(n.formula)}</div>`;
+
+        return `
+          <div id="d3-tree-sheet-backdrop" onclick="if(event.target===this) D3TREE.closeStation()">
+            <div id="d3-tree-sheet-panel" class="anim-pop space-y-3.5">
+              <div class="w-10 h-1 rounded-full bg-[var(--border)] mx-auto sm:hidden"></div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold text-white d3-solid-btn" style="background:${sm.color}">${sm.icon} ${sm.label}</span>
+                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border ${
+                      prog.lit
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60'
+                        : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]'
+                    }">${prog.lit ? `💡 通電済（${prog.reasons.join('・')}）` : '🔌 未通電（挑戦しよう！）'}</span>
+                  </div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] leading-snug">${esc(n.title)}</h2>
+                  <div class="text-[11px] font-bold text-[var(--muted-foreground)]">${r.icon} ${esc(r.name)}</div>
+                </div>
+                <button type="button" onclick="D3TREE.closeStation()" class="shrink-0 w-9 h-9 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-extrabold text-sm cursor-pointer">✕</button>
+              </div>
+
+              <!-- 1. Formula Transformation -->
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold text-cyan-300">📐 ① 公式の変身（どう姿を変える？）</div>
+                ${nbHtml}
+              </div>
+
+              <!-- 2. One-Line Analogy -->
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="text-xs font-extrabold text-amber-300">💡 ② ひとことイメージ</div>
+                <div class="text-xs text-[var(--foreground)] leading-relaxed">${escRuby(n.image)}</div>
+              </div>
+
+              <!-- 3. 1-Tap Direct Action Launchers -->
+              <div class="space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">🚀 ③ この駅に直行して攻略する（1タップ！）</div>
+                <button type="button" onclick="D3TREE.launchQuest('${r.id}', '${n.id}')"
+                  class="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-xs font-extrabold flex items-center justify-between cursor-pointer shadow-md">
+                  <span class="truncate">⚔️ クエスト出撃：${esc(n.questLabel)}</span>
+                  <span class="shrink-0 ml-2">出撃 →</span>
+                </button>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="D3TREE.launchFormula('${r.id}', '${n.id}')"
+                    class="py-2.5 px-2.5 rounded-xl bg-[var(--background)] border border-amber-400/50 text-xs font-extrabold text-[var(--foreground)] cursor-pointer text-left truncate">
+                    📐 ${esc(n.fmLabel)}
+                  </button>
+                  <button type="button" onclick="D3TREE.launchQuiz('${r.id}', '${n.id}')"
+                    class="py-2.5 px-2.5 rounded-xl bg-[var(--background)] border border-emerald-400/50 text-xs font-extrabold text-[var(--foreground)] cursor-pointer text-left truncate">
+                    ✍️ ${esc(n.subj)}の関連過去問
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4. Upstream / Downstream Station Navigation -->
+              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border)]">
+                ${prevNode ? `
+                  <button type="button" onclick="D3TREE.openStation('${r.id}', '${prevNode.id}')"
+                    class="py-2 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] text-left cursor-pointer">
+                    <div class="text-[10px] text-[var(--muted-foreground)]">⬅️ 元をたどる</div>
+                    <div class="font-extrabold truncate" style="color:${SUBJ_META[prevNode.subj].color}">${SUBJ_META[prevNode.subj].icon}${prevNode.subj}：${esc(prevNode.short)}</div>
+                  </button>
+                ` : `
+                  <div class="py-2 px-2.5 rounded-xl bg-[var(--background)]/50 border border-dashed border-[var(--border)] text-[11px] text-[var(--muted-foreground)] flex items-center font-bold">🌱 ここが理論の始発駅！</div>
+                `}
+                ${nextNode ? `
+                  <button type="button" onclick="D3TREE.openStation('${r.id}', '${nextNode.id}')"
+                    class="py-2 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] text-right cursor-pointer">
+                    <div class="text-[10px] text-[var(--muted-foreground)]">先を見る ➡️</div>
+                    <div class="font-extrabold truncate" style="color:${SUBJ_META[nextNode.subj].color}">${SUBJ_META[nextNode.subj].icon}${nextNode.subj}：${esc(nextNode.short)}</div>
+                  </button>
+                ` : `
+                  <div class="py-2 px-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-[11px] text-emerald-300 flex items-center justify-center font-extrabold">🏁 法規の終点駅！</div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderView() {
+        const stats = getAllLitStats();
+        const curRoute = treeUi.activeRouteId === 'ALL' ? null : (ROUTES.find(x => x.id === treeUi.activeRouteId) || ROUTES[0]);
+        const routeLit = curRoute ? curRoute.nodes.filter(n => getStationProgress(n).lit).length : stats.lit;
+
+        return `
+          <section class="space-y-3.5">
+            <!-- Header + Route Switcher Strip -->
+            <div class="holo-panel rounded-2xl p-3.5 sm:p-4 space-y-3 border border-indigo-400/45">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <h1 class="text-base sm:text-lg font-extrabold text-cyan-300 leading-tight">🔗 4科目つながりマップ（電験ツリー図鑑）</h1>
+                  <p class="text-[11px] sm:text-xs text-[var(--muted-foreground)] mt-0.5">今学んでいる理論・電力が「機械・法規」のどこへ化けるか一目でわかる！</p>
+                </div>
+                <div class="shrink-0 text-right px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/50">
+                  <div class="font-mono text-xs font-extrabold text-emerald-300">💡 ${stats.lit}/${stats.total}駅</div>
+                  <div class="text-[10px] text-[var(--muted-foreground)]">通電済</div>
+                </div>
+              </div>
+
+              <!-- Horizontal scrollable 9-route pills + ALL -->
+              <div class="d3-tree-tabs d3-no-scrollbar">
+                <button type="button" onclick="D3TREE.selectRoute('ALL')"
+                  class="shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                    treeUi.activeRouteId === 'ALL'
+                      ? 'bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 border-cyan-300 shadow-sm'
+                      : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'
+                  }">🌐 全体9路線</button>
+                ${ROUTES.map(r => {
+                  const active = treeUi.activeRouteId === r.id;
+                  return `
+                    <button type="button" onclick="D3TREE.selectRoute('${r.id}')"
+                      class="shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                        active ? 'text-white d3-solid-btn shadow-sm' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'
+                      }" style="${active ? `background:${r.color};border-color:${r.color};` : ''}">
+                      ${r.icon} ${esc(r.short)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Active Route Description Banner -->
+              ${curRoute ? `
+                <div class="p-3 rounded-xl bg-[var(--background)]/85 border-2 space-y-1" style="border-color:${curRoute.color}66">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="text-xs sm:text-sm font-extrabold" style="color:${curRoute.color}">${curRoute.icon} ${esc(curRoute.name)}</span>
+                    <span class="font-mono text-xs font-extrabold text-emerald-300">💡 ${routeLit}/4駅 通電</span>
+                  </div>
+                  <p class="text-[11px] sm:text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(curRoute.summary)}</p>
+                </div>
+              ` : `
+                <div class="p-3 rounded-xl bg-[var(--background)]/85 border border-cyan-400/40 space-y-1">
+                  <div class="text-xs sm:text-sm font-extrabold text-cyan-300">🌐 全9大動脈・4科目ネットワーク全体図（全36駅）</div>
+                  <p class="text-[11px] sm:text-xs text-[var(--muted-foreground)] leading-relaxed">上の路線タブを選ぶと1本にフォーカス拡大！下の路線図を左右にスクロールして全36駅のどこでもタップできます。</p>
+                </div>
+              `}
+            </div>
+
+            <!-- Interactive Full-Width SVG Tree Card -->
+            <div class="holo-panel rounded-2xl overflow-hidden border-2 border-cyan-400/50">
+              <div class="px-3.5 py-2 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                <span class="font-extrabold text-[var(--foreground)]">
+                  ${curRoute ? `🗺️ ${curRoute.icon} ${esc(curRoute.short)}ルート（駅をタップで詳細展開！）` : '🌐 全体9路線マップ（左右スクロール＆駅タップで展開）'}
+                </span>
+                <span class="text-[var(--muted-foreground)] font-bold">⚡理論 → 🗼電力 → ⚙️機械 → ⚖️法規</span>
+              </div>
+              ${renderSvgTree()}
+              <div class="px-3.5 py-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+                <span>💡 緑枠＝クリア・習得済で自動点灯！</span>
+                <span>🔌 点線＝これから攻略する駅</span>
+              </div>
+            </div>
+
+            ${renderDetailSheet()}
+          </section>
+        `;
+      }
+
+      return {
+        renderView, selectRoute, openStation, closeStation,
+        launchFormula, launchQuest, launchQuiz,
+        getAllLitStats,
+        _getRoutes: () => ROUTES,
+        _getUi: () => treeUi
+      };
+    })();
+
     function render() {
       const dueCount = store.flashcards.filter(isDue).length;
       const app = document.getElementById('app');
       let body = '';
       if (ui.tab === 'dashboard') body = renderDashboard(dueCount);
       else if (ui.tab === 'quest') body = window.GQ ? window.GQ.renderView() : '';
+      else if (ui.tab === 'tree') body = window.D3TREE ? window.D3TREE.renderView() : '';
       else if (ui.tab === 'study') body = renderStudyHub(dueCount);
       else if (ui.tab === 'formulas') body = renderStudyHub(dueCount);
       else if (ui.tab === 'flashcards') { ui.studyMode = 'flashcards'; body = renderStudyHub(dueCount); }
