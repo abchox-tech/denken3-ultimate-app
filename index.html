@@ -1164,7 +1164,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/21 00:15 JST';
+    const APP_UPDATED_AT = '2026/12/21 09:47 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -8269,6 +8269,9 @@
 
     function mainStoreRichness(s) {
       if (!s || typeof s !== 'object') return -1;
+      const gqLapScore = (s.gqSave && typeof s.gqSave.lap === 'number' && s.gqSave.lap > 1) ? (s.gqSave.lap - 1) * 5000000 : 0;
+      const gqTotalClears = (s.gqSave && s.gqSave.totalClearsByStage && typeof s.gqSave.totalClearsByStage === 'object')
+        ? Object.values(s.gqSave.totalClearsByStage).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
       const gqClears = (s.gqSave && s.gqSave.cleared) ? Object.keys(s.gqSave.cleared).length : 0;
       const qDone = Array.isArray(s.questions) ? s.questions.filter(q => (q.attempts || 0) > 0).length : 0;
       const cDone = Array.isArray(s.flashcards) ? s.flashcards.filter(c => (c.repetitions || 0) > 0).length : 0;
@@ -8277,7 +8280,7 @@
       const rPlays = (s.radioSave && Number(s.radioSave.totalPlays))
         ? Number(s.radioSave.totalPlays)
         : ((s.radioSave && Array.isArray(s.radioSave.listened)) ? s.radioSave.listened.length : 0);
-      return gqClears * 10000 + qDone * 50 + cDone * 30 + mCnt * 40 + acts * 10 + rPlays * 15 + ((s.stats && s.stats.totalReviews) || 0) * 5;
+      return gqLapScore + gqTotalClears * 20000 + gqClears * 10000 + qDone * 50 + cDone * 30 + mCnt * 40 + acts * 10 + rPlays * 15 + ((s.stats && s.stats.totalReviews) || 0) * 5;
     }
 
     function writeMainIdb(dataObj, force = false) {
@@ -11623,8 +11626,9 @@
       const calcCount = (ensureStudyMemory().modeCounts && ensureStudyMemory().modeCounts.calc) || 0;
       const activeMistakes = (store.mistakeLog || []).filter(m => !m.mastered).length;
 
-      // Auto-calculate progress for each step
-      const s1Pct = Math.min(100, Math.round(((gq.clearedCount / Math.max(1, gq.totalStages)) * 70) + ((Math.min(28, radioCount) / 28) * 30)));
+      // Auto-calculate progress for each step (preserve 100% quest credit once 17+ stages or Lap 2+ reached)
+      const s1QuestRatio = (gq.lap && gq.lap >= 2) ? 1 : Math.min(1, Math.max((gq.basicCleared || 0), (gq.clearedCount || 0)) / 17);
+      const s1Pct = Math.min(100, Math.round((s1QuestRatio * 70) + ((Math.min(28, radioCount) / 28) * 30)));
       const s2Pct = Math.min(100, Math.round(((attemptedQs / Math.max(1, totalQs)) * 70) + ((Math.min(20, calcCount) / 20) * 30)));
       const s3Checks = rm.step3Checks;
       const s3DoneCount = ['theory', 'power', 'machine', 'law'].filter(k => s3Checks[k]).length;
@@ -11666,11 +11670,11 @@
                   <span class="px-2 py-0.5 rounded-full bg-slate-900 font-mono text-[10px] font-extrabold text-cyan-200">0 → 45点</span>
                 </div>
                 <p class="text-[11px] text-slate-200 leading-relaxed">
-                  <strong>クエストRPG（やさしい4択74問）</strong>＋<strong>30分ラジオ</strong>で基礎固め！過去問が難しく感じたらまずここを1周！
+                  <strong>クエストRPG（全57戦・基礎＋過去問ライト300問・無限周回）</strong>＋<strong>30分ラジオ</strong>で基礎固め！
                 </p>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10px] font-mono text-slate-300">
-                    <span>達成度（クエ ${gq.clearedCount}/${gq.totalStages}・聴了 ${radioCount}/28${radioTotalPlays > 0 ? `・計${radioTotalPlays}回` : ''}）</span>
+                    <span>達成度（クエ ${gq.clearedCount}/${gq.totalStages}${gq.lap >= 2 ? `・${gq.lap}周目` : ''}・聴了 ${radioCount}/28${radioTotalPlays > 0 ? `・計${radioTotalPlays}回` : ''}）</span>
                     <span class="text-cyan-300 font-bold">${s1Pct}%</span>
                   </div>
                   <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -22604,13 +22608,17 @@
 
     const SAVE_KEY = 'denken3_grid_quest_v1';
 
-    // ===== 4エリア × 4ステージ (全16ステージ) + 最終決戦 (計17ステージ) =====
+    // ===== 第1章 基礎編(17戦) + 第2章 過去問ライト編(40戦) = 全57ステージ =====
     const AREAS = [
-      { id: 1, name: 'AREA 1：⚡ 理論セクター', color: '#3b82f6', badge: 'bg-blue-500/20 text-blue-300 border-blue-400/50', desc: '直流・静電気・磁気・交流回路の電力網を起動せよ！' },
-      { id: 2, name: 'AREA 2：🗼 電力セクター', color: '#06b6d4', badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50', desc: '発電所〜送電線〜変電所までの高圧ルートを復旧せよ！' },
-      { id: 3, name: 'AREA 3：⚙️ 機械セクター', color: '#f59e0b', badge: 'bg-amber-500/20 text-amber-300 border-amber-400/50', desc: '四機・パワエレ・照明・制御マシンを完全同期させよ！' },
-      { id: 4, name: 'AREA 4：⚖️ 法規セクター', color: '#10b981', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50', desc: '電技・接地・離隔・保安ルールで全国網を守り抜け！' },
-      { id: 5, name: 'FINAL：👑 電験三種グランドマスター決戦', color: '#ec4899', badge: 'bg-rose-500/20 text-rose-300 border-rose-400/50', desc: '4科目すべてが襲いかかる最終防衛戦！勝利すれば合格圏突破！' }
+      { id: 1, chapter: 1, subj: '理論', name: 'AREA 1：⚡ 理論セクター', color: '#3b82f6', badge: 'bg-blue-500/20 text-blue-300 border-blue-400/50', desc: '直流・静電気・磁気・交流回路の電力網を起動せよ！' },
+      { id: 2, chapter: 1, subj: '電力', name: 'AREA 2：🗼 電力セクター', color: '#06b6d4', badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50', desc: '発電所〜送電線〜変電所までの高圧ルートを復旧せよ！' },
+      { id: 3, chapter: 1, subj: '機械', name: 'AREA 3：⚙️ 機械セクター', color: '#f59e0b', badge: 'bg-amber-500/20 text-amber-300 border-amber-400/50', desc: '四機・パワエレ・照明・制御マシンを完全同期させよ！' },
+      { id: 4, chapter: 1, subj: '法規', name: 'AREA 4：⚖️ 法規セクター', color: '#10b981', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50', desc: '電技・接地・離隔・保安ルールで全国網を守り抜け！' },
+      { id: 5, chapter: 1, subj: '総合', name: 'FINAL：👑 電験三種グランドマスター決戦', color: '#ec4899', badge: 'bg-rose-500/20 text-rose-300 border-rose-400/50', desc: '4科目すべてが襲いかかる最終防衛戦！勝利すれば合格圏突破！' },
+      { id: 11, chapter: 2, subj: '理論', name: '🏛️ 過去問ライト：⚡ 理論ロード（全10戦・54問）', color: '#3b82f6', badge: 'bg-blue-500/20 text-blue-300 border-blue-400/50', desc: '難問カット＆4択ライト化！理論の必取(1〜5)→合否分け(6〜10)を楽しく制覇！' },
+      { id: 12, chapter: 2, subj: '電力', name: '🏛️ 過去問ライト：🗼 電力ロード（全10戦・56問）', color: '#06b6d4', badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50', desc: '難問カット＆4択ライト化！電力の必取(1〜5)→合否分け(6〜10)をテンポよく攻略！' },
+      { id: 13, chapter: 2, subj: '機械', name: '🏛️ 過去問ライト：⚙️ 機械ロード（全10戦・59問）', color: '#f59e0b', badge: 'bg-amber-500/20 text-amber-300 border-amber-400/50', desc: '難問カット＆4択ライト化！四機・パワエレ・制御の得点源をクエストで完全定着！' },
+      { id: 14, chapter: 2, subj: '法規', name: '🏛️ 過去問ライト：⚖️ 法規ロード（全10戦・57問）', color: '#10b981', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50', desc: '難問カット＆4択ライト化！事業法・接地・絶縁・計算まで必取57問を完全攻略！' }
     ];
 
     const STAGES = [
@@ -22867,6 +22875,83 @@
       }
     ];
 
+    // ===== 🏛️ 第2章「過去問ライト編」40ステージ（本試験226問・難問除外＆全問4択ライト対応） =====
+    const PAST_FB_CHOICES_MAP = {"q-146":["0","1","10","∞"],"q-80":["ナトリウム・硫黄（NAS）","レドックスフロー","ニッケル・カドミウム","ニッケル・水素"],"q-93":["61","59","63","45"],"q-120":["ネガワット","デマンドレスポンス","ベースロード","インバランス"],"q-127":["ゼーベック","ペルチェ","トムソン","ホール"],"q-78":["クロスボンド","両端","片端","直接"],"q-94":["ステップ","負荷","位相","進み"],"q-43":["大地に通ずる","遮断器へ流れる","電源へ戻る","中性点に集まる"],"q-63":["T（テスラ）","H（ヘンリー）","Wb（ウェーバ）","G（ガウス）"],"q-82":["ネットワークプロテクタ","自動電圧調整器（SVR）","限流リアクトル","柱上気中開閉器（PAS）"],"q-158":["2乗","1乗","平方根","逆数"],"q-44":["1.2","0.6","0.8","1.5"],"q-62":["1/480","1/240","1/360","1/120"],"q-36":["不平衡","低減","協調","段"],"q-11":["残留磁束","漏れ磁束","主磁束","交差磁束"],"q-116":["供給予備力","設備利用率","需給調整力","瞬動負荷率"],"q-30":["アクセプタ","ドナー","キャリア","ホッピング"],"q-81":["ねん架","多導体化","相回転","ループ化"],"q-38":["ユニバーサル","ヒステリシス","リラクタンス","ブラシレスDC"],"q-12":["10","20","5","30"],"q-74":["地絡方向","地絡過電圧","過電流","比率差動"],"q-40":["円筒","突極","かご","巻線"],"q-115":["混触","誘導","短絡","地絡"],"q-10":["アーチ","重力","ロックフィル","中空重力"],"q-98":["希土類","フェライト","アルニコ","電磁"],"q-118":["600","300","750","7000"],"q-32":["1/6","1/2","1/3","1/4"],"q-152":["調整池式","貯水池式","流込式","揚水式"],"q-95":["1.5","5.0","0.5","3.0"],"q-164":["500","100","1000","2000"],"q-31":["等価内部抵抗","開放端電圧","短絡電流","合成コンダクタンス"],"q-97":["逆","順","ゲート","保持"],"q-119":["2000","1000","500","5000"],"q-58":["3","0.6","1.5","6"],"q-35":["真空度","過熱度","乾き度","給水温度"],"q-101":["単独","並行","逆潮流","無負荷"],"q-163":["24","12","48","72"],"q-16":["8","4","2","16"],"q-76":["質量欠損","核分裂連鎖","減速比","中性子捕獲"],"q-37":["出力","電流","電荷","体積"],"q-42":["3000","600","6600","7000"],"q-77":["非同期","同期","並列","直列"],"q-24":["V/f","I/f","V×f","P/f"],"q-117":["非接地式電路","直接接地式電路","抵抗接地式電路","消弧リアクトル接地式電路"],"q-61":["7.08","3.54","1.77","14.2"],"q-113":["電子計算機","保護継電器","遮断装置","計量装置"],"q-75":["SVR","LRT","SVC","PAS"],"q-29":["9","3","6","27"],"q-59":["逆方向","順方向","交流","高周波"],"q-33":["86.6","57.7","70.7","50.0"],"q-100":["1/3","1/√3","1/2","√3"],"q-41":["需要率","負荷率","不等率","設備利用率"],"q-79":["1.3","1.21","1.69","0.77"],"q-96":["スリップリング（滑動環）","整流子（コンミュテータ）","かご形短絡環","界磁鉄心"],"q-112":["不等率","需要率","負荷率","力率"],"q-60":["140","150","125","120"],"q-99":["16/9（約 1.78）","9/16（約 0.56）","4/3（約 1.33）","3/4（約 0.75）"],"q-28":["1.25","1.5","1.1","0.92"],"q-9":["400","450","330","300"],"q-34":["100","10","√3","1000"],"q-114":["500","100","300","150"],"q-137":["s","1/s","s²","1 + s"],"q-39":["173.2","200.0","141.4","115.5"],"q-20":["8","4","2","16"],"q-151":["分路リアクトル（ShR）","進相コンデンサ（SC）","限流リアクトル（CLR）","直列コンデンサ"]};
+    const PAST_LIGHT_STAGE_SPECS = [{"id":"P1-1","area":11,"num":18,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"静電気・単位と直流基礎","enemyName":"クーロン・スライム","enemyIcon":"⚡","isBoss":false,"qids":["q-63","q-177","q-31","q-166","q-146","q-61"],"briefing":[{"f":"V[V] = W[J] ÷ Q[C] ／ 1[W] = 1[J/s] ／ B[T] = Φ[Wb] ÷ S[m²]","u":"基本SI組立単位と物理量の定義","note":"記号と単位の1対1対応を整理！"},{"f":"並列 R[Ω] = (R₁×R₂)÷(R₁+R₂) ／ テブナン I[A] = V₀ ÷ (R₀+RL)","u":"R：抵抗[Ω] ／ I：電流[A] ／ V₀：開放電圧[V]","note":"最大電力条件は RL = R₀（等価内部抵抗）！"},{"f":"F[N] = (Q₁Q₂)÷(4πεr²) ／ E[V/m] = V÷d ／ 導体内部 E = 0","u":"E：電界[V/m] ／ V：電位[V] ／ ε：誘電率[F/m]","note":"静電界中の導体内部は電界0・等電位！"}]},{"id":"P1-2","area":11,"num":19,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"電界・導体と磁気基礎","enemyName":"ガウス・ナイト","enemyIcon":"🧲","isBoss":false,"qids":["q-13","q-169","q-170","q-171","q-174","q-239"],"briefing":[{"f":"F[N] = (Q₁Q₂)÷(4πεr²) ／ E[V/m] = V÷d ／ 導体内部 E = 0","u":"E：電界[V/m] ／ V：電位[V] ／ ε：誘電率[F/m]","note":"静電界中の導体内部は電界0・等電位！"},{"f":"H[A/m] = I÷(2πr) ／ B[T] = μH ／ F[N] = B I ℓ","u":"H：磁界[A/m] ／ B：磁束密度[T] ／ F：電磁力[N]","note":"同方向電流は引力、反対方向は斥力！"}]},{"id":"P1-3","area":11,"num":20,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"磁気・電磁誘導コア","enemyName":"ファラデー・ドローン","enemyIcon":"🌀","isBoss":false,"qids":["q-51","q-54","q-29","q-58","q-173","q-176"],"briefing":[{"f":"H[A/m] = I÷(2πr) ／ B[T] = μH ／ F[N] = B I ℓ","u":"H：磁界[A/m] ／ B：磁束密度[T] ／ F：電磁力[N]","note":"同方向電流は引力、反対方向は斥力！"},{"f":"e[V] = N×(ΔΦ÷Δt) ／ L[H] = NΦ÷I ／ W[J] = ½ L I²","u":"e：誘導起電力[V] ／ L：インダクタンス[H] ／ W：磁気エネルギー[J]","note":"磁気エネルギーは電流 I の2乗に比例！"},{"f":"XL = 2πfL ／ XC = 1÷(2πfC) ／ Z = √(R² + (XL−XC)²)","u":"XL, XC, Z：リアクタンス・インピーダンス[Ω]","note":"直列共振 f₀ = 1÷(2π√LC) で Z最小・力率1！"}]},{"id":"P1-4","area":11,"num":21,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"交流・半導体・オペアンプ","enemyName":"ダイオード・ウィザード","enemyIcon":"💎","isBoss":false,"qids":["q-240","q-175","q-30","q-59","q-178","q-45"],"briefing":[{"f":"P[W] = √3 V[V] I[A] cosθ ／ Δ→Y変換：RY = RΔ ÷ 3","u":"V：線間電圧[V] ／ I：線電流[A] ／ cosθ：力率","note":"Y結線は電圧√3倍、Δ結線は電流√3倍！"},{"f":"RL時定数 τ[s] = L÷R ／ RC時定数 τ[s] = C×R","u":"τ：時定数[s] ／ 定常直流：C開放・L短絡","note":"直流定常ではコンデンサ開放・コイル短絡！"},{"f":"p形半導体(正孔多)＝アクセプタ(3価) ／ n形(電子多)＝ドナー(5価)","u":"ツェナーダイオード：逆方向降伏電圧で定電圧","note":"p=Positive(3価B), n=Negative(5価P)！"}]},{"id":"P1-5","area":11,"num":22,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"【中ボス】電子・熱電・計測総決算","enemyName":"オーム・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-180","q-46","q-127","q-121","q-233"],"briefing":[{"f":"運動エネルギー ½ m v² = e V ／ 電界の力 F = e E","u":"e：素電荷[C] ／ V：加速電圧[V]","note":"電子のエネルギーは eV で加速される！"},{"f":"温度差→起電力：ゼーベック効果 ／ 電流→吸発熱：ペルチェ効果","u":"熱電対・電子冷却素子の原理","note":"「ゼーベックで発電、ペルチェで冷却」！"},{"f":"分流器 Rs = ra÷(m−1) ／ 倍率器 Rm = (m−1)×rv","u":"直列接続は許容電流の小側、並列接続は許容電圧の小側が上限","note":"可動コイル形は直流平均値、可動鉄片形は実効値！"}]},{"id":"P1-6","area":11,"num":23,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"コンデンサ・静電エネルギー","enemyName":"キャパシタ・ゴーレム","enemyIcon":"🔋","isBoss":false,"qids":["q-125","q-172","q-16","q-32","q-142"],"briefing":[{"f":"並列 R[Ω] = (R₁×R₂)÷(R₁+R₂) ／ テブナン I[A] = V₀ ÷ (R₀+RL)","u":"R：抵抗[Ω] ／ I：電流[A] ／ V₀：開放電圧[V]","note":"最大電力条件は RL = R₀（等価内部抵抗）！"},{"f":"F[N] = (Q₁Q₂)÷(4πεr²) ／ E[V/m] = V÷d ／ 導体内部 E = 0","u":"E：電界[V/m] ／ V：電位[V] ／ ε：誘電率[F/m]","note":"静電界中の導体内部は電界0・等電位！"},{"f":"C[F] = εS÷d ／ Q[C] = C×V ／ W[J] = ½ C V² = Q²÷(2C)","u":"C：静電容量[F] ／ Q：電荷[C] ／ W：静電エネルギー[J]","note":"電源接続ならV一定、切離しならQ一定！"}]},{"id":"P1-7","area":11,"num":24,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"コンデンサ応用と磁気","enemyName":"磁束・ワイバーン","enemyIcon":"🌊","isBoss":false,"qids":["q-144","q-50","q-57","q-124","q-52"],"briefing":[{"f":"C[F] = εS÷d ／ Q[C] = C×V ／ W[J] = ½ C V² = Q²÷(2C)","u":"C：静電容量[F] ／ Q：電荷[C] ／ W：静電エネルギー[J]","note":"電源接続ならV一定、切離しならQ一定！"},{"f":"H[A/m] = I÷(2πr) ／ B[T] = μH ／ F[N] = B I ℓ","u":"H：磁界[A/m] ／ B：磁束密度[T] ／ F：電磁力[N]","note":"同方向電流は引力、反対方向は斥力！"}]},{"id":"P1-8","area":11,"num":25,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"交流波形とRLC回路","enemyName":"リアクタンス・メイジ","enemyIcon":"🔮","isBoss":false,"qids":["q-62","q-55","q-122","q-145","q-15"],"briefing":[{"f":"i = √2 I sin(2πf t) ／ 平均値 = (2/π)Im ／ 実効値 = Im÷√2","u":"f：周波数[Hz] ／ T = 1/f：周期[s] ／ ω = 2πf[rad/s]","note":"ω = 2πf から周波数 f と周期 T を即計算！"},{"f":"XL = 2πfL ／ XC = 1÷(2πfC) ／ Z = √(R² + (XL−XC)²)","u":"XL, XC, Z：リアクタンス・インピーダンス[Ω]","note":"直列共振 f₀ = 1÷(2π√LC) で Z最小・力率1！"}]},{"id":"P1-9","area":11,"num":26,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"半導体・オペアンプ・電子応用","enemyName":"トランジスタ・センチネル","enemyIcon":"🎛️","isBoss":false,"qids":["q-53","q-123","q-179","q-143","q-49"],"briefing":[{"f":"XL = 2πfL ／ XC = 1÷(2πfC) ／ Z = √(R² + (XL−XC)²)","u":"XL, XC, Z：リアクタンス・インピーダンス[Ω]","note":"直列共振 f₀ = 1÷(2π√LC) で Z最小・力率1！"},{"f":"p形半導体(正孔多)＝アクセプタ(3価) ／ n形(電子多)＝ドナー(5価)","u":"ツェナーダイオード：逆方向降伏電圧で定電圧","note":"p=Positive(3価B), n=Negative(5価P)！"},{"f":"反転増幅 Av = −(R₂÷R₁) ／ 非反転 Av = 1 + (R₂÷R₁)","u":"Av：電圧増幅率[倍] ／ FETは電圧制御・高入力抵抗","note":"オペアンプのバーチャルショート V+ = V−！"}]},{"id":"P1-10","area":11,"num":27,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"【BOSS】電気計測・理論過去問ロード","enemyName":"マックスウェル・ドラゴン","enemyIcon":"👑","isBoss":true,"qids":["q-60","q-9","q-165","q-47","q-48"],"briefing":[{"f":"分流器 Rs = ra÷(m−1) ／ 倍率器 Rm = (m−1)×rv","u":"直列接続は許容電流の小側、並列接続は許容電圧の小側が上限","note":"可動コイル形は直流平均値、可動鉄片形は実効値！"}]},{"id":"P2-1","area":12,"num":28,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"水力・火力・原子力発電","enemyName":"タービン・ゴーレム","enemyIcon":"🌋","isBoss":false,"qids":["q-10","q-152","q-35","q-64","q-76","q-19","q-80"],"briefing":[{"f":"水力 P[kW] = 9.8×Q[m³/s]×H[m]×η ／ 揚水 Pm = 9.8QH÷η","u":"Q：流量[m³/s] ／ H：有効落差[m] ／ η：総合効率","note":"ペルトン(高落差)・フランシス(中)・カプラン(低)！"},{"f":"熱効率 η = (3600×P[kW]) ÷ (B[kg/h]×H[kJ/kg])","u":"復水器で真空度を高め、コンバインドサイクルで効率50〜60%！","note":"節炭器(給水)・過熱器(蒸気)・空気予熱器の順！"},{"f":"質量欠損エネルギー E[J] = Δm[kg] × c[m/s]²","u":"軽水炉(BWR/PWR)の減速材・冷却材は軽水","note":"PWRは蒸気発生器あり、BWRは原子炉内で直接沸騰！"}]},{"id":"P2-2","area":12,"num":29,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"再エネ・蓄電池と変電所","enemyName":"GIS・ガーディアン","enemyIcon":"🏭","isBoss":false,"qids":["q-183","q-66","q-148","q-150","q-241","q-74"],"briefing":[{"f":"NAS電池(高密度・高温作動) ／ 風力出力 P ∝ 風速 v³","u":"太陽光・風力・蓄電池の系統特性","note":"風力発電の出力は風速の3乗に比例！"},{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"},{"f":"非接地配電線の地絡選択遮断：地絡方向継電器（DGR）＋ZCT","u":"変圧器主保護：比率差動継電器","note":"DGRは零相電圧と零相電流の位相から事故回線を特定！"}]},{"id":"P2-3","area":12,"num":30,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"雷保護・中性点接地と架空送電","enemyName":"アレスター・ナイト","enemyIcon":"⚡","isBoss":false,"qids":["q-131","q-190","q-36","q-81","q-128","q-68"],"briefing":[{"f":"酸化亜鉛(ZnO)避雷器：雷サージ時のみ低抵抗→大地へ放電","u":"架空地線・埋設地線・不平衡絶縁で雷害防止","note":"続流を瞬時に遮断できるのがZnO避雷器の強み！"},{"f":"直接接地(1線地絡電圧上昇小・地絡電流大) ⇔ 非接地(地絡電流小)","u":"消弧リアクトル接地は並列共振で地絡電流を極小化","note":"電圧階級ごとの中性点接地方式の特徴を整理！"},{"f":"コロナ対策：太線・多導体化 ／ ねん架：各相L・Cの平衡","u":"送電電力 P = (Vs Vr ÷ X) sinδ","note":"電圧を上げると送電損失 PL ∝ 1/V² で激減！"}]},{"id":"P2-4","area":12,"num":31,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"たるみ・ケーブル・直流送電","enemyName":"コロナ・ワイバーン","enemyIcon":"🗼","isBoss":false,"qids":["q-20","q-187","q-188","q-78","q-77","q-151"],"briefing":[{"f":"たるみ D[m] = W S²÷(8T) ／ 実長 L[m] = S + 8D²÷(3S)","u":"S：径間[m] ／ W：単位荷重[N/m] ／ T：水平張力[N]","note":"たるみは径間 S の2乗に比例、張力 T に反比例！"},{"f":"フェランチ効果抑制：分路リアクトル(ShR) ／ シース損低減：クロスボンド","u":"誘電体損 Wd = ω C V² tanδ","note":"CVケーブルは低誘電損・保守容易で主力！"},{"f":"直流送電：表皮効果・充電電流なし ／ 異周波数間の非同期連系OK","u":"同実効値なら最大電圧 1/√2 で絶縁低減","note":"長距離海底ケーブルや50Hz/60Hz連系で大活躍！"}]},{"id":"P2-5","area":12,"num":32,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"【中ボス】配電SVR・%Z・変圧器","enemyName":"高圧送電・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-79","q-75","q-82","q-34","q-192","q-33"],"briefing":[{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"},{"f":"配電線電圧調整：自動電圧調整器(SVR) ／ スポットNW：ネットワークプロテクタ","u":"逆潮流による電圧上昇はSVRや進み力率制御で抑制","note":"単相3線式は中性線断線で軽負荷側の電圧が異常上昇！"},{"f":"短絡電流 Is[A] = (100÷%Z)×In ／ 短絡容量 Ps = (100÷%Z)×Pn","u":"%Zの換算：%Z₂ = %Z₁ × (P₂ ÷ P₁)","note":"%Zが小さいほど短絡電流は大きくなる！"}]},{"id":"P2-6","area":12,"num":33,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"水力・火力・原子力の応用","enemyName":"コンバインド・ドレイク","enemyIcon":"🔥","isBoss":false,"qids":["q-184","q-3","q-185","q-4","q-182"],"briefing":[{"f":"水力 P[kW] = 9.8×Q[m³/s]×H[m]×η ／ 揚水 Pm = 9.8QH÷η","u":"Q：流量[m³/s] ／ H：有効落差[m] ／ η：総合効率","note":"ペルトン(高落差)・フランシス(中)・カプラン(低)！"},{"f":"熱効率 η = (3600×P[kW]) ÷ (B[kg/h]×H[kJ/kg])","u":"復水器で真空度を高め、コンバインドサイクルで効率50〜60%！","note":"節炭器(給水)・過熱器(蒸気)・空気予熱器の順！"},{"f":"質量欠損エネルギー E[J] = Δm[kg] × c[m/s]²","u":"軽水炉(BWR/PWR)の減速材・冷却材は軽水","note":"PWRは蒸気発生器あり、BWRは原子炉内で直接沸騰！"}]},{"id":"P2-7","area":12,"num":34,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"変電・雷対策・送電線の応用","enemyName":"サージ・ファントム","enemyIcon":"🕸️","isBoss":false,"qids":["q-17","q-234","q-72","q-243","q-69"],"briefing":[{"f":"NAS電池(高密度・高温作動) ／ 風力出力 P ∝ 風速 v³","u":"太陽光・風力・蓄電池の系統特性","note":"風力発電の出力は風速の3乗に比例！"},{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"},{"f":"酸化亜鉛(ZnO)避雷器：雷サージ時のみ低抵抗→大地へ放電","u":"架空地線・埋設地線・不平衡絶縁で雷害防止","note":"続流を瞬時に遮断できるのがZnO避雷器の強み！"}]},{"id":"P2-8","area":12,"num":35,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"地中ケーブルと電線路応用","enemyName":"フェランチ・ゴーレム","enemyIcon":"📉","isBoss":false,"qids":["q-71","q-147","q-149","q-189","q-129"],"briefing":[{"f":"たるみ D[m] = W S²÷(8T) ／ 実長 L[m] = S + 8D²÷(3S)","u":"S：径間[m] ／ W：単位荷重[N/m] ／ T：水平張力[N]","note":"たるみは径間 S の2乗に比例、張力 T に反比例！"},{"f":"フェランチ効果抑制：分路リアクトル(ShR) ／ シース損低減：クロスボンド","u":"誘電体損 Wd = ω C V² tanδ","note":"CVケーブルは低誘電損・保守容易で主力！"},{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"}]},{"id":"P2-9","area":12,"num":36,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"電圧降下・力率改善・配電SVR","enemyName":"リアクトル・ビースト","enemyIcon":"💥","isBoss":false,"qids":["q-194","q-196","q-67","q-70","q-193"],"briefing":[{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"},{"f":"配電線電圧調整：自動電圧調整器(SVR) ／ スポットNW：ネットワークプロテクタ","u":"逆潮流による電圧上昇はSVRや進み力率制御で抑制","note":"単相3線式は中性線断線で軽負荷側の電圧が異常上昇！"}]},{"id":"P2-10","area":12,"num":37,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"【BOSS】%Z短絡・電力過去問ロード","enemyName":"50万V・オーバーロード","enemyIcon":"👑","isBoss":true,"qids":["q-198","q-247","q-130","q-191","q-242"],"briefing":[{"f":"短絡電流 Is[A] = (100÷%Z)×In ／ 短絡容量 Ps = (100÷%Z)×Pn","u":"%Zの換算：%Z₂ = %Z₁ × (P₂ ÷ P₁)","note":"%Zが小さいほど短絡電流は大きくなる！"},{"f":"絶縁油(鉱油・シリコーン油)とSF₆ガスの絶縁・冷却特性","u":"絶縁階級と耐熱温度区分","note":"劣化診断には油中ガス分析・誘電正接tanδ測定！"},{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"}]},{"id":"P3-1","area":13,"num":38,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"直流機・変圧器の基礎","enemyName":"トランス・スライム","enemyIcon":"🔌","isBoss":false,"qids":["q-158","q-38","q-11","q-6","q-99","q-84","q-39"],"briefing":[{"f":"直巻電動機：磁気未飽和で Φ ∝ I ⇒ トルク T ∝ I²（無負荷暴走！）","u":"大始動トルクだが無負荷運転は厳禁","note":"ユニバーサルモータは直巻構造＋積層鉄心でAC/DC両用！"},{"f":"逆起電力 E = V − IaRa ／ 回転数 N ∝ (V − IaRa) ÷ Φ","u":"分巻発電機の自己励磁確立には「残留磁束」が不可欠！","note":"界磁磁束 Φ を弱めると回転数 N は上昇！"},{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"}]},{"id":"P3-2","area":13,"num":39,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"変圧器結線と誘導機の基礎","enemyName":"ローター・ナイト","enemyIcon":"⚙️","isBoss":false,"qids":["q-95","q-83","q-137","q-206","q-100","q-24","q-96"],"briefing":[{"f":"V₁/V₂ = N₁/N₂ = I₂/I₁ ／ V結線出力 Pv = √3 P₁（利用率 86.6%）","u":"電圧変動率 ε = p cosθ + q sinθ","note":"V結線は出力比 57.7%(1/√3)、利用率 86.6%(√3/2)！"},{"f":"同期速度 Ns = 120f ÷ p ／ 回転速度 N = Ns(1 − s)","u":"Y-Δ始動：始動電流・始動トルクともに 1/3 倍！","note":"インバータ速度制御は磁束一定を保つ V/f 一定制御！"},{"f":"電力比 P₂ : Pc₂ : Pm = 1 : s : (1 − s) ／ 比例推移 r₂ ÷ s = 一定","u":"巻線形はスリップリング＆ブラシで外部抵抗を接続","note":"二次銅損は滑り s 倍、出力は (1−s) 倍！"}]},{"id":"P3-3","area":13,"num":40,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"同期機構造と特殊モータ","enemyName":"ステッピング・ウィザード","enemyIcon":"🎛️","isBoss":false,"qids":["q-132","q-40","q-204","q-90","q-94","q-98"],"briefing":[{"f":"電力比 P₂ : Pc₂ : Pm = 1 : s : (1 − s) ／ 比例推移 r₂ ÷ s = 一定","u":"巻線形はスリップリング＆ブラシで外部抵抗を接続","note":"二次銅損は滑り s 倍、出力は (1−s) 倍！"},{"f":"タービン発電機(高速・円筒形) ／ 水車発電機(低速・突極形)","u":"同期速度 Ns = 120f ÷ p（極数が多いほど低速）","note":"短絡比 K = 1 ÷ Xpu が大きいと電圧変動小・大型化！"},{"f":"SRM(希土類磁石なし・突極鉄心) ／ ステッピング(1パルス＝ステップ角)","u":"ブラシレスDC・サーボ・リニアモータの特性","note":"各特殊モータの構造キーワードを1対1で記憶！"}]},{"id":"P3-4","area":13,"num":41,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"パワエレ・蓄電・電動機応用","enemyName":"インバータ・ゴーレム","enemyIcon":"💡","isBoss":false,"qids":["q-97","q-101","q-37","q-212","q-257","q-157"],"briefing":[{"f":"SCR(逆阻止・自己消弧不可) ／ IGBT(高耐圧・テイル電流) ／ MOSFET(超高速)","u":"AC→DC(整流)・DC→AC(インバータ)・DC→DC(チョッパ)","note":"自己消弧できる素子とできない素子(SCR)を区別！"},{"f":"PCS：停電時の単独運転を検出し系統から自動解列！","u":"MPPT（最大電力点追従制御）で発電量を最大化","note":"系統連系保護（OVGR・単独運転検出）は超頻出！"},{"f":"電気二重層キャパシタ：エネルギー密度小・出力密度大・長寿命","u":"燃料電池：水素と酸素の化学反応で直流電力を発生","note":"二次電池とキャパシタ・燃料電池の違いを比較！"}]},{"id":"P3-5","area":13,"num":42,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"【中ボス】照明・制御・論理総決算","enemyName":"四機融合・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-251","q-208","q-153","q-154","q-156","q-93"],"briefing":[{"f":"照度 E[lx] = (I÷r²)cosθ ／ 水平面照度 Eh = (I÷h²)cos³θ","u":"光束 F[lm] = 4πI ／ 照度 E = F÷A","note":"高さ h 指定なら cos³θ！距離 r の2乗に反比例！"},{"f":"誘導加熱：高周波ほど表皮効果で表面加熱 ／ 誘電加熱：絶縁体を内部加熱","u":"浸透深さ δ ∝ 1 ÷ √f","note":"金属→誘導加熱、非導体(木・樹脂)→誘電加熱！"},{"f":"フィードバック伝達関数 W(s) = G(s) ÷ (1 + G(s)H(s))","u":"P(比例)・I(積分：定常偏差0)・D(微分：速応性改善)","note":"開ループと閉ループの違い、ブロック線図の簡約！"}]},{"id":"P3-6","area":13,"num":43,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"直流機・変圧器の特性計算","enemyName":"鉄損銅損・ドレイク","enemyIcon":"📐","isBoss":false,"qids":["q-200","q-202","q-22","q-23","q-5","q-199"],"briefing":[{"f":"逆起電力 E = V − IaRa ／ 回転数 N ∝ (V − IaRa) ÷ Φ","u":"分巻発電機の自己励磁確立には「残留磁束」が不可欠！","note":"界磁磁束 Φ を弱めると回転数 N は上昇！"},{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"}]},{"id":"P3-7","area":13,"num":44,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"変圧器・誘導機の応用特性","enemyName":"すべり・ワイバーン","enemyIcon":"🌀","isBoss":false,"qids":["q-211","q-213","q-21","q-85","q-205","q-88"],"briefing":[{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"},{"f":"V₁/V₂ = N₁/N₂ = I₂/I₁ ／ V結線出力 Pv = √3 P₁（利用率 86.6%）","u":"電圧変動率 ε = p cosθ + q sinθ","note":"V結線は出力比 57.7%(1/√3)、利用率 86.6%(√3/2)！"},{"f":"同期速度 Ns = 120f ÷ p ／ 回転速度 N = Ns(1 − s)","u":"Y-Δ始動：始動電流・始動トルクともに 1/3 倍！","note":"インバータ速度制御は磁束一定を保つ V/f 一定制御！"}]},{"id":"P3-8","area":13,"num":45,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"同期機の構造・並列特性","enemyName":"V曲線・センチネル","enemyIcon":"📊","isBoss":false,"qids":["q-214","q-215","q-86","q-133","q-203"],"briefing":[{"f":"タービン発電機(高速・円筒形) ／ 水車発電機(低速・突極形)","u":"同期速度 Ns = 120f ÷ p（極数が多いほど低速）","note":"短絡比 K = 1 ÷ Xpu が大きいと電圧変動小・大型化！"},{"f":"同期発電機：過励磁→遅れ電流 ／ 同期電動機(調相機)：過励磁→進み電流","u":"出力 P = (EV ÷ Xs) sinδ ／ V曲線（位相特性曲線）","note":"並列運転条件：電圧・周波数・位相・相回転の一致！"}]},{"id":"P3-9","area":13,"num":46,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"同期機応用・パワエレ・蓄電","enemyName":"サイリスタ・メイジ","enemyIcon":"💻","isBoss":false,"qids":["q-87","q-91","q-256","q-250","q-252"],"briefing":[{"f":"同期発電機：過励磁→遅れ電流 ／ 同期電動機(調相機)：過励磁→進み電流","u":"出力 P = (EV ÷ Xs) sinδ ／ V曲線（位相特性曲線）","note":"並列運転条件：電圧・周波数・位相・相回転の一致！"},{"f":"直流機・変圧器・誘導機・同期機の損失と効率・特性比較","u":"効率 η = 出力 ÷ (出力 + 損失)","note":"4大電気機器の原理と違いを横断チェック！"},{"f":"SCR(逆阻止・自己消弧不可) ／ IGBT(高耐圧・テイル電流) ／ MOSFET(超高速)","u":"AC→DC(整流)・DC→AC(インバータ)・DC→DC(チョッパ)","note":"自己消弧できる素子とできない素子(SCR)を区別！"}]},{"id":"P3-10","area":13,"num":47,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"【BOSS】照明・電熱・機械過去問ロード","enemyName":"完全同期・エンペラー","enemyIcon":"👑","isBoss":true,"qids":["q-136","q-135","q-155","q-209","q-207"],"briefing":[{"f":"照度 E[lx] = (I÷r²)cosθ ／ 水平面照度 Eh = (I÷h²)cos³θ","u":"光束 F[lm] = 4πI ／ 照度 E = F÷A","note":"高さ h 指定なら cos³θ！距離 r の2乗に反比例！"},{"f":"誘導加熱：高周波ほど表皮効果で表面加熱 ／ 誘電加熱：絶縁体を内部加熱","u":"浸透深さ δ ∝ 1 ÷ √f","note":"金属→誘導加熱、非導体(木・樹脂)→誘電加熱！"},{"f":"16進→10進：A=10, B=11, C=12, D=13, E=14, F=15 ／ ド・モルガン則","u":"論理ゲート AND・OR・NAND・NOR・XOR の真理値表","note":"2進4桁 ＝ 16進1桁 で一瞬変換！"}]},{"id":"P4-1","area":14,"num":48,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"電気工作物と事業法の基礎","enemyName":"工作物・スライム","enemyIcon":"📜","isBoss":false,"qids":["q-113","q-118","q-12","q-160","q-258","q-268","q-163"],"briefing":[{"f":"一般用：600V以下受電・同一構内 ／ 小規模事業用：太陽光10〜50kW未満","u":"電験三種は5万V未満（発電所5000kW未満）の保安監督","note":"一般用・小規模事業用・自家用・事業用の境界を整理！"},{"f":"感電死傷・波及事故(3000V以上)：24時間以内速報・30日以内詳報","u":"第一種電気工事士：最大電力500kW未満の自家用工事","note":"報告期限「24時間・30日」と第一種「500kW未満」は鉄板！"}]},{"id":"P4-2","area":14,"num":49,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"事故報告・工事士法と接地","enemyName":"報告規則・ナイト","enemyIcon":"📋","isBoss":false,"qids":["q-164","q-42","q-218","q-230","q-114","q-43","q-138"],"briefing":[{"f":"感電死傷・波及事故(3000V以上)：24時間以内速報・30日以内詳報","u":"第一種電気工事士：最大電力500kW未満の自家用工事","note":"報告期限「24時間・30日」と第一種「500kW未満」は鉄板！"},{"f":"A種10Ω以下 ／ B種150÷Ig ／ C種10Ω以下 ／ D種100Ω以下","u":"C・D種は0.5秒以内遮断の漏電遮断器で 500Ω以下 に緩和！","note":"接地は「安全かつ確実に大地に通ずる」ことが大原則！"}]},{"id":"P4-3","area":14,"num":50,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"絶縁抵抗・耐力試験と変電","enemyName":"アース・ガーディアン","enemyIcon":"🌍","isBoss":false,"qids":["q-119","q-28","q-105","q-161","q-111","q-228"],"briefing":[{"f":"絶縁抵抗：0.1／0.2／0.4 MΩ以上 ／ 漏えい電流≦最大供給電流の1/2000","u":"耐力試験(10分間)：7000V以下は1.5倍、7000V超〜6万V非接地は1.25倍","note":"単相3線100/200Vは対地150V以下なので0.1MΩ以上！"},{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"}]},{"id":"P4-4","area":14,"num":51,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"変電設備と配線・地中・風圧","enemyName":"PAS・センチネル","enemyIcon":"🚧","isBoss":false,"qids":["q-229","q-269","q-115","q-109","q-44","q-261"],"briefing":[{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"},{"f":"接近・交さ時は「混触」による感電・火災防止 ／ 電線太さ・離隔規定","u":"サイバーセキュリティは運転管理する「電子計算機」が対象","note":"低圧屋内配線・屋外配線の離隔距離と保護条件をチェック！"},{"f":"直接埋設深さ：重量物圧力あり 1.2m以上 ／ 圧力なし 0.6m以上","u":"高圧・特高地中線の離隔は原則0.3m以上（耐火隔壁等で0m可）","note":"「車両圧力あり1.2m、なし0.6m」は超頻出数値！"}]},{"id":"P4-5","area":14,"num":52,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"【中ボス】電圧・需給・負荷率総決算","enemyName":"電技解釈・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-236","q-260","q-116","q-120","q-112","q-41"],"briefing":[{"f":"架空電線の最低高さ・支線安全率・電磁誘導障害防止規定","u":"道路横断6m・鉄道横断6.5m・その他5m以上","note":"高圧・特高の離隔・高さ・誘導電圧上限を整理！"},{"f":"標準電圧：100Vは 101±6V（95〜107V）／ 200Vは 202±20V（182〜222V）","u":"直流流出防止変圧器省略条件：直流側が非接地式電路など","note":"「101±6V、202±20V」は絶対暗記数値！"},{"f":"不断の供給維持：適量の「供給予備力」保持 ／ 節電取引＝ネガワット取引","u":"電力広域的運営推進機関・需給バランス規定","note":"電気の同時同量と供給信頼度の用語を押さえよう！"}]},{"id":"P4-6","area":14,"num":53,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"接地・絶縁・配線安全の応用","enemyName":"メガオーム・ゴーレム","enemyIcon":"🔍","isBoss":false,"qids":["q-217","q-219","q-222","q-223","q-106"],"briefing":[{"f":"A種10Ω以下 ／ B種150÷Ig ／ C種10Ω以下 ／ D種100Ω以下","u":"C・D種は0.5秒以内遮断の漏電遮断器で 500Ω以下 に緩和！","note":"接地は「安全かつ確実に大地に通ずる」ことが大原則！"},{"f":"絶縁抵抗：0.1／0.2／0.4 MΩ以上 ／ 漏えい電流≦最大供給電流の1/2000","u":"耐力試験(10分間)：7000V以下は1.5倍、7000V超〜6万V非接地は1.25倍","note":"単相3線100/200Vは対地150V以下なので0.1MΩ以上！"},{"f":"接近・交さ時は「混触」による感電・火災防止 ／ 電線太さ・離隔規定","u":"サイバーセキュリティは運転管理する「電子計算機」が対象","note":"低圧屋内配線・屋外配線の離隔距離と保護条件をチェック！"}]},{"id":"P4-7","area":14,"num":54,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"地中線・風圧荷重・電線路安全","enemyName":"強風荷重・ワイバーン","enemyIcon":"🌪️","isBoss":false,"qids":["q-110","q-26","q-139","q-107","q-231"],"briefing":[{"f":"接近・交さ時は「混触」による感電・火災防止 ／ 電線太さ・離隔規定","u":"サイバーセキュリティは運転管理する「電子計算機」が対象","note":"低圧屋内配線・屋外配線の離隔距離と保護条件をチェック！"},{"f":"直接埋設深さ：重量物圧力あり 1.2m以上 ／ 圧力なし 0.6m以上","u":"高圧・特高地中線の離隔は原則0.3m以上（耐火隔壁等で0m可）","note":"「車両圧力あり1.2m、なし0.6m」は超頻出数値！"},{"f":"甲種980Pa ／ 乙種490Pa(氷雪6mm両側+12mm) ／ 丙種490Pa(人家多)","u":"支線張力 T = 水平荷重 ÷ sinθ","note":"電線に氷雪6mm付着で見かけ直径は +12mm！"}]},{"id":"P4-8","area":14,"num":55,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"標準電圧・需給規定と電線路","enemyName":"逆潮流・ファントム","enemyIcon":"☀️","isBoss":false,"qids":["q-232","q-103","q-259","q-104","q-25"],"briefing":[{"f":"架空電線の最低高さ・支線安全率・電磁誘導障害防止規定","u":"道路横断6m・鉄道横断6.5m・その他5m以上","note":"高圧・特高の離隔・高さ・誘導電圧上限を整理！"},{"f":"標準電圧：100Vは 101±6V（95〜107V）／ 200Vは 202±20V（182〜222V）","u":"直流流出防止変圧器省略条件：直流側が非接地式電路など","note":"「101±6V、202±20V」は絶対暗記数値！"},{"f":"不断の供給維持：適量の「供給予備力」保持 ／ 節電取引＝ネガワット取引","u":"電力広域的運営推進機関・需給バランス規定","note":"電気の同時同量と供給信頼度の用語を押さえよう！"}]},{"id":"P4-9","area":14,"num":56,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"需要率・不等率・電圧降下計算","enemyName":"デマンド・メイジ","enemyIcon":"📈","isBoss":false,"qids":["q-224","q-225","q-263","q-162","q-226"],"briefing":[{"f":"需要率 = 最大÷設備 ／ 負荷率 = 平均÷最大 ／ 不等率 = 各最大和÷合成最大(≧1)","u":"合成最大需要電力 = 個々の最大需要電力の和 ÷ 不等率","note":"不等率だけは必ず 1 以上！他2つは 100% 以下！"},{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"}]},{"id":"P4-10","area":14,"num":57,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"【BOSS】連系・幹線・法規過去問ロード","enemyName":"保安規程・レックス","enemyIcon":"👑","isBoss":true,"qids":["q-264","q-117","q-108","q-159","q-7"],"briefing":[{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"},{"f":"PCS：停電時の単独運転を検出し系統から自動解列！","u":"MPPT（最大電力点追従制御）で発電量を最大化","note":"系統連系保護（OVGR・単独運転検出）は超頻出！"},{"f":"電動機幹線の許容電流・過電流遮断器定格（3倍＋他負荷 or 2.5倍）","u":"IM > 50Aは1.1倍、IM ≦ 50Aは1.25倍を加算","note":"幹線太さと遮断器容量の2つの式を区別！"}]}];
+
+    function sanitizePastLightFbQuestion(qText, qid) {
+      let s = String(qText || '');
+      if (qid === 'q-63') s = s.replace(/（テスラ）/g, '');
+      s = s.replace(/（(?:分数または)?小数第[12]位まで(?:，ただし)?/g, m => m.includes('ただし') ? '（ただし' : '');
+      s = s.replace(/（(?:分数または)?小数第[12]位まで）/g, '');
+      return s.trim();
+    }
+
+    (function buildPastLightStages() {
+      const srcList = (typeof DEFAULT_DATA !== 'undefined' && Array.isArray(DEFAULT_DATA.questions)) ? DEFAULT_DATA.questions : [];
+      const qById = Object.create(null);
+      srcList.forEach(q => { if (q && q.id) qById[q.id] = q; });
+      const tierLookup = (typeof PAST_EXAM_TIER_MAP !== 'undefined' && PAST_EXAM_TIER_MAP) ? PAST_EXAM_TIER_MAP : {};
+
+      PAST_LIGHT_STAGE_SPECS.forEach(spec => {
+        const builtQs = [];
+        spec.qids.forEach((qid, idx) => {
+          const src = qById[qid];
+          if (!src) return;
+          const qTier = tierLookup[qid] || spec.tierGroup || 'must';
+          const step1Hint = (spec.briefing && spec.briefing[idx % spec.briefing.length]) ? spec.briefing[idx % spec.briefing.length].f : '';
+          if (src.type === 'multiple-choice' && Array.isArray(src.choices) && src.choices.length >= 4) {
+            builtQs.push({
+              q: String(src.question || ''),
+              choices: src.choices.map(c => String(c)),
+              ans: typeof src.correctChoiceIndex === 'number' ? src.correctChoiceIndex : 0,
+              exp: String(src.explanation || ''),
+              sourceExam: String(src.sourceExam || '電験三種 本試験過去問'),
+              sourceQid: qid,
+              tier: qTier,
+              isPastLight: true,
+              isPastLightMc: true,
+              step1: step1Hint
+            });
+          } else {
+            const fbChoices = PAST_FB_CHOICES_MAP[qid];
+            if (!fbChoices || fbChoices.length !== 4) return;
+            builtQs.push({
+              q: sanitizePastLightFbQuestion(src.question, qid),
+              choices: fbChoices.slice(),
+              ans: 0,
+              exp: String(src.explanation || ''),
+              sourceExam: String(src.sourceExam || '電験三種 本試験過去問').replace(/（穴埋め化）/g, '・4択ライト'),
+              sourceQid: qid,
+              tier: qTier,
+              isPastLight: true,
+              isPastLightMc: false,
+              step1: step1Hint
+            });
+          }
+        });
+        if (builtQs.length > 0) {
+          STAGES.push({
+            id: spec.id,
+            area: spec.area,
+            num: spec.num,
+            chapter: 2,
+            sector: spec.sector,
+            areaName: spec.areaName,
+            tierGroup: spec.tierGroup,
+            title: spec.title,
+            enemyName: spec.enemyName,
+            enemyIcon: spec.enemyIcon,
+            isBoss: !!spec.isBoss,
+            isPastLight: true,
+            briefing: spec.briefing,
+            questions: builtQs
+          });
+        }
+      });
+    })();
+
+
     // ===== 電験デバイスガチャ（全12種） =====
     const GACHA_ITEMS = [
       { id: 'g1', rarity: 'SSR', icon: '👑', name: '伝説の酸化亜鉛避雷器(ZnO)', buff: '攻撃力 +15%', atk: 15, color: 'from-amber-400 to-rose-500 border-amber-300' },
@@ -22895,13 +22980,20 @@
         collection: Array.isArray(parsed.collection) ? parsed.collection : [],
         taBest: typeof parsed.taBest === 'number' ? parsed.taBest : 0,
         dungeonBest: typeof parsed.dungeonBest === 'number' ? parsed.dungeonBest : 0,
-        freeMode: !!parsed.freeMode
+        freeMode: !!parsed.freeMode,
+        lap: (typeof parsed.lap === 'number' && parsed.lap >= 1) ? Math.floor(parsed.lap) : 1,
+        lapHistory: Array.isArray(parsed.lapHistory) ? parsed.lapHistory : [],
+        totalClearsByStage: (parsed.totalClearsByStage && typeof parsed.totalClearsByStage === 'object') ? parsed.totalClearsByStage : {},
+        choiceMode: (parsed.choiceMode === '4' || parsed.choiceMode === '5' || parsed.choiceMode === 'auto') ? parsed.choiceMode : 'auto'
       };
     }
 
     function saveRichness(s) {
       if (!s) return -1;
-      return Object.keys(s.cleared || {}).length * 10000 + (s.xp || 0) * 10 + (s.collection || []).length * 100 + (s.coins || 0);
+      const lapScore = Math.max(0, (s.lap || 1) - 1) * 5000000;
+      const totalClears = Object.values(s.totalClearsByStage || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+      const curClears = Object.keys(s.cleared || {}).length;
+      return lapScore + totalClears * 20000 + curClears * 10000 + (s.xp || 0) * 10 + (s.collection || []).length * 100 + (s.coins || 0);
     }
 
     function readCookieSave() {
@@ -22988,7 +23080,7 @@
         valid.sort((a, b) => saveRichness(b) - saveRichness(a));
         return valid[0];
       }
-      return { cleared: {}, coins: 120, xp: 0, collection: [], taBest: 0, dungeonBest: 0, freeMode: false };
+      return { cleared: {}, coins: 120, xp: 0, collection: [], taBest: 0, dungeonBest: 0, freeMode: false, lap: 1, lapHistory: [], totalClearsByStage: {}, choiceMode: 'auto' };
     }
 
     let save = loadSave();
@@ -23161,6 +23253,9 @@
       stageId: null,
       showSavePanel: false,
       saveMsg: '',
+      questChapter: null, // null => auto ('past' if basic >= 12 or lap >= 2 else 'past' / 'basic')
+      pastSubjFilter: 'すべて',
+      showLapConfirm: false,
       // Battle state
       qIdx: 0,
       enemyHp: 100,
@@ -23205,15 +23300,126 @@
       return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
+    // ===== 🔄 無限周回（2周目・3周目・N周目）メタ＆ユーティリティ =====
+    function getLapMeta(lapInput) {
+      const lap = Math.max(1, Math.floor(Number(lapInput || save.lap || 1)));
+      if (lap === 1) return { lap: 1, label: '1周目', title: '🌱 基礎＆ライト', coinMult: 1.0, enemyHpMult: 1.0, lapAtkBonus: 0, modeHint: '4択ライト' };
+      if (lap === 2) return { lap: 2, label: '2周目', title: '🔥 強化＆シャッフル', coinMult: 1.5, enemyHpMult: 1.15, lapAtkBonus: 10, modeHint: '4択シャッフル・報酬1.5倍' };
+      if (lap === 3) return { lap: 3, label: '3周目', title: '👑 本試験5択マスター', coinMult: 2.0, enemyHpMult: 1.25, lapAtkBonus: 20, modeHint: '5択本番モード・報酬2.0倍' };
+      if (lap === 4) return { lap: 4, label: '4周目', title: '💎 電験グランドマスター', coinMult: 2.5, enemyHpMult: 1.35, lapAtkBonus: 30, modeHint: '5択本番モード・報酬2.5倍' };
+      return {
+        lap,
+        label: `${lap}周目`,
+        title: `⚡ 伝説の電験神 (${lap}周目)`,
+        coinMult: 3.0,
+        enemyHpMult: 1.4,
+        lapAtkBonus: Math.min(80, (lap - 1) * 10),
+        modeHint: '5択本番・報酬3.0倍MAX'
+      };
+    }
+
+    function getStageTotalClears(stageId) {
+      const recorded = Number((save.totalClearsByStage && save.totalClearsByStage[stageId]) || 0);
+      if (recorded > 0) return recorded;
+      return save.cleared && save.cleared[stageId] ? 1 : 0;
+    }
+
+    function getTotalClearsAllLaps() {
+      let total = 0;
+      const seen = Object.create(null);
+      Object.keys(save.totalClearsByStage || {}).forEach(id => {
+        total += Number(save.totalClearsByStage[id]) || 0;
+        seen[id] = true;
+      });
+      Object.keys(save.cleared || {}).forEach(id => {
+        if (!seen[id]) total += 1;
+      });
+      return total;
+    }
+
+    function getActiveChapter() {
+      if (ui.questChapter === 'basic' || ui.questChapter === 'past') return ui.questChapter;
+      const basicStages = STAGES.filter(s => !s.chapter || s.chapter === 1);
+      const basicCleared = basicStages.filter(s => !!save.cleared[s.id]).length;
+      // 基礎編を12戦以上クリア済、または2周目以降なら過去問ライト編を即表示！
+      return (basicCleared >= 12 || (save.lap || 1) >= 2) ? 'past' : 'past';
+    }
+
+    function setQuestChapter(ch) {
+      ui.questChapter = (ch === 'basic' || ch === 'past') ? ch : 'past';
+      render();
+    }
+
+    function setPastSubjectFilter(subj) {
+      ui.pastSubjFilter = subj || 'すべて';
+      render();
+    }
+
+    function setChoiceMode(mode) {
+      if (mode === 'auto' || mode === '4' || mode === '5') {
+        save.choiceMode = mode;
+        persist();
+        render();
+      }
+    }
+
+    function toggleLapConfirm(forceVal) {
+      ui.showLapConfirm = typeof forceVal === 'boolean' ? forceVal : !ui.showLapConfirm;
+      render();
+    }
+
+    function startNextLap() {
+      const curLap = Math.max(1, save.lap || 1);
+      const clearedIds = Object.keys(save.cleared || {});
+      const clearedStars = clearedIds.reduce((acc, id) => acc + (Number(save.cleared[id]) || 0), 0);
+      if (!save.totalClearsByStage || typeof save.totalClearsByStage !== 'object') save.totalClearsByStage = {};
+      clearedIds.forEach(id => {
+        save.totalClearsByStage[id] = Math.max(Number(save.totalClearsByStage[id]) || 0, 1);
+      });
+      if (!Array.isArray(save.lapHistory)) save.lapHistory = [];
+      save.lapHistory.push({
+        lap: curLap,
+        clearedCount: clearedIds.length,
+        totalStages: STAGES.length,
+        stars: clearedStars,
+        endedAt: new Date().toISOString().slice(0, 10)
+      });
+      save.lap = curLap + 1;
+      save.cleared = {};
+      const lapBonusCoins = Math.min(500, 150 + clearedIds.length * 10);
+      save.coins += lapBonusCoins;
+      save.xp += 100;
+      ui.showLapConfirm = false;
+      ui.screen = 'map';
+      persist();
+      if (window.D3HAPTIC && typeof window.D3HAPTIC.success === 'function') window.D3HAPTIC.success();
+      spawnFx(`👑 ${save.lap}周目スタート!! +${lapBonusCoins}🪙`, true, true);
+      render();
+    }
+
     function isStageUnlocked(stage) {
       if (save.freeMode) return true;
       if (stage.id === '1-1' || stage.id === '2-1' || stage.id === '3-1' || stage.id === '4-1') return true;
+      if (stage.id === 'P1-1' || stage.id === 'P2-1' || stage.id === 'P3-1' || stage.id === 'P4-1') return true;
       if (stage.id === 'FINAL') {
         const allBosses = ['1-4', '2-4', '3-4', '4-4'].every(id => !!save.cleared[id]);
-        return allBosses || Object.keys(save.cleared || {}).length >= 12;
+        const basicCleared = STAGES.filter(s => (!s.chapter || s.chapter === 1) && !!save.cleared[s.id]).length;
+        return allBosses || basicCleared >= 12 || (save.lap || 1) >= 2;
       }
       const prev = STAGES.find(s => s.num === stage.num - 1 && s.area === stage.area);
       return prev ? !!save.cleared[prev.id] : true;
+    }
+
+    function findNextStage(st) {
+      if (!st) return null;
+      const sameAreaNext = STAGES.find(s => s.area === st.area && s.num === st.num + 1);
+      if (sameAreaNext) return sameAreaNext;
+      if (st.chapter === 2) {
+        const nextAreaFirst = STAGES.find(s => s.chapter === 2 && s.num === st.num + 1);
+        return nextAreaFirst || null;
+      }
+      if (st.id === 'FINAL') return STAGES.find(s => s.id === 'P1-1') || null;
+      return STAGES.find(s => (!s.chapter || s.chapter === 1) && s.num === st.num + 1) || null;
     }
 
     function openRandomStage() {
@@ -23226,22 +23432,29 @@
     function getLevelInfo() {
       const lv = Math.floor(save.xp / 200) + 1;
       const cur = save.xp % 200;
-      const clearedCount = Object.keys(save.cleared).length;
-      const rank = clearedCount >= 17 ? '👑 第三種電気主任技術者（完全制覇）'
+      const clearedCount = Object.keys(save.cleared || {}).length;
+      const basicCleared = STAGES.filter(s => (!s.chapter || s.chapter === 1) && !!save.cleared[s.id]).length;
+      const pastCleared = STAGES.filter(s => s.chapter === 2 && !!save.cleared[s.id]).length;
+      const lap = save.lap || 1;
+      const rank = lap >= 3 ? `👑 電験グランドマスター(${lap}周目)`
+        : clearedCount >= STAGES.length ? '👑 全57戦・完全制覇マスター'
+        : pastCleared >= 20 ? '🏛️ 過去問ライト制覇エース'
+        : basicCleared >= 17 ? '🏆 基礎編コンプリート技術者'
         : clearedCount >= 12 ? '⚖️ 電力系統スペシャリスト'
         : clearedCount >= 8 ? '⚙️ 変電所チーフエンジニア'
         : clearedCount >= 4 ? '⚡ 高圧受電チャレンジャー'
         : '🔰 見習い電気技術者';
-      return { lv, cur, next: 200, pct: Math.round((cur / 200) * 100), rank, clearedCount };
+      return { lv, cur, next: 200, pct: Math.round((cur / 200) * 100), rank, clearedCount, basicCleared, pastCleared, lap, totalClearsAllLaps: getTotalClearsAllLaps() };
     }
 
-    // ===== 攻撃力バフ実効計算 =====
+    // ===== 攻撃力バフ実効計算（ガチャ設備 ＋ 周回ボーナス） =====
     function getOwnedAttackItems() {
       return GACHA_ITEMS.filter(item => item.atk > 0 && save.collection.includes(item.id));
     }
 
     function getAttackBonusPercent() {
-      return getOwnedAttackItems().reduce((sum, item) => sum + item.atk, 0);
+      const itemAtk = getOwnedAttackItems().reduce((sum, item) => sum + item.atk, 0);
+      return itemAtk + getLapMeta(save.lap).lapAtkBonus;
     }
 
     function getAttackMultiplier() {
@@ -23342,7 +23555,7 @@
                   ? window.renderNotebookFormula(q._step1 || bestBrief.f, { unitLine: q.unitLine || (bestBrief && bestBrief.u) || '', compact: true, accent: 'emerald' })
                   : `<span class="text-slate-200">本試験の条文・原理・条件を整理して判断する</span>`}
               </div>
-              <div><span class="font-mono font-extrabold text-amber-300">STEP 2【計算・根拠】</span> ${escGreekRuby(q.exp)}</div>
+              <div><span class="font-mono font-extrabold text-amber-300">STEP 2【計算・根拠】</span> ${escGreekRuby(mapExplanationChoiceRefs(q.exp, q, ui.choiceOrder))}</div>
               <div><span class="font-mono font-extrabold text-emerald-300">STEP 3【結論】</span> したがって正解は <strong class="text-emerald-200">「${escGreekRuby(q.choices[q.ans])}」</strong></div>
             </div>
           </div>
@@ -23352,7 +23565,7 @@
             <div class="font-extrabold text-slate-300">📋 全選択肢チェック</div>
             <div class="space-y-1">
               ${ui.choiceOrder.map((origIdx, dispIdx) => {
-                const label = q.choices.length === 5 ? `(${dispIdx + 1})` : (['A', 'B', 'C', 'D', 'E'][dispIdx] || String(dispIdx + 1));
+                const label = ui.choiceOrder.length === 5 ? `(${dispIdx + 1})` : (['A', 'B', 'C', 'D', 'E'][dispIdx] || String(dispIdx + 1));
                 const isAns = origIdx === q.ans;
                 const isMine = origIdx === chosenIdx;
                 const tag = isAns
@@ -23680,11 +23893,52 @@
       ]
     };
 
-    function makeChoiceOrder(q) {
+    function shouldUseLight4Choice(q) {
+      if (!q || !q.isPastLightMc || !Array.isArray(q.choices) || q.choices.length !== 5) return false;
+      if (save.choiceMode === '4') return true;
+      if (save.choiceMode === '5') return false;
+      // auto mode: 1周目・2周目は4択ライト、3周目以降は本番5択！
+      return (save.lap || 1) < 3;
+    }
+
+    function makeChoiceOrder(q, seedOffset = 0) {
       const len = (q && Array.isArray(q.choices) && q.choices.length) ? q.choices.length : 4;
       const arr = Array.from({ length: len }, (_, i) => i);
+      if (q && q.isPastLightMc && len === 5) {
+        if (shouldUseLight4Choice(q)) {
+          // 4択ライト化：正解＋誤答3つを残す（周回ごとに落とす誤答をローテーション！）
+          const wrongs = arr.filter(i => i !== q.ans);
+          const qHash = String(q.sourceQid || q.q || '').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0);
+          const dropIdx = (qHash + (save.lap || 1) - 1 + seedOffset) % wrongs.length;
+          const keptWrongs = wrongs.filter((_, i) => i !== dropIdx);
+          return shuffle([q.ans, ...keptWrongs]);
+        }
+        return arr; // 本番5択モードは(1)〜(5)の原本順！
+      }
       if (q && q.sourceExam && len === 5) return arr;
       return shuffle(arr);
+    }
+
+    function formatQuestPrompt(q, choiceOrder) {
+      const raw = String((q && q.q) || '');
+      if (!q || !q.isPastLightMc || !Array.isArray(choiceOrder) || choiceOrder.length !== 4) return raw;
+      return raw
+        .replace(/次の[（(]1[)）][～〜\-~][（(]5[)）]のうちから一つ選べ/g, '次のA〜Dのうちから一つ選べ')
+        .replace(/[（(]1[)）][～〜\-~][（(]5[)）]/g, 'A〜D');
+    }
+
+    function mapExplanationChoiceRefs(expText, q, choiceOrder) {
+      const s = String(expText || '');
+      if (!q || !q.isPastLightMc || !Array.isArray(choiceOrder) || !Array.isArray(q.choices)) return s;
+      const isFiveNative = choiceOrder.length === 5 && choiceOrder.every((v, i) => v === i);
+      if (isFiveNative) return s;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      return s.replace(/[（(]([1-5])[)）]/g, (m, d) => {
+        const origIdx = Number(d) - 1;
+        const pos = choiceOrder.indexOf(origIdx);
+        if (pos >= 0) return choiceOrder.length === 5 ? `(${pos + 1})` : `[${letters[pos]}]`;
+        return `[原題(${d})]`;
+      });
     }
 
     function pickQuestVariant(stageId, qIdx, origQ) {
@@ -23696,7 +23950,12 @@
         return { ...origQ, _isVariant: false, _step1: s1, _key: key };
       }
       const pool = [origQ, ...list];
-      const chosenIdx = Math.floor(Math.random() * pool.length);
+      let chosenIdx = Math.floor(Math.random() * pool.length);
+      // 2周目以降は数値アレンジ版を優先ローテーションして毎回新鮮に！
+      if ((save.lap || 1) >= 2 && list.length >= 1) {
+        chosenIdx = ((save.lap || 1) - 1) % pool.length;
+        if (chosenIdx === 0 && Math.random() < 0.75) chosenIdx = 1 + (Math.floor(Math.random() * list.length));
+      }
       const chosen = pool[chosenIdx];
       const s1 = chosen.step1 !== undefined ? chosen.step1 : exactStep1;
       return { ...chosen, _isVariant: chosenIdx > 0, _step1: s1, _key: key };
@@ -23712,10 +23971,11 @@
     function startBattle() {
       const st = STAGES.find(s => s.id === ui.stageId);
       if (!st) return;
+      const lapMeta = getLapMeta(save.lap);
       ui.activeQuestions = shuffle(st.questions.map((origQ, idx) => pickQuestVariant(st.id, idx, origQ)));
       ui.screen = 'battle';
       ui.qIdx = 0;
-      ui.enemyMaxHp = st.questions.length * 100;
+      ui.enemyMaxHp = Math.round(st.questions.length * 100 * lapMeta.enemyHpMult);
       ui.enemyHp = ui.enemyMaxHp;
       ui.playerHp = st.isBoss ? 3 : 3;
       ui.combo = 0;
@@ -23825,15 +24085,20 @@
           const stars = rate >= 1.0 ? 3 : (rate >= 0.75 ? 2 : 1);
           const wasCleared = !!save.cleared[st.id];
           save.cleared[st.id] = Math.max(save.cleared[st.id] || 0, stars);
+          if (!save.totalClearsByStage || typeof save.totalClearsByStage !== 'object') save.totalClearsByStage = {};
+          save.totalClearsByStage[st.id] = (Number(save.totalClearsByStage[st.id]) || 0) + 1;
+          const lapMeta = getLapMeta(save.lap);
           const coinBonus = 1 + save.collection.filter(id => GACHA_ITEMS.find(g => g.id === id)?.buff.includes('コイン')).length * 0.08;
-          const rewardCoins = Math.round((st.isBoss ? 120 : 60) * coinBonus);
-          const rewardXp = st.isBoss ? 150 : 80;
+          const baseCoins = st.isBoss ? 120 : (st.isPastLight ? 70 : 60);
+          const rewardCoins = Math.round(baseCoins * coinBonus * lapMeta.coinMult);
+          const rewardXp = Math.round((st.isBoss ? 150 : 80) * (1 + (lapMeta.lap - 1) * 0.25));
           save.coins += rewardCoins;
           save.xp += rewardXp;
-          ui.lastReward = { passed: true, stars, coins: rewardCoins, xp: rewardXp };
-          const nextSt = STAGES.find(s => s.num === st.num + 1);
+          ui.lastReward = { passed: true, stars, coins: rewardCoins, xp: rewardXp, lapMult: lapMeta.coinMult, totalStageClears: save.totalClearsByStage[st.id] };
+          const nextSt = findNextStage(st);
           ui.lastUnlockedTitle = (!wasCleared && nextSt) ? `Stage ${nextSt.id}「${nextSt.title}」が解放された！` : '';
           persist();
+          if (window.D3HAPTIC && typeof window.D3HAPTIC.success === 'function') window.D3HAPTIC.success();
           spawnFx('🎉 STAGE CLEAR!!', true, true);
         } else {
           ui.lastReward = { passed: false, stars: 0, coins: 15, xp: 20 };
@@ -23985,7 +24250,7 @@
     // ===== Renderers =====
 
     // ===== 🏰 ランダム電力ダンジョン（ローグライク無限迷宮モード） =====
-    const AREA_TO_SUBJ = { 1: '理論', 2: '電力', 3: '機械', 4: '法規' };
+    const AREA_TO_SUBJ = { 1: '理論', 2: '電力', 3: '機械', 4: '法規', 11: '理論', 12: '電力', 13: '機械', 14: '法規' };
 
     function buildDungeonPool(subjectFilter = 'すべて') {
       const pool = [];
@@ -24325,11 +24590,11 @@
                 </div>
               </div>
 
-              <div class="text-base sm:text-lg font-extrabold text-white leading-loose">${escGreekRuby(q.q)}</div>
+              <div class="text-base sm:text-lg font-extrabold text-white leading-loose">${escGreekRuby(formatQuestPrompt(q, dg.choiceOrder))}</div>
 
               <div class="grid ${dgLong ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'} gap-2.5">
                 ${dg.choiceOrder.map((origIdx, dispIdx) => {
-                  const lbl = q.choices.length === 5 ? `(${dispIdx + 1})` : (['A', 'B', 'C', 'D', 'E'][dispIdx] || String(dispIdx + 1));
+                  const lbl = dg.choiceOrder.length === 5 ? `(${dispIdx + 1})` : (['A', 'B', 'C', 'D', 'E'][dispIdx] || String(dispIdx + 1));
                   let cls = 'bg-slate-950/85 border-slate-700 hover:border-purple-400 text-white';
                   if (answered) {
                     if (origIdx === q.ans) cls = 'bg-emerald-500/25 border-emerald-400 text-emerald-200';
@@ -24351,7 +24616,7 @@
                   <div class="p-3.5 rounded-2xl border ${isOk ? 'bg-emerald-500/15 border-emerald-400' : 'bg-rose-500/15 border-rose-400'} space-y-2 text-xs">
                     <div class="font-extrabold ${isOk ? 'text-emerald-300' : 'text-rose-300'}">${isOk ? '⭕ 正解！' : `✕ 不正解（正解：${escGreekRuby(q.choices[q.ans])}）`}</div>
                     ${q._step1 ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(q._step1, { unitLine: q.unitLine || '', compact: true, accent: 'amber' }) : `<div class="font-mono text-amber-300 font-bold leading-loose">📐 公式：${escGreekRuby(q._step1)}</div>`) : ''}
-                    <div class="text-slate-100 leading-loose">💡 ${escGreekRuby(q.exp)}</div>
+                    <div class="text-slate-100 leading-loose">💡 ${escGreekRuby(mapExplanationChoiceRefs(q.exp, q, dg.choiceOrder))}</div>
                   </div>
                   ${!isOk && dg.lastMistakeId && typeof window.renderPersonalCoachWidget === 'function' ? window.renderPersonalCoachWidget(dg.lastMistakeId, true) : ''}
                   <button onclick="GQ.advanceDungeonFloor()"
@@ -24400,12 +24665,13 @@
           <div class="flex items-center gap-3">
             <div onclick="GQ.setScreen('map')" class="cursor-pointer w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 font-extrabold grid place-items-center text-2xl shadow-lg">⚡</div>
             <div>
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="font-extrabold text-base sm:text-lg tracking-tight">電験三種 GRID QUEST</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-extrabold bg-purple-500/25 text-purple-200 border border-purple-400/60">👑 ${lv.lap}周目${getLapMeta(lv.lap).coinMult > 1 ? ` (🪙×${getLapMeta(lv.lap).coinMult.toFixed(1)})` : ''}</span>
                 <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40">Lv.${lv.lv} ${lv.rank}</span>
               </div>
               <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 mt-0.5">
-                <span>🗺️ 制覇 <strong class="text-cyan-300">${lv.clearedCount} / ${STAGES.length}</strong></span>
+                <span>🗺️ 今周回 <strong class="text-cyan-300">${lv.clearedCount}/${STAGES.length}</strong>${lv.totalClearsAllLaps > lv.clearedCount ? ` <span class="text-amber-300">(累計${lv.totalClearsAllLaps}勝)</span>` : ''}</span>
                 <span>🪙 コイン <strong class="text-amber-300">${save.coins}</strong></span>
                 <span>⚔️ 攻撃 <strong class="text-rose-300">+${atkPct}%</strong><span class="text-slate-400">(基礎${baseDmg})</span></span>
                 <span>🏆 ガチャ <strong class="text-emerald-300">${save.collection.length}/${GACHA_ITEMS.length}</strong></span>
@@ -24512,7 +24778,7 @@
 
     function openAreaNextStage(areaId) {
       if (typeof window.setTab === 'function') ui.screen = 'map';
-      const areaStages = STAGES.filter(s => s.area === areaId);
+      const areaStages = STAGES.filter(s => s.area === areaId || s.area === areaId + 10);
       const target = areaStages.find(s => !save.cleared[s.id] && isStageUnlocked(s))
         || areaStages.find(s => isStageUnlocked(s))
         || STAGES[0];
@@ -24526,11 +24792,15 @@
       const lv = getLevelInfo();
       const clearedTotal = lv.clearedCount;
       const pct = Math.round((clearedTotal / STAGES.length) * 100);
-      const a1 = STAGES.filter(s => s.area === 1 && save.cleared[s.id]).length;
-      const a2 = STAGES.filter(s => s.area === 2 && save.cleared[s.id]).length;
-      const a3 = STAGES.filter(s => s.area === 3 && save.cleared[s.id]).length;
-      const a4 = STAGES.filter(s => s.area === 4 && save.cleared[s.id]).length;
-      const finalCleared = !!save.cleared['FINAL'];
+      const a1All = STAGES.filter(s => s.area === 1 || s.area === 11);
+      const a2All = STAGES.filter(s => s.area === 2 || s.area === 12);
+      const a3All = STAGES.filter(s => s.area === 3 || s.area === 13);
+      const a4All = STAGES.filter(s => s.area === 4 || s.area === 14);
+      const a1 = a1All.filter(s => save.cleared[s.id]).length;
+      const a2 = a2All.filter(s => save.cleared[s.id]).length;
+      const a3 = a3All.filter(s => save.cleared[s.id]).length;
+      const a4 = a4All.filter(s => save.cleared[s.id]).length;
+      const finalCleared = !!save.cleared['FINAL'] || clearedTotal >= STAGES.length || (save.lap || 1) >= 2;
 
       const hasG1 = save.collection.includes('g1'); // ZnO避雷器
       const hasG2 = save.collection.includes('g2'); // 超伝導VVVF
@@ -24542,9 +24812,9 @@
       const atkPct = getAttackBonusPercent();
       const outputMW = clearedTotal * 50 + atkPct * 5;
       const freqText = clearedTotal === 0
-        ? '48.20 Hz（停電警報）'
+        ? (lv.lap >= 2 ? '49.50 Hz（新周回スタンバイ）' : '48.20 Hz（停電警報）')
         : clearedTotal < STAGES.length
-        ? `${(49.15 + clearedTotal * 0.05).toFixed(2)} Hz（系統復旧中）`
+        ? `${(49.15 + (clearedTotal / Math.max(1, STAGES.length)) * 0.85).toFixed(2)} Hz（系統復旧中）`
         : '50.00 Hz（完全同期）';
       const freqCls = clearedTotal === 0 ? 'text-rose-400' : clearedTotal < STAGES.length ? 'text-amber-300' : 'text-emerald-300';
 
@@ -24666,7 +24936,7 @@
                 <!-- Status Beacon -->
                 <circle cx="168" cy="134" r="4.5" fill="${a1 > 0 ? '#22d3ee' : '#f43f5e'}" class="${a1 === 0 ? 'gq-blink' : ''}"/>
                 ${hasG2 ? `<text x="138" y="142" text-anchor="middle" font-size="11" fill="#67e8f9" font-weight="bold">⚡VVVF搭載</text>` : ''}
-                <text x="108" y="255" text-anchor="middle" font-size="11" fill="#67e8f9" font-weight="bold">① 理論発電所 (${a1}/4)</text>
+                <text x="108" y="255" text-anchor="middle" font-size="11" fill="#67e8f9" font-weight="bold">① 理論 (${a1}/${a1All.length})</text>
               </g>
 
               <!-- ===== ZONE 2: 電力・50万V超高圧鉄塔 (Clickable) ===== -->
@@ -24679,7 +24949,7 @@
                 <!-- ZnO Arrester / 500kV Upgrade Glow -->
                 ${hasG1 ? `<circle cx="276" cy="94" r="7" fill="#fbbf24" opacity="0.35"/><circle cx="276" cy="94" r="3" fill="#fef08a"/>` : ''}
                 ${hasG3 ? `<circle cx="400" cy="94" r="7" fill="#f97316" opacity="0.4"/><circle cx="400" cy="94" r="3" fill="#fde047"/>` : ''}
-                <text x="338" y="255" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="bold">② 電力送電網 (${a2}/4)</text>
+                <text x="338" y="255" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="bold">② 電力 (${a2}/${a2All.length})</text>
               </g>
 
               <!-- ===== ZONE 3: 機械・変電所＆モーター工場 (Clickable) ===== -->
@@ -24697,7 +24967,7 @@
                 <!-- Transformer & GIS Unit -->
                 <rect x="572" y="176" width="48" height="44" rx="4" fill="${hasG5 ? '#451a03' : '#0f172a'}" stroke="${hasG4 || hasG5 || hasG6 ? '#fbbf24' : (a3 > 0 ? '#34d399' : '#334155')}" stroke-width="1.6"/>
                 <text x="596" y="202" text-anchor="middle" font-size="10" fill="${a3 > 0 || hasG5 ? '#fde047' : '#64748b'}" font-weight="bold">${hasG5 ? 'V結線' : (hasG4 ? 'GIS' : 'TR')}</text>
-                <text x="564" y="255" text-anchor="middle" font-size="11" fill="#34d399" font-weight="bold">③ 機械駆動工場 (${a3}/4)</text>
+                <text x="564" y="255" text-anchor="middle" font-size="11" fill="#34d399" font-weight="bold">③ 機械 (${a3}/${a3All.length})</text>
               </g>
 
               <!-- ===== ZONE 4: 法規・中央指令タワー＆超高層ビル街 (Clickable) ===== -->
@@ -24707,7 +24977,7 @@
                 <line x1="798" y1="88" x2="798" y2="54" stroke="${a4 > 0 ? '#c084fc' : '#475569'}" stroke-width="2.2"/>
                 <circle cx="798" cy="52" r="4.5" fill="${finalCleared ? '#fde047' : a4 > 0 ? '#c084fc' : '#f43f5e'}" class="${!finalCleared ? 'gq-blink' : ''}"/>
                 ${cityWindowsSvg}
-                <text x="794" y="255" text-anchor="middle" font-size="11" fill="#c084fc" font-weight="bold">④ 法規指令都市 (${a4}/4)</text>
+                <text x="794" y="255" text-anchor="middle" font-size="11" fill="#c084fc" font-weight="bold">④ 法規 (${a4}/${a4All.length})</text>
               </g>
             </svg>
           </div>
@@ -24733,32 +25003,154 @@
 
     function renderMap() {
       const lv = getLevelInfo();
-      const nextStage = STAGES.find(s => !save.cleared[s.id] && isStageUnlocked(s)) || STAGES[STAGES.length - 1];
+      const lapMeta = getLapMeta(lv.lap);
+      const nextLapMeta = getLapMeta(lv.lap + 1);
+      const activeChapter = getActiveChapter();
+      const basicStages = STAGES.filter(s => !s.chapter || s.chapter === 1);
+      const pastStages = STAGES.filter(s => s.chapter === 2);
+      const curChapterStages = activeChapter === 'past' ? pastStages : basicStages;
+      const nextStage = curChapterStages.find(s => !save.cleared[s.id] && isStageUnlocked(s))
+        || STAGES.find(s => !save.cleared[s.id] && isStageUnlocked(s))
+        || curChapterStages[0]
+        || STAGES[0];
+      const visibleAreas = AREAS.filter(a => {
+        if (activeChapter === 'past') {
+          if (a.chapter !== 2) return false;
+          if (ui.pastSubjFilter !== 'すべて' && a.subj !== ui.pastSubjFilter) return false;
+          return true;
+        }
+        return a.chapter === 1;
+      });
+      const lapBonusPreview = Math.min(500, 150 + lv.clearedCount * 10);
+      const curChoiceLabel = save.choiceMode === '4' ? '🟢 ずっと4択ライト' : save.choiceMode === '5' ? '🔥 5択本番' : (lv.lap < 3 ? '✨ 周回自動（現在4択ライト）' : '✨ 周回自動（現在5択本番）');
+
       return `
-        <section class="space-y-5">
+        <section class="space-y-4">
           <!-- Live Power Grid Builder Visualizer -->
           ${renderLivePowerGrid()}
 
           <!-- Next Mission Hero Banner -->
-          <div class="panel rounded-3xl p-5 sm:p-6 border-cyan-400/50 bg-gradient-to-r from-slate-950 via-blue-950/80 to-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="panel rounded-3xl p-4 sm:p-6 border-cyan-400/50 bg-gradient-to-r from-slate-950 via-blue-950/80 to-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
-              <div class="text-xs font-mono font-extrabold text-cyan-300">⚡ CAMPAIGN PROGRESS：全国電力網 復旧率 ${Math.round(lv.clearedCount / STAGES.length * 100)}%</div>
-              <h1 class="text-xl sm:text-2xl font-extrabold">1ステージ5分！ボスを倒して次の電力エリアを解放しよう</h1>
-              <p class="text-xs sm:text-sm text-slate-300">⚡理論・🗼電力・⚙️機械・⚖️法規の<strong>4科目すべて最初から選択OK！</strong>迷ったらランダム迷宮やランダム出撃へ！</p>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-extrabold">
+                <span class="text-cyan-300">⚡ 全57戦・復旧率 ${Math.round(lv.clearedCount / STAGES.length * 100)}%</span>
+                <span class="px-2 py-0.5 rounded-full bg-purple-500/25 border border-purple-400/60 text-purple-200">👑 ${lapMeta.label}：${lapMeta.title}</span>
+              </div>
+              <h1 class="text-lg sm:text-2xl font-extrabold leading-snug">基礎17戦＋過去問ライト40戦！何周でも遊び倒そう！</h1>
+              <p class="text-xs text-slate-300 leading-relaxed">難問カット＆4択ライト化した<strong>過去問226問（40戦）</strong>を追加！クリア後は<strong>2周目・3周目…</strong>へ突入して報酬倍率＆本試験5択に挑戦！</p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <button onclick="GQ.openDungeon('すべて')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-400 to-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer shadow-sm">🏰 ランダム迷宮へ潜る</button>
-                <button onclick="GQ.openRandomStage()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-400/60 text-amber-200 text-xs font-extrabold cursor-pointer">🎲 ランダム科目で出撃</button>
+                <button onclick="GQ.openDungeon('すべて')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-400 to-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer shadow-sm">🏰 ランダム迷宮(300問)</button>
+                <button onclick="GQ.openRandomStage()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-400/60 text-amber-200 text-xs font-extrabold cursor-pointer">🎲 ランダム出撃</button>
               </div>
             </div>
             <button onclick="GQ.openStage('${nextStage.id}')"
-              class="card-hover shrink-0 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl">
-              ▶ 次のステージへ出撃！<br/><span class="text-[11px] font-bold">Stage ${nextStage.id}：${nextStage.title}</span>
+              class="card-hover shrink-0 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl">
+              ▶ 次のステージへ出撃！<br/><span class="text-[11px] font-bold">Stage ${nextStage.id}：${esc(nextStage.title)}</span>
             </button>
           </div>
 
-          <!-- 4 Areas + Final Boss Progression Map -->
-          <div class="space-y-5">
-            ${AREAS.map(area => {
+          <!-- 👑 New Game+ / Infinite Multi-Lap Card -->
+          <div class="panel rounded-2xl p-3.5 sm:p-4 border-2 border-purple-400/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold">
+                  <span class="px-2 py-0.5 rounded-lg bg-purple-500/25 border border-purple-400/60 text-purple-200 font-mono">👑 現在 ${lapMeta.label}</span>
+                  <span class="text-white">${lapMeta.title}</span>
+                  <span class="text-[11px] font-mono text-amber-300">🪙×${lapMeta.coinMult.toFixed(1)}</span>
+                  ${lapMeta.lapAtkBonus > 0 ? `<span class="text-[11px] font-mono text-rose-300">⚔️周回ATK+${lapMeta.lapAtkBonus}%</span>` : ''}
+                </div>
+                <div class="text-[11px] text-slate-300">
+                  今周回 <strong class="text-cyan-300 font-mono">${lv.clearedCount}/${STAGES.length}</strong>（基礎 ${lv.basicCleared}/17・過去問ライト ${lv.pastCleared}/40）｜累計撃破 <strong class="text-amber-300 font-mono">${lv.totalClearsAllLaps}勝</strong>
+                </div>
+              </div>
+              <button onclick="GQ.toggleLapConfirm()"
+                class="shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-slate-950 text-xs font-extrabold shadow-md cursor-pointer">
+                🔄 ${lv.lap + 1}周目へ突入！
+              </button>
+            </div>
+
+            ${(save.lapHistory && save.lapHistory.length > 0) ? `
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/80 text-[10px] font-mono text-slate-300">
+                <span class="font-bold text-purple-300">📜 周回記録：</span>
+                ${save.lapHistory.slice(-4).map(h => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700">${h.lap}周目(${h.clearedCount}戦・★${h.stars})</span>`).join('')}
+              </div>
+            ` : ''}
+
+            ${ui.showLapConfirm ? `
+              <div class="anim-pop p-3.5 rounded-2xl bg-slate-950/95 border-2 border-amber-400/80 space-y-2.5 text-xs">
+                <div class="font-extrabold text-amber-300 text-sm">👑 ${lv.lap + 1}周目（${nextLapMeta.title}）へ突入しますか？</div>
+                <ul class="space-y-1 text-[11px] text-slate-200 leading-relaxed">
+                  <li>✅ <strong>完全引継ぎ：</strong>コイン・XP・レベル・ガチャ設備・累計撃破数・本アプリ学習記録すべてそのまま！</li>
+                  <li>🔄 <strong>全57戦リフレッシュ：</strong>基礎17戦＋過去問ライト40戦の★クリア表示がリセットされ、最初から何度でも攻略＆報酬ゲット！</li>
+                  <li>🎁 <strong>${lv.lap + 1}周目ボーナス：</strong>今すぐ <strong class="text-amber-300">+${lapBonusPreview}🪙</strong> ＋ コイン倍率 <strong class="text-amber-300">×${nextLapMeta.coinMult.toFixed(1)}</strong> ＋ 攻撃力 <strong class="text-rose-300">+${nextLapMeta.lapAtkBonus}%</strong>（${nextLapMeta.modeHint}）！</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button onclick="GQ.startNextLap()" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-extrabold text-xs cursor-pointer shadow-lg">
+                    🚀 今すぐ ${lv.lap + 1}周目を始める！
+                  </button>
+                  <button onclick="GQ.toggleLapConfirm(false)" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer">
+                    キャンセル
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Chapter Switcher Tabs (Past-Exam Light 40 Stages vs Basic 17 Stages) -->
+          <div class="panel rounded-2xl p-3 sm:p-4 space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="GQ.setQuestChapter('past')"
+                class="py-2.5 px-2.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition cursor-pointer ${
+                  activeChapter === 'past'
+                    ? 'bg-gradient-to-r from-cyan-400 to-teal-300 text-slate-950 border-cyan-300 shadow-md'
+                    : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-400'
+                }">
+                🏛️ 過去問ライト編<br/><span class="text-[10px] font-mono">全40戦 (${lv.pastCleared}/40)</span>
+              </button>
+              <button onclick="GQ.setQuestChapter('basic')"
+                class="py-2.5 px-2.5 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition cursor-pointer ${
+                  activeChapter === 'basic'
+                    ? 'bg-gradient-to-r from-amber-400 to-orange-300 text-slate-950 border-amber-300 shadow-md'
+                    : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-400'
+                }">
+                🗺️ 基礎編（入門）<br/><span class="text-[10px] font-mono">全17戦 (${lv.basicCleared}/17)</span>
+              </button>
+            </div>
+
+            ${activeChapter === 'past' ? `
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  ${['すべて', '理論', '電力', '機械', '法規'].map(subj => {
+                    const icon = subj === '理論' ? '⚡' : subj === '電力' ? '🗼' : subj === '機械' ? '⚙️' : subj === '法規' ? '⚖️' : '📚';
+                    const active = ui.pastSubjFilter === subj;
+                    return `<button onclick="GQ.setPastSubjectFilter('${subj}')" class="px-2.5 py-1 rounded-lg font-extrabold border cursor-pointer ${
+                      active ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-400'
+                    }">${icon}${subj}</button>`;
+                  }).join('')}
+                </div>
+                <div class="flex flex-wrap items-center gap-1 text-[10px]">
+                  <span class="text-slate-400 font-bold">択数：</span>
+                  ${[
+                    { id: 'auto', label: '✨周回自動' },
+                    { id: '4', label: '🟢4択' },
+                    { id: '5', label: '🔥5択' }
+                  ].map(m => `
+                    <button onclick="GQ.setChoiceMode('${m.id}')" class="px-2 py-0.5 rounded-md font-extrabold border cursor-pointer ${
+                      save.choiceMode === m.id ? 'bg-purple-400 text-slate-950 border-purple-300' : 'bg-slate-900 text-slate-300 border-slate-700'
+                    }">${m.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-300 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-1">
+                <span>🎯 各科目1〜5戦＝<strong class="text-emerald-300">🟢必取</strong>、6〜10戦＝<strong class="text-amber-300">🟡合否分け</strong>（🔴難問は全除外！）</span>
+                <span class="font-mono text-[10px] text-purple-300 font-bold">${curChoiceLabel}</span>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Area Progression Map -->
+          <div class="space-y-4">
+            ${visibleAreas.map(area => {
               const areaStages = STAGES.filter(s => s.area === area.id);
               const clearedInArea = areaStages.filter(s => save.cleared[s.id]).length;
               return `
@@ -24768,16 +25160,22 @@
                       <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold border ${area.badge}">${area.name}</span>
                       <p class="text-xs text-slate-400 mt-1">${area.desc}</p>
                     </div>
-                    <span class="font-mono text-xs font-extrabold text-cyan-300">解放済 ${clearedInArea} / ${areaStages.length}</span>
+                    <span class="font-mono text-xs font-extrabold text-cyan-300">クリア ${clearedInArea} / ${areaStages.length}</span>
                   </div>
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     ${areaStages.map(st => {
                       const unlocked = isStageUnlocked(st);
                       const stars = save.cleared[st.id] || 0;
+                      const totalClears = getStageTotalClears(st.id);
+                      const tierBadge = st.tierGroup === 'must'
+                        ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 text-[10px] font-extrabold">🟢必取</span>'
+                        : st.tierGroup === 'border'
+                        ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/50 text-[10px] font-extrabold">🟡合否分け</span>'
+                        : '';
                       return `
                         <button onclick="GQ.openStage('${st.id}')" ${unlocked ? '' : 'disabled'}
-                          class="card-hover text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between space-y-3 ${
+                          class="card-hover text-left p-3.5 rounded-2xl border-2 transition flex flex-col justify-between space-y-2.5 ${
                             !unlocked
                               ? 'bg-slate-950/60 border-dashed border-slate-800 opacity-50 cursor-not-allowed'
                               : stars > 0
@@ -24786,19 +25184,25 @@
                               ? 'bg-rose-950/40 border-rose-400/70 shadow-[0_0_20px_rgba(244,63,94,0.2)]'
                               : 'bg-slate-900/90 border-cyan-400/60'
                           }">
-                          <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs font-extrabold ${st.isBoss ? 'text-rose-400' : 'text-cyan-300'}">STAGE ${st.id}</span>
+                          <div class="flex items-center justify-between gap-1">
+                            <div class="flex flex-wrap items-center gap-1">
+                              <span class="font-mono text-xs font-extrabold ${st.isBoss ? 'text-rose-400' : 'text-cyan-300'}">STAGE ${st.id}</span>
+                              ${tierBadge}
+                            </div>
                             <span class="text-xl">${unlocked ? st.enemyIcon : '🔒'}</span>
                           </div>
                           <div>
                             <div class="font-extrabold text-sm leading-snug text-white">${esc(st.title)}</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">${unlocked ? `敵：${st.enemyName}` : '前のステージをクリアで解放'}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${unlocked ? `敵：${st.enemyName}（全${st.questions.length}問）` : '前のステージをクリアで解放'}</div>
                           </div>
-                          <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-xs">
-                            <span class="font-mono ${stars > 0 ? 'text-amber-300' : 'text-slate-500'}">
-                              ${stars > 0 ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '未クリア'}
-                            </span>
-                            <span class="font-extrabold ${unlocked ? (stars > 0 ? 'text-emerald-300' : 'text-cyan-300') : 'text-slate-500'}">
+                          <div class="flex items-center justify-between gap-1 pt-2 border-t border-slate-800/80 text-xs">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                              <span class="font-mono ${stars > 0 ? 'text-amber-300' : 'text-slate-500'}">
+                                ${stars > 0 ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '未クリア'}
+                              </span>
+                              ${totalClears > 0 ? `<span class="px-1.5 py-0.5 rounded bg-purple-500/20 border border-purple-400/50 text-purple-200 font-mono text-[10px] font-bold">🏆通算${totalClears}回</span>` : ''}
+                            </div>
+                            <span class="font-extrabold shrink-0 ${unlocked ? (stars > 0 ? 'text-emerald-300' : 'text-cyan-300') : 'text-slate-500'}">
                               ${!unlocked ? 'LOCKED' : (stars > 0 ? '再挑戦 →' : '出撃 →')}
                             </span>
                           </div>
@@ -24838,6 +25242,9 @@
     };
 
     function getQuestQuestionTier(q, st = null, qIdx = null) {
+      if (q && q.tier && QUEST_TIER_META[q.tier]) {
+        return QUEST_TIER_META[q.tier];
+      }
       let qKey = (q && (q._key || q.questKey)) || null;
       if (!qKey && st && q) {
         const idx = typeof qIdx === 'number' ? qIdx : (Array.isArray(st.questions) ? st.questions.indexOf(q) : -1);
@@ -24970,9 +25377,10 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                ${getLapMeta(save.lap).lapAtkBonus > 0 ? `<span class="px-2 py-0.5 rounded-full bg-purple-500/25 border border-purple-400/60 text-purple-200 font-bold">👑 ${save.lap}周目ボーナス <strong class="text-rose-300">+${getLapMeta(save.lap).lapAtkBonus}%</strong></span>` : ''}
                 ${ownedAtkItems.length > 0
                   ? ownedAtkItems.map(it => `<span class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-200">${it.icon} ${esc(it.name)} <strong class="text-rose-300">+${it.atk}%</strong></span>`).join('')
-                  : '<span class="text-slate-400">内訳：攻撃デバイス未所持（🎰 ガチャで攻撃力最大+58%まで強化可能）</span>'
+                  : (getLapMeta(save.lap).lapAtkBonus > 0 ? '' : '<span class="text-slate-400">内訳：攻撃デバイス未所持（🎰 ガチャで攻撃力最大+58%まで強化可能）</span>')
                 }
               </div>
             </div>
@@ -25002,20 +25410,21 @@
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold border ${qTier.badgeCls}">${qTier.label}</span>
                   ${q.sourceExam ? `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50">🏛️ ${esc(q.sourceExam)}</span>` : ''}
+                  ${q.isPastLight ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-extrabold ${ui.choiceOrder.length === 5 ? 'bg-rose-500/20 text-rose-200 border border-rose-400/50' : 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/50'}">${ui.choiceOrder.length === 5 ? '🔥 5択本番' : '🟢 4択ライト'}</span>` : ''}
                 </div>
                 ${ui.doubleActive ? '<span class="text-xs font-mono font-extrabold text-amber-400">🔥 過励磁ブースト発動中（ダメージ2倍！）</span>' : ''}
               </div>
               <div class="text-[11px] text-slate-300 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-1">
                 ${qTier.tip}
               </div>
-              <div class="text-base sm:text-lg font-extrabold leading-loose">${escGreekRuby(q.q)}</div>
+              <div class="text-base sm:text-lg font-extrabold leading-loose">${escGreekRuby(formatQuestPrompt(q, ui.choiceOrder))}</div>
             </div>
 
-            <!-- Choices (Adaptive 5-choice official exam grid) -->
-            <div class="grid ${Array.isArray(q.choices) && q.choices.some(c => String(c).length > 22) ? 'grid-cols-1' : 'sm:grid-cols-2'} gap-2.5">
+            <!-- Choices (Adaptive 4-choice light / 5-choice official grid) -->
+            <div class="grid ${Array.isArray(q.choices) && ui.choiceOrder.some(idx => String(q.choices[idx]).length > 22) ? 'grid-cols-1' : 'sm:grid-cols-2'} gap-2.5">
               ${ui.choiceOrder.map((origIdx, dispIdx) => {
                 const isHidden = ui.hiddenChoices.includes(origIdx);
-                const lbl = q.choices.length === 5 ? `(${dispIdx + 1})` : (['A','B','C','D','E'][dispIdx] || String(dispIdx + 1));
+                const lbl = ui.choiceOrder.length === 5 ? `(${dispIdx + 1})` : (['A','B','C','D','E'][dispIdx] || String(dispIdx + 1));
                 let cls = 'bg-slate-900 border-slate-700 hover:border-cyan-400 text-white';
                 if (answered) {
                   if (origIdx === q.ans) cls = 'bg-emerald-500/25 border-emerald-400 text-emerald-200 font-extrabold';
@@ -25043,8 +25452,8 @@
                     ${ui.showDetailExp ? '🔼 詳細解説を閉じる' : '🔍 詳細解説を見る'}
                   </button>
                 </div>
-                <div class="text-xs sm:text-sm text-slate-200 leading-loose">📘 要点解説：${escGreekRuby(q.exp)}</div>
-                ${typeof window.renderConceptDiagram === 'function' ? window.renderConceptDiagram({ questKey: `${st.id}-${ui.qIdx}`, category: st.areaName || '', question: q.q, explanation: q.exp }) : ''}
+                <div class="text-xs sm:text-sm text-slate-200 leading-loose">📘 要点解説：${escGreekRuby(mapExplanationChoiceRefs(q.exp, q, ui.choiceOrder))}</div>
+                ${typeof window.renderConceptDiagram === 'function' ? window.renderConceptDiagram({ id: q.sourceQid || '', questKey: `${st.id}-${ui.qIdx}`, category: st.areaName || st.sector || '', question: q.q, explanation: q.exp }) : ''}
                 ${ui.showDetailExp ? buildDetailExplanationHtml(st, q, ui.answered) : ''}
                 <button onclick="GQ.nextBattleStep()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-extrabold text-sm">
                   次へ進む →
@@ -25059,7 +25468,9 @@
     function renderStageClear() {
       const st = STAGES.find(s => s.id === ui.stageId);
       const r = ui.lastReward || { passed: false, stars: 0, coins: 0, xp: 0 };
-      const nextSt = STAGES.find(s => s.num === st.num + 1);
+      const nextSt = findNextStage(st);
+      const lv = getLevelInfo();
+      const chapterAllCleared = (lv.clearedCount >= STAGES.length) || (st.id === 'FINAL') || (st.id === 'P4-10');
       return `
         <section class="max-w-xl mx-auto panel rounded-3xl p-6 sm:p-8 text-center space-y-5 border-2 ${r.passed ? 'border-amber-400' : 'border-rose-500'} anim-pop">
           <div class="text-5xl">${r.passed ? '🏆⚡' : '💥🔧'}</div>
@@ -25073,14 +25484,22 @@
 
           <div class="grid grid-cols-2 gap-3 font-mono">
             <div class="p-3 rounded-xl bg-slate-950 border border-slate-700">
-              <div class="text-xs text-slate-400">獲得電力コイン</div>
+              <div class="text-xs text-slate-400">獲得電力コイン${r.lapMult && r.lapMult > 1 ? ` (×${r.lapMult.toFixed(1)})` : ''}</div>
               <div class="text-xl font-extrabold text-amber-300">+${r.coins} 🪙</div>
             </div>
             <div class="p-3 rounded-xl bg-slate-950 border border-slate-700">
-              <div class="text-xs text-slate-400">獲得経験値</div>
+              <div class="text-xs text-slate-400">獲得経験値${r.totalStageClears ? `・通算${r.totalStageClears}勝` : ''}</div>
               <div class="text-xl font-extrabold text-cyan-300">+${r.xp} XP</div>
             </div>
           </div>
+          ${r.passed && chapterAllCleared ? `
+            <div class="p-3.5 rounded-2xl bg-purple-500/20 border-2 border-purple-400 space-y-2 text-xs">
+              <div class="font-extrabold text-purple-200">👑 区切りクリア達成！次の周回（${lv.lap + 1}周目）にも挑戦できます！</div>
+              <button onclick="GQ.startNextLap()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 text-slate-950 font-extrabold text-xs shadow-lg cursor-pointer">
+                🔄 ${lv.lap + 1}周目へ突入！（コイン倍率×${getLapMeta(lv.lap + 1).coinMult.toFixed(1)}）
+              </button>
+            </div>
+          ` : ''}
 
           ${ui.lastUnlockedTitle ? `
             <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/25 via-cyan-500/25 to-amber-500/25 border-2 border-emerald-400 font-extrabold text-sm text-emerald-200 animate-pulse">
@@ -25163,12 +25582,12 @@
                   ${taTier ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border ${taTier.badgeCls}">${taTier.label}</span>` : ''}
                   ${ui.taCurQ && ui.taCurQ.sourceExam ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50">🏛️ ${esc(ui.taCurQ.sourceExam)}</span>` : ''}
                 </div>
-                <div class="text-base sm:text-lg font-extrabold leading-relaxed">${escGreekRuby(ui.taCurQ.q)}</div>
+                <div class="text-base sm:text-lg font-extrabold leading-relaxed">${escGreekRuby(formatQuestPrompt(ui.taCurQ, ui.taOrder))}</div>
               </div>
 
               <div class="grid ${taLong ? 'grid-cols-1' : 'sm:grid-cols-2'} gap-2.5">
                 ${ui.taOrder.map((origIdx, dispIdx) => {
-                  const lbl = ui.taCurQ.choices.length === 5 ? `(${dispIdx + 1})` : (['A','B','C','D','E'][dispIdx] || String(dispIdx + 1));
+                  const lbl = ui.taOrder.length === 5 ? `(${dispIdx + 1})` : (['A','B','C','D','E'][dispIdx] || String(dispIdx + 1));
                   return `
                     <button onclick="GQ.answerTimeAttack(${origIdx})" class="card-hover p-3.5 rounded-xl bg-slate-900 border-2 border-slate-700 hover:border-cyan-400 text-left text-xs sm:text-sm font-bold flex items-start gap-3">
                       <span class="w-7 h-7 rounded-lg bg-slate-950 grid place-items-center font-mono text-xs font-extrabold shrink-0">${lbl}</span>
@@ -25275,7 +25694,11 @@
       const nextStage = STAGES.find(s => !save.cleared[s.id] && isStageUnlocked(s)) || STAGES[STAGES.length - 1];
       return {
         clearedCount: lv.clearedCount,
+        basicCleared: lv.basicCleared,
+        pastCleared: lv.pastCleared,
         totalStages: STAGES.length,
+        lap: lv.lap,
+        totalClearsAllLaps: lv.totalClearsAllLaps,
         coins: save.coins,
         xp: save.xp,
         lv: lv.lv,
@@ -25295,6 +25718,7 @@
       openStage, openAreaNextStage, openRandomStage, openDungeon, enterDungeonDoor, pickDungeonFountain, answerDungeon, advanceDungeonFloor, startBattle, useSkill, answerBattle, nextBattleStep,
       toggleDetailExp, openTimeAttack, startTimeAttack, answerTimeAttack,
       rollGacha, toggleFreeMode,
+      setQuestChapter, setPastSubjectFilter, setChoiceMode, toggleLapConfirm, startNextLap, getLapMeta,
       toggleSavePanel, copySaveCode, importSaveCode, restoreUpToStage, getSaveCode,
       // Expose getters for testing & inspection
       getAttackBonusPercent, getAttackMultiplier, getBaseDamage, getNextHitPreview,
