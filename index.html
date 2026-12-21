@@ -1164,7 +1164,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 02:00 JST';
+    const APP_UPDATED_AT = '2026/12/22 02:06 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -14955,7 +14955,6 @@
                         ` : ''}
                       </div>
                       ${getQuestionDiagramHtml(q)}
-                      ${ui.quizResult === 'wrong' && ui.lastMistakeId ? renderPersonalCoachWidget(ui.lastMistakeId, true) : ''}
                       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <button type="button" onclick="MUSE_BRIDGE.askQuestion('${q.id}')"
                           class="px-3 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold hover:bg-indigo-500/30 cursor-pointer">
@@ -20526,7 +20525,6 @@
                 ${p.subLabel ? `<div class="text-xs text-cyan-200 font-bold">📊 関連値：${esc(p.subLabel)} → <span class="font-mono">${esc(p.subVal)}</span></div>` : ''}
                 <div class="text-xs text-slate-200 leading-relaxed">💡 ${esc(p.tip)}</div>
 
-                ${cd.result === 'wrong' && cd.lastMistakeId ? renderPersonalCoachWidget(cd.lastMistakeId, true) : ''}
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button onclick="nextCalcDrill(true)" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer">
                     🔄 同じ公式で数字を変えてもう1問
@@ -23660,7 +23658,6 @@
           <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-xs text-amber-100 leading-relaxed">
             <span class="font-extrabold text-amber-300">⚠️ 引っかけ対策：</span>${esc(trapTip)}
           </div>
-          ${!isCorrect && ui.lastBattleMistakeId && typeof window.renderPersonalCoachWidget === 'function' ? window.renderPersonalCoachWidget(ui.lastBattleMistakeId, true) : ''}
         </div>
       `;
     }
@@ -24512,7 +24509,7 @@
           spawnFx('🛡️ バリア防御!', true, false);
         } else {
           dg.hp = Math.max(0, dg.hp - 1);
-          dg.eventLog = '💥 反撃ダメージ −1 ❤️！（原因記録＆質問してから次へ進もう）';
+          dg.eventLog = '💥 反撃ダメージ −1 ❤️！（下の解説を確認してから次へ進もう）';
           spawnFx('💥 -1 ❤️', false, false);
         }
       }
@@ -24693,7 +24690,6 @@
                     ` : ''}
                     <div class="text-slate-100 leading-loose">💡 ${escGreekRuby(mapExplanationChoiceRefs(q.exp, q, dg.choiceOrder))}</div>
                   </div>
-                  ${!isOk && dg.lastMistakeId && typeof window.renderPersonalCoachWidget === 'function' ? window.renderPersonalCoachWidget(dg.lastMistakeId, true) : ''}
                   <button onclick="GQ.advanceDungeonFloor()"
                     class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-400 via-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg cursor-pointer">
                     ${dg.hp <= 0 ? '📊 探索結果を見る' : `🚪 B${dg.floor + 1}F へ進む →`}
@@ -27111,99 +27107,8 @@
     }
     window.copyQuestionForAiChat = copyQuestionForAiChat;
 
-    function renderPersonalCoachWidget(mistakeId, compact = false) {
-      const m = (store.mistakeLog || []).find(x => x.id === mistakeId);
-      if (!m) return '';
-      const coach = generatePersonalCoach(m);
-      return `
-        <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-indigo-950/90 via-slate-950/95 to-cyan-950/75 border-2 border-indigo-400/60 space-y-3 text-left">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs sm:text-sm font-extrabold text-indigo-200">
-              🧑‍🏫 あなた専用のミス診断＆カスタム解説
-            </div>
-            <button onclick="cycleMistakeCoachAngle('${m.id}')"
-              class="px-2.5 py-1 rounded-xl bg-indigo-500/25 border border-indigo-300/60 text-indigo-100 text-[11px] font-extrabold hover:bg-indigo-400 hover:text-slate-950 cursor-pointer">
-              🔄 別角度で解説を作り直す (${((m.coachAngle || 0) % 3) + 1}/3)
-            </button>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="text-[11px] font-extrabold text-amber-300">🏷️ 何で間違えた？（タップすると原因記録＆専用解説を即生成！）</div>
-            <div class="flex flex-wrap gap-1.5">
-              ${MISTAKE_REASONS.map(r => `
-                <button onclick="setMistakeReason('${m.id}', '${r.id}')"
-                  class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border transition cursor-pointer ${
-                    m.reason === r.id
-                      ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-sm'
-                      : 'bg-slate-900/90 text-slate-200 border-slate-700 hover:border-amber-400'
-                  }">${r.icon} ${r.short}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="p-3 rounded-xl bg-slate-950/85 border border-cyan-400/35 space-y-2 text-xs leading-relaxed">
-            <div class="text-rose-200 font-bold">🔎 診断：${esc(coach.diag)}</div>
-            <div class="text-cyan-300 font-extrabold">${esc(coach.angleTitle)}</div>
-            <div class="text-slate-100">${esc(coach.angleBody)}</div>
-            ${coach.noteEcho ? `<div class="text-amber-200 font-bold pt-1 border-t border-slate-800">${esc(coach.noteEcho)}</div>` : ''}
-            ${coach.habitTip ? `<div class="text-[11px] text-emerald-300 font-bold pt-1 border-t border-slate-800">${esc(coach.habitTip)}</div>` : ''}
-          </div>
-
-          <!-- 💬 Interactive Q&A Tutor Box -->
-          <div class="p-3 rounded-xl bg-slate-900/90 border border-indigo-400/40 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <span class="text-[11px] font-extrabold text-cyan-300">💬 わからない所をその場で質問（自動で記録）</span>
-              <button onclick="copyQuestionForAiChat('${m.id}')"
-                class="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-bold text-slate-300 hover:border-cyan-400 cursor-pointer">
-                📋 チャット質問用にコピー
-              </button>
-            </div>
-
-            <!-- 5 Quick Question Chips -->
-            <div class="flex flex-wrap gap-1">
-              ${QUICK_QUESTIONS.map(qq => `
-                <button onclick="askMistakeQuestion('${m.id}', '${qq}')"
-                  class="px-2 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-400 hover:text-slate-950 border border-indigo-400/40 text-indigo-100 text-[10px] font-bold transition cursor-pointer">
-                  ${qq}
-                </button>
-              `).join('')}
-            </div>
-
-            <!-- Free-form Question Input -->
-            <form onsubmit="event.preventDefault(); askMistakeQuestion('${m.id}');" class="flex gap-1.5">
-              <input id="qa-input-${m.id}" type="text" placeholder="自由に質問（例：なんで√3？／途中計算は？／なぜ2乗？）"
-                class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white placeholder-slate-500" />
-              <button type="submit" class="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold cursor-pointer">
-                質問する
-              </button>
-            </form>
-
-            <!-- Q&A Conversation History -->
-            ${Array.isArray(m.qaHistory) && m.qaHistory.length > 0 ? `
-              <div class="space-y-2 pt-1 max-h-60 overflow-y-auto pr-0.5">
-                ${m.qaHistory.slice(-4).map(qa => `
-                  <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-[11px]">
-                    <div class="font-extrabold text-amber-300">🙋 質問：${esc(qa.q)}</div>
-                    <div class="text-slate-100 leading-relaxed whitespace-pre-line">${esc(qa.a)}</div>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-          </div>
-
-          ${compact ? `
-            <div class="flex flex-wrap items-center gap-2">
-              <input type="text" placeholder="📝 ひとこと原因メモ（例：√3を忘れた）"
-                value="${esc(m.note || '')}" onchange="saveMistakeNote('${m.id}', this.value); render();"
-                class="flex-1 min-w-[160px] px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-slate-100 placeholder-slate-500" />
-              <button onclick="ui.tab='study'; ui.studyMode='mistakes'; ui.mistakeMode='list'; render();"
-                class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[11px] font-extrabold cursor-pointer">
-                📕 弱点ノートで詳しく見る
-              </button>
-            </div>
-          ` : ''}
-        </div>
-      `;
+    function renderPersonalCoachWidget() {
+      return '';
     }
     window.renderPersonalCoachWidget = renderPersonalCoachWidget;
 
@@ -27211,7 +27116,7 @@
       const list = Array.isArray(store.mistakeLog) ? store.mistakeLog : [];
       const cat = ui.mistakeCat || 'すべて';
       const st = ui.mistakeStatus || 'active';
-      const rf = ui.mistakeReasonFilter || 'all';
+      const rf = 'all';
       return list.filter(m => {
         if (cat !== 'すべて' && m.category !== cat) return false;
         if (st === 'active' && m.mastered) return false;
@@ -27331,7 +27236,7 @@
       } else {
         m.wrongCount = (m.wrongCount || 1) + 1;
         m.yourAnswer = m.choices[idx] || m.yourAnswer;
-        triggerPraiseToast('自分専用解説で原因を潰して次こそ仕留めよう！', '記録更新');
+        triggerPraiseToast('弱点ノートの解説を確認して次こそ仕留めよう！', '記録更新');
       }
       saveStore();
       render();
@@ -27399,16 +27304,14 @@
         <div class="holo-panel rounded-2xl p-4 border border-rose-400/40 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h1 class="text-base sm:text-lg font-extrabold text-rose-300">📕 弱点ノート＆自分専用パーソナル解説</h1>
-              <p class="text-xs text-[var(--muted-foreground)]">間違えた問題と「なぜ間違えたか」を自動記録。あなたの誤答パターンに合わせて毎回カスタム解説を作ります。</p>
+              <h1 class="text-base sm:text-lg font-extrabold text-rose-300">📕 弱点ノート（間違えた問題の自動復習）</h1>
+              <p class="text-xs text-[var(--muted-foreground)]">クエスト・過去問・計算特訓で間違えた問題を自動記録！公式・図解・解説で一気に復習＆克服できます。</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span class="px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200 font-bold">未克服 ${activeCount}</span>
               <span class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold">克服済 ${masteredCount}</span>
             </div>
           </div>
-
-          ${habitBox}
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex flex-wrap gap-1.5">
@@ -27439,13 +27342,7 @@
                   st === k ? 'bg-slate-800 text-white border-cyan-400' : 'bg-slate-950/60 text-slate-400 border-slate-800'
                 }">${lbl}</button>
             `).join('')}
-            <span class="text-slate-600 self-center">|</span>
-            ${[['all', '全原因'], ...MISTAKE_REASONS.map(r => [r.id, r.icon + r.short]), ['none', '未分類']].map(([k, lbl]) => `
-              <button onclick="ui.mistakeReasonFilter='${k}'; resetMistakeRevengeState(); render();"
-                class="px-2 py-1 rounded-lg font-bold border cursor-pointer ${
-                  rf === k ? 'bg-indigo-500/30 text-indigo-200 border-indigo-400' : 'bg-slate-950/60 text-slate-400 border-slate-800'
-                }">${lbl}</button>
-            `).join('')}
+
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/80 text-[11px]">
             <button type="button" onclick="MUSE_BRIDGE.shareReport()"
@@ -27538,7 +27435,7 @@
                 <div class="flex flex-wrap gap-2">
                   <button onclick="ui.mistakeRevealed = !ui.mistakeRevealed; render();"
                     class="px-4 py-2.5 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer">
-                    ${ui.mistakeRevealed ? '🙈 答えを隠す' : '👀 正解と専用解説を確認する'}
+                    ${ui.mistakeRevealed ? '🙈 答えを隠す' : '👀 正解と解説を確認する'}
                   </button>
                   <button onclick="masterAndNextMistakeRevenge('${m.id}')"
                     class="px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
@@ -27554,7 +27451,6 @@
                     ${m.formula ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(m.formula, { unitLine: m.fmId ? getFormulaUnitLine(m.fmId) : '', compact: true, accent: 'amber' }) : `<div class="font-mono text-amber-300 font-bold">📐 公式：${escGreekRuby(m.formula)}</div>`) : ''}
                     ${m.explanation ? `<div class="text-slate-200 leading-relaxed">💡 ${escGreekRuby(m.explanation)}</div>` : ''}
                   </div>
-                  ${renderPersonalCoachWidget(m.id, false)}
                   <div class="flex flex-wrap gap-2">
                     <button onclick="nextMistakeRevenge()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
                       ${nextBtnLabel}
@@ -27603,7 +27499,6 @@
                     <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200"><strong>正解：</strong>${escGreekRuby(m.correctAnswer)}</div>
                   </div>
 
-                  ${renderPersonalCoachWidget(m.id, false)}
 
                   ${m.formula ? (typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(m.formula, { unitLine: m.fmId ? getFormulaUnitLine(m.fmId) : '', compact: true, accent: 'amber' }) : `<div class="font-mono text-xs font-extrabold text-amber-300">📐 公式：${escGreekRuby(m.formula)}</div>`) : ''}
                   ${m.explanation ? `<div class="text-xs text-slate-200 leading-loose bg-slate-950/60 p-3 rounded-xl border border-slate-800">💡 基本解説：${escGreekRuby(m.explanation)}</div>` : ''}
@@ -27624,7 +27519,7 @@
                   </div>
 
                   <div class="pt-1">
-                    <input type="text" placeholder="📝 なぜ間違えた？（自分用メモを入力すると専用解説にも反映されます）"
+                    <input type="text" placeholder="📝 ひとこと自分用メモ（例：√3を忘れた）"
                       value="${esc(m.note || '')}" onchange="saveMistakeNote('${m.id}', this.value); render();"
                       class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-200 placeholder-slate-500" />
                   </div>
