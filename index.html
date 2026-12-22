@@ -2062,7 +2062,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 22:06 JST';
+    const APP_UPDATED_AT = '2026/12/22 23:16 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -29383,11 +29383,11 @@
         ]
       };
 
-      // Map each of the 17 World Map towns to its exact Drive frequency theme
+      // Map each of the 18 World Map towns to its exact Drive frequency theme
       const TOWN_THEME_MAP = {
         't-ohm': 't_dc', 't-cap': 't_elec', 't-mag': 't_mag', 't-3ph': 't_3ph', 't-pf': 't_ac',
         'p-gen': 'p_hydro', 'p-line': 'p_line', 'p-pctz': 'p_sub', 'p-cab': 'p_cable',
-        'm-dc': 'm_dc', 'm-ind': 'm_ind', 'm-sync': 'm_sync', 'm-pe': 'm_pe',
+        'm-dc': 'm_dc', 'm-tr': 'm_tr', 'm-ind': 'm_ind', 'm-sync': 'm_sync', 'm-pe': 'm_pe',
         'l-gnd': 'l_gnd', 'l-ins': 'l_ins', 'l-pf': 'l_calc', 'l-pas': 'l_prot'
       };
 
@@ -29848,39 +29848,49 @@
           quizCategory: '電力', quizPattern: 'ケーブル|コロナ|充電電流|フェランチ|避雷器|サージ|中性点接地'
         },
 
-        // ⚙️ 機械の島 (4 towns)
+        // ⚙️ 機械の島 (5 towns: 直流機・変圧器・誘導・同期・パワエレ熱)
         {
-          id: 'm-dc', subj: '機械', x: 56, y: 306, icon: '⚙️', name: '直流変圧器',
-          formula: 'T = K_T × Φ × I_a [N·m] ／ P_i = m² × P_cn [W]',
-          unitLine: 'K_T：トルク定数[無次元] ／ Φ：磁束[Wb] ／ I_a：電機子電流[A] ／ P_i：鉄損[W] ／ P_cn：定格銅損[W] ／ m：負荷率[無次元]',
-          morph: '理論の F=BIℓ → トルク T=K_TΦI_a、オームの法則 → 電機子回路 E=V−I_aR_a！固定損(鉄損)=変動損(銅損)で効率MAX！',
-          oneLine: '理論の磁気とオームの法則がそのまま直流機・回転出力・変圧器の式に変身！新しく覚える量は激減！',
-          fmIds: ['fm-23', 'fm-24', 'fm-25', 'fm-49'], primaryFm: 'fm-23', fmLabel: '直流機・変圧器効率',
-          stageIds: ['3-1', 'P3-1', 'P3-6'], primaryStage: '3-1', questLabel: 'Stage 3-1（変圧器・直流機）',
-          quizCategory: '機械', quizPattern: '直流|直巻|分巻|電機子|変圧器|最大効率|鉄損|銅損|トルク'
+          id: 'm-dc', subj: '機械', x: 54, y: 282, icon: '⚙️', name: '直流機',
+          formula: 'T = K_T × Φ × I_a [N·m] ／ E = V − I_a × R_a [V]',
+          unitLine: 'K_T：トルク定数[無次元] ／ Φ：磁束[Wb] ／ I_a：電機子電流[A] ／ T：トルク[N·m] ／ E：誘導起電力[V] ／ V：端子電圧[V] ／ R_a：電機子抵抗[Ω]',
+          morph: '理論の F=BIℓ → トルク T=K_TΦI_a、オームの法則 → 電機子回路 E=V−I_aR_a！直流モーター・発電機の計算は理論の記号が変わるだけ！',
+          oneLine: '理論の磁気とオームの法則がそのまま直流モーター・発電機＆回転出力 P=ωT の式に変身！',
+          fmIds: ['fm-24', 'fm-49', 'fm-25'], primaryFm: 'fm-24', fmLabel: '直流機の起電力・トルク',
+          stageIds: ['3-1', 'P3-1', 'P3-6'], primaryStage: 'P3-1', questLabel: 'Stage P3-1（直流機の特性と速度）',
+          quizCategory: '機械', quizPattern: '直流|直巻|分巻|他励|電機子|界磁|ブラシ|整流子|トルク'
         },
         {
-          id: 'm-ind', subj: '機械', x: 132, y: 310, icon: '🌀', name: '誘導・Y-Δ',
-          formula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ P_v = √3 × P_1 [kVA]',
-          unitLine: 'f：周波数[Hz] ／ p：極数[極] ／ N_s：同期速度[min⁻¹] ／ P_1：変圧器1台容量[kVA] ／ P_v：V結線出力[kVA]',
-          morph: '理論の回転磁界＆「Y/Δと√3」がそのまま誘導電動機の同期速度・V結線(√3倍)・Y-Δ始動(1/3倍)で復活！',
-          oneLine: '工場モーターの9割！理論の「Y/Δと√3」がV結線とY-Δ始動(1/3)でそのまま活きる！',
-          fmIds: ['fm-20', 'fm-21', 'fm-22', 'fm-48', 'fm-68'], primaryFm: 'fm-20', fmLabel: '同期速度・V結線',
-          stageIds: ['3-1', '3-2', 'P3-2', 'P3-7'], primaryStage: 'P3-2', questLabel: 'Stage P3-2（変圧器結線と誘導機）',
-          quizCategory: '機械', quizPattern: '誘導電動機|同期速度|滑り|すべり|V結線|V-V|Y-Δ|比例推移'
+          id: 'm-tr', subj: '機械', x: 132, y: 282, icon: '🔁', name: '変圧器',
+          formula: 'P_i = m² × P_cn [W] ／ P_v = √3 × P_1 [kVA]',
+          unitLine: 'P_i：鉄損[W] ／ P_cn：定格銅損[W] ／ m：負荷率[無次元] ／ P_1：変圧器1台容量[kVA] ／ P_v：V結線出力[kVA]',
+          morph: '交流の磁束変化（電磁誘導）で電圧を変える交流専用の機械！固定損(鉄損)=変動損(銅損)で最大効率、V結線・B種接地・全日効率へ直結！',
+          oneLine: '交流専用で電圧を上げ下げ！鉄損＝銅損（最大効率）、V結線(√3倍)、電圧変動率の3本柱！',
+          fmIds: ['fm-23', 'fm-48', 'fm-45'], primaryFm: 'fm-23', fmLabel: '変圧器最大効率・V結線',
+          stageIds: ['3-1', 'P3-2', 'P3-6'], primaryStage: '3-1', questLabel: 'Stage 3-1（変圧器・最大効率）',
+          quizCategory: '機械', quizPattern: '変圧器|最大効率|鉄損|銅損|V結線|V-V|巻数比|電圧変動率|単巻|スコット|励磁'
         },
         {
-          id: 'm-sync', subj: '機械', x: 56, y: 378, icon: '👑', name: '同期・調相',
-          formula: 'K = 100 ÷ %Z_s [無次元] ／ ε = p × cosθ + q × sinθ [%]',
-          unitLine: 'K：短絡比[無次元] ／ %Z_s：百分率同期インピーダンス[%] ／ p：抵抗降下[%] ／ q：リアクタンス降下[%] ／ ε：電圧変動率[%]',
+          id: 'm-ind', subj: '機械', x: 54, y: 338, icon: '🌀', name: '誘導・Y-Δ',
+          formula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ N = N_s × (1 − s) [min⁻¹]',
+          unitLine: 'f：周波数[Hz] ／ p：極数[極] ／ N_s：同期速度[min⁻¹] ／ s：滑り[無次元] ／ N：回転速度[min⁻¹]',
+          morph: '理論の回転磁界＆「Y/Δと√3」がそのまま誘導電動機の同期速度・滑り・Y-Δ始動(1/3倍)で復活！',
+          oneLine: '工場モーターの9割！同期速度・滑り・二次入力の黄金比(1:s:1−s)・Y-Δ始動(1/3)が柱！',
+          fmIds: ['fm-20', 'fm-21', 'fm-22', 'fm-68'], primaryFm: 'fm-20', fmLabel: '同期速度・滑り s',
+          stageIds: ['3-2', 'P3-2', 'P3-7'], primaryStage: 'P3-2', questLabel: 'Stage P3-2（誘導電動機の特性）',
+          quizCategory: '機械', quizPattern: '誘導電動機|同期速度|滑り|すべり|Y-Δ|比例推移|始動'
+        },
+        {
+          id: 'm-sync', subj: '機械', x: 132, y: 338, icon: '👑', name: '同期・調相',
+          formula: 'K = 100 ÷ %Z_s [無次元] ／ P = ((E × V) ÷ X_s) × sinδ [W]',
+          unitLine: 'K：短絡比[無次元] ／ %Z_s：百分率同期インピーダンス[%] ／ E：誘導起電力[V] ／ V：端子電圧[V] ／ X_s：同期リアクタンス[Ω] ／ δ：負荷角[rad] ／ P：発電出力[W]',
           morph: '電力の%Zをそのまま裏返すと短絡比K！理論の進み/遅れ位相を励磁電流で操るのが同期調相機(V曲線)！',
           oneLine: '電力の%Zと理論の力率があれば「短絡比K」も「同期調相機（回転するコンデンサ）」も一瞬！',
-          fmIds: ['fm-26', 'fm-45', 'fm-50'], primaryFm: 'fm-26', fmLabel: '短絡比K・V曲線',
+          fmIds: ['fm-26', 'fm-50'], primaryFm: 'fm-26', fmLabel: '短絡比K・同期機',
           stageIds: ['3-2', 'P3-8', 'P3-9'], primaryStage: 'P3-8', questLabel: 'Stage P3-8（同期機の並列特性）',
-          quizCategory: '機械', quizPattern: '同期|短絡比|過励磁|不足励磁|V曲線|電圧変動率|並行運転'
+          quizCategory: '機械', quizPattern: '同期|短絡比|過励磁|不足励磁|V曲線|並行運転'
         },
         {
-          id: 'm-pe', subj: '機械', x: 132, y: 378, icon: '💻', name: 'パワエレ熱',
+          id: 'm-pe', subj: '機械', x: 93, y: 392, icon: '💻', name: 'パワエレ熱',
           formula: 'V_o = E ÷ (1 − α) [V] ／ W_d = ω × C × V² × tanδ [W]',
           unitLine: 'E：入力直流電圧[V] ／ α：通流率[無次元] ／ V_o：出力電圧[V] ／ ω：角周波数[rad/s] ／ C：静電容量[F] ／ tanδ：誘電正接[無次元]',
           morph: '理論のダイオード・コンデンサが、高速スイッチのインバータ・チョッパ＆電子レンジ(誘電加熱)・照明へ進化！',
@@ -30009,6 +30019,15 @@
           toFormula: 'T = K_T × Φ × I_a [N·m] ／ E = K_E × Φ × N [V]',
           toUnitLine: 'K_T, K_E：機械定数[無次元] ／ Φ：1極磁束[Wb] ／ I_a：電機子電流[A] ／ N：回転速度[min⁻¹] ／ T：トルク[N·m]' },
 
+        { id: 'r-mag-tr', from: 't-mag', to: 'm-tr', type: 'mech', color: '#38bdf8', shortTag: '誘導→変圧器',
+          label: '変圧器は「交流の電磁誘導」で電圧を変える交流専用機！',
+          why: '理論の「e = N(ΔΦ/Δt)」の通り、磁束が時間で変化しないと電圧が生まれない！だから変圧器は交流専用で、直流を流すと変圧できずに大電流で焼損する！',
+          bridges: ['磁束の時間変化 ΔΦ/Δt ➔ 交流でないと動作しない！', '巻数比 N_1 : N_2 で電圧を自在に上げ下げ'],
+          fromFormula: 'e = N × (ΔΦ ÷ Δt) [V]',
+          fromUnitLine: 'N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s] ／ e：誘導起電力[V]',
+          toFormula: 'E_1 ÷ E_2 = N_1 ÷ N_2 [無次元(巻数比)] ／ P_i = m² × P_cn [W]',
+          toUnitLine: 'E_1, E_2：1次・2次電圧[V] ／ N_1, N_2：1次・2次巻数[回] ／ P_i：鉄損[W] ／ P_cn：定格銅損[W] ／ m：負荷率[無次元]' },
+
         { id: 'r-mag-ind', from: 't-mag', to: 'm-ind', type: 'mech', color: '#38bdf8', shortTag: '回転磁界→誘導機',
           label: '回転磁界が誘導モーターを回す！',
           why: '理論の「磁束変化→誘導起電力（ファラデーの法則）」を三相交流でグルグル回すと「回転磁界」が生まれ、中の回転子に誘導電流が流れて勝手に回る！',
@@ -30018,10 +30037,19 @@
           toFormula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ N = N_s × (1 − s) [min⁻¹]',
           toUnitLine: 'f：周波数[Hz] ／ p：極数[極] ／ N_s：同期速度[min⁻¹] ／ s：滑り[無次元] ／ N：回転速度[min⁻¹]' },
 
-        { id: 'r-3ph-ind', from: 't-3ph', to: 'm-ind', type: 'morph', color: '#f59e0b', shortTag: 'Y/Δ→V結線',
-          label: 'Y/Δ結線と√3がそのままV結線＆Y-Δ始動(1/3)へ！',
-          why: '理論で覚えた「Yは相電圧が 1/√3 倍」を使うと、モーター始動時にY結線にするだけで始動電流とトルクが (1/√3)² ＝ 1/3 になる（Y-Δ始動）！V結線も√3倍そのまま！',
-          bridges: ['Δ→Yで相電圧 1/√3倍 ➔ 始動電流・トルクが 1/3倍！', '変圧器2台のV結線 ➔ 出力 √3×P_1（利用率86.6%）'],
+        { id: 'r-3ph-ind', from: 't-3ph', to: 'm-ind', type: 'morph', color: '#f59e0b', shortTag: 'Y/Δ→始動1/3',
+          label: 'Y/Δ結線の√3が誘導モーターのY-Δ始動(1/3倍)へ！',
+          why: '理論で覚えた「Yは相電圧が 1/√3 倍」を使うと、モーター始動時にY結線にするだけで始動電流と始動トルクが (1/√3)² ＝ 1/3 になる（Y-Δ始動）！',
+          bridges: ['Δ→Yで相電圧 1/√3倍 ➔ 始動電流が 1/3倍！', 'トルクは電圧の2乗比例 ➔ 始動トルクも 1/3倍！'],
+          fromFormula: 'V_L = √3 × V_p [V] ／ I_L = √3 × I_p [A]',
+          fromUnitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ I_L：線電流[A] ／ I_p：相電流[A]',
+          toFormula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ N = N_s × (1 − s) [min⁻¹]',
+          toUnitLine: 'f：周波数[Hz] ／ p：極数[極] ／ N_s：同期速度[min⁻¹] ／ s：滑り[無次元] ／ N：回転速度[min⁻¹]' },
+
+        { id: 'r-3ph-tr', from: 't-3ph', to: 'm-tr', type: 'morph', color: '#f59e0b', shortTag: '三相→V結線',
+          label: '三相Δ結線から1台抜けてもV結線（√3倍）で給電！',
+          why: '理論の三相交流と√3を使うと、変圧器3台のΔ結線のうち1台が故障しても残り2台のV結線で √3×P_1 の三相電力を供給できる（利用率86.6%）！',
+          bridges: ['変圧器2台のV結線 ➔ 出力 √3 × P_1', '設備利用率は √3 ÷ 2 ＝ 86.6%（Δ比 57.7%）'],
           fromFormula: 'V_L = √3 × V_p [V] ／ I_L = √3 × I_p [A]',
           fromUnitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ I_L：線電流[A] ／ I_p：相電流[A]',
           toFormula: 'P_v = √3 × P_1 [kVA] ／ 利用率 = (√3 ÷ 2) × 100 [%]',
@@ -30092,12 +30120,12 @@
           toUnitLine: '各最大の和：各負荷最大電力の合計[kW] ／ 合成最大：全体の最大需要電力[kW]' },
 
         // 機械 → 法規
-        { id: 'r-dc-gnd', from: 'm-dc', to: 'l-gnd', type: 'law', color: '#10b981', shortTag: '混触→B種接地',
+        { id: 'r-tr-gnd', from: 'm-tr', to: 'l-gnd', type: 'law', color: '#10b981', shortTag: '混触→B種接地',
           label: '変圧器の高低圧混触をB種接地（混触防止板）で守る！',
           why: '変圧器は1次(6600V)と2次(100V)が隣り合わせ。中で絶縁が破れて「混触」したら家庭に高圧が来るので、2次側に B種接地（R_B≦150/I_g）を義務付けて守る！',
           bridges: ['変圧器の1次(高圧)と2次(低圧)の混触リスク', '地絡電流 I_g を地面に逃がし電圧上昇を150V以下に抑制'],
-          fromFormula: 'E = V − I_a × R_a [V] ／ E_1 ÷ E_2 = N_1 ÷ N_2 [無次元(巻数比)]',
-          fromUnitLine: 'E, V：電圧[V] ／ I_a：電流[A] ／ R_a：抵抗[Ω] ／ E_1, E_2：1次・2次電圧[V] ／ N_1, N_2：巻数[回]',
+          fromFormula: 'E_1 ÷ E_2 = N_1 ÷ N_2 [無次元(巻数比)]',
+          fromUnitLine: 'E_1, E_2：1次・2次電圧[V] ／ N_1, N_2：1次・2次巻数[回]',
           toFormula: 'R_B ≦ 150 ÷ I_g [Ω] ／ R_p = (R_D × R_h) ÷ (R_D + R_h) [Ω]',
           toUnitLine: 'R_B：B種接地抵抗[Ω] ／ I_g：1線地絡電流[A] ／ R_D：D種接地抵抗[Ω] ／ R_h：人体抵抗[Ω]' },
 
@@ -30110,7 +30138,7 @@
           toFormula: '対地150V以下 ≧ 0.1 [MΩ] ／ 300V以下 ≧ 0.2 [MΩ] ／ 300V超 ≧ 0.4 [MΩ]',
           toUnitLine: '対地電圧：電線と大地間の電圧[V] ／ 絶縁抵抗：メガー測定値[MΩ]' },
 
-        { id: 'r-dc-pf', from: 'm-dc', to: 'l-pf', type: 'law', color: '#10b981', shortTag: '鉄損24h→全日効率',
+        { id: 'r-tr-pf', from: 'm-tr', to: 'l-pf', type: 'law', color: '#10b981', shortTag: '鉄損24h→全日効率',
           label: '変圧器の鉄損は24時間発生→法規の全日効率へ！',
           why: '変圧器の鉄損 P_i は電気を使わない夜間も「24時間ずっと」発生し続ける。これが法規B問題の「全日効率（1日の総損失）」の計算にそのまま出る！',
           bridges: ['変圧器の鉄損 P_i [kW] ➔ 1日24時間ぶん（24×P_i）', '銅損 P_c ➔ 負荷率の2乗（m²×P_cn×時間）'],
@@ -30133,9 +30161,9 @@
       const RELAYS = [
         {
           id: 'motor', label: '🧲 モーターの道',
-          headline: '理論の「電磁力」が直流モーターになり、法規の「B種接地」で守られる1本道！',
-          towns: ['t-mag', 'm-dc', 'l-gnd'],
-          roads: ['r-mag-dc', 'r-dc-gnd']
+          headline: '理論の「電磁誘導・回転磁界」が交流モーター（誘導機）を回し、法規の「絶縁抵抗基準」へ繋がる1本道！',
+          towns: ['t-mag', 'm-ind', 'l-ins'],
+          roads: ['r-mag-ind', 'r-ind-ins']
         },
         {
           id: 'pctz', label: '💥 %Z・短絡の道',
