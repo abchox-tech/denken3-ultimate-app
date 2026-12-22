@@ -1468,7 +1468,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 09:46 JST';
+    const APP_UPDATED_AT = '2026/12/22 10:18 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -13573,7 +13573,7 @@
         const hasRuleBox = !formulaCardHtml && stepMeta && stepMeta.rule;
         const hasTransformBox = !!(stepMeta && (stepMeta.transform || stepMeta.unitNote));
         const transformFormulaHtml = (stepMeta && stepMeta.transform && typeof window.renderNotebookFormula === 'function')
-          ? window.renderNotebookFormula(stepMeta.transform, { title: '変形・変換後の公式', compact: true, accent: 'amber' })
+          ? window.renderNotebookFormula(stepMeta.transform, { title: '変形・変換後の公式', unitLine: q.unitLine || '', compact: true, accent: 'amber' })
           : '';
         const conceptHtml = (typeof window.renderConceptDiagram === 'function') ? window.renderConceptDiagram(q) : '';
         const mappedCardId = (typeof QUESTION_CARD_MAP !== 'undefined' && QUESTION_CARD_MAP[q.id]) ? QUESTION_CARD_MAP[q.id] : '';
@@ -23906,7 +23906,7 @@
                   <div class="font-mono font-extrabold text-purple-200">🔄 STEP 1.5【公式の変形・変換（解く形に直す！）】</div>
                   ${q._transformWhy ? `<div class="text-amber-100 leading-relaxed">${escGreekRuby(q._transformWhy)}</div>` : ''}
                   ${q._transform && typeof window.renderNotebookFormula === 'function'
-                    ? window.renderNotebookFormula(q._transform, { title: '変形・変換後の公式', compact: true, accent: 'amber' })
+                    ? window.renderNotebookFormula(q._transform, { title: '変形・変換後の公式', unitLine: q.unitLine || '', compact: true, accent: 'amber' })
                     : ''}
                   ${q._unitNote ? `<div class="px-2.5 py-1.5 rounded-lg bg-slate-950/85 border border-cyan-500/40 text-cyan-200 text-[11px] leading-relaxed">📏 <strong>単位換算・注意：</strong>${escGreekRuby(q._unitNote)}</div>` : ''}
                 </div>
@@ -24991,7 +24991,7 @@
                       <div class="p-2.5 rounded-xl bg-purple-950/45 border border-purple-400/50 space-y-1.5">
                         <div class="font-mono font-extrabold text-purple-200 text-[11px]">🔄 公式の変形・変換</div>
                         ${q._transformWhy ? `<div class="text-amber-100 leading-relaxed">${escGreekRuby(q._transformWhy)}</div>` : ''}
-                        ${q._transform && typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(q._transform, { title: '変換後の公式', compact: true, accent: 'amber' }) : ''}
+                        ${q._transform && typeof window.renderNotebookFormula === 'function' ? window.renderNotebookFormula(q._transform, { title: '変換後の公式', unitLine: q.unitLine || '', compact: true, accent: 'amber' }) : ''}
                         ${q._unitNote ? `<div class="text-[11px] text-cyan-200">📏 ${escGreekRuby(q._unitNote)}</div>` : ''}
                       </div>
                     ` : ''}
@@ -27892,6 +27892,7 @@
         {
           id: 't-ohm', subj: '理論', x: 58, y: 84, icon: '⚡', name: 'オーム回路',
           formula: 'R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω] ／ I = V₀ ÷ (R₀ + R_L) [A]',
+          unitLine: 'R₁, R₂：抵抗[Ω] ／ V₀：開放電圧[V] ／ R₀：内部抵抗[Ω] ／ R_L：負荷抵抗[Ω] ／ I：電流[A]',
           morph: '電気の渋滞（抵抗）と押し出す力（電圧）の原点！電力の%Zも機械の電機子回路も法規の接地分流もここから始まる！',
           oneLine: '並列はバイパス車線！道が増えるほど合成抵抗は減り、これが全科目の計算土台になる！',
           fmIds: ['fm-1', 'fm-77', 'fm-57', 'fm-5'], primaryFm: 'fm-1', fmLabel: '和分の積・テブナン',
@@ -27901,6 +27902,7 @@
         {
           id: 't-cap', subj: '理論', x: 130, y: 88, icon: '🔌', name: '静電・絶縁',
           formula: 'C = (ε × S) ÷ d [F] ／ E = V ÷ d [V/m] ／ W = ½ × C × V² [J]',
+          unitLine: 'ε：誘電率[F/m] ／ S：極板面積[m²] ／ d：極板間隔[m] ／ V：電圧[V] ／ C：静電容量[F] ／ E：電界[V/m] ／ W：エネルギー[J]',
           morph: '距離 d が近いほど電界 E は強く、静電容量 C は大！これが電力のケーブル充電電流＆法規の絶縁耐力へ直結！',
           oneLine: '電気をためる2枚板のバケツ＆火花が飛ぶ限界（絶縁破壊）のルール！',
           fmIds: ['fm-2', 'fm-3', 'fm-4', 'fm-39', 'fm-59'], primaryFm: 'fm-3', fmLabel: '平行板コンデンサ',
@@ -27910,6 +27912,7 @@
         {
           id: 't-mag', subj: '理論', x: 58, y: 156, icon: '🧲', name: '磁気・誘導',
           formula: 'F = B × I × ℓ [N] ／ e = B × ℓ × v [V] ／ e = N × (ΔΦ ÷ Δt) [V]',
+          unitLine: 'B：磁束密度[T] ／ I：電流[A] ／ ℓ：導体長さ[m] ／ v：速度[m/s] ／ N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s]',
           morph: '磁界×電流で力（モーター）、磁界×速度で電圧（発電機）！機械（モーター4兄弟）の直接の親！',
           oneLine: '磁界×電流で力、磁界×動きで発電！機械（直流機・変圧器・誘導機）は記号が変わるだけ！',
           fmIds: ['fm-10', 'fm-38', 'fm-37'], primaryFm: 'fm-10', fmLabel: 'フレミング＆電磁誘導',
@@ -27919,6 +27922,7 @@
         {
           id: 't-3ph', subj: '理論', x: 130, y: 158, icon: '🔺', name: '三相√3',
           formula: 'V_L = √3 × V_p [V] ／ P = √3 × V × I × cosθ [W]',
+          unitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ I：線電流[A] ／ cosθ：力率[無次元] ／ P：三相有効電力[W]',
           morph: '120°ずれた3本の波から「Yは電圧√3倍・Δは電流√3倍」が誕生！送電降下もV結線もY-Δ始動も全部コレ！',
           oneLine: 'Yは電圧√3倍、Δは電流√3倍！電力の送電も機械のV結線＆Y-Δ始動もぜんぶコレ！',
           fmIds: ['fm-8', 'fm-9'], primaryFm: 'fm-8', fmLabel: '三相交流 Y/Δ結線',
@@ -27928,6 +27932,7 @@
         {
           id: 't-pf', subj: '理論', x: 94, y: 214, icon: '🍺', name: '力率・RLC',
           formula: 'P = V × I × cosθ [W] ／ f₀ = 1 ÷ (2π × √(L × C)) [Hz]',
+          unitLine: 'V：電圧[V] ／ I：電流[A] ／ cosθ：力率[無次元] ／ L：インダクタンス[H] ／ C：静電容量[F] ／ f₀：共振周波数[Hz]',
           morph: '生ビールの液体(有効P)と泡(無効Q)＋LとCの共振！送電ロス削減・同期調相機・法規コンデンサ計算に直結！',
           oneLine: 'ビールの液体(有効P)と泡(無効Q)＆コイルとコンデンサの綱引き（共振）！',
           fmIds: ['fm-6', 'fm-7', 'fm-9', 'fm-43', 'fm-40', 'fm-41', 'fm-42'], primaryFm: 'fm-9', fmLabel: '交流電力・RLC共振',
@@ -27938,7 +27943,8 @@
         // 🗼 電力の島 (4 towns)
         {
           id: 'p-gen', subj: '電力', x: 230, y: 84, icon: '🌋', name: '発電・効率',
-          formula: 'P = 9.8 × Q × H × η [kW] ／ η = η₁ + (1 − η₁) × η₂',
+          formula: 'P = 9.8 × Q × H × η [kW] ／ η_cc = (η₁ + (1 − η₁) × η₂) × 100 [%]',
+          unitLine: 'Q：流量[m³/s] ／ H：有効落差[m] ／ η：総合効率[無次元] ／ η₁, η₂：ガスタービン・蒸気タービン効率[無次元] ／ η_cc：熱効率[%]',
           morph: '理論の電磁誘導(e=Bℓv)を超巨大な水車・蒸気タービンで連続回転！熱効率＆負荷曲線の原点！',
           oneLine: '水力・火力・原子力で巨大タービンを回して電気を作る現場！コンバインドで高効率！',
           fmIds: ['fm-11', 'fm-12', 'fm-13', 'fm-44', 'fm-47', 'fm-63'], primaryFm: 'fm-11', fmLabel: '水力・コンバインド',
@@ -27948,6 +27954,7 @@
         {
           id: 'p-line', subj: '電力', x: 302, y: 92, icon: '🗼', name: '送電・降下',
           formula: 'ΔV = √3 × I × (R × cosθ + X × sinθ) [V] ／ P_L = (P² × R) ÷ (V² × cos²θ) [W]',
+          unitLine: 'I：線電流[A] ／ R：1線抵抗[Ω] ／ X：1線リアクタンス[Ω] ／ P：送電電力[W] ／ V：線間電圧[V] ／ P_L：送電損失[W]',
           morph: '理論の三相√3と力率cosθをそのまま送電線へ適用！高電圧＆高力率でロスが2乗で激減！',
           oneLine: '高電圧で送るとロスが1/V²で激減！理論の三相√3と力率をそのまま現場で使う！',
           fmIds: ['fm-14', 'fm-15', 'fm-16', 'fm-64', 'fm-66'], primaryFm: 'fm-15', fmLabel: '電圧降下・送電損失',
@@ -27957,6 +27964,7 @@
         {
           id: 'p-pctz', subj: '電力', x: 230, y: 168, icon: '💥', name: '%Z・短絡',
           formula: 'I_s = (100 ÷ %Z) × I_n [A] ／ %Z₂ = %Z₁ × (P₂ ÷ P₁) [%]',
+          unitLine: '%Z：百分率インピーダンス[%] ／ I_n：定格電流[A] ／ I_s：三相短絡電流[A] ／ P₁, P₂：基準容量[MVA]',
           morph: '理論のオームの法則を％表示にした最強ツール！機械では短絡比Kへ、法規ではPAS波及防止へ直結！',
           oneLine: 'オームの法則の％版！%Zが小さいほどショート時に大電流が噴き出す！',
           fmIds: ['fm-17', 'fm-18'], primaryFm: 'PCTZ', fmLabel: '⚡ %Z完全マスター',
@@ -27966,6 +27974,7 @@
         {
           id: 'p-cab', subj: '電力', x: 302, y: 174, icon: '⚡', name: 'ケーブル雷',
           formula: 'I_c = 2π × f × C × V [A] ／ Z₀ = √(L ÷ C) [Ω]',
+          unitLine: 'f：周波数[Hz] ／ C：静電容量[F] ／ V：相電圧[V] ／ I_c：充電電流[A] ／ L：インダクタンス[H] ／ Z₀：サージインピーダンス[Ω]',
           morph: '地中ケーブルは導体と大地が近い巨大コンデンサ！充電電流・深夜フェランチ・コロナ放電・雷サージ対策！',
           oneLine: '地中ケーブルは巨大なコンデンサ！充電電流・フェランチ現象・雷サージ対策の街！',
           fmIds: ['fm-19', 'fm-65', 'fm-67'], primaryFm: 'fm-19', fmLabel: '充電電流・フェランチ',
@@ -27977,6 +27986,7 @@
         {
           id: 'm-dc', subj: '機械', x: 58, y: 334, icon: '⚙️', name: '直流変圧器',
           formula: 'T = K_T × Φ × I_a [N·m] ／ P_i = m² × P_cn [W]',
+          unitLine: 'K_T：トルク定数[無次元] ／ Φ：磁束[Wb] ／ I_a：電機子電流[A] ／ P_i：鉄損[W] ／ P_cn：定格銅損[W] ／ m：負荷率[無次元]',
           morph: '理論の F=BIℓ → トルク T=K_TΦI_a、オームの法則 → 電機子回路 E=V−I_aR_a！固定損(鉄損)=変動損(銅損)で効率MAX！',
           oneLine: '理論の磁気とオームの法則がそのまま直流機・変圧器の式に変身！新しく覚える量は激減！',
           fmIds: ['fm-23', 'fm-24', 'fm-49'], primaryFm: 'fm-23', fmLabel: '直流機・変圧器効率',
@@ -27986,6 +27996,7 @@
         {
           id: 'm-ind', subj: '機械', x: 130, y: 338, icon: '🌀', name: '誘導・Y-Δ',
           formula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ P_v = √3 × P_1 [kVA]',
+          unitLine: 'f：周波数[Hz] ／ p：極数[極] ／ N_s：同期速度[min⁻¹] ／ P_1：変圧器1台容量[kVA] ／ P_v：V結線出力[kVA]',
           morph: '理論の回転磁界＆「Y/Δと√3」がそのまま誘導電動機の同期速度・V結線(√3倍)・Y-Δ始動(1/3倍)で復活！',
           oneLine: '工場モーターの9割！理論の「Y/Δと√3」がV結線とY-Δ始動(1/3)でそのまま活きる！',
           fmIds: ['fm-20', 'fm-21', 'fm-22', 'fm-48', 'fm-68'], primaryFm: 'fm-20', fmLabel: '同期速度・V結線',
@@ -27994,7 +28005,8 @@
         },
         {
           id: 'm-sync', subj: '機械', x: 58, y: 422, icon: '👑', name: '同期・調相',
-          formula: 'K = 100 ÷ %Z_s ／ ε = p × cosθ + q × sinθ [%]',
+          formula: 'K = 100 ÷ %Z_s [無次元] ／ ε = p × cosθ + q × sinθ [%]',
+          unitLine: 'K：短絡比[無次元] ／ %Z_s：百分率同期インピーダンス[%] ／ p：抵抗降下[%] ／ q：リアクタンス降下[%] ／ ε：電圧変動率[%]',
           morph: '電力の%Zをそのまま裏返すと短絡比K！理論の進み/遅れ位相を励磁電流で操るのが同期調相機(V曲線)！',
           oneLine: '電力の%Zと理論の力率があれば「短絡比K」も「同期調相機（回転するコンデンサ）」も一瞬！',
           fmIds: ['fm-26', 'fm-45', 'fm-50'], primaryFm: 'fm-26', fmLabel: '短絡比K・V曲線',
@@ -28004,6 +28016,7 @@
         {
           id: 'm-pe', subj: '機械', x: 130, y: 424, icon: '💻', name: 'パワエレ熱',
           formula: 'V_o = E ÷ (1 − α) [V] ／ W_d = ω × C × V² × tanδ [W]',
+          unitLine: 'E：入力直流電圧[V] ／ α：通流率[無次元] ／ V_o：出力電圧[V] ／ ω：角周波数[rad/s] ／ C：静電容量[F] ／ tanδ：誘電正接[無次元]',
           morph: '理論のダイオード・コンデンサが、高速スイッチのインバータ・チョッパ＆電子レンジ(誘電加熱)へ進化！',
           oneLine: '理論の半導体・コンデンサが、インバータ・チョッパ・電熱・フィードバック制御へ進化！',
           fmIds: ['fm-28', 'fm-29', 'fm-51', 'fm-69', 'fm-70', 'fm-71', 'fm-72', 'fm-53'], primaryFm: 'fm-51', fmLabel: 'チョッパ・パワエレ',
@@ -28015,6 +28028,7 @@
         {
           id: 'l-gnd', subj: '法規', x: 230, y: 334, icon: '🌍', name: '接地・混触',
           formula: 'R_B ≦ 150 ÷ I_g [Ω] ／ R_p = (R_D × R_h) ÷ (R_D + R_h) [Ω]',
+          unitLine: 'R_B：B種接地抵抗[Ω] ／ I_g：1線地絡電流[A] ／ R_D：D種接地抵抗[Ω] ／ R_h：人体抵抗[Ω] ／ R_p：合成抵抗[Ω]',
           morph: '漏電時に人体と接地が並列回路(オーム)！変圧器の高低圧混触を金属の盾（混触防止板＋B種接地）で守る！',
           oneLine: '漏電を地面へ逃がす並列回路(オーム)＆変圧器の混触防止板(B種接地)の砦！',
           fmIds: ['fm-31', 'fm-35', 'fm-36', 'fm-55', 'fm-74'], primaryFm: 'fm-31', fmLabel: 'A〜D種接地工事',
@@ -28024,6 +28038,7 @@
         {
           id: 'l-ins', subj: '法規', x: 302, y: 338, icon: '🌉', name: '絶縁・耐力',
           formula: 'E_m = V_n × (1.15 ÷ 1.1) [V] ／ E_t = 1.5 × E_m [V]',
+          unitLine: 'V_n：公称電圧[V] ／ E_m：最大使用電圧[V] ／ E_t：交流絶縁耐力試験電圧[V]（10分間）',
           morph: '理論の絶縁破壊(E=V/d)＋電力のケーブル充電電流を守るため、0.1/0.2/0.4MΩと1.5倍・10分間の安全テストを規定！',
           oneLine: '理論の絶縁破壊＋電力のケーブル充電電流を守るための法律テスト基準！',
           fmIds: ['fm-33', 'fm-34', 'fm-73'], primaryFm: 'fm-33', fmLabel: '絶縁抵抗・耐力試験',
@@ -28032,7 +28047,8 @@
         },
         {
           id: 'l-pf', subj: '法規', x: 230, y: 422, icon: '📐', name: '力率需要率',
-          formula: 'Q_c = P × (tanθ₁ − tanθ₂) [kvar] ／ 不等率 = 各最大の和 ÷ 合成最大',
+          formula: 'Q_c = P × (tanθ₁ − tanθ₂) [kvar] ／ 不等率 = 各最大の和 ÷ 合成最大 [倍(≧1)]',
+          unitLine: 'P：有効電力[kW] ／ tanθ₁, tanθ₂：改善前・後のtanθ[無次元] ／ Q_c：コンデンサ容量[kvar] ／ 各最大・合成最大：需要電力[kW]',
           morph: '理論の力率三角形(Q=Ptanθ)と変圧器の常時鉄損(24時間)がそのまま法規B問題の定番計算へ！',
           oneLine: '法規B問題の超定番！理論の力率三角形と変圧器の鉄損(24時間)がそのまま得点源に！',
           fmIds: ['fm-30', 'fm-32', 'fm-54', 'fm-56'], primaryFm: 'fm-32', fmLabel: '力率改善・需要率3兄弟',
@@ -28042,6 +28058,7 @@
         {
           id: 'l-pas', subj: '法規', x: 302, y: 424, icon: '🚧', name: 'PAS・連系',
           formula: '速報 ≦ 24 [時間] ／ 詳報 ≦ 30 [日]',
+          unitLine: '対象：3,000V以上の波及事故・感電死傷事故など ／ 報告先：産業保安監督部長',
           morph: '電力の短絡事故を敷地入口のPASで食い止め波及事故を防止！さらに太陽光の単独運転防止＆サイバー保安へ！',
           oneLine: '電力の短絡事故を敷地入口で止めるPAS＆太陽光の単独運転防止・報告ルール！',
           fmIds: ['fm-75', 'fm-76'], primaryFm: 'fm-75', fmLabel: 'PAS保護・系統連系',
@@ -28055,73 +28072,115 @@
         // 理論 → 電力
         { from: 't-ohm', to: 'p-pctz', color: '#60a5fa', label: 'オームの法則を％表示にすると%Z！',
           fromFormula: 'V = I × R [V] ／ Z = V ÷ I [Ω]',
-          toFormula: '%Z = ((I_n × Z) ÷ V_p) × 100 [%] ／ I_s = (100 ÷ %Z) × I_n [A]' },
+          fromUnitLine: 'V：電圧[V] ／ I：電流[A] ／ R：抵抗[Ω] ／ Z：インピーダンス[Ω]',
+          toFormula: '%Z = ((I_n × Z) ÷ V_p) × 100 [%] ／ I_s = (100 ÷ %Z) × I_n [A]',
+          toUnitLine: 'I_n：定格電流[A] ／ Z：インピーダンス[Ω] ／ V_p：相電圧[V] ／ %Z：百分率インピーダンス[%] ／ I_s：短絡電流[A]' },
         { from: 't-cap', to: 'p-cab',  color: '#a78bfa', label: 'コンデンサの式がケーブル充電電流に！',
           fromFormula: 'C = (ε × S) ÷ d [F] ／ X_C = 1 ÷ (2π × f × C) [Ω]',
-          toFormula: 'I_c = 2π × f × C × V [A]' },
+          fromUnitLine: 'ε：誘電率[F/m] ／ S：面積[m²] ／ d：間隔[m] ／ f：周波数[Hz] ／ C：静電容量[F] ／ X_C：容量リアクタンス[Ω]',
+          toFormula: 'I_c = 2π × f × C × V [A]',
+          toUnitLine: 'f：周波数[Hz] ／ C：1相静電容量[F] ／ V：相電圧[V] ／ I_c：充電電流[A]' },
         { from: 't-mag', to: 'p-gen',  color: '#fbbf24', label: '電磁誘導で巨大タービン発電機が回る！',
           fromFormula: 'e = B × ℓ × v [V] ／ e = N × (ΔΦ ÷ Δt) [V]',
-          toFormula: 'P = 9.8 × Q × H × η [kW]' },
+          fromUnitLine: 'B：磁束密度[T] ／ ℓ：導体長さ[m] ／ v：速度[m/s] ／ N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s]',
+          toFormula: 'P = 9.8 × Q × H × η [kW]',
+          toUnitLine: 'Q：使用水量[m³/s] ／ H：有効落差[m] ／ η：総合効率[無次元] ／ P：発電出力[kW]' },
         { from: 't-3ph', to: 'p-line', color: '#38bdf8', label: '三相√3がそのまま送電線の電圧降下に！',
           fromFormula: 'V_L = √3 × V_p [V] ／ P = √3 × V × I × cosθ [W]',
-          toFormula: 'ΔV = √3 × I × (R × cosθ + X × sinθ) [V] ／ P_L = 3 × I² × R [W]' },
+          fromUnitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ I：線電流[A] ／ cosθ：力率[無次元] ／ P：三相電力[W]',
+          toFormula: 'ΔV = √3 × I × (R × cosθ + X × sinθ) [V] ／ P_L = 3 × I² × R [W]',
+          toUnitLine: 'I：線電流[A] ／ R：1線抵抗[Ω] ／ X：1線リアクタンス[Ω] ／ ΔV：線間電圧降下[V] ／ P_L：3線合計損失[W]' },
         { from: 't-pf',  to: 'p-line', color: '#22d3ee', label: '力率改善で送電ロスが1/cos²θに激減！',
           fromFormula: 'P = √3 × V × I × cosθ [W] ／ I = P ÷ (√3 × V × cosθ) [A]',
-          toFormula: 'P_L = (P² × R) ÷ (V² × cos²θ) [W]' },
+          fromUnitLine: 'P：三相電力[W] ／ V：線間電圧[V] ／ I：線電流[A] ／ cosθ：力率[無次元]',
+          toFormula: 'P_L = (P² × R) ÷ (V² × cos²θ) [W]',
+          toUnitLine: 'P：送電電力[W] ／ R：1線抵抗[Ω] ／ V：線間電圧[V] ／ cosθ：力率[無次元] ／ P_L：送電損失[W]' },
         { from: 't-pf',  to: 'p-cab',  color: '#22d3ee', label: '共振・リアクタンスがフェランチ対策へ！',
           fromFormula: 'X_L = 2π × f × L [Ω] ／ X_C = 1 ÷ (2π × f × C) [Ω]',
-          toFormula: 'I_c = 2π × f × C × V [A] ／ Z₀ = √(L ÷ C) [Ω]' },
+          fromUnitLine: 'f：周波数[Hz] ／ L：インダクタンス[H] ／ C：静電容量[F] ／ X_L, X_C：リアクタンス[Ω]',
+          toFormula: 'I_c = 2π × f × C × V [A] ／ Z₀ = √(L ÷ C) [Ω]',
+          toUnitLine: 'f：周波数[Hz] ／ C：静電容量[F] ／ V：相電圧[V] ／ L：インダクタンス[H] ／ Z₀：サージインピーダンス[Ω]' },
 
         // 理論 → 機械
         { from: 't-ohm', to: 'm-dc',   color: '#60a5fa', label: '電機子回路 E=V−IaRa はオームの法則そのまま！',
           fromFormula: 'V = I × R [V] ／ R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω]',
-          toFormula: 'E = V − I_a × R_a [V]' },
+          fromUnitLine: 'V：電圧[V] ／ I：電流[A] ／ R, R₁, R₂：抵抗[Ω]',
+          toFormula: 'E = V − I_a × R_a [V]',
+          toUnitLine: 'E：逆起電力[V] ／ V：端子電圧[V] ／ I_a：電機子電流[A] ／ R_a：電機子抵抗[Ω]' },
         { from: 't-mag', to: 'm-dc',   color: '#f59e0b', label: 'F=BIℓ がそのまま直流機トルク T=KTΦIa に変身！',
           fromFormula: 'F = B × I × ℓ [N] ／ e = B × ℓ × v [V]',
-          toFormula: 'T = K_T × Φ × I_a [N·m] ／ E = K_E × Φ × N [V]' },
+          fromUnitLine: 'B：磁束密度[T] ／ I：電流[A] ／ ℓ：導体長さ[m] ／ v：速度[m/s] ／ F：電磁力[N] ／ e：誘導起電力[V]',
+          toFormula: 'T = K_T × Φ × I_a [N·m] ／ E = K_E × Φ × N [V]',
+          toUnitLine: 'K_T, K_E：機械定数[無次元] ／ Φ：1極磁束[Wb] ／ I_a：電機子電流[A] ／ N：回転速度[min⁻¹] ／ T：トルク[N·m]' },
         { from: 't-mag', to: 'm-ind',  color: '#f59e0b', label: '回転磁界が誘導モーターを回す！',
           fromFormula: 'F = B × I × ℓ [N] ／ e = N × (ΔΦ ÷ Δt) [V]',
-          toFormula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ N = N_s × (1 − s) [min⁻¹]' },
+          fromUnitLine: 'B：磁束密度[T] ／ I：電流[A] ／ ℓ：導体長さ[m] ／ N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s]',
+          toFormula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ N = N_s × (1 − s) [min⁻¹]',
+          toUnitLine: 'f：周波数[Hz] ／ p：極数[極] ／ N_s：同期速度[min⁻¹] ／ s：滑り[無次元] ／ N：回転速度[min⁻¹]' },
         { from: 't-3ph', to: 'm-ind',  color: '#38bdf8', label: 'Y/Δ結線と√3がそのままV結線＆Y-Δ始動(1/3)へ！',
           fromFormula: 'V_L = √3 × V_p [V] ／ I_L = √3 × I_p [A]',
-          toFormula: 'P_v = √3 × P_1 [kVA] ／ 利用率 = √3 ÷ 2' },
+          fromUnitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ I_L：線電流[A] ／ I_p：相電流[A]',
+          toFormula: 'P_v = √3 × P_1 [kVA] ／ 利用率 = (√3 ÷ 2) × 100 [%]',
+          toUnitLine: 'P_1：変圧器1台容量[kVA] ／ P_v：V結線出力[kVA] ／ 利用率：約86.6[%]' },
         { from: 't-cap', to: 'm-pe',   color: '#a78bfa', label: 'コンデンサ誘電損が誘電加熱・キャパシタに！',
           fromFormula: 'C = (ε × S) ÷ d [F] ／ W = ½ × C × V² [J]',
-          toFormula: 'W_d = ω × C × V² × tanδ [W]' },
+          fromUnitLine: 'ε：誘電率[F/m] ／ S：極板面積[m²] ／ d：間隔[m] ／ C：静電容量[F] ／ V：電圧[V] ／ W：静電エネルギー[J]',
+          toFormula: 'W_d = ω × C × V² × tanδ [W]',
+          toUnitLine: 'ω：角周波数[rad/s] ／ C：静電容量[F] ／ V：印加電圧[V] ／ tanδ：誘電正接[無次元] ／ W_d：誘電体損[W]' },
         { from: 't-pf',  to: 'm-sync', color: '#22d3ee', label: '進み/遅れの位相調整が同期調相機(V曲線)に！',
           fromFormula: 'P = V × I × cosθ [W] ／ Q = V × I × sinθ [var]',
-          toFormula: 'ε = p × cosθ + q × sinθ [%]' },
+          fromUnitLine: 'V：電圧[V] ／ I：電流[A] ／ P：有効電力[W] ／ Q：無効電力[var] ／ cosθ：力率[無次元]',
+          toFormula: 'ε = p × cosθ + q × sinθ [%]',
+          toUnitLine: 'p：百分率抵抗降下[%] ／ q：百分率リアクタンス降下[%] ／ θ：力率角[rad] ／ ε：電圧変動率[%]' },
 
         // 電力 → 機械 / 法規
         { from: 'p-pctz', to: 'm-sync', color: '#f43f5e', label: '電力の%Zが機械では短絡比 K=100/%Zs に変身！',
           fromFormula: 'I_s = (100 ÷ %Z) × I_n [A]',
-          toFormula: 'K = 100 ÷ %Z_s' },
+          fromUnitLine: '%Z：百分率インピーダンス[%] ／ I_n：定格電流[A] ／ I_s：三相短絡電流[A]',
+          toFormula: 'K = 100 ÷ %Z_s [無次元]',
+          toUnitLine: 'K：短絡比[無次元] ／ %Z_s：百分率同期インピーダンス[%]' },
         { from: 'p-pctz', to: 'l-pas',  color: '#f43f5e', label: '短絡・波及事故を敷地入口のPASで食い止める！',
           fromFormula: 'I_s = (100 ÷ %Z) × I_n [A] ／ %Z₂ = %Z₁ × (P₂ ÷ P₁) [%]',
-          toFormula: '速報 ≦ 24 [時間] ／ 詳報 ≦ 30 [日]' },
+          fromUnitLine: '%Z：百分率インピーダンス[%] ／ I_n：定格電流[A] ／ I_s：短絡電流[A] ／ P₁, P₂：基準容量[MVA]',
+          toFormula: '速報 ≦ 24 [時間] ／ 詳報 ≦ 30 [日]',
+          toUnitLine: '対象：3,000V以上の波及事故・感電死傷事故 ／ 敷地入口：PAS＋GR＋ZCTで遮断' },
         { from: 'p-cab',  to: 'l-ins',  color: '#a78bfa', label: 'ケーブル充電電流＆絶縁破壊から耐力試験(1.5倍)へ！',
           fromFormula: 'I_c = 2π × f × C × V [A]',
-          toFormula: 'E_m = V_n × (1.15 ÷ 1.1) [V] ／ E_t = 1.5 × E_m [V]' },
+          fromUnitLine: 'f：周波数[Hz] ／ C：静電容量[F] ／ V：試験電圧[V] ／ I_c：充電電流[A]',
+          toFormula: 'E_m = V_n × (1.15 ÷ 1.1) [V] ／ E_t = 1.5 × E_m [V]',
+          toUnitLine: 'V_n：公称電圧[V] ／ E_m：最大使用電圧[V] ／ E_t：交流耐力試験電圧[V]（10分間）' },
         { from: 'p-line', to: 'l-pf',   color: '#34d399', label: '送電ロス削減の実戦計算が法規のQc=P(tan₁−tan₂)！',
           fromFormula: 'P_L = (P² × R) ÷ (V² × cos²θ) [W]',
-          toFormula: 'Q_c = P × (tanθ₁ − tanθ₂) [kvar]' },
+          fromUnitLine: 'P：送電電力[W] ／ R：1線抵抗[Ω] ／ V：線間電圧[V] ／ cosθ：力率[無次元] ／ P_L：送電損失[W]',
+          toFormula: 'Q_c = P × (tanθ₁ − tanθ₂) [kvar]',
+          toUnitLine: 'P：負荷有効電力[kW] ／ tanθ₁, tanθ₂：改善前・後のtanθ[無次元] ／ Q_c：必要コンデンサ容量[kvar]' },
         { from: 'p-gen',  to: 'l-pf',   color: '#34d399', label: '発電所の稼働・効率が需要率・負荷率・不等率へ！',
-          fromFormula: 'P = 9.8 × Q × H × η [kW] ／ η = η₁ + (1 − η₁) × η₂',
-          toFormula: '不等率 = 各最大の和 ÷ 合成最大' },
+          fromFormula: 'P = 9.8 × Q × H × η [kW] ／ η_cc = (η₁ + (1 − η₁) × η₂) × 100 [%]',
+          fromUnitLine: 'Q：流量[m³/s] ／ H：落差[m] ／ η：総合効率[無次元] ／ η_cc：コンバインド効率[%]',
+          toFormula: '不等率 = 各最大の和 ÷ 合成最大 [倍(≧1)]',
+          toUnitLine: '各最大の和：各負荷最大電力の合計[kW] ／ 合成最大：全体の最大需要電力[kW]' },
 
         // 機械 → 法規
         { from: 'm-dc',   to: 'l-gnd',  color: '#10b981', label: '変圧器の高低圧混触をB種接地（混触防止板）で守る！',
-          fromFormula: 'E = V − I_a × R_a [V] ／ E_1 ÷ E_2 = N_1 ÷ N_2',
-          toFormula: 'R_B ≦ 150 ÷ I_g [Ω] ／ R_p = (R_D × R_h) ÷ (R_D + R_h) [Ω]' },
+          fromFormula: 'E = V − I_a × R_a [V] ／ E_1 ÷ E_2 = N_1 ÷ N_2 [無次元(巻数比)]',
+          fromUnitLine: 'E, V：電圧[V] ／ I_a：電流[A] ／ R_a：抵抗[Ω] ／ E_1, E_2：1次・2次電圧[V] ／ N_1, N_2：巻数[回]',
+          toFormula: 'R_B ≦ 150 ÷ I_g [Ω] ／ R_p = (R_D × R_h) ÷ (R_D + R_h) [Ω]',
+          toUnitLine: 'R_B：B種接地抵抗[Ω] ／ I_g：1線地絡電流[A] ／ R_D：D種接地抵抗[Ω] ／ R_h：人体抵抗[Ω]' },
         { from: 'm-ind',  to: 'l-ins',  color: '#10b981', label: '三相/単相の結線方式で対地電圧→絶縁抵抗(0.1/0.2MΩ)が決まる！',
           fromFormula: 'V_L = √3 × V_p [V] ／ P_v = √3 × P_1 [kVA]',
-          toFormula: '対地150V以下 ≧ 0.1 [MΩ] ／ 300V以下 ≧ 0.2 [MΩ] ／ 300V超 ≧ 0.4 [MΩ]' },
+          fromUnitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ P_1：変圧器1台容量[kVA] ／ P_v：V結線容量[kVA]',
+          toFormula: '対地150V以下 ≧ 0.1 [MΩ] ／ 300V以下 ≧ 0.2 [MΩ] ／ 300V超 ≧ 0.4 [MΩ]',
+          toUnitLine: '対地電圧：電線と大地間の電圧[V] ／ 絶縁抵抗：メガー測定値[MΩ]' },
         { from: 'm-dc',   to: 'l-pf',   color: '#10b981', label: '変圧器の鉄損は24時間発生→法規の全日効率へ！',
           fromFormula: 'P_i = m² × P_cn [W]',
-          toFormula: '全鉄損 = P_i × 24 [kW·h]' },
+          fromUnitLine: 'P_i：鉄損[W] ／ P_cn：定格銅損[W] ／ m：最大効率時の負荷率[無次元]',
+          toFormula: '全鉄損 = P_i × 24 [kW·h]',
+          toUnitLine: 'P_i：鉄損[kW] ／ 24：1日の通電時間[h] ／ 全鉄損：1日の鉄損電力量[kW·h]' },
         { from: 'm-pe',   to: 'l-pas',  color: '#ec4899', label: '太陽光インバータ(PCS)の単独運転防止＆サイバー法規！',
           fromFormula: 'V_o = E ÷ (1 − α) [V]',
-          toFormula: 'P_PV ≧ 10 [kW] ／ 選任不要上限 = 50 [kW]' }
+          fromUnitLine: 'E：入力直流電圧[V] ／ α：通流率[無次元] ／ V_o：昇圧後出力電圧[V]',
+          toFormula: 'P_PV ≧ 10 [kW] ／ 選任不要上限 = 50 [kW]',
+          toUnitLine: 'P_PV：太陽光発電出力[kW] ／ 10〜50kW未満：小規模事業用電気工作物（主任技術者選任不要）' }
       ];
 
       let treeUi = {
@@ -28189,7 +28248,7 @@
               if (!visDown.has(r.to)) {
                 visDown.add(r.to);
                 const toTown = getTown(r.to);
-                if (toTown) downstream.push({ town: toTown, via: r.label, formula: r.toFormula || toTown.formula, direct: cur === startId, dir: 'down' });
+                if (toTown) downstream.push({ town: toTown, via: r.label, formula: r.toFormula || toTown.formula, unitLine: r.toUnitLine || toTown.unitLine || '', direct: cur === startId, dir: 'down' });
                 qDown.push(r.to);
               }
             }
@@ -28207,7 +28266,7 @@
               if (!visUp.has(r.from)) {
                 visUp.add(r.from);
                 const fromTown = getTown(r.from);
-                if (fromTown) upstream.push({ town: fromTown, via: r.label, formula: r.fromFormula || fromTown.formula, direct: cur === startId, dir: 'up' });
+                if (fromTown) upstream.push({ town: fromTown, via: r.label, formula: r.fromFormula || fromTown.formula, unitLine: r.fromUnitLine || fromTown.unitLine || '', direct: cur === startId, dir: 'up' });
                 qUp.push(r.from);
               }
             }
@@ -28472,6 +28531,7 @@
         const nbHtml = (typeof window.renderNotebookFormula === 'function')
           ? window.renderNotebookFormula(eq, {
               title: `${lk.town.icon} ${lk.town.subj}・${lk.town.name} の繋がる公式`,
+              unitLine: lk.unitLine || lk.town.unitLine || '',
               note: `${lk.dir === 'up' ? '🌱' : '🔄'} ${lk.via}`,
               compact: true,
               accent: rm.accent
@@ -28521,6 +28581,7 @@
         const selfNbHtml = (typeof window.renderNotebookFormula === 'function')
           ? window.renderNotebookFormula(t.formula, {
               title: `${t.icon} 選んだ町（${t.subj}・${t.name}）の代表公式`,
+              unitLine: t.unitLine || '',
               compact: true,
               accent: rm.accent
             })
@@ -28590,7 +28651,7 @@
         const directLinks = [...g.upstream.filter(x => x.direct), ...g.downstream.filter(x => x.direct)];
 
         const nbHtml = (typeof window.renderNotebookFormula === 'function')
-          ? window.renderNotebookFormula(t.formula, { title: 'この町の代表公式（手書きノート）', note: `🔄 ${t.morph}`, compact: true, accent: rm.accent })
+          ? window.renderNotebookFormula(t.formula, { title: 'この町の代表公式（手書きノート）', unitLine: t.unitLine || '', note: `🔄 ${t.morph}`, compact: true, accent: rm.accent })
           : `<div class="p-3 rounded-xl bg-slate-950 border border-amber-400/50 text-xs font-mono text-amber-200">${esc(t.formula)}</div>`;
 
         return `
