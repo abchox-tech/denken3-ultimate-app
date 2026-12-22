@@ -1320,6 +1320,123 @@
       white-space: nowrap;
     }
     .d3-map-mini-btn:active { transform: scale(0.96); }
+    /* ===== 🔥 Drive実測593問 出題数ランキング優先学習 (D3FREQ) ===== */
+    .d3-freq-wrap { display: flex; flex-direction: column; gap: 10px; max-width: 680px; margin: 0 auto; }
+    .d3-freq-hero {
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(249,115,22,0.18), rgba(56,189,248,0.14));
+      border: 1.5px solid rgba(251,146,60,0.5);
+      padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .d3-freq-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .d3-freq-title { margin: 0; font-size: 15px; font-weight: 900; color: var(--foreground); }
+    .d3-freq-badge {
+      padding: 2.5px 8px; border-radius: 999px;
+      background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.55);
+      color: #34d399; font-size: 10.5px; font-weight: 900; white-space: nowrap;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-freq-badge { color: #047857; }
+    .d3-freq-sub { margin: 0; font-size: 11.5px; color: var(--muted-foreground); line-height: 1.45; }
+    .d3-freq-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .d3-freq-tab {
+      padding: 8px 4px; border-radius: 12px;
+      background: var(--card); color: var(--foreground);
+      border: 1.5px solid var(--border);
+      font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .d3-freq-tab.active {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      color: #ffffff; border-color: #38bdf8;
+      box-shadow: 0 3px 10px rgba(14,165,233,0.32);
+    }
+    .d3-freq-rec {
+      border-radius: 16px;
+      background: var(--card);
+      border: 2px solid #f59e0b;
+      padding: 11px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 6px 16px rgba(245,158,11,0.14);
+    }
+    .d3-freq-rec-kicker {
+      font-size: 11px; font-weight: 900; color: #f59e0b;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-freq-rec-kicker { color: #b45309; }
+    .d3-freq-rec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .d3-freq-go {
+      flex-shrink: 0; padding: 8px 11px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #020617; font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .d3-freq-go:active { transform: scale(0.96); }
+    .d3-freq-modebar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 11px; border-radius: 14px;
+      background: var(--card); border: 1.5px solid var(--border);
+    }
+    .d3-freq-allbtn {
+      padding: 7px 11px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      color: #ffffff; font-size: 11.5px; font-weight: 900; cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-freq-card {
+      border-radius: 16px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .d3-freq-card.tier-s { border-color: rgba(249,115,22,0.75); }
+    .d3-freq-card.tier-a { border-color: rgba(56,189,248,0.6); }
+    .d3-freq-card.tier-skip { opacity: 0.85; border-style: dashed; }
+    .d3-freq-head { display: flex; align-items: flex-start; gap: 8px; }
+    .d3-freq-rank {
+      width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 12px; font-weight: 900;
+      background: var(--background); border: 1px solid var(--border); color: var(--foreground);
+    }
+    .d3-freq-rank.r1 { background: #f59e0b; color: #020617; border-color: #fde047; }
+    .d3-freq-rank.r2 { background: #94a3b8; color: #020617; border-color: #e2e8f0; }
+    .d3-freq-rank.r3 { background: #c2410c; color: #ffffff; border-color: #fb923c; }
+    .d3-freq-pill {
+      display: inline-block; padding: 1.5px 6px; border-radius: 6px;
+      font-size: 10px; font-weight: 900; white-space: nowrap;
+    }
+    .d3-freq-pill-s { background: #ef4444; color: #ffffff; }
+    .d3-freq-pill-a { background: #0284c7; color: #ffffff; }
+    .d3-freq-pill-b { background: #475569; color: #ffffff; }
+    .d3-freq-pill-skip { background: #334155; color: #e2e8f0; }
+    .d3-freq-pill-bprob { background: rgba(245,158,11,0.18); color: #f59e0b; border: 1px solid rgba(245,158,11,0.5); }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-freq-pill-bprob { color: #b45309; }
+    .d3-freq-bar-track { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; }
+    .d3-freq-bar-fill { height: 100%; border-radius: 999px; }
+    .d3-freq-tip {
+      font-size: 11px; color: var(--muted-foreground); line-height: 1.45;
+      background: var(--background); padding: 6px 9px; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .d3-freq-btns { display: grid; grid-template-columns: 1.25fr 0.95fr 0.9fr; gap: 5px; }
+    .d3-freq-btn {
+      padding: 7px 6px; border-radius: 10px;
+      background: var(--background); color: var(--foreground);
+      border: 1px solid var(--border);
+      font-size: 11px; font-weight: 800; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .d3-freq-btn.primary {
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      color: #020617; border: none; font-weight: 900;
+    }
+    .d3-freq-btn:active { transform: scale(0.96); }
+    .d3-freq-fm-toggle {
+      padding: 5px 9px; border-radius: 9px;
+      background: var(--background); color: var(--foreground);
+      border: 1px dashed var(--border);
+      font-size: 11px; font-weight: 800; cursor: pointer; text-align: left;
+      display: flex; align-items: center; justify-content: space-between;
+    }
     .d3-no-scrollbar::-webkit-scrollbar { display: none; }
     .d3-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     #d3-tree-sheet-backdrop {
@@ -1468,7 +1585,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 10:18 JST';
+    const APP_UPDATED_AT = '2026/12/22 10:30 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -10657,13 +10774,15 @@
       ui.quizCategory = category;
       const matched = store.questions.filter((q) => {
         if (category !== 'すべて' && q.category !== category) return false;
-        if (mode === 'all') return true;
+        if (mode === 'all' || mode === 'freq_order') return true;
         if (mode === 'must') return getQuestionTier(q).key === 'must';
         if (mode === 'weak') return q.lastResult === 'wrong';
         if (mode === 'unstudied') return (q.attempts || 0) === 0;
         return q.type === mode;
       });
-      if (mode === 'unstudied') {
+      if (mode === 'freq_order' && window.D3FREQ && typeof window.D3FREQ.sortQuestionsByFreq === 'function') {
+        ui.quizOrder = window.D3FREQ.sortQuestionsByFreq(matched).map(q => q.id);
+      } else if (mode === 'unstudied') {
         const pool = matched.length ? matched : store.questions.filter(q => category === 'すべて' || q.category === category);
         const sorted = [...pool].sort((a, b) => {
           const attDiff = (a.attempts || 0) - (b.attempts || 0);
@@ -10693,7 +10812,7 @@
       if (!Array.isArray(ui.quizOrder)) {
         const matched = store.questions.filter((q) => {
           if (cat !== 'すべて' && q.category !== cat) return false;
-          if (ui.quizMode === 'all') return true;
+          if (ui.quizMode === 'all' || ui.quizMode === 'freq_order') return true;
           if (ui.quizMode === 'must') return getQuestionTier(q).key === 'must';
           if (ui.quizMode === 'weak') return q.lastResult === 'wrong';
           if (ui.quizMode === 'unstudied') return (q.attempts || 0) === 0;
@@ -11999,6 +12118,7 @@
                 <div class="flex flex-wrap gap-1.5 pt-0.5">
                   <button onclick="setTab('quest')" class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚔️ やさしい4択クエスト</button>
                   <button onclick="setTab('tree')" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-400 to-cyan-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🗺️ 4科目ワールドマップ</button>
+                  <button onclick="window.D3FREQ && D3FREQ.openBoard()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-400 to-rose-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🔥 出題数ランキング(593問)</button>
                   <button onclick="openFormulaTop20('すべて')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⭐ 最頻出30公式</button>
                   <button onclick="openPctzMaster()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">⚡ %Z完全マスター</button>
                   <button onclick="openFormulaReverseQuiz('すべて', 'top20')" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🔍 記号逆引き</button>
@@ -12082,6 +12202,7 @@
       return `
         <section class="space-y-5">
           ${window.GQ && window.GQ.renderLivePowerGrid ? `<div class="gq-root">${window.GQ.renderLivePowerGrid()}</div>` : ''}
+          ${window.D3FREQ && window.D3FREQ.renderHomeWidget ? window.D3FREQ.renderHomeWidget() : ''}
           ${renderPersonalStudyNavigator()}
           ${renderSevenMonthPlan()}
           ${renderPassRoadmap()}
@@ -14995,6 +15116,7 @@
       const q = list[ui.quizIndex];
       const mustCount = store.questions.filter(x => getQuestionTier(x).key === 'must').length;
       const modes = [
+        { id: 'freq', label: `🔥 出題数ランキング`, desc: 'Drive実測593問・頻出順で攻略' },
         { id: 'dojo', label: `⚡ バンバン道場`, desc: '5問/10問・60点ゲージ＆心理ブースト' },
         { id: 'all', label: `🌐 全演習 (${store.questions.length})`, desc: '公式過去問5択＋穴埋め' },
         { id: 'must', label: `🟢 必取60点特訓 (${mustCount})`, desc: '落とせない定番だけ集中' },
@@ -15033,7 +15155,7 @@
               </div>
             </div>
             <div class="flex items-center gap-2">
-              ${ui.quizMode !== 'dojo' ? `
+              ${(ui.quizMode !== 'dojo' && ui.quizMode !== 'freq') ? `
                 <button onclick="startQuizSession(ui.quizMode)"
                   class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-extrabold hover:border-[var(--primary)] transition">
                   🔀 出題順シャッフル
@@ -15053,11 +15175,11 @@
           <!-- Mode Selector Tabs -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             ${modes.map(m => `
-              <button onclick="${m.id === 'dojo' ? "ui.quizMode='dojo'; render();" : `startQuizSession('${m.id}')`}"
+              <button onclick="${m.id === 'dojo' ? "ui.quizMode='dojo'; render();" : (m.id === 'freq' ? "ui.quizMode='freq'; render();" : `startQuizSession('${m.id}')`)}"
                 class="card-lift p-3 rounded-2xl border text-left transition cursor-pointer ${
                   ui.quizMode === m.id
                     ? 'bg-gradient-to-br from-cyan-500/25 via-blue-500/20 to-emerald-500/20 border-cyan-400 shadow-[0_0_18px_rgba(0,229,255,0.3)]'
-                    : (m.id === 'dojo' ? 'holo-panel border-emerald-400/60 bg-emerald-950/30 hover:border-emerald-300' : 'holo-panel opacity-80 hover:opacity-100')
+                    : (m.id === 'freq' ? 'holo-panel border-orange-400/70 bg-orange-950/25 hover:border-orange-300' : (m.id === 'dojo' ? 'holo-panel border-emerald-400/60 bg-emerald-950/30 hover:border-emerald-300' : 'holo-panel opacity-80 hover:opacity-100'))
                 }">
                 <div class="text-xs sm:text-sm font-extrabold">${m.label}</div>
                 <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${m.desc}</div>
@@ -15067,7 +15189,7 @@
 
           <div class="grid gap-5 items-start ${ui.showTools ? 'lg:grid-cols-[1fr_290px]' : 'max-w-3xl mx-auto'}">
             <div class="min-w-0">
-              ${ui.quizMode === 'dojo' ? window.DOJO.renderView() : list.length === 0 ? `
+              ${ui.quizMode === 'freq' && window.D3FREQ ? window.D3FREQ.renderView() : ui.quizMode === 'dojo' ? window.DOJO.renderView() : list.length === 0 ? `
                 <div class="holo-panel rounded-3xl p-10 text-center space-y-3">
                   <div class="text-3xl">🟢✨</div>
                   <h2 class="text-lg font-extrabold">該当する故障箇所（苦手問題）はありません！</h2>
@@ -15116,6 +15238,10 @@
                       <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border ${qTier.badgeCls}">
                         ${qTier.label}
                       </span>
+                      ${(window.D3FREQ && q) ? (() => {
+                        const fi = window.D3FREQ.getQuestionFreqInfo(q);
+                        return fi ? `<span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-orange-500/20 text-orange-300 border border-orange-400/50">🔥 Drive頻出${fi.rank}位・平均${fi.avg}問/回</span>` : '';
+                      })() : ''}
                       ${q.sourceExam ? `<span class="px-2.5 py-1 rounded-xl text-[11px] font-mono font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/50">🏛️ ${esc(q.sourceExam)}</span>` : `<span class="text-xs font-mono text-[var(--muted-foreground)]">[${esc(q.id.toUpperCase())}]</span>`}
                     </div>
                     <div class="flex items-center gap-3 font-mono text-xs">
@@ -27877,6 +28003,658 @@
     }
 
 
+    // ===== 🔥 出題数ランキング優先学習（Googleドライブ最新9回・R04上期〜R08上期・実測593問データベース） =====
+    window.D3FREQ = (function() {
+      const SUBJS = [
+        { id: '理論', ico: '⚡', accent: '' },
+        { id: '電力', ico: '🗼', accent: 'amber' },
+        { id: '機械', ico: '⚙️', accent: 'cyan' },
+        { id: '法規', ico: '⚖️', accent: 'emerald' }
+      ];
+
+      // Real measured frequencies from Google Drive official exam PDFs (R04上期〜R08上期・9回・593問)
+      // Every theme includes explicit result [unit] AND symbol-by-symbol unitLine chips!
+      const THEMES = {
+        '理論': [
+          {
+            id: 't_elec', rank: 1, icon: '🔌', name: '静電気・コンデンサ・電界',
+            count: 41, pct: 25.5, avg: 4.6, appearExams: 9, bCount: 8,
+            tip: '問1〜2＋問6＋B問題問17まで毎回4〜5問！理論で最大の得点源！',
+            formula: 'C = (ε × S) ÷ d [F] ／ E = V ÷ d [V/m] ／ W = ½ × C × V² [J]',
+            unitLine: 'ε：誘電率[F/m] ／ S：極板面積[m²] ／ d：極板間隔[m] ／ V：電圧[V] ／ C：静電容量[F] ／ E：電界[V/m] ／ W：静電エネルギー[J]',
+            quizPattern: 'コンデンサ|静電|電界|電位|電荷|クーロン|誘電|平行板|絶縁破壊',
+            primaryStage: 'P1-6', stageIds: ['1-2', 'P1-1', 'P1-6'], primaryFm: 'fm-3', fmLabel: '平行板コンデンサ'
+          },
+          {
+            id: 't_ac', rank: 2, icon: '🍺', name: '単相交流・RLC・共振・力率',
+            count: 24, pct: 14.9, avg: 2.7, appearExams: 9, bCount: 8,
+            tip: 'RLC・力率・ひずみ波が毎回約3問。電力・法規にも直結！',
+            formula: 'P = V × I × cosθ [W] ／ f₀ = 1 ÷ (2π × √(L × C)) [Hz]',
+            unitLine: 'V：実効電圧[V] ／ I：実効電流[A] ／ cosθ：力率[無次元] ／ L：インダクタンス[H] ／ C：静電容量[F] ／ f₀：共振周波数[Hz]',
+            quizPattern: '交流|正弦波|実効値|リアクタンス|インピーダンス|共振|力率|有効電力|無効電力|皮相電力|RLC|ひずみ波',
+            primaryStage: 'P1-8', stageIds: ['1-4', 'P1-8'], primaryFm: 'fm-9', fmLabel: '交流電力・RLC共振'
+          },
+          {
+            id: 't_semi', rank: 3, icon: '💻', name: '半導体・トランジスタ・オペアンプ・電子',
+            count: 23, pct: 14.3, avg: 2.6, appearExams: 9, bCount: 6,
+            tip: '問11〜13＋B問題問18の定番。オペアンプとp/n基礎はコスパ抜群！',
+            formula: 'A_v = 1 + (R₂ ÷ R₁) [倍] ／ A_vi = −(R₂ ÷ R₁) [倍]',
+            unitLine: 'R₁：入力側抵抗[Ω] ／ R₂：帰還抵抗[Ω] ／ A_v：非反転増幅度[倍] ／ A_vi：反転増幅度[倍]',
+            quizPattern: '半導体|ダイオード|トランジスタ|FET|オペアンプ|増幅|発振|p形|n形|電子|ホール|ツェナー',
+            primaryStage: 'P1-4', stageIds: ['1-4', 'P1-4', 'P1-9'], primaryFm: 'fm-42', fmLabel: 'オペアンプ＆半導体'
+          },
+          {
+            id: 't_dc', rank: 4, icon: '⚡', name: '直流回路（抵抗・ブリッジ・テブナン）',
+            count: 22, pct: 13.7, avg: 2.4, appearExams: 9, bCount: 2,
+            tip: '毎回2〜3問＋全科目の基礎！和分の積＆ブリッジを最速で固める！',
+            formula: 'R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω] ／ I = V₀ ÷ (R₀ + R_L) [A]',
+            unitLine: 'R₁, R₂：並列抵抗[Ω] ／ V₀：開放電圧[V] ／ R₀：内部抵抗[Ω] ／ R_L：負荷抵抗[Ω] ／ I：電流[A]',
+            quizPattern: '直流|抵抗|ブリッジ|テブナン|重ね合わせ|キルヒホッフ|合成|並列|直列|消費電力|最大電力|オーム',
+            primaryStage: '1-1', stageIds: ['1-1', 'P1-1'], primaryFm: 'fm-1', fmLabel: '和分の積・テブナン'
+          },
+          {
+            id: 't_mag', rank: 5, icon: '🧲', name: '磁気・電磁誘導・インダクタンス',
+            count: 19, pct: 11.8, avg: 2.1, appearExams: 9, bCount: 0,
+            tip: '問3〜4の定番！ここを押さえると機械（モーター四機）が一気に楽に！',
+            formula: 'F = B × I × ℓ [N] ／ e = B × ℓ × v [V] ／ e = N × (ΔΦ ÷ Δt) [V]',
+            unitLine: 'B：磁束密度[T] ／ I：電流[A] ／ ℓ：導体長さ[m] ／ v：速度[m/s] ／ N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s]',
+            quizPattern: '磁束|磁界|電磁誘導|電磁力|インダクタンス|フレミング|ローレンツ|環状鉄心|ソレノイド|コイル',
+            primaryStage: 'P1-3', stageIds: ['1-3', 'P1-3'], primaryFm: 'fm-10', fmLabel: 'フレミング＆電磁誘導'
+          },
+          {
+            id: 't_meas', rank: 6, icon: '📏', name: '電気計測・計器（倍率器・分流器・SI単位）',
+            count: 12, pct: 7.5, avg: 1.3, appearExams: 7, bCount: 6,
+            tip: '倍率器・分流器・SI単位は公式が単純で狙い目！',
+            formula: 'R_m = (m − 1) × r_v [Ω] ／ R_s = r_a ÷ (n − 1) [Ω]',
+            unitLine: 'm, n：測定倍率[倍] ／ r_v：電圧計内部抵抗[Ω] ／ r_a：電流計内部抵抗[Ω] ／ R_m：倍率器[Ω] ／ R_s：分流器[Ω]',
+            quizPattern: '電圧計|電流計|電力計|計器|倍率器|分流器|可動コイル|可動鉄片|測定|誤差|単位|ブリッジ',
+            primaryStage: 'P1-5', stageIds: ['P1-5', 'P1-10'], primaryFm: 'fm-61', fmLabel: '倍率器・分流器'
+          },
+          {
+            id: 't_3ph', rank: 7, icon: '🔺', name: '三相交流（Y/Δ結線・√3・三相電力）',
+            count: 7, pct: 4.3, avg: 0.8, appearExams: 6, bCount: 5,
+            tip: '出題数は中位だがB問題比率71%！電力・機械にも波及する超重要単元！',
+            formula: 'V_L = √3 × V_p [V] ／ P = √3 × V × I × cosθ [W]',
+            unitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ I：線電流[A] ／ cosθ：力率[無次元] ／ P：三相有効電力[W]',
+            quizPattern: '三相|Y結線|Δ結線|線間|相電圧|相電流|√3|二電力計',
+            primaryStage: '1-3', stageIds: ['1-3', 'FINAL', 'P1-4'], primaryFm: 'fm-8', fmLabel: '三相交流 Y/Δ √3'
+          },
+          {
+            id: 't_trans', rank: 8, icon: '⏱️', name: '過渡現象・時定数（RC/RLスイッチ）',
+            count: 6, pct: 3.7, avg: 0.7, appearExams: 6, bCount: 0,
+            tip: '平均0.7問/回。時定数 τ=CR, L/R の暗記だけで十分戦える！',
+            formula: 'τ_RC = C × R [s] ／ τ_RL = L ÷ R [s]',
+            unitLine: 'C：静電容量[F] ／ R：抵抗[Ω] ／ L：インダクタンス[H] ／ τ_RC, τ_RL：時定数[s]',
+            quizPattern: '過渡|時定数|スイッチ|CR|RL|インダクタンス|コンデンサ.*充電',
+            primaryStage: '1-4', stageIds: ['1-4', 'P1-8'], primaryFm: 'fm-40', fmLabel: '時定数 CR・L/R'
+          }
+        ],
+        '電力': [
+          {
+            id: 'p_line', rank: 1, icon: '🗼', name: '架空送電（たるみ・コロナ・電圧降下・損失）',
+            count: 29, pct: 19.0, avg: 3.2, appearExams: 9, bCount: 3,
+            tip: '電力最大の柱！たるみ・コロナ・送電損失が毎回3問以上！',
+            formula: 'D = (W × S²) ÷ (8 × T) [m] ／ P_L = (P² × R) ÷ (V² × cos²θ) [W]',
+            unitLine: 'W：電線荷重[N/m] ／ S：径間[m] ／ T：水平張力[N] ／ D：たるみ[m] ／ P：送電電力[W] ／ V：線間電圧[V] ／ P_L：送電損失[W]',
+            quizPattern: '送電|架空|たるみ|弛度|コロナ|がいし|径間|送電損失|電圧降下|フェランチ|多導体|ねん架|雷|サージ|直流送電|HVDC|安定度',
+            primaryStage: 'P2-4', stageIds: ['2-2', 'P2-4', 'P2-9'], primaryFm: 'fm-14', fmLabel: 'たるみ・送電損失'
+          },
+          {
+            id: 'p_sub', rank: 2, icon: '💥', name: '変電所・保護・%Z短絡（CB/DS・継電器）',
+            count: 28, pct: 18.3, avg: 3.1, appearExams: 9, bCount: 8,
+            tip: '毎回3問＋B問題8問！%ZとCB/DS・避雷器は合否を分ける本命！',
+            formula: 'I_s = (100 ÷ %Z) × I_n [A] ／ %Z₂ = %Z₁ × (P₂ ÷ P₁) [%]',
+            unitLine: '%Z：百分率インピーダンス[%] ／ I_n：定格電流[A] ／ I_s：三相短絡電流[A] ／ P₁, P₂：基準容量[MVA]',
+            quizPattern: '変電所|遮断器|断路器|避雷器|GIS|調相|リアクトル|進相コンデンサ|百分率|%Z|短絡|継電器|中性点接地|消弧|変流器|CT|VT',
+            primaryStage: 'P2-10', stageIds: ['2-3', 'P2-5', 'P2-10'], primaryFm: 'PCTZ', fmLabel: '⚡ %Z完全マスター'
+          },
+          {
+            id: 'p_dist', rank: 3, icon: '🏘️', name: '配電系統（単相3線・三相3線・SVR・連系）',
+            count: 24, pct: 15.7, avg: 2.7, appearExams: 9, bCount: 6,
+            tip: '毎回2.7問＋B問題6問！単相3線・SVR・逆潮流が近年急増！',
+            formula: 'ΔV = √3 × I × (R × cosθ + X × sinθ) [V] ／ ΔV_単2 = 2 × I × (R × cosθ + X × sinθ) [V]',
+            unitLine: 'I：負荷電流[A] ／ R：1線抵抗[Ω] ／ X：1線リアクタンス[Ω] ／ cosθ：力率[無次元] ／ ΔV：線間電圧降下[V]',
+            quizPattern: '配電|単相3線|三相3線|柱上|SVR|スポットネットワーク|ループ|逆潮流|系統連系|フリッカ|電圧降下|需要家',
+            primaryStage: 'P2-9', stageIds: ['2-4', 'P2-9'], primaryFm: 'fm-15', fmLabel: '配電線電圧降下 ΔV'
+          },
+          {
+            id: 'p_hydro', rank: 4, icon: '💧', name: '水力発電（出力P=9.8QHη・水車・揚水）',
+            count: 20, pct: 13.1, avg: 2.2, appearExams: 9, bCount: 4,
+            tip: '問1＆B問題問15の鉄板！P=9.8QHηだけで即得点源！',
+            formula: 'P = 9.8 × Q × H × η [kW] ／ P_m = (9.8 × Q × H_p) ÷ η_p [kW]',
+            unitLine: 'Q：使用水量[m³/s] ／ H：有効落差[m] ／ H_p：全揚程[m] ／ η, η_p：総合効率[無次元] ／ P：発電出力[kW] ／ P_m：揚水動力[kW]',
+            quizPattern: '水力|水車|揚水|ペルトン|フランシス|カプラン|落差|ダム|比速度|キャビテーション|サージタンク',
+            primaryStage: 'P2-1', stageIds: ['2-1', 'P2-1'], primaryFm: 'fm-11', fmLabel: '水力発電 P=9.8QHη'
+          },
+          {
+            id: 'p_therm', rank: 5, icon: '🔥', name: '火力発電（コンバインド・熱効率・ボイラ）',
+            count: 19, pct: 12.4, avg: 2.1, appearExams: 9, bCount: 6,
+            tip: '毎回2問＋B問題6問！コンバインド熱効率とボイラ設備が頻出！',
+            formula: 'η_cc = (η₁ + (1 − η₁) × η₂) × 100 [%] ／ W = 3600 × P × t [kJ]',
+            unitLine: 'η₁：ガスタービン効率[無次元] ／ η₂：蒸気タービン効率[無次元] ／ η_cc：総合熱効率[%] ／ P：出力[kW] ／ t：時間[h] ／ W：熱量[kJ]',
+            quizPattern: '火力|ボイラ|タービン|コンバインド|復水器|節炭器|過熱器|再熱|ランキン|汽力|燃料|熱効率|脱硫|脱硝',
+            primaryStage: 'P2-6', stageIds: ['2-1', 'P2-6'], primaryFm: 'fm-63', fmLabel: 'コンバインド熱効率'
+          },
+          {
+            id: 'p_nuc', rank: 6, icon: '☀️', name: '原子力・再エネ・蓄電池（太陽光・風力）',
+            count: 19, pct: 12.4, avg: 2.1, appearExams: 9, bCount: 0,
+            tip: '暗記中心で計算少なめ！太陽光・蓄電池(NAS)はコスパ最強！',
+            formula: 'E = Δm × c² [J]',
+            unitLine: 'Δm：質量欠損[kg] ／ c：光速 3×10⁸[m/s] ／ E：発生エネルギー[J]（1kW·h＝3,600kJ）',
+            quizPattern: '原子力|原子炉|核分裂|ウラン|質量欠損|軽水炉|太陽光|風力|地熱|バイオマス|燃料電池|蓄電池|NAS|再エネ',
+            primaryStage: 'P2-2', stageIds: ['2-1', 'P2-2'], primaryFm: 'fm-47', fmLabel: '原子力 E=Δmc²'
+          },
+          {
+            id: 'p_cable', rank: 7, icon: '⚡', name: '地中送電・電力ケーブル（CV・充電電流）',
+            count: 8, pct: 5.2, avg: 0.9, appearExams: 7, bCount: 0,
+            tip: 'CVケーブル・水トリー・クロスボンドの3点セットでOK！',
+            formula: 'I_c = 2π × f × C × V [A] ／ W_d = ω × C × V² × tanδ [W]',
+            unitLine: 'f：周波数[Hz] ／ C：1相静電容量[F] ／ V：相電圧[V] ／ I_c：充電電流[A] ／ ω：角周波数[rad/s] ／ tanδ：誘電正接[無次元] ／ W_d：誘電体損[W]',
+            quizPattern: '地中|ケーブル|CV|OF|クロスボンド|シース|誘電正接|水トリー|充電電流|マーレーループ',
+            primaryStage: 'P2-8', stageIds: ['2-2', 'P2-8'], primaryFm: 'fm-19', fmLabel: '充電電流・ケーブル'
+          },
+          {
+            id: 'p_mat', rank: 8, icon: '🧪', name: '電気材料（導体・絶縁油・SF6ガス）',
+            count: 5, pct: 3.3, avg: 0.6, appearExams: 5, bCount: 0,
+            tip: '平均0.6問/回（3.3%）。SF6ガスと絶縁油だけ押さえれば後回しOK！',
+            formula: 'R = (ρ × ℓ) ÷ S [Ω]',
+            unitLine: 'ρ：抵抗率[Ω·m] ／ ℓ：電線長さ[m] ／ S：断面積[m²] ／ R：電線抵抗[Ω]',
+            quizPattern: '電気材料|SF6|絶縁油|アモルファス|けい素鋼|ACSR|絶縁|導体|硬銅',
+            primaryStage: 'P2-7', stageIds: ['2-3', 'P2-7'], primaryFm: 'fm-16', fmLabel: '導体抵抗・電気材料'
+          }
+        ],
+        '機械': [
+          {
+            id: 'm_light', rank: 1, icon: '💡', name: '照明・電熱・電動力応用（照度・ヒートポンプ）',
+            count: 26, pct: 16.0, avg: 2.9, appearExams: 9, bCount: 10,
+            tip: '実は機械で出題数1位＆B問題10問！四機が苦手でもここで稼げる！',
+            formula: 'E = (I ÷ r²) × cosθ [lx] ／ P = (9.8 × m × v) ÷ (1000 × η) [kW]',
+            unitLine: 'I：光度[cd] ／ r：距離[m] ／ E：照度[lx] ／ m：質量[kg] ／ v：巻上げ速度[m/s] ／ η：効率[無次元] ／ P：所要動力[kW]',
+            quizPattern: '照明|照度|光度|光束|輝度|LED|電熱|誘導加熱|誘電加熱|ヒートポンプ|巻上機|ポンプ|冷凍|ペルチェ|ゼーベック|熱|減速機|電動力',
+            primaryStage: 'P3-10', stageIds: ['3-4', 'P3-10'], primaryFm: 'fm-27', fmLabel: '照度・電熱・巻上機'
+          },
+          {
+            id: 'm_sync', rank: 2, icon: '👑', name: '同期機（短絡比K・V曲線・同期調相機）',
+            count: 24, pct: 14.8, avg: 2.7, appearExams: 9, bCount: 2,
+            tip: '毎回2.7問！短絡比K=100/%Zsと過励磁=進みを押さえれば勝ち！',
+            formula: 'K = 100 ÷ %Z_s [無次元] ／ P = ((E × V) ÷ X_s) × sinδ [W]',
+            unitLine: 'K：短絡比[無次元] ／ %Z_s：百分率同期インピーダンス[%] ／ E：誘導起電力[V] ／ V：端子電圧[V] ／ X_s：同期リアクタンス[Ω] ／ δ：負荷角[rad]',
+            quizPattern: '同期発電機|同期電動機|同期機|短絡比|V曲線|過励磁|不足励磁|同期調相機|突極|円筒|並行運転|位相特性|ステッピング',
+            primaryStage: 'P3-8', stageIds: ['3-2', 'P3-8', 'P3-9'], primaryFm: 'fm-26', fmLabel: '短絡比K・同期機'
+          },
+          {
+            id: 'm_ind', rank: 3, icon: '🌀', name: '誘導機（同期速度・滑り・Y-Δ始動・比例推移）',
+            count: 23, pct: 14.2, avg: 2.6, appearExams: 9, bCount: 3,
+            tip: '毎回2.6問！Ns=120f/pと1:s:(1-s)の公式が超頻出！',
+            formula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ s = (N_s − N) ÷ N_s [無次元]',
+            unitLine: 'f：電源周波数[Hz] ／ p：極数[極] ／ N_s：同期速度[min⁻¹] ／ N：回転速度[min⁻¹] ／ s：滑り[無次元]',
+            quizPattern: '誘導電動機|誘導機|同期速度|すべり|滑り|二次入力|二次銅損|かご形|巻線形|比例推移|Y-Δ|スターデルタ|始動',
+            primaryStage: 'P3-2', stageIds: ['3-2', 'P3-2', 'P3-7'], primaryFm: 'fm-20', fmLabel: '同期速度・滑り s'
+          },
+          {
+            id: 'm_dc', rank: 4, icon: '⚙️', name: '直流機（分巻・直巻・トルク・速度制御）',
+            count: 21, pct: 13.0, avg: 2.3, appearExams: 9, bCount: 1,
+            tip: '問1〜2の定番！E=V-IaRaと直巻T∝I²はほぼ毎回登場！',
+            formula: 'E = V − I_a × R_a [V] ／ T = K_T × Φ × I_a [N·m]',
+            unitLine: 'E：逆起電力[V] ／ V：端子電圧[V] ／ I_a：電機子電流[A] ／ R_a：電機子抵抗[Ω] ／ Φ：磁束[Wb] ／ K_T：トルク定数[無次元] ／ T：トルク[N·m]',
+            quizPattern: '直流|分巻|直巻|他励|複巻|電機子|界磁|整流子|ブラシ|電機子反作用|補償巻線',
+            primaryStage: 'P3-1', stageIds: ['3-1', 'P3-1', 'P3-6'], primaryFm: 'fm-24', fmLabel: '直流機の起電力・トルク'
+          },
+          {
+            id: 'm_tr', rank: 5, icon: '🔋', name: '変圧器（最大効率・V結線・並行運転・%Z）',
+            count: 21, pct: 13.0, avg: 2.3, appearExams: 9, bCount: 2,
+            tip: '鉄損＝銅損（最大効率）とV結線√3が毎回安定出題！',
+            formula: 'P_i = m² × P_cn [W] ／ P_v = √3 × P_1 [kVA]',
+            unitLine: 'P_i：鉄損[W] ／ P_cn：定格銅損[W] ／ m：最大効率時の負荷率[無次元] ／ P_1：変圧器1台容量[kVA] ／ P_v：V結線出力[kVA]',
+            quizPattern: '変圧器|鉄損|銅損|最大効率|V結線|V-V|並行運転|巻数比|電圧変動率|短絡試験|無負荷試験|単巻|スコット|励磁',
+            primaryStage: '3-1', stageIds: ['3-1', 'P3-2', 'P3-6'], primaryFm: 'fm-23', fmLabel: '変圧器最大効率・V結線'
+          },
+          {
+            id: 'm_pe', rank: 6, icon: '🎛️', name: 'パワーエレクトロニクス（整流・チョッパ・インバータ）',
+            count: 16, pct: 9.9, avg: 1.8, appearExams: 9, bCount: 9,
+            tip: 'B問題9問（問16の常連）！降圧/昇圧チョッパ＆整流波形が狙い目！',
+            formula: 'V_降 = α × E [V] ／ V_昇 = E ÷ (1 − α) [V]',
+            unitLine: 'E：入力直流電圧[V] ／ α：通流率[無次元] ／ V_降：降圧出力電圧[V] ／ V_昇：昇圧出力電圧[V]',
+            quizPattern: 'パワエレ|チョッパ|インバータ|サイリスタ|IGBT|MOSFET|ダイオード|整流|PWM|コンバータ|スイッチング',
+            primaryStage: '3-3', stageIds: ['3-3', 'P3-4'], primaryFm: 'fm-51', fmLabel: 'チョッパ・パワエレ'
+          },
+          {
+            id: 'm_info', rank: 7, icon: '🧮', name: '情報・論理回路（2進/16進・ブール代数）',
+            count: 15, pct: 9.3, avg: 1.7, appearExams: 9, bCount: 4,
+            tip: 'B問題問18の選択枠！暗記不要のパズル問題で計算苦手勢の救世主！',
+            formula: 'NOT(A + B) = NOT(A) × NOT(B) [論理式] ／ 16進数 1桁 = 2進数 4 [bit]',
+            unitLine: 'A, B：論理入力(0または1)[無次元] ／ bit：2進数の桁数[bit]（ド・モルガンの定理）',
+            quizPattern: '論理|カルノー|フリップフロップ|NAND|NOR|XOR|2進|16進|真理値|ド・モルガン|コンピュータ|プログラム|通信',
+            primaryStage: 'P3-5', stageIds: ['3-4', 'P3-5'], primaryFm: 'fm-72', fmLabel: '論理回路・2進/16進'
+          },
+          {
+            id: 'm_ctrl', rank: 8, icon: '📈', name: '自動制御（ブロック線図・PID・周波数応答）',
+            count: 12, pct: 7.4, avg: 1.3, appearExams: 9, bCount: 5,
+            tip: 'B問題5問！G/(1+GH)とPIDの特徴を押さえれば安定得点！',
+            formula: 'W = G ÷ (1 + G × H) [無次元]',
+            unitLine: 'G：前向き伝達関数[無次元] ／ H：フィードバック伝達関数[無次元] ／ W：閉ループ伝達関数[無次元]',
+            quizPattern: '制御|フィードバック|ブロック線図|伝達関数|PID|ボード|ナイキスト|ステップ|ラプラス|定常偏差|シーケンス',
+            primaryStage: '3-3', stageIds: ['3-3', 'P3-5'], primaryFm: 'fm-28', fmLabel: '伝達関数・PID制御'
+          },
+          {
+            id: 'm_chem', rank: 9, icon: '⚗️', name: '電気化学・電池（ファラデー・二次電池）',
+            count: 2, pct: 1.2, avg: 0.2, appearExams: 2, bCount: 0,
+            tip: '9回中たった2問（1.2%）！時間がなければ後回しで合格可能！',
+            formula: 'm = K × I × t [g]',
+            unitLine: 'K：電気化学当量[g/C] ／ I：電流[A] ／ t：通電時間[s] ／ m：析出質量[g]',
+            quizPattern: '電気化学|電気分解|ファラデー|電池|鉛蓄電池|リチウム|燃料電池|電解|めっき',
+            primaryStage: '3-4', stageIds: ['3-4'], primaryFm: 'fm-52', fmLabel: 'ファラデー・電気化学'
+          }
+        ],
+        '法規': [
+          {
+            id: 'l_law', rank: 1, icon: '📜', name: '電気事業法・工事士法・保安規程・報告',
+            count: 30, pct: 25.6, avg: 3.3, appearExams: 9, bCount: 1,
+            tip: '法規の絶対王者（25.6%）！保安規程・主任技術者・事故報告が毎回3問超！',
+            formula: '速報 ≦ 24 [時間] ／ 詳報 ≦ 30 [日] ／ 小規模太陽光 = 10〜50未満 [kW]',
+            unitLine: '事故報告：3,000V以上の波及事故・感電死傷など ／ 50kW未満太陽光：主任技術者選任不要',
+            quizPattern: '電気事業法|電気工作物|一般用|自家用|事業用|小規模事業用|保安規程|主任技術者|事故報告|速報|詳報|波及|検査|工事士|電気用品|PSE|サイバー|電子計算機',
+            primaryStage: 'P4-1', stageIds: ['4-1', '4-4', 'P4-1', 'P4-2'], primaryFm: 'fm-76', fmLabel: '事業法・工事士法・報告'
+          },
+          {
+            id: 'l_prot', rank: 2, icon: '🚧', name: '高圧受電・保護装置・系統連系・標準電圧',
+            count: 28, pct: 23.9, avg: 3.1, appearExams: 8, bCount: 1,
+            tip: '毎回約3問！PAS・保護装置・標準電圧・太陽光連系が急増中！',
+            formula: '標準100V = 101 ± 6 [V] ／ 標準200V = 202 ± 20 [V]',
+            unitLine: '低圧100V：95〜107[V] ／ 低圧200V：182〜222[V] ／ 高圧受電入口：PAS＋GR＋ZCTで波及防止',
+            quizPattern: '高圧受電|過電流遮断器|PAS|開閉器|断路器|避雷器|系統連系|単独運転|逆変換|標準電圧|保護|屋内配線|ケーブル工事|変流器|計器用',
+            primaryStage: 'P4-8', stageIds: ['4-3', '4-4', 'P4-8', 'P4-10'], primaryFm: 'fm-75', fmLabel: 'PAS・系統連系・標準電圧'
+          },
+          {
+            id: 'l_wire', rank: 3, icon: '🏗️', name: '架空電線路・支持物・離隔・風圧荷重・支線',
+            count: 22, pct: 18.8, avg: 2.4, appearExams: 9, bCount: 4,
+            tip: '毎回2.4問！架空電線の高さ・離隔・支線計算がB問題でも出題！',
+            formula: 'T = (F ÷ sinθ) × 安全率 [N]',
+            unitLine: 'F：水平荷重[N] ／ θ：支線と電柱のなす角[rad] ／ 安全率：支線は1.5以上[無次元] ／ T：支線引張荷重[N]',
+            quizPattern: '架空電線|支持物|離隔|風圧荷重|支線|鉄塔|コンクリート柱|木柱|引張強さ|安全率|埋設|地中電線|接近|交差|高さ|径間|たるみ|風車',
+            primaryStage: 'P4-4', stageIds: ['4-2', 'P4-4', 'P4-7'], primaryFm: 'fm-55', fmLabel: '支線・風圧荷重・離隔'
+          },
+          {
+            id: 'l_calc', rank: 4, icon: '📐', name: '施設管理計算（力率改善・需要率・不等率・全日効率）',
+            count: 14, pct: 12.0, avg: 1.6, appearExams: 8, bCount: 13,
+            tip: '14問中13問がB問題（高配点）！ここを取るだけで法規合格に王手！',
+            formula: 'Q_c = P × (tanθ₁ − tanθ₂) [kvar] ／ 不等率 = 各最大の和 ÷ 合成最大 [倍(≧1)]',
+            unitLine: 'P：有効電力[kW] ／ tanθ₁, tanθ₂：改善前・後のtanθ[無次元] ／ Q_c：コンデンサ容量[kvar] ／ 各最大・合成最大：需要電力[kW]',
+            quizPattern: '力率|コンデンサ|需要率|負荷率|不等率|全日効率|最大需要|供給予備力|負荷曲線|鉄損|銅損|電圧降下|損失|電力量|水力|流況',
+            primaryStage: '4-3', stageIds: ['4-3', 'P4-5', 'P4-9'], primaryFm: 'fm-32', fmLabel: '力率改善・需要率3兄弟'
+          },
+          {
+            id: 'l_ins', rank: 5, icon: '🌉', name: '絶縁抵抗・絶縁耐力試験（0.1/0.2/0.4・1.5倍）',
+            count: 13, pct: 11.1, avg: 1.4, appearExams: 8, bCount: 4,
+            tip: '0.1/0.2/0.4MΩと1.5倍・10分間の数字暗記＋B問題4問！',
+            formula: 'E_m = V_n × (1.15 ÷ 1.1) [V] ／ E_t = 1.5 × E_m [V]',
+            unitLine: 'V_n：公称電圧[V] ／ E_m：最大使用電圧[V] ／ E_t：交流耐力試験電圧[V]（10分間印加）',
+            quizPattern: '絶縁抵抗|絶縁耐力|最大使用電圧|対地電圧|漏えい電流|試験電圧|10分間|充電電流|絶縁',
+            primaryStage: 'P4-3', stageIds: ['4-2', 'P4-3', 'P4-6'], primaryFm: 'fm-33', fmLabel: '絶縁抵抗・耐力試験'
+          },
+          {
+            id: 'l_gnd', rank: 6, icon: '🌍', name: '接地工事・混触防止（A〜D種・B種150/Ig）',
+            count: 10, pct: 8.5, avg: 1.1, appearExams: 7, bCount: 4,
+            tip: 'A〜D種接地抵抗とB種計算はB問題4問！必ず取るべき基本得点源！',
+            formula: 'R_B ≦ 150 ÷ I_g [Ω] ／ R_A・R_C ≦ 10 [Ω]',
+            unitLine: 'R_B：B種接地抵抗[Ω] ／ I_g：1線地絡電流[A] ／ R_A, R_C：A種・C種接地抵抗[Ω]（D種は100Ω以下、0.5秒ELBで500Ω以下）',
+            quizPattern: '接地|A種|B種|C種|D種|混触|漏電遮断器|地絡|感電',
+            primaryStage: '4-1', stageIds: ['4-1', 'P4-2'], primaryFm: 'fm-31', fmLabel: 'A〜D種接地・B種150/Ig'
+          }
+        ]
+      };
+
+      // Map each of the 17 World Map towns to its exact Drive frequency theme
+      const TOWN_THEME_MAP = {
+        't-ohm': 't_dc', 't-cap': 't_elec', 't-mag': 't_mag', 't-3ph': 't_3ph', 't-pf': 't_ac',
+        'p-gen': 'p_hydro', 'p-line': 'p_line', 'p-pctz': 'p_sub', 'p-cab': 'p_cable',
+        'm-dc': 'm_dc', 'm-ind': 'm_ind', 'm-sync': 'm_sync', 'm-pe': 'm_pe',
+        'l-gnd': 'l_gnd', 'l-ins': 'l_ins', 'l-pf': 'l_calc', 'l-pas': 'l_prot'
+      };
+
+      let freqUi = {
+        subj: '理論',
+        openFmIds: {}
+      };
+
+      function getAllThemesFlat() {
+        const out = [];
+        Object.keys(THEMES).forEach(s => THEMES[s].forEach(th => out.push({ ...th, subj: s })));
+        return out;
+      }
+
+      function findThemeById(id) {
+        for (const s of Object.keys(THEMES)) {
+          const hit = THEMES[s].find(x => x.id === id);
+          if (hit) return { ...hit, subj: s };
+        }
+        return null;
+      }
+
+      function getTier(r) {
+        if (r.avg >= 2.4 || r.bCount >= 10) return { key: 's', cardCls: 'tier-s', pillCls: 'd3-freq-pill-s', label: '🔥 S 最優先', bar: 'linear-gradient(90deg,#f97316,#ef4444)' };
+        if (r.avg >= 1.5 || r.bCount >= 5)  return { key: 'a', cardCls: 'tier-a', pillCls: 'd3-freq-pill-a', label: '⭐ A 頻出',   bar: 'linear-gradient(90deg,#38bdf8,#3b82f6)' };
+        if (r.avg >= 0.8)                   return { key: 'b', cardCls: '',       pillCls: 'd3-freq-pill-b', label: '📘 B 標準',   bar: 'linear-gradient(90deg,#64748b,#94a3b8)' };
+        return { key: 'skip', cardCls: 'tier-skip', pillCls: 'd3-freq-pill-skip', label: '⏭️ 後回しOK', bar: '#475569' };
+      }
+
+      function getThemeStats(th, subj) {
+        const s = subj || th.subj;
+        const catQs = (typeof store !== 'undefined' && store && Array.isArray(store.questions))
+          ? store.questions.filter(q => q.category === s)
+          : [];
+        const re = th.quizPattern ? new RegExp(th.quizPattern) : null;
+        const matched = re ? catQs.filter(q => re.test(`${q.question || ''} ${q.explanation || ''}`)) : [];
+        const solved = matched.filter(q => (q.correctCount || 0) > 0).length;
+        const pct = matched.length ? Math.round((solved / matched.length) * 100) : 0;
+        return { matched, total: matched.length, solved, pct };
+      }
+
+      function getQuestionFreqInfo(q) {
+        if (!q || !THEMES[q.category]) return null;
+        const txt = `${q.question || ''} ${q.explanation || ''}`;
+        let best = null;
+        let bestScore = 0;
+        THEMES[q.category].forEach(th => {
+          const re = new RegExp(th.quizPattern, 'g');
+          const hits = new Set(txt.match(re) || []).size;
+          if (hits > bestScore || (hits === bestScore && hits > 0 && best && th.count > best.count)) {
+            bestScore = hits;
+            best = th;
+          }
+        });
+        if (!best) best = THEMES[q.category][THEMES[q.category].length - 1];
+        return { ...best, subj: q.category, tier: getTier(best) };
+      }
+
+      function sortQuestionsByFreq(qs) {
+        return [...qs].sort((a, b) => {
+          const fa = getQuestionFreqInfo(a);
+          const fb = getQuestionFreqInfo(b);
+          const scoreA = fa ? (fa.count + fa.bCount * 0.6) : 0;
+          const scoreB = fb ? (fb.count + fb.bCount * 0.6) : 0;
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          // Inside same theme priority: wrong first, then unstudied, then solved
+          const wA = a.lastResult === 'wrong' ? 0 : ((a.attempts || 0) === 0 ? 1 : 2);
+          const wB = b.lastResult === 'wrong' ? 0 : ((b.attempts || 0) === 0 ? 1 : 2);
+          return wA - wB;
+        });
+      }
+
+      function getTopRecommend(subj) {
+        const list = subj && subj !== 'すべて'
+          ? (THEMES[subj] || []).map(x => ({ ...x, subj }))
+          : getAllThemesFlat();
+        let best = null;
+        let bestScore = -1;
+        list.forEach(th => {
+          const st = getThemeStats(th, th.subj);
+          const rem = st.total > 0 ? (1 - st.solved / st.total) : 1;
+          const score = (th.count + th.bCount * 0.8) * (0.4 + rem);
+          if (score > bestScore) { bestScore = score; best = { ...th, stats: st }; }
+        });
+        return best;
+      }
+
+      function getTownFreqBadge(townId) {
+        const tid = TOWN_THEME_MAP[townId];
+        if (!tid) return null;
+        const th = findThemeById(tid);
+        if (!th) return null;
+        return { ...th, tier: getTier(th) };
+      }
+
+      function setSubj(s) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        freqUi.subj = s;
+        render();
+      }
+
+      function toggleFormula(themeId) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        freqUi.openFmIds[themeId] = !freqUi.openFmIds[themeId];
+        const y = window.scrollY;
+        render();
+        try { window.scrollTo(0, y); } catch (_) {}
+      }
+
+      function openBoard(subj) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        if (subj && THEMES[subj]) freqUi.subj = subj;
+        ui.tab = 'study';
+        ui.studyMode = 'quiz';
+        ui.quizMode = 'freq';
+        render();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+      }
+
+      function launchFreqOrderQuiz(subj) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        const cat = subj || freqUi.subj || 'すべて';
+        ui.tab = 'study';
+        ui.studyMode = 'quiz';
+        startQuizSession('freq_order', cat);
+        triggerPraiseToast(`🔥「${cat}」過去問をDrive実測の出題数が多い順にセットしました！`, '頻出順スタート');
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+      }
+
+      function launchThemeQuiz(themeId) {
+        const th = findThemeById(themeId);
+        if (!th) return;
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        ui.tab = 'study';
+        ui.studyMode = 'quiz';
+        ui.quizMode = 'all';
+        ui.quizCategory = th.subj;
+        const st = getThemeStats(th, th.subj);
+        const matchSet = new Set(st.matched.map(q => q.id));
+        const prioSorted = [...st.matched].sort((a, b) => {
+          const wA = a.lastResult === 'wrong' ? 0 : ((a.attempts || 0) === 0 ? 1 : 2);
+          const wB = b.lastResult === 'wrong' ? 0 : ((b.attempts || 0) === 0 ? 1 : 2);
+          return wA - wB;
+        }).map(q => q.id);
+        const rest = (store.questions || []).filter(q => q.category === th.subj && !matchSet.has(q.id)).map(q => q.id);
+        ui.quizOrder = [...prioSorted, ...shuffleArray(rest)];
+        ui.quizIndex = 0;
+        ui.quizSelectedChoice = null;
+        ui.quizFillInput = '';
+        ui.quizShowHint = false;
+        ui.quizShowDiagramHint = false;
+        ui.quizResult = null;
+        triggerPraiseToast(`🔥 頻出${th.rank}位「${th.name}」の過去問（${prioSorted.length}問）を先頭にセット！`, `毎回${th.avg}問`);
+        render();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+      }
+
+      function launchThemeQuest(themeId) {
+        const th = findThemeById(themeId);
+        if (!th || !window.GQ) return;
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        const stages = window.GQ._getStages ? window.GQ._getStages() : [];
+        const candidates = [th.primaryStage, ...(th.stageIds || [])].filter(Boolean);
+        let target = null;
+        for (const sid of candidates) {
+          const st = stages.find(s => s.id === sid);
+          if (st && window.GQ.isStageUnlocked(st)) { target = st; break; }
+        }
+        if (!target) {
+          const areaBySubj = { '理論': [11, 1], '電力': [12, 2], '機械': [13, 3], '法規': [14, 4] }[th.subj] || [11, 1];
+          const gqSave = window.GQ._getSave ? window.GQ._getSave() : { cleared: {} };
+          for (const aid of areaBySubj) {
+            const areaSts = stages.filter(s => s.area === aid);
+            const nextOpen = areaSts.find(s => !gqSave.cleared[s.id] && window.GQ.isStageUnlocked(s)) || areaSts.find(s => window.GQ.isStageUnlocked(s));
+            if (nextOpen) { target = nextOpen; break; }
+          }
+        }
+        setTab('quest');
+        if (target) {
+          window.GQ.openStage(target.id);
+          if (target.id !== th.primaryStage) {
+            triggerPraiseToast(`Stage ${th.primaryStage} は未解放のため、解放済みの Stage ${target.id} を開きました！`, '🔥 頻出クエスト');
+            render();
+          }
+        }
+      }
+
+      function launchThemeFormula(themeId) {
+        const th = findThemeById(themeId);
+        if (!th) return;
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        if (th.primaryFm === 'PCTZ' && typeof window.openPctzMaster === 'function') {
+          window.openPctzMaster('guide');
+          return;
+        }
+        if (th.primaryFm && typeof openFormulaInLab === 'function') {
+          openFormulaInLab(th.primaryFm);
+          return;
+        }
+        setTab('formulas');
+      }
+
+      function renderHomeWidget() {
+        const rec = getTopRecommend('すべて');
+        if (!rec) return '';
+        const tr = getTier(rec);
+        return `
+          <div class="d3-freq-rec">
+            <div class="d3-freq-rec-kicker">
+              <span>🔥 Drive実測593問｜今日いちばん合格に効くテーマ</span>
+              <span>${rec.subj} ${rec.rank}位・毎回${rec.avg}問</span>
+            </div>
+            <div class="d3-freq-rec-row">
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:13.5px;font-weight:900;">${rec.icon} ${esc(rec.name)}</div>
+                <div style="font-size:11px;color:var(--muted-foreground);margin-top:2px;">
+                  実測 <strong>${rec.count}問</strong>（${rec.appearExams}/9回${rec.bCount ? `・B問題${rec.bCount}問` : ''}）｜アプリ進捗 <strong>${rec.stats.solved}/${rec.stats.total}問</strong>
+                </div>
+              </div>
+              <button type="button" onclick="D3FREQ.launchThemeQuiz('${rec.id}')" class="d3-freq-go">今すぐ攻略 ▶</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" onclick="D3FREQ.openBoard('${rec.subj}')" class="d3-map-mini-btn">📊 全4科目出題数ランキングを見る</button>
+              <button type="button" onclick="D3FREQ.launchFreqOrderQuiz('すべて')" class="d3-map-mini-btn">🔥 全科目・頻出順で連続演習</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderView() {
+        const subj = freqUi.subj || '理論';
+        const subjMeta = SUBJS.find(s => s.id === subj) || SUBJS[0];
+        const rows = THEMES[subj] || [];
+        const maxCount = Math.max(...rows.map(r => r.count), 1);
+        const top3Pct = rows.slice(0, 3).reduce((s, r) => s + r.pct, 0).toFixed(0);
+        const rec = getTopRecommend(subj);
+
+        return `
+          <div class="d3-freq-wrap">
+            <div class="d3-freq-hero">
+              <div class="d3-freq-hero-top">
+                <h2 class="d3-freq-title">🔥 出題数ランキング優先学習</h2>
+                <span class="d3-freq-badge">Drive実測 9回・593問</span>
+              </div>
+              <p class="d3-freq-sub">
+                Googleドライブの最新9回分（R04上期〜R08上期・全593問）を全問集計！<strong>よく出るテーマから攻めて</strong>最短で合格ライン60点へ！
+              </p>
+            </div>
+
+            <!-- Subject Tabs -->
+            <div class="d3-freq-tabs">
+              ${SUBJS.map(s => `
+                <button type="button" onclick="D3FREQ.setSubj('${s.id}')" class="d3-freq-tab ${subj === s.id ? 'active d3-solid-btn' : ''}">
+                  ${s.ico} ${s.id}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Auto-Recommended #1 Priority Theme -->
+            ${rec ? `
+              <div class="d3-freq-rec">
+                <div class="d3-freq-rec-kicker">
+                  <span>🎯 ${subj}の今の最優先（出題数×配点×未攻略度）</span>
+                  <span>毎回 ${rec.avg}問！</span>
+                </div>
+                <div class="d3-freq-rec-row">
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-size:13.5px;font-weight:900;">${rec.icon} ${esc(rec.name)}</div>
+                    <div style="font-size:11px;color:var(--muted-foreground);margin-top:2px;">
+                      実測 <strong>${rec.count}問</strong>（${rec.appearExams}/9回${rec.bCount ? `・B問題${rec.bCount}問` : ''}）｜進捗 <strong>${rec.stats.solved}/${rec.stats.total}問</strong>
+                    </div>
+                  </div>
+                  <button type="button" onclick="D3FREQ.launchThemeQuiz('${rec.id}')" class="d3-freq-go">今すぐ攻略 ▶</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Priority Continuous Practice Bar -->
+            <div class="d3-freq-modebar">
+              <div style="font-size:11.5px;font-weight:800;">
+                ${subj}は上位3テーマだけで <strong class="text-amber-300">${top3Pct}%</strong> をカバー！
+              </div>
+              <button type="button" onclick="D3FREQ.launchFreqOrderQuiz('${subj}')" class="d3-freq-allbtn d3-solid-btn">🔥 ${subj}を頻出順で連続演習 →</button>
+            </div>
+
+            <!-- Ranked Theme Cards -->
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${rows.map(r => {
+                const tr = getTier(r);
+                const st = getThemeStats(r, subj);
+                const w = Math.max(10, Math.round((r.count / maxCount) * 100));
+                const rCls = r.rank === 1 ? 'r1' : (r.rank === 2 ? 'r2' : (r.rank === 3 ? 'r3' : ''));
+                const fmOpen = !!freqUi.openFmIds[r.id];
+                const nbHtml = fmOpen && typeof window.renderNotebookFormula === 'function'
+                  ? window.renderNotebookFormula(r.formula, {
+                      title: `${r.icon} ${r.name} の最重要公式（単位つき）`,
+                      unitLine: r.unitLine || '',
+                      compact: true,
+                      accent: subjMeta.accent
+                    })
+                  : '';
+                return `
+                  <div class="d3-freq-card ${tr.cardCls}">
+                    <div class="d3-freq-head">
+                      <span class="d3-freq-rank ${rCls}">${r.rank}</span>
+                      <div style="min-width:0;flex:1;">
+                        <div style="font-size:13px;font-weight:900;line-height:1.3;">${r.icon} ${esc(r.name)}</div>
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:3px;font-size:10.5px;color:var(--muted-foreground);">
+                          <span class="d3-freq-pill ${tr.pillCls} d3-solid-btn">${tr.label}</span>
+                          <span><strong>${r.count}問</strong> (${r.pct}%)</span>
+                          <span>平均 <strong>${r.avg}問/回</strong></span>
+                          <span>${r.appearExams}/9回</span>
+                          ${r.bCount >= 4 ? `<span class="d3-freq-pill d3-freq-pill-bprob">B問題 ${r.bCount}問</span>` : ''}
+                          <span style="margin-left:auto;font-family:ui-monospace,monospace;font-weight:800;color:${st.pct >= 80 ? '#34d399' : 'var(--muted-foreground)'};">攻略 ${st.solved}/${st.total}問</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d3-freq-bar-track"><div class="d3-freq-bar-fill" style="width:${w}%;background:${tr.bar}"></div></div>
+                    <div class="d3-freq-tip">💡 ${esc(r.tip)}</div>
+                    <button type="button" onclick="D3FREQ.toggleFormula('${r.id}')" class="d3-freq-fm-toggle">
+                      <span>✏️ 代表公式（単位つき手書きノート）を${fmOpen ? '閉じる' : '見る'}</span>
+                      <span>${fmOpen ? '▲' : '▼'}</span>
+                    </button>
+                    ${nbHtml}
+                    <div class="d3-freq-btns">
+                      <button type="button" onclick="D3FREQ.launchThemeQuiz('${r.id}')" class="d3-freq-btn primary">✍️ 過去問 (${st.total}問)</button>
+                      <button type="button" onclick="D3FREQ.launchThemeQuest('${r.id}')" class="d3-freq-btn">⚔️ クエスト</button>
+                      <button type="button" onclick="D3FREQ.launchThemeFormula('${r.id}')" class="d3-freq-btn">📐 ${esc(r.fmLabel)}</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return {
+        renderView, renderHomeWidget, setSubj, toggleFormula, openBoard,
+        launchFreqOrderQuiz, launchThemeQuiz, launchThemeQuest, launchThemeFormula,
+        getQuestionFreqInfo, sortQuestionsByFreq, getTownFreqBadge, getTopRecommend,
+        _getThemes: () => THEMES,
+        _getUi: () => freqUi
+      };
+    })();
+
     // ===== 🗺️ 電験ワールドマップ（4科目4島地図：17の町・21本の光る道・進捗自動点灯＆1タップ直行） =====
     window.D3TREE = (function() {
       const REGION = {
@@ -28597,6 +29375,7 @@
                     <span class="d3-map-subj-pill d3-solid-btn" style="background:${rm.pillBg}">${t.subj}</span>
                     <span style="font-size:14px;font-weight:900;">${esc(t.name)}</span>
                     ${prog.lit ? `<span class="d3-map-pill-stat" style="padding:1px 6px;font-size:10px;">💡済</span>` : ''}
+                    ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label.split(' ')[0]} ${fb.subj}${fb.rank}位・毎回${fb.avg}問</span>`.replace('毎回','毎回') : ''; })() : ''}
                   </div>
                   <div style="font-size:11.5px;color:var(--muted-foreground);margin-top:2px;line-height:1.4;">${esc(t.oneLine)}</div>
                 </div>
@@ -28669,6 +29448,7 @@
                     }">${prog.lit ? `💡 攻略済（${prog.reasons.join('・')}）` : '🔌 未攻略（挑戦しよう！）'}</span>
                   </div>
                   <h2 style="margin:6px 0 0;font-size:18px;font-weight:900;line-height:1.25;">${t.icon} ${esc(t.name)}</h2>
+                  ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<div style="margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--muted-foreground);"><span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label}</span><span>📊 Drive実測 9回中<strong>${fb.count}問</strong>（平均<strong>${fb.avg}問/回</strong>）</span><button type="button" onclick="D3TREE.closeDetail(); D3FREQ.openBoard('${t.subj}')" class="d3-map-mini-btn">ランキング ▶</button></div>` : ''; })() : ''}
                 </div>
                 <button type="button" onclick="D3TREE.closeDetail()" class="d3-sheet-close">✕</button>
               </div>
