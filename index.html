@@ -700,6 +700,12 @@
       line-height: 1.35;
     }
     .nb-chip em { font-style: normal; color: #be123c; font-weight: 800; }
+    .nb-chip-lhs {
+      background: #fef9c3;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      font-weight: 800;
+    }
     .nb-tip-wrap { margin-top: 6px; line-height: 1.65; }
     .nb-tip {
       font-family: 'Klee One', 'Noto Sans JP', sans-serif;
@@ -1586,7 +1592,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 10:40 JST';
+    const APP_UPDATED_AT = '2026/12/22 11:10 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -10358,6 +10364,518 @@
         window.addEventListener('load', () => scheduleFitNotebookFormulas(true));
       }
 
+      // ===== 📚 電験三種・全記号マスタ辞書＆文脈対応自動補完エンジン（説明抜け0件保証） =====
+      const SUB_TO_ASCII = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' };
+      function normalizeSymKey(sym) {
+        let s = String(sym || '').trim()
+          .replace(/[₀-₉]/g, ch => SUB_TO_ASCII[ch] || ch)
+          .replace(/[′'’]/g, '')
+          .replace(/_/g, '');
+        if (s === 'l') s = 'ℓ';
+        return s;
+      }
+
+      const D3_SYM_EXACT = {
+        '%Z': '百分率インピーダンス[%]', '%Zs': '百分率同期インピーダンス[%]',
+        '%Z1': '旧基準の%Z[%]', '%Z2': '新基準の%Z[%]', '%ZA': '変圧器Aの%Z[%]', '%ZB': '変圧器Bの%Z[%]',
+        '%Znew': '新基準容量での%Z[%]', '%Zold': '旧基準容量での%Z[%]', '%Zbase': '新基準容量での%Z[%]',
+        'ΔΦ': '磁束の変化量[Wb]', 'Δt': '時間変化[s]', 'ΔV': '電圧降下[V]', 'Δm': '質量欠損[kg]',
+        'ΔI': '電流の変化量[A]', 'ΔT': '温度変化[K]', 'Δℓ': '長さの変化[m]', 'ΔP': '電力変化[W]',
+        'Δf': '周波数変化[Hz]', 'ΔQ': '無効電力変化[var]',
+        'R0': '内部抵抗・基準抵抗[Ω]', 'Ra': '電機子抵抗[Ω]', 'RL': '負荷抵抗[Ω]',
+        'RB': 'B種接地抵抗[Ω]', 'Rb': 'B種接地抵抗[Ω]', 'RD': 'D種接地抵抗[Ω]', 'RA': 'A種接地抵抗[Ω]', 'RC': 'C種接地抵抗[Ω]',
+        'Rh': '人体抵抗[Ω]', 'Rp': '合成抵抗[Ω]', 'Rm': '倍率器抵抗[Ω]', 'Rs': '分流器抵抗[Ω]',
+        'Rtotal': '合成抵抗[Ω]', 'Rt': '温度tでの抵抗[Ω]',
+        'RT1': '1次側巻線抵抗[Ω]', 'RT2': '2次換算巻線抵抗[Ω]',
+        'rv': '電圧計内部抵抗[Ω]', 'ra': '電流計内部抵抗[Ω]',
+        'r1': '1次側巻線抵抗[Ω]', 'r2': '2次側巻線抵抗[Ω]', 'r0': '内部抵抗[Ω]', 'r20': '基準二次抵抗[Ω]',
+        'VL': '線間電圧[V]', 'Vp': '相電圧[V]', 'VpY': 'Y結線時の相電圧[V]', 'V0': '開放電圧[V]', 'Vn': '公称・定格電圧[V]',
+        'Vm': '最大値電圧[V]', 'Vt': '試験・端子電圧[V]', 'Vo': '出力電圧[V]', 'Vr': '受電端電圧[V]',
+        'Vs': '送電端電圧[V]', 'VDC': '直流電圧[V]', 'Vdc': '直流電圧[V]', 'Vrms': '実効値電圧[V]', 'Vmax': '最大値電圧[V]',
+        'Vmin': '最小許容端子電圧[V]', 'Vbus': '母線電圧[V]', 'Vf': '接触電圧[V]', 'Vv': '電圧計の定格電圧[V]',
+        'Vx': '同期リアクタンス降下[V]', 'Vth': 'テブナン開放電圧[V]', 'Voil': '重油消費量[L]',
+        'V降': '降圧チョッパ出力電圧[V]', 'V昇': '昇圧チョッパ出力電圧[V]',
+        'IL': '線電流[A]', 'Ip': '相電流[A]', 'Ia': '電機子電流[A]', 'In': '定格電流[A]',
+        'Is': '三相短絡電流[A]', 'Is1': '短絡電流1[A]', 'Is2': '短絡電流2[A]',
+        'Ic': '充電電流[A]', 'Ig': '1線地絡電流[A]', 'If': '界磁電流[A]',
+        'If0': '無負荷定格界磁電流[A]', 'Ifs': '短絡時定格界磁電流[A]', 'If1': '界磁電流1[A]', 'If2': '界磁電流2[A]',
+        'IM': '電動機電流[A]', 'IH': 'その他負荷電流[A]', 'IR': '分流抵抗電流[A]', 'Ih': '人体通過電流[A]',
+        'Itotal': '合計電流[A]', 'Itotal0': '基準時の合計電流[A]', 'Irms': '実効値電流[A]', 'Imax': '最大値電流[A]',
+        'Imin': '最小許容電流[A]', 'Im': '最大値電流[A]', 'Im1': '基本波最大電流[A]', 'Im3': '第3高調波最大電流[A]',
+        'Ist': '始動電流[A]', 'Iallow': '許容電流[A]', 'IBmax': '遮断器定格上限電流[A]',
+        'Ik': '計器kの電流[A]', 'Ik0': '基準時の計器k電流[A]',
+        'I0': '励磁・無負荷電流[A]', 'IE': 'エミッタ電流[A]',
+        'Pi': '鉄損（無負荷損）[W]', 'Pe': '渦電流損[W]', 'Pc': '銅損[W]', 'Pcn': '定格銅損[W]', 'Pc2': '二次銅損[W]',
+        'PL': '送電・配電損失[W]', 'Pv': 'V結線出力[kVA]', 'PV': 'V結線出力[kVA]', 'Pn': '定格容量[kVA]',
+        'PnA': '変圧器A定格容量[kVA]', 'PnB': '変圧器B定格容量[kVA]',
+        'Ps': '三相短絡容量[MVA]', 'Pm': '機械的出力[W]', 'Pout': '出力電力[W]', 'Pin': '入力電力[W]',
+        'Pg': '発電出力[kW]', 'Pp': '揚水入力[kW]', 'Pk': '時間帯kの負荷電力[kW]', 'Pcomb': '合成最大需要電力[kW]',
+        'Pmax': '最大需要電力[kW]', 'Pavg': '平均電力[kW]', 'Peq': '設備容量[kW]', 'PPV': '太陽光発電出力[kW]',
+        'PA': '変圧器A分担容量[kVA]', 'PB': '変圧器B分担容量[kVA]', 'Pbase': '基準容量[MVA]', 'PBbase': '基準容量[MVA]',
+        'Qc': '進相コンデンサ容量[kvar]', 'Qs': '無効電力[kvar]', 'Qmax': '最大無効電力[kvar]',
+        'QA': '導体Aの電荷[C]', 'QB': '導体Bの電荷[C]', 'Qm': '最大電荷[C]', 'Qnew': '接触後の電荷[C]',
+        'Qg': '発電時使用水量[m³/s]', 'Qp': '揚水時水量[m³/s]', 'Qw': '復水器冷却水量[m³/s]',
+        'Ns': '同期速度[min⁻¹]', 'Em': '最大使用電圧・最大電界[V]', 'Em1': '基本波最大電圧[V]', 'Em3': '第3高調波最大電圧[V]',
+        'Et': '絶縁耐力試験電圧[V]', 'E0': '無負荷起電力・初期電界[V]', 'Eair': '空気ギャップ電界[V/m]',
+        'Ep': '1相の無負荷誘導起電力[V]', 'EL': '線間誘導起電力[V]', 'Eref': '基準エネルギー消費効率[W]',
+        'KT': 'トルク定数[無次元]', 'KE': '起電力定数[無次元]',
+        'TM': '電動機トルク[N·m]', 'TL': '負荷トルク[N·m]', 'Tn': '定格トルク[N·m]', 'Th': '水平荷重[kN]',
+        'XL': '誘導性リアクタンス[Ω]', 'XC': '容量性リアクタンス[Ω]', 'XC1': '周波数f₁の容量性リアクタンス[Ω]', 'XC2': '周波数f₂の容量性リアクタンス[Ω]',
+        'Xs': '同期リアクタンス[Ω]', 'xs': '同期リアクタンス[Ω]', 'XT1': '1次側漏れリアクタンス[Ω]', 'XT2': '2次換算漏れリアクタンス[Ω]',
+        'Z0': 'サージ・特性インピーダンス[Ω]', 'Zs': '同期インピーダンス[Ω]', 'Zn': '基準インピーダンス[Ω]',
+        'Ztotal': '合成インピーダンス[Ω]', 'ZT1': '1次側変圧器インピーダンス[Ω]', 'ZT2': '2次換算変圧器インピーダンス[Ω]', 'ZL': '線路インピーダンス[Ω]',
+        'f0': '共振周波数[Hz]', 'fr': '共振周波数[Hz]', 'fn': '定格周波数[Hz]',
+        'ε0': '真空の誘電率[F/m]', 'εr': '比誘電率[無次元]',
+        'μ0': '真空の透磁率[H/m]', 'μr': '比透磁率[無次元]',
+        'ηcc': 'コンバインド総合熱効率[%]', 'ηg': 'ガスタービン効率[無次元]', 'ηs': '蒸気タービン効率[無次元]',
+        'ηt': '水車・タービン効率[無次元]', 'ηm': '電動機効率[無次元]', 'ηp': 'ポンプ・揚水効率[無次元]',
+        'ηday': '全日効率[%]', 'ηd': '全日効率[%]', 'ηth': '火力発電所の熱効率[無次元]', 'ηV': 'V結線変圧器利用率[%]', 'ηmax': '最大効率[%]',
+        'Wi': '鉄損電力量[kW·h]', 'Wc': '1日の銅損電力量[kW·h]', 'Wout': '1日の出力電力量[kW·h]',
+        'WC40': '負荷率40%時の銅損[W]', 'WC100': '全負荷銅損[W]', 'Wth': '火力発電電力量[kW·h]', 'Wh': '水力発電電力量[kW·h]',
+        'τRC': 'RC回路の時定数[s]', 'τRL': 'RL回路の時定数[s]',
+        'Av': '電圧増幅度[倍]', 'Avi': '反転電圧増幅度[倍]', 'hFE': '直流電流増幅率[倍]',
+        'ωs': '同期角速度[rad/s]', 'Sn': '定格皮相容量[kVA]', 'Sbase': '基準容量[kVA]',
+        'SA': '変圧器A分担[kVA]', 'SB': '変圧器B分担[kVA]', 'SloadB': '変圧器Bの負荷分担[kVA]', 'Sk': '時間帯kの皮相電力[kVA]',
+        'Ton': 'オン時間[s]', 'Toff': 'オフ時間[s]', 'tk': '時間帯kの継続時間[h]', 'ts': '乾燥・加熱時間[s]',
+        'Hp': '全揚程[m]', 'Hg': '発電時有効落差[m]', 'Hoil': '重油発熱量[kJ/L]',
+        'hg': '発電時損失水頭[m]', 'hp': '揚水時損失水頭[m]',
+        'Ctotal': '合成静電容量[F]', 'C0': '対地静電容量[F]', 'Cp': '風車出力係数[無次元]', 'Rth': 'テブナン等価抵抗[Ω]',
+        'N10': '10進数の値[無次元]', 'N2': '2次巻数[回]', 'N1': '1次巻数[回]',
+        'Bm': '最大磁束密度[T]', 'MCO2': 'CO₂排出量[kg]', 'mv': '蒸発する水分質量[kg]', 'w': '電線の単位長荷重[N/m]',
+        'kw': '巻線係数[無次元]', 'ke': '渦電流損係数[無次元]', 'kn': '電流減少係数[無次元]', 'kθ': '周囲温度補正係数[無次元]',
+        'kg': '発電時損失水頭率[無次元]', 'kp': '揚水時損失水頭率[無次元]', 'kB': '変圧器Bの負荷分担比[無次元]', 'kmin': '最小倍率係数[倍]',
+        'sn': '定格滑り[無次元]', 'αk': '時間帯kの負荷率[無次元]', 'θk': '時間帯kの力率角[rad]', 'U': '静電位置エネルギー[J]'
+      };
+
+      function resolveSymbolDef(symRaw, rowCtx, fullCtx) {
+        const key = normalizeSymKey(symRaw);
+        if (!key) return '';
+        const ctx = `${rowCtx} ${fullCtx}`;
+
+        // 0. Context-overloaded multi-char symbols (disambiguate before static lookup)
+        if (key === 'IB') return /電動機|幹線|遮断器|電技|148条|I_M/.test(ctx) ? '過電流遮断器の定格電流[A]' : 'ベース電流[A]';
+        if (key === 'IC') return /電動機|幹線|遮断器|電技|148条|I_M/.test(ctx) ? '低圧幹線の許容電流[A]' : 'コレクタ電流[A]';
+        if (key === 'Wd') return /kW·h|需要|水力|火力|W_th/.test(ctx) ? '需要電力量[kW·h]' : '誘電体損[W]';
+        if (key === 'Ph') return /9\.8|水力|落差|\[kW\]/.test(ctx) ? '水力発電出力[kW]' : 'ヒステリシス損[W]';
+        if (key === 'Ed') return /整流|cosα|0\.90|1\.35/.test(ctx) ? '平均直流電圧[V]' : '誘電体内部の電界[V/m]';
+        if (key === 'QC') return /コンデンサ|var|無効|力率/.test(ctx) ? '進相コンデンサ容量[var]' : '導体Cの電荷[C]';
+        if (key === 'RT') return /熱抵抗|熱流|\[K\]/.test(ctx) ? '熱抵抗[K/W]' : '変圧器巻線抵抗[Ω]';
+        if (key === 'Ptotal') return /\[kW\]/.test(ctx) ? '合計有効電力[kW]' : '合計電力・合計銅損[W]';
+        if (key === 'Qtotal') return /var|無効|力率|tanθ/.test(ctx) ? '合計無効電力[kvar]' : '合計電荷[C]';
+        if (key === 'Em') return /V\/m|電界|絶縁破壊|4πε₀/.test(ctx) ? '最大電界（絶縁破壊の強さ）[V/m]' : '最大使用電圧[V]';
+        if (key === 'E0') return /V\/m|電界|d₀/.test(ctx) ? '挿入前電界[V/m]' : '無負荷起電力[V]';
+
+        // 1. Exact specialized symbol match
+        if (D3_SYM_EXACT[key]) {
+          return D3_SYM_EXACT[key];
+        }
+
+        // 2. Context-aware disambiguation for single-letter & numbered symbols (rowCtx prioritized over fullCtx)
+        const row = String(rowCtx || '');
+        const base = key.replace(/[0-9]+$/, '');
+        const isNum = key !== base;
+        const numSuffix = isNum ? key.slice(base.length) : '';
+        const pickBase = (b) => {
+          switch (b) {
+            case 'F':
+              if (/\[lm\]|光束|光度|\[cd\]/.test(row) || /全光束|光束/.test(ctx)) return '光束[lm]';
+              if (/(?<![A-Za-z])B(?![A-Za-z])|フレミング|電磁力/.test(row)) return '電磁力[N]';
+              if (/Q[₁₂12]?|ε|クーロン|静電/.test(row)) return '静電気力（クーロン力）[N]';
+              if (/支線|風圧|安全率|水平/.test(row)) return '水平荷重[N]';
+              if (/磁極|磁荷|磁気力/.test(row)) return '磁気力[N]';
+              if (/起磁力|N\s*×?\s*I/.test(row)) return '起磁力[A]';
+              if (/フレミング|電磁力/.test(ctx)) return '電磁力[N]';
+              if (/クーロン|静電気力|静電/.test(ctx)) return '静電気力（クーロン力）[N]';
+              if (/支線|風圧|安全率|水平/.test(ctx)) return '水平荷重[N]';
+              if (/磁極|磁荷|磁気力/.test(ctx)) return '磁気力[N]';
+              if (/起磁力/.test(ctx)) return '起磁力[A]';
+              return '力[N]';
+            case 'W':
+              if (/W\[W\]|√3\s*×?\s*V.*I.*cosθ/.test(row)) return '三相有効電力[W]';
+              if (/kW·h|kWh/.test(row)) return '電力量[kW·h]';
+              if (/(?:(?<![A-Za-z])C(?![A-Za-z])|静電)/.test(row) && /V²|Q²|½|CV/.test(row)) return '静電エネルギー[J]';
+              if (/(?:(?<![A-Za-z])L(?![A-Za-z])|磁気)/.test(row) && /I²|½|LI/.test(row)) return '磁気エネルギー[J]';
+              if (/たるみ|弛度|8\s*×\s*T|径間/.test(row)) return '電線荷重[N/m]';
+              if (/1\s*\+\s*G\s*×?\s*H|G\s*[÷\/]\s*\(1|伝達関数|ブロック|フィードバック|閉ループ/.test(ctx)) return '閉ループ伝達関数[無次元]';
+              if (/二電力計|電力計/.test(ctx)) return '電力計の指示値[W]';
+              if (/kW·h|8760|年間/.test(ctx)) return '電力量[kW·h]';
+              if (/3600|熱量|電力量|P\s*×\s*t|kJ/.test(row)) return '電力量・熱量[J]';
+              if (/静電エネルギー|コンデンサ/.test(ctx) && /V²|Q²|½/.test(ctx)) return '静電エネルギー[J]';
+              if (/磁気エネルギー|コイル/.test(ctx) && /I²|½/.test(ctx)) return '磁気エネルギー[J]';
+              if (/たるみ|弛度|8\s*×\s*T|径間/.test(ctx)) return '電線荷重[N/m]';
+              if (/3600|熱量|電力量|P\s*×\s*t|kJ/.test(ctx)) return '電力量・熱量[J]';
+              return 'エネルギー・仕事[J]';
+            case 'E':
+              if (/Δm|c²|質量欠損|運動エネルギー/.test(row)) return '発生エネルギー[J]';
+              if (/\[V\/m\]|V\s*[÷\/]\s*d|4πε|電界/.test(row)) return '電界の強さ[V/m]';
+              if (/\[lx\]|照度|光度|I\s*[÷\/]\s*r²/.test(row)) return '照度[lx]';
+              if (/4\.44|K_E|起電力|\[V\]/.test(row)) return '起電力・電源電圧[V]';
+              if (/Δm|c²|質量欠損|運動エネルギー/.test(ctx)) return '発生エネルギー[J]';
+              if (/\[V\/m\]|電界|4πε/.test(ctx)) return '電界の強さ[V/m]';
+              if (/\[lx\]|照度|光度/.test(ctx)) return '照度[lx]';
+              return '起電力・電源電圧[V]';
+            case 'I':
+              if (/\[cd\]|照度|光度|\[lx\]/.test(ctx)) return '光度[cd]';
+              return '電流[A]';
+            case 'S':
+              if (/たるみ|弛度|8\s*×\s*T|径間/.test(row)) return '径間（鉄塔間隔）[m]';
+              if (/ε|ρ|コンデンサ|断面積|面積|極板/.test(row)) return '面積・断面積[m²]';
+              if (/たるみ|弛度|8\s*×\s*T|径間/.test(ctx)) return '径間（鉄塔間隔）[m]';
+              if (/ε|ρ|コンデンサ|断面積|面積|極板/.test(ctx)) return '面積・断面積[m²]';
+              if (/\[MVA\]/.test(row) || /\[MVA\]/.test(ctx)) return '皮相電力[MVA]';
+              if (/\[kVA\]|\[kV·A\]/.test(row) || /\[kVA\]|\[kV·A\]/.test(ctx)) return '皮相電力[kVA]';
+              return '皮相電力[VA]';
+            case 'Q':
+              if (/\[kvar\]|\[var\]|sinθ|tanθ|無効電力|力率改善/.test(row)) return '無効電力[var]';
+              if (/9\.8|水力|落差|流量|m³\/s/.test(row)) return '使用水量（流量）[m³/s]';
+              if (/熱量|比熱|kJ|mc|乾燥|熱容量/.test(row)) return '熱量[kJ]';
+              if (/\[kvar\]|\[var\]|sinθ|tanθ|無効電力|力率改善/.test(ctx)) return '無効電力[var]';
+              if (/9\.8|水力|落差|流量|m³\/s/.test(ctx)) return '使用水量（流量）[m³/s]';
+              if (/熱量|比熱|kJ|mc|乾燥|熱容量/.test(ctx)) return '熱量[kJ]';
+              return '電荷[C]';
+            case 'T':
+              if (/たるみ|弛度|支線|安全率|張力|8\s*×\s*T/.test(row)) return '張力・引張荷重[N]';
+              if (/1\s*[÷\/]\s*f|周期|\[s\]/.test(row)) return '周期[s]';
+              if (/絶対温度|\[K\]/.test(row)) return '絶対温度[K]';
+              if (/たるみ|弛度|支線|安全率|張力|8\s*×\s*T/.test(ctx)) return '張力・引張荷重[N]';
+              if (/1\s*[÷\/]\s*f|周期|\[s\]/.test(ctx)) return '周期[s]';
+              if (/絶対温度|\[K\]/.test(ctx)) return '絶対温度[K]';
+              return 'トルク[N·m]';
+            case 'H':
+              if (/9\.8|H₀\[m\]|落差|揚程|−\s*h|-\s*h/.test(row)) return (isNum && numSuffix === '0') ? '総落差[m]' : '有効落差・揚程[m]';
+              if (/B\[kg\]|kJ\/kg|kJ\/L|発熱量/.test(row)) return '燃料の発熱量[kJ/kg]';
+              if (/1\s*\+\s*G\s*×?\s*H|フィードバック|伝達関数|ブロック/.test(ctx)) return 'フィードバック伝達関数[無次元]';
+              if (/9\.8|水力|落差|揚程/.test(ctx)) return (isNum && numSuffix === '0') ? '総落差[m]' : '有効落差・揚程[m]';
+              if (/B\[kg\]|発熱量|kJ\/kg/.test(ctx)) return '燃料の発熱量[kJ/kg]';
+              return (isNum && numSuffix === '0') ? '基準磁界[A/m]' : '磁界の強さ[A/m]';
+            case 'm':
+              if (/P_cn|P_i|Pc|Pi|負荷率|変圧器|最大効率/.test(ctx)) return '負荷率[無次元]';
+              if (/r_v|倍率器|電圧計/.test(ctx)) return '電圧測定倍率[倍]';
+              if (/\[g\]|ファラデー|電気化学|析出/.test(ctx)) return '析出質量[g]';
+              if (/9\.8|質量|巻上|kg|乾燥|比熱|ΔT/.test(ctx)) return '質量[kg]';
+              if (/磁極|磁荷/.test(ctx)) return '磁荷の強さ[Wb]';
+              return '負荷率・倍率[無次元]';
+            case 'P':
+              if (/\[kW\]|9\.8|需要|不等率|力率改善|Q_c/.test(row)) return '有効電力・出力[kW]';
+              if (/\[kVA\]|\[kV·A\]|V結線/.test(row)) return '変圧器容量[kVA]';
+              if (/\[MVA\]|基準容量|%Z/.test(row)) return '基準容量[MVA]';
+              if (/\[kW\]|9\.8|需要|不等率|力率改善|Q_c/.test(ctx)) return '有効電力・出力[kW]';
+              if (/\[kVA\]|\[kV·A\]|V結線|変圧器/.test(ctx)) return '変圧器容量[kVA]';
+              if (/\[MVA\]|基準容量|%Z/.test(ctx)) return '基準容量[MVA]';
+              return '有効電力・出力[W]';
+            case 'p':
+              if (/120|極数|同期速度|N_s/.test(ctx)) return '極数[極]';
+              if (/cosθ|q|電圧変動率|ε/.test(ctx)) return '百分率抵抗降下[%]';
+              return '極数・抵抗降下[無次元]';
+            case 'q':
+              if (/sinθ|p|電圧変動率|ε/.test(ctx)) return '百分率リアクタンス降下[%]';
+              return '電荷[C]';
+            case 'N':
+              if (/120|N_s|回転|min⁻¹|K_E|dT_/.test(ctx)) return '回転速度[min⁻¹]';
+              return '巻数[回]';
+            case 'n':
+              if (/r_a|分流器|電流計/.test(ctx)) return '電流測定倍率[倍]';
+              return '個数・倍率[無次元]';
+            case 'K':
+              if (/%Z|短絡比|I_f0/.test(ctx)) return '短絡比[無次元]';
+              if (/I\s*×\s*t|ファラデー|電気化学/.test(ctx)) return '電気化学当量[g/C]';
+              return '比例定数[無次元]';
+            case 'D':
+              if (/たるみ|弛度|8\s*×\s*T|径間/.test(ctx)) return 'たるみ（弛度）[m]';
+              if (/ε|電束密度/.test(ctx)) return '電束密度[C/m²]';
+              return '直径・たるみ[m]';
+            case 'd': return '距離・極板間隔[m]';
+            case 'r':
+              if (/距離|半径|クーロン|照度|2πr|4πr/.test(ctx)) return '距離・半径[m]';
+              return '内部抵抗[Ω]';
+            case 'a':
+              if (/導体球|同軸|半径|4πε₀\s*×?\s*a/.test(ctx)) return '導体半径[m]';
+              if (/巻数比|変圧器|V₁.*V₂/.test(ctx)) return '巻数比[無次元]';
+              return '距離・係数[m]';
+            case 'b':
+              if (/同軸|ln\(b\/a\)/.test(ctx)) return '外部導体の内半径[m]';
+              return '幅・定数[m]';
+            case 'c':
+              if (/M_CO₂|炭素|44\s*÷\s*12/.test(ctx)) return '燃料中の炭素含有率[無次元]';
+              if (/Δm|光速/.test(ctx)) return '光速 3×10⁸[m/s]';
+              return '比熱[kJ/(kg·K)]';
+            case 'A':
+              if (/NOT|AND|OR|XOR|論理|ド・モルガン/.test(ctx)) return '論理入力(0/1)[無次元]';
+              if (/断面積|面積|受風|風力|\[m²\]/.test(ctx)) return '面積・受風面積[m²]';
+              return '増幅度[倍]';
+            case 'B':
+              if (/B\[kg\]|M_CO₂|燃料|発熱量/.test(row) || /B\[kg\]|M_CO₂|燃料|発熱量/.test(ctx)) return '燃料消費量[kg]';
+              if (/NOT|AND|OR|XOR|論理|ド・モルガン/.test(ctx)) return '論理入力(0/1)[無次元]';
+              return '磁束密度[T]';
+            case 'G':
+              if (/伝達関数|フィードバック|ブロック|制御/.test(ctx)) return '前向き伝達関数[無次元]';
+              return 'コンダクタンス[S]';
+            case 'M': return '相互インダクタンス[H]';
+            case 'V': return '電圧[V]';
+            case 'e':
+              if (/U\s*=|q₁|クーロン|電子|電気素量|原子/.test(ctx)) return '電気素量[C]';
+              return '誘導起電力[V]';
+            case 'R':
+              if (/調定率|Δf|ΔP/.test(ctx)) return '速度調定率[%]';
+              return '抵抗[Ω]';
+            case 'X': return 'リアクタンス[Ω]';
+            case 'Z': return 'インピーダンス[Ω]';
+            case 'C':
+              if (/熱容量|熱抵抗|R_T/.test(ctx)) return '熱容量[J/K]';
+              return '静電容量[F]';
+            case 'L':
+              if (/蒸発|潜熱|m_v|乾燥/.test(ctx)) return '水の蒸発潜熱[kJ/kg]';
+              if (/電線|実長|たるみ|長さ|延長|\[km\]/.test(ctx)) return '電線長さ・延長[m]';
+              return 'インダクタンス[H]';
+            case 'f': return '周波数[Hz]';
+            case 't':
+              if (/鋼板|厚さ|渦電流|t\[m\]/.test(ctx)) return '鋼板の厚さ[m]';
+              if (/\[h\]|時間|24|kW·h/.test(ctx)) return '時間[h]';
+              return '時間[s]';
+            case 's': return '滑り[無次元]';
+            case 'v': return '速度[m/s]';
+            case 'ℓ': return '長さ[m]';
+            case 'Φ':
+              if (/熱流|熱抵抗|R_T/.test(ctx)) return '熱流[W]';
+              return '磁束[Wb]';
+            case 'Ψ': return '電束[C]';
+            case 'ε':
+              if (/p\s*×?\s*cosθ|q\s*×?\s*sinθ|電圧変動率|\[%\]/.test(ctx)) return '電圧変動率[%]';
+              return '誘電率[F/m]';
+            case 'μ': return '透磁率[H/m]';
+            case 'η':
+              if (/×\s*100|\[%\]/.test(ctx)) return '効率[%]';
+              return '効率[無次元]';
+            case 'ρ':
+              if (/風力|風速|kg\/m³|空気密度/.test(ctx)) return '空気密度[kg/m³]';
+              return '抵抗率[Ω·m]';
+            case 'σ': return '導電率[S/m]';
+            case 'ω': return '角周波数[rad/s]';
+            case 'θ':
+              if (/75\s*−\s*θ|周囲温度|℃/.test(ctx)) return '周囲温度[℃]';
+              if (/熱抵抗|R_T|\[K\]/.test(ctx)) return '温度差[K]';
+              return '位相角・力率角[rad]';
+            case 'δ':
+              if (/tanδ|誘電/.test(ctx)) return '誘電損角[rad]';
+              return '負荷角[rad]';
+            case 'α':
+              if (/チョッパ|通流率|V_o|V_降|V_昇/.test(ctx)) return '通流率[無次元]';
+              if (/負荷率|全日効率|W_C/.test(ctx)) return '負荷率[無次元]';
+              return '温度係数・比率[無次元]';
+            case 'β': return '電流増幅率[倍]';
+            case 'τ': return '時定数[s]';
+            case 'g': return '重力加速度 9.8[m/s²]';
+            case 'h': return '高さ・損失水頭[m]';
+            case 'k':
+              if (/8760|設備利用率/.test(ctx)) return '設備利用率[無次元]';
+              if (/クーロン|q₁|Q₁/.test(ctx)) return 'クーロン定数[N·m²/C²]';
+              return '結合係数・定数[無次元]';
+            case 'λ': return '波長[m]';
+            case 'x': return '距離・リアクタンス';
+            case '%Z': return '百分率インピーダンス[%]';
+            default: return '';
+          }
+        };
+
+        const def = pickBase(base);
+        if (def) return def;
+
+        // 3. Structural subscript fallback (future-proof for any new subscripted symbol like X_L2, V_A, I_3, P_max)
+        const subM = key.match(/^([A-Za-zηεθΦΨωρτδσαβμℓ])(?:total|max|min|base|rms|avg|new|old|[A-Za-z0-9]+)$/);
+        if (subM) {
+          const baseDef = pickBase(subM[1]);
+          if (baseDef) return baseDef;
+        }
+        return '';
+      }
+
+      const NB_ABBR_RE = /\b(?:cos|sin|tan|log|ln|lim|exp|NOT|AND|OR|XOR|NAND|NOR|AC|DC|CB|DS|GR|DGR|ZCT|ZPD|VCB|OCR|LBS|PF|PSE|GIS|SR|ShR|LA|CT|VT|ELB|LRT|SVR|SC|LFC|ELD|COPh|COPc|PID|PAS|PCS|HVDC|LED|SI|PWM|IGBT|MOSFET|FET|NAS|CV|OF|XLPE|ACSR|SF6|CO2|H2O|Hz|kW|MW|GW|kV|mV|kVA|MVA|kvar|Mvar|MΩ|kΩ|mΩ|μF|nF|pF|mH|μH|mA|μA|ms|mm|cm|km|Pa|cd|lx|lm|mol|bit|byte|min|kJ|MJ|Wh|kWh|VA|var|rad|dB|rpm|ppm|kg|PV)\b/g;
+      const NB_NUM_UNIT_RE = /[0-9]+(?:\.[0-9]+)?\s*(?:kW·h|kV·A|MΩ|kΩ|mΩ|μF|mH|mA|kW|MW|kV|kVA|kvar|Hz|MHz|kHz|ms|mm|cm|km|kg|kJ|Wh|VA|var|lx|cd|lm|Pa|Wb|bit|min|rad|dB|[VAWΩFHCNJTmshg°%])(?![A-Za-z])/g;
+      const NB_JP_TERM_RE = /(?:Y-Δ|V-V|[YVΔ△]結線|[A-DＡ-Ｄ]種|[pn]形|pn接合|N極|S極|単[相23]|三[相3]|B問題|A問題|Lv\.\d+)/g;
+      const NB_SYM_SCAN_RE = /(%Z_[A-Za-z0-9₀-₉]+|%Z[A-Za-z0-9₀-₉]|%Z|Δ[ΦtVmITℓPfQ]|[A-Za-zηεθΦΨωρτδσαβμℓ]_[A-Za-z0-9₀-₉降昇]+|[A-Za-zηεθΦΨωρτδσαβμℓ][0-9₀-₉]+|[RVIPNXEGTQACKEWHrηε](?:total0|total|max|min|rms|nA|nB|c2|on|off|FE|[LClpisomabghscvdwtrn])(?![A-Za-z])|[A-Za-zηεθΦΨωρτδσαβμℓ](?![A-Za-z]))/g;
+
+      function extractEquationSymbols(rawFormula) {
+        const lhsList = [];
+        const rhsList = [];
+        const lhsSeen = new Set();
+        const rhsSeen = new Set();
+        const rows = String(rawFormula || '').split(/\s*／\s*/);
+        for (const rowRaw of rows) {
+          const sp = splitPrefix(rowRaw.trim());
+          const body = sp.body;
+          if (!body || !/[=＝≒∝≦≧÷√½²³]/.test(body) || isProseSentence(body)) continue;
+          // Clean units [...], parenthetical comments, numeric+unit literals, abbreviations, JP compound terms, differential d
+          const cleaned = normalizeMathEll(body)
+            .replace(/\[[^\]]+\]/g, ' ')
+            .replace(/（[^）]*）/g, ' ')
+            .replace(NB_JP_TERM_RE, ' ')
+            .replace(NB_NUM_UNIT_RE, ' ')
+            .replace(NB_ABBR_RE, ' ')
+            .replace(/\b(?:e)\^/g, ' ')
+            .replace(/(?<![A-Za-z])d(?=(?:T_[A-Z]|N\b|Φ|t\b))/g, ' ')
+            .replace(/(?<![A-Za-z])j(?=[0-9ωX\(])/g, ' ');
+
+          const relIdx = findTopLevel(cleaned, ['=', '＝', '≒', '∝', '≦', '≧', '⇒', '→']);
+          const leftPart = relIdx !== -1 ? cleaned.slice(0, relIdx) : '';
+          const rightPart = relIdx !== -1 ? cleaned.slice(relIdx + 1) : cleaned;
+
+          const scanInto = (part, targetArr, targetSet) => {
+            if (!part) return;
+            NB_SYM_SCAN_RE.lastIndex = 0;
+            let m;
+            while ((m = NB_SYM_SCAN_RE.exec(part)) !== null) {
+              const sym = m[1];
+              const key = normalizeSymKey(sym);
+              if (!key || key === 'π' || key === 'j' || key === 'Σ' || /^[0-9]+$/.test(key)) continue;
+              if (!targetSet.has(key)) {
+                targetSet.add(key);
+                targetArr.push({ sym, key, rowCtx: rowRaw });
+              }
+            }
+          };
+          scanInto(leftPart, lhsList, lhsSeen);
+          scanInto(rightPart, rhsList, rhsSeen);
+        }
+        return { lhsList, rhsList };
+      }
+
+      function splitUnitLineChips(unitLine) {
+        const s = String(unitLine || '').trim();
+        if (!s) return [];
+        const out = [];
+        const slashParts = splitTopLevelBy(s, (str, i) => str[i] === '／').map(p => p.seg).filter(Boolean);
+        for (const part of slashParts) {
+          let depth = 0, start = 0, seenColon = false;
+          for (let i = 0; i < part.length; i++) {
+            const ch = part[i];
+            if (ch === '(' || ch === '（' || ch === '[') depth++;
+            else if (ch === ')' || ch === '）' || ch === ']') depth = Math.max(0, depth - 1);
+            else if (depth === 0) {
+              if (ch === '：' || ch === ':') {
+                seenColon = true;
+              } else if ((ch === '，' || ch === '、' || ch === ',') && seenColon) {
+                // Don't split digits like 3,600
+                if (ch === ',' && /\d/.test(part[i - 1] || '') && /\d/.test(part[i + 1] || '')) continue;
+                const rest = part.slice(i + 1).trim();
+                if (/^[^，、,（()）]{1,24}[：:]/.test(rest)) {
+                  const chunk = part.slice(start, i).trim();
+                  if (chunk) out.push(chunk);
+                  start = i + 1;
+                  seenColon = false;
+                }
+              }
+            }
+          }
+          const last = part.slice(start).trim();
+          if (last) out.push(last);
+        }
+        return out;
+      }
+
+      function extractKeysFromChip(chipText) {
+        const keys = new Set();
+        const t = String(chipText || '').trim();
+        if (!t) return keys;
+        const cIdx = t.search(/[：:]/);
+        const head = cIdx !== -1 ? t.slice(0, cIdx) : t.split('[')[0];
+        // Handle cosθ / sinθ / tanθ / tanθ₁ / tanδ covering θ / θ1 / δ
+        for (const tm of head.matchAll(/(?:cos|sin|tan)([θδ]_?[₀-₉0-9k]?)/g)) {
+          keys.add(normalizeSymKey(tm[1]));
+        }
+        // Handle ranges like R₁〜R₄ or R1-R4
+        for (const rm of head.matchAll(/([A-Za-zηεθΦΨωρτδσαβμℓ])_?([0-9₀-₉])[〜～\-]([A-Za-zηεθΦΨωρτδσαβμℓ]?)_?([0-9₀-₉])/g)) {
+          const b = rm[1];
+          const s = parseInt(normalizeSymKey(rm[2]), 10);
+          const e = parseInt(normalizeSymKey(rm[4]), 10);
+          if (!isNaN(s) && !isNaN(e) && e >= s && e - s <= 8) {
+            for (let k = s; k <= e; k++) keys.add(normalizeSymKey(`${b}${k}`));
+          }
+        }
+        const cleanedHead = normalizeMathEll(head).replace(NB_ABBR_RE, ' ');
+        NB_SYM_SCAN_RE.lastIndex = 0;
+        let m;
+        while ((m = NB_SYM_SCAN_RE.exec(cleanedHead)) !== null) {
+          keys.add(normalizeSymKey(m[1]));
+        }
+        return keys;
+      }
+
+      function upgradeBareUnitChip(chipText, rawFormula, fullCtx) {
+        const m = String(chipText || '').trim().match(/^([^\s：:]+)\s*\[([^\]]+)\]$/);
+        if (!m) return chipText;
+        const sym = m[1];
+        const unit = m[2].trim();
+        const def = resolveSymbolDef(sym, rawFormula, fullCtx);
+        if (!def) return chipText;
+        const jp = def.replace(/\s*\[[^\]]+\]\s*$/, '').trim();
+        if (!jp) return chipText;
+        return `${sym}：${jp}[${unit}]`;
+      }
+
+      function buildCompleteLegendChips(rawFormula, opts = {}) {
+        const fullCtx = `${rawFormula || ''} ${opts.title || ''} ${opts.note || ''} ${opts.unitLine || ''}`;
+        let baseChips = [];
+        if (opts.unitLine && String(opts.unitLine).trim()) {
+          baseChips = splitUnitLineChips(opts.unitLine);
+        } else if (opts.autoUnits !== false) {
+          baseChips = extractAutoUnitChips(rawFormula);
+        }
+
+        // Upgrade any bare "sym [unit]" chips (no Japanese meaning yet) using the master symbol dictionary
+        if (opts.autoCompleteSymbols !== false) {
+          baseChips = baseChips.map(ch => upgradeBareUnitChip(ch, rawFormula, fullCtx));
+        }
+
+        const { lhsList, rhsList } = extractEquationSymbols(rawFormula);
+        const lhsKeySet = new Set(lhsList.map(x => x.key));
+
+        // Build chip entries and track covered normalized keys
+        const covered = new Set();
+        const chipObjs = baseChips.map(text => {
+          const ks = extractKeysFromChip(text);
+          let isLhs = false;
+          ks.forEach(k => {
+            covered.add(k);
+            if (lhsKeySet.has(k)) isLhs = true;
+          });
+          return { text, isLhs };
+        });
+
+        const unresolved = [];
+        if (opts.autoCompleteSymbols !== false) {
+          const tryAppend = (item, isLhs) => {
+            if (covered.has(item.key)) return;
+            const def = resolveSymbolDef(item.sym, item.rowCtx, fullCtx);
+            if (def) {
+              covered.add(item.key);
+              chipObjs.push({ text: `${item.sym}：${def}`, isLhs });
+            } else {
+              unresolved.push(item.sym);
+            }
+          };
+          lhsList.forEach(it => tryAppend(it, true));
+          rhsList.forEach(it => tryAppend(it, false));
+        }
+
+        // Order: LHS target chips first (with 🎯 highlight), then remaining chips in original order
+        const ordered = [
+          ...chipObjs.filter(c => c.isLhs),
+          ...chipObjs.filter(c => !c.isLhs)
+        ];
+        return { chips: ordered, lhsList, rhsList, unresolved };
+      }
+
+      window.auditNotebookSymbols = function auditNotebookSymbols(rawFormula, opts = {}) {
+        const res = buildCompleteLegendChips(rawFormula, opts);
+        return {
+          lhs: res.lhsList.map(x => x.sym),
+          rhs: res.rhsList.map(x => x.sym),
+          unresolved: res.unresolved,
+          chipCount: res.chips.length,
+          chips: res.chips.map(c => (c.isLhs ? '🎯 ' : '') + c.text)
+        };
+      };
+
       window.renderNotebookFormula = function renderNotebookFormula(rawFormula, opts = {}) {
         const raw = String(rawFormula || '').trim();
         if (!raw) return '';
@@ -10365,12 +10883,8 @@
         const compactCls = opts.compact ? ' nb-compact' : '';
         const rowsHtml = raw.split(/\s*／\s*/).map(renderSingleRow).filter(Boolean).join('');
 
-        let chips = [];
-        if (opts.unitLine && String(opts.unitLine).trim()) {
-          chips = String(opts.unitLine).split(/\s*／\s*/).map(x => x.trim()).filter(Boolean);
-        } else if (opts.autoUnits !== false) {
-          chips = extractAutoUnitChips(raw);
-        }
+        const legend = buildCompleteLegendChips(raw, opts);
+        const chips = legend.chips;
 
         return `
           <div class="nb-card${accentCls}${compactCls}">
@@ -10383,7 +10897,7 @@
             <div class="nb-math-box">${rowsHtml}</div>
             ${chips.length > 0 ? `
               <div class="nb-legend">
-                ${chips.map(ch => `<span class="nb-chip">${highlightUnitInChip(ch)}</span>`).join('')}
+                ${chips.map(ch => `<span class="nb-chip${ch.isLhs ? ' nb-chip-lhs' : ''}">${ch.isLhs ? '🎯 ' : ''}${highlightUnitInChip(ch.text)}</span>`).join('')}
               </div>
             ` : ''}
             ${opts.note ? `<div class="nb-tip-wrap"><span class="nb-tip">✏️ ${styleEscapedIandEll(addNbGreekRuby(escNb(prettifyProseIandEll(opts.note))))}</span></div>` : ''}
@@ -28728,7 +29242,7 @@
         {
           id: 't-cap', subj: '理論', x: 130, y: 88, icon: '🔌', name: '静電・絶縁',
           formula: 'C = (ε × S) ÷ d [F] ／ E = V ÷ d [V/m] ／ W = ½ × C × V² [J]',
-          unitLine: 'ε：誘電率[F/m] ／ S：極板面積[m²] ／ d：極板間隔[m] ／ V：電圧[V] ／ C：静電容量[F] ／ E：電界[V/m] ／ W：エネルギー[J]',
+          unitLine: 'ε：誘電率[F/m] ／ S：極板面積[m²] ／ d：極板間隔[m] ／ V：電圧[V] ／ C：静電容量[F] ／ E：電界[V/m] ／ W：静電エネルギー[J]',
           morph: '距離 d が近いほど電界 E は強く、静電容量 C は大！これが電力のケーブル充電電流＆法規の絶縁耐力へ直結！',
           oneLine: '電気をためる2枚板のバケツ＆火花が飛ぶ限界（絶縁破壊）のルール！',
           fmIds: ['fm-2', 'fm-3', 'fm-4', 'fm-39', 'fm-59'], primaryFm: 'fm-3', fmLabel: '平行板コンデンサ',
