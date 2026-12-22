@@ -1311,6 +1311,163 @@
       white-space: nowrap;
     }
     .d3-map-mini-btn:active { transform: scale(0.96); }
+    .d3-map-relay-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 1px 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .d3-map-relay-strip::-webkit-scrollbar { display: none; }
+    .d3-map-relay-btn {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1.5px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .d3-map-relay-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    }
+    .d3-map-relay-btn:active { transform: scale(0.96); }
+    .d3-map-road-hit, .d3-map-road-badge { cursor: pointer; }
+    .d3-map-road-badge:hover { filter: brightness(1.12); }
+    .d3-map-legend-bar {
+      padding: 6px 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+      background: #061529;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .d3-map-legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .d3-map-dot-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .d3-bridge-card {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: var(--background);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .d3-bridge-card.is-focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+    .d3-bridge-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .d3-bridge-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .d3-bridge-why {
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .d3-bridge-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .d3-bridge-chip {
+      display: inline-block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.52);
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde68a;
+      line-height: 1.5;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-bridge-chip {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+    .d3-bridge-arrow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1.1;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-bridge-arrow {
+      color: #b45309;
+    }
+    .d3-relay-step {
+      position: relative;
+      padding-left: 26px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .d3-relay-num {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #0f172a;
+      background: #fbbf24;
+    }
+    .d3-relay-line {
+      position: absolute;
+      left: 9px;
+      top: 26px;
+      bottom: -10px;
+      width: 2px;
+      background: linear-gradient(to bottom, #38bdf8, #f59e0b, #10b981);
+    }
     /* ===== 🔥 Drive実測593問 出題数ランキング優先学習 (D3FREQ) ===== */
     .d3-freq-wrap { display: flex; flex-direction: column; gap: 10px; max-width: 680px; margin: 0 auto; }
     .d3-freq-hero {
@@ -1592,7 +1749,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 11:10 JST';
+    const APP_UPDATED_AT = '2026/12/22 19:29 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -29217,7 +29374,7 @@
       };
     })();
 
-    // ===== 🗺️ 電験ワールドマップ（4科目4島地図：17の町・21本の光る道・進捗自動点灯＆1タップ直行） =====
+    // ===== 🗺️ 電験ワールドマップ v2（4科目4島地図：矢印＆吹き出しバッジ・繋がり3分類・Before→After変身ブリッジ・王道ストーリーリレー） =====
     window.D3TREE = (function() {
       const REGION = {
         '理論': { color: '#38bdf8', pillBg: '#0284c7', stroke: '#60a5fa', accent: '',        label: '⚡ 理論の島', sub: 'すべての源流' },
@@ -29226,11 +29383,17 @@
         '法規': { color: '#34d399', pillBg: '#059669', stroke: '#10b981', accent: 'emerald', label: '⚖️ 法規の島', sub: '安全基準・計算' }
       };
 
-      // 17 Landmark Towns placed naturally on 4 illustrated islands (360x510 portrait SVG)
+      const LINK_TYPE = {
+        morph: { label: '🔄 公式そのまま変身', color: '#f59e0b', badgeBg: '#b45309', short: '変身' },
+        mech:  { label: '⚙️ 仕組み・原理の応用', color: '#38bdf8', badgeBg: '#0369a1', short: '応用' },
+        law:   { label: '🛡️ 安全ルール・実戦計算', color: '#10b981', badgeBg: '#047857', short: '安全' }
+      };
+
+      // 17 Landmark Towns placed compactly on 4 illustrated islands (360x432 portrait SVG)
       const TOWNS = [
         // ⚡ 理論の島 (5 towns)
         {
-          id: 't-ohm', subj: '理論', x: 58, y: 84, icon: '⚡', name: 'オーム回路',
+          id: 't-ohm', subj: '理論', x: 58, y: 76, icon: '⚡', name: 'オーム回路',
           formula: 'R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω] ／ I = V₀ ÷ (R₀ + R_L) [A]',
           unitLine: 'R₁, R₂：抵抗[Ω] ／ V₀：開放電圧[V] ／ R₀：内部抵抗[Ω] ／ R_L：負荷抵抗[Ω] ／ I：電流[A]',
           morph: '電気の渋滞（抵抗）と押し出す力（電圧）の原点！電力の%Zも機械の電機子回路も法規の接地分流もここから始まる！',
@@ -29240,7 +29403,7 @@
           quizCategory: '理論', quizPattern: '抵抗|ブリッジ|テブナン|並列|直列|合成|消費電力|ジュール'
         },
         {
-          id: 't-cap', subj: '理論', x: 130, y: 88, icon: '🔌', name: '静電・絶縁',
+          id: 't-cap', subj: '理論', x: 132, y: 80, icon: '🔌', name: '静電・絶縁',
           formula: 'C = (ε × S) ÷ d [F] ／ E = V ÷ d [V/m] ／ W = ½ × C × V² [J]',
           unitLine: 'ε：誘電率[F/m] ／ S：極板面積[m²] ／ d：極板間隔[m] ／ V：電圧[V] ／ C：静電容量[F] ／ E：電界[V/m] ／ W：静電エネルギー[J]',
           morph: '距離 d が近いほど電界 E は強く、静電容量 C は大！これが電力のケーブル充電電流＆法規の絶縁耐力へ直結！',
@@ -29250,7 +29413,7 @@
           quizCategory: '理論', quizPattern: 'コンデンサ|静電|電界|誘電|クーロン'
         },
         {
-          id: 't-mag', subj: '理論', x: 58, y: 156, icon: '🧲', name: '磁気・誘導',
+          id: 't-mag', subj: '理論', x: 56, y: 142, icon: '🧲', name: '磁気・誘導',
           formula: 'F = B × I × ℓ [N] ／ e = B × ℓ × v [V] ／ e = N × (ΔΦ ÷ Δt) [V]',
           unitLine: 'B：磁束密度[T] ／ I：電流[A] ／ ℓ：導体長さ[m] ／ v：速度[m/s] ／ N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s]',
           morph: '磁界×電流で力（モーター）、磁界×速度で電圧（発電機）！機械（モーター4兄弟）の直接の親！',
@@ -29260,7 +29423,7 @@
           quizCategory: '理論', quizPattern: '磁束|電磁誘導|フレミング|インダクタンス|導体'
         },
         {
-          id: 't-3ph', subj: '理論', x: 130, y: 158, icon: '🔺', name: '三相√3',
+          id: 't-3ph', subj: '理論', x: 134, y: 144, icon: '🔺', name: '三相√3',
           formula: 'V_L = √3 × V_p [V] ／ P = √3 × V × I × cosθ [W]',
           unitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ I：線電流[A] ／ cosθ：力率[無次元] ／ P：三相有効電力[W]',
           morph: '120°ずれた3本の波から「Yは電圧√3倍・Δは電流√3倍」が誕生！送電降下もV結線もY-Δ始動も全部コレ！',
@@ -29270,7 +29433,7 @@
           quizCategory: '理論', quizPattern: '三相|Y結線|Δ結線|線間|相電圧|√3'
         },
         {
-          id: 't-pf', subj: '理論', x: 94, y: 214, icon: '🍺', name: '力率・RLC',
+          id: 't-pf', subj: '理論', x: 96, y: 196, icon: '🍺', name: '力率・RLC',
           formula: 'P = V × I × cosθ [W] ／ f₀ = 1 ÷ (2π × √(L × C)) [Hz]',
           unitLine: 'V：電圧[V] ／ I：電流[A] ／ cosθ：力率[無次元] ／ L：インダクタンス[H] ／ C：静電容量[F] ／ f₀：共振周波数[Hz]',
           morph: '生ビールの液体(有効P)と泡(無効Q)＋LとCの共振！送電ロス削減・同期調相機・法規コンデンサ計算に直結！',
@@ -29282,7 +29445,7 @@
 
         // 🗼 電力の島 (4 towns)
         {
-          id: 'p-gen', subj: '電力', x: 230, y: 84, icon: '🌋', name: '発電・効率',
+          id: 'p-gen', subj: '電力', x: 230, y: 76, icon: '🌋', name: '発電・効率',
           formula: 'P = 9.8 × Q × H × η [kW] ／ η_cc = (η₁ + (1 − η₁) × η₂) × 100 [%]',
           unitLine: 'Q：流量[m³/s] ／ H：有効落差[m] ／ η：総合効率[無次元] ／ η₁, η₂：ガスタービン・蒸気タービン効率[無次元] ／ η_cc：熱効率[%]',
           morph: '理論の電磁誘導(e=Bℓv)を超巨大な水車・蒸気タービンで連続回転！熱効率＆負荷曲線の原点！',
@@ -29292,7 +29455,7 @@
           quizCategory: '電力', quizPattern: '水力|水車|発電|タービン|熱効率|コンバインド|揚水|原子力'
         },
         {
-          id: 'p-line', subj: '電力', x: 302, y: 92, icon: '🗼', name: '送電・降下',
+          id: 'p-line', subj: '電力', x: 304, y: 80, icon: '🗼', name: '送電・降下',
           formula: 'ΔV = √3 × I × (R × cosθ + X × sinθ) [V] ／ P_L = (P² × R) ÷ (V² × cos²θ) [W]',
           unitLine: 'I：線電流[A] ／ R：1線抵抗[Ω] ／ X：1線リアクタンス[Ω] ／ P：送電電力[W] ／ V：線間電圧[V] ／ P_L：送電損失[W]',
           morph: '理論の三相√3と力率cosθをそのまま送電線へ適用！高電圧＆高力率でロスが2乗で激減！',
@@ -29302,7 +29465,7 @@
           quizCategory: '電力', quizPattern: '電圧降下|三相3線|単相3線|送電損失|たるみ|力率|調相'
         },
         {
-          id: 'p-pctz', subj: '電力', x: 230, y: 168, icon: '💥', name: '%Z・短絡',
+          id: 'p-pctz', subj: '電力', x: 230, y: 152, icon: '💥', name: '%Z・短絡',
           formula: 'I_s = (100 ÷ %Z) × I_n [A] ／ %Z₂ = %Z₁ × (P₂ ÷ P₁) [%]',
           unitLine: '%Z：百分率インピーダンス[%] ／ I_n：定格電流[A] ／ I_s：三相短絡電流[A] ／ P₁, P₂：基準容量[MVA]',
           morph: '理論のオームの法則を％表示にした最強ツール！機械では短絡比Kへ、法規ではPAS波及防止へ直結！',
@@ -29312,7 +29475,7 @@
           quizCategory: '電力', quizPattern: '短絡|百分率インピーダンス|%Z|遮断器|断路器|継電器'
         },
         {
-          id: 'p-cab', subj: '電力', x: 302, y: 174, icon: '⚡', name: 'ケーブル雷',
+          id: 'p-cab', subj: '電力', x: 304, y: 154, icon: '⚡', name: 'ケーブル雷',
           formula: 'I_c = 2π × f × C × V [A] ／ Z₀ = √(L ÷ C) [Ω]',
           unitLine: 'f：周波数[Hz] ／ C：静電容量[F] ／ V：相電圧[V] ／ I_c：充電電流[A] ／ L：インダクタンス[H] ／ Z₀：サージインピーダンス[Ω]',
           morph: '地中ケーブルは導体と大地が近い巨大コンデンサ！充電電流・深夜フェランチ・コロナ放電・雷サージ対策！',
@@ -29324,7 +29487,7 @@
 
         // ⚙️ 機械の島 (4 towns)
         {
-          id: 'm-dc', subj: '機械', x: 58, y: 334, icon: '⚙️', name: '直流変圧器',
+          id: 'm-dc', subj: '機械', x: 56, y: 306, icon: '⚙️', name: '直流変圧器',
           formula: 'T = K_T × Φ × I_a [N·m] ／ P_i = m² × P_cn [W]',
           unitLine: 'K_T：トルク定数[無次元] ／ Φ：磁束[Wb] ／ I_a：電機子電流[A] ／ P_i：鉄損[W] ／ P_cn：定格銅損[W] ／ m：負荷率[無次元]',
           morph: '理論の F=BIℓ → トルク T=K_TΦI_a、オームの法則 → 電機子回路 E=V−I_aR_a！固定損(鉄損)=変動損(銅損)で効率MAX！',
@@ -29334,7 +29497,7 @@
           quizCategory: '機械', quizPattern: '直流|直巻|分巻|電機子|変圧器|最大効率|鉄損|銅損'
         },
         {
-          id: 'm-ind', subj: '機械', x: 130, y: 338, icon: '🌀', name: '誘導・Y-Δ',
+          id: 'm-ind', subj: '機械', x: 132, y: 310, icon: '🌀', name: '誘導・Y-Δ',
           formula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ P_v = √3 × P_1 [kVA]',
           unitLine: 'f：周波数[Hz] ／ p：極数[極] ／ N_s：同期速度[min⁻¹] ／ P_1：変圧器1台容量[kVA] ／ P_v：V結線出力[kVA]',
           morph: '理論の回転磁界＆「Y/Δと√3」がそのまま誘導電動機の同期速度・V結線(√3倍)・Y-Δ始動(1/3倍)で復活！',
@@ -29344,7 +29507,7 @@
           quizCategory: '機械', quizPattern: '誘導電動機|同期速度|滑り|すべり|V結線|V-V|Y-Δ|比例推移'
         },
         {
-          id: 'm-sync', subj: '機械', x: 58, y: 422, icon: '👑', name: '同期・調相',
+          id: 'm-sync', subj: '機械', x: 56, y: 378, icon: '👑', name: '同期・調相',
           formula: 'K = 100 ÷ %Z_s [無次元] ／ ε = p × cosθ + q × sinθ [%]',
           unitLine: 'K：短絡比[無次元] ／ %Z_s：百分率同期インピーダンス[%] ／ p：抵抗降下[%] ／ q：リアクタンス降下[%] ／ ε：電圧変動率[%]',
           morph: '電力の%Zをそのまま裏返すと短絡比K！理論の進み/遅れ位相を励磁電流で操るのが同期調相機(V曲線)！',
@@ -29354,7 +29517,7 @@
           quizCategory: '機械', quizPattern: '同期|短絡比|過励磁|不足励磁|V曲線|電圧変動率|並行運転'
         },
         {
-          id: 'm-pe', subj: '機械', x: 130, y: 424, icon: '💻', name: 'パワエレ熱',
+          id: 'm-pe', subj: '機械', x: 132, y: 378, icon: '💻', name: 'パワエレ熱',
           formula: 'V_o = E ÷ (1 − α) [V] ／ W_d = ω × C × V² × tanδ [W]',
           unitLine: 'E：入力直流電圧[V] ／ α：通流率[無次元] ／ V_o：出力電圧[V] ／ ω：角周波数[rad/s] ／ C：静電容量[F] ／ tanδ：誘電正接[無次元]',
           morph: '理論のダイオード・コンデンサが、高速スイッチのインバータ・チョッパ＆電子レンジ(誘電加熱)へ進化！',
@@ -29366,7 +29529,7 @@
 
         // ⚖️ 法規の島 (4 towns)
         {
-          id: 'l-gnd', subj: '法規', x: 230, y: 334, icon: '🌍', name: '接地・混触',
+          id: 'l-gnd', subj: '法規', x: 230, y: 306, icon: '🌍', name: '接地・混触',
           formula: 'R_B ≦ 150 ÷ I_g [Ω] ／ R_p = (R_D × R_h) ÷ (R_D + R_h) [Ω]',
           unitLine: 'R_B：B種接地抵抗[Ω] ／ I_g：1線地絡電流[A] ／ R_D：D種接地抵抗[Ω] ／ R_h：人体抵抗[Ω] ／ R_p：合成抵抗[Ω]',
           morph: '漏電時に人体と接地が並列回路(オーム)！変圧器の高低圧混触を金属の盾（混触防止板＋B種接地）で守る！',
@@ -29376,7 +29539,7 @@
           quizCategory: '法規', quizPattern: '接地|混触|B種|漏電遮断器|感電|地絡'
         },
         {
-          id: 'l-ins', subj: '法規', x: 302, y: 338, icon: '🌉', name: '絶縁・耐力',
+          id: 'l-ins', subj: '法規', x: 304, y: 310, icon: '🌉', name: '絶縁・耐力',
           formula: 'E_m = V_n × (1.15 ÷ 1.1) [V] ／ E_t = 1.5 × E_m [V]',
           unitLine: 'V_n：公称電圧[V] ／ E_m：最大使用電圧[V] ／ E_t：交流絶縁耐力試験電圧[V]（10分間）',
           morph: '理論の絶縁破壊(E=V/d)＋電力のケーブル充電電流を守るため、0.1/0.2/0.4MΩと1.5倍・10分間の安全テストを規定！',
@@ -29386,7 +29549,7 @@
           quizCategory: '法規', quizPattern: '絶縁抵抗|絶縁耐力|最大使用電圧|離隔|対地電圧|充電電流'
         },
         {
-          id: 'l-pf', subj: '法規', x: 230, y: 422, icon: '📐', name: '力率需要率',
+          id: 'l-pf', subj: '法規', x: 230, y: 378, icon: '📐', name: '力率需要率',
           formula: 'Q_c = P × (tanθ₁ − tanθ₂) [kvar] ／ 不等率 = 各最大の和 ÷ 合成最大 [倍(≧1)]',
           unitLine: 'P：有効電力[kW] ／ tanθ₁, tanθ₂：改善前・後のtanθ[無次元] ／ Q_c：コンデンサ容量[kvar] ／ 各最大・合成最大：需要電力[kW]',
           morph: '理論の力率三角形(Q=Ptanθ)と変圧器の常時鉄損(24時間)がそのまま法規B問題の定番計算へ！',
@@ -29396,7 +29559,7 @@
           quizCategory: '法規', quizPattern: '力率|コンデンサ|需要率|負荷率|不等率|全日効率|tan'
         },
         {
-          id: 'l-pas', subj: '法規', x: 302, y: 424, icon: '🚧', name: 'PAS・連系',
+          id: 'l-pas', subj: '法規', x: 304, y: 378, icon: '🚧', name: 'PAS・連系',
           formula: '速報 ≦ 24 [時間] ／ 詳報 ≦ 30 [日]',
           unitLine: '対象：3,000V以上の波及事故・感電死傷事故など ／ 報告先：産業保安監督部長',
           morph: '電力の短絡事故を敷地入口のPASで食い止め波及事故を防止！さらに太陽光の単独運転防止＆サイバー保安へ！',
@@ -29407,137 +29570,255 @@
         }
       ];
 
-      // 21 Cross-subject Bridges / Roads (directed from upstream Theory/Power -> downstream Machine/Law)
+      // 21 Cross-subject Bridges / Roads with connection type, clickable shortTag, plain-JP why, and symbol correspondence chips
       const ROADS = [
         // 理論 → 電力
-        { from: 't-ohm', to: 'p-pctz', color: '#60a5fa', label: 'オームの法則を％表示にすると%Z！',
+        { id: 'r-ohm-pctz', from: 't-ohm', to: 'p-pctz', type: 'morph', color: '#f59e0b', shortTag: 'V=IR→%Z',
+          label: 'オームの法則を％表示にすると%Z！',
+          why: '理論のオームの法則「Z = V ÷ I」を、定格電圧に対して「何％ぶん電圧が落ちるか？」に言い換えただけの割合表示が ％Z！',
+          bridges: ['オームの電圧降下 I_n×Z ➔ 定格電圧 V_p の何％か？', '%Zが10%なら短絡時は100÷10＝10倍の大電流！'],
           fromFormula: 'V = I × R [V] ／ Z = V ÷ I [Ω]',
           fromUnitLine: 'V：電圧[V] ／ I：電流[A] ／ R：抵抗[Ω] ／ Z：インピーダンス[Ω]',
           toFormula: '%Z = ((I_n × Z) ÷ V_p) × 100 [%] ／ I_s = (100 ÷ %Z) × I_n [A]',
           toUnitLine: 'I_n：定格電流[A] ／ Z：インピーダンス[Ω] ／ V_p：相電圧[V] ／ %Z：百分率インピーダンス[%] ／ I_s：短絡電流[A]' },
-        { from: 't-cap', to: 'p-cab',  color: '#a78bfa', label: 'コンデンサの式がケーブル充電電流に！',
+
+        { id: 'r-cap-cab', from: 't-cap', to: 'p-cab', type: 'morph', color: '#f59e0b', shortTag: 'C→充電電流',
+          label: 'コンデンサの式がケーブル充電電流に！',
+          why: '地中ケーブルは芯線と外皮が超近いため、理論の平行板コンデンサ（距離 d が狭い＝Cが巨大）そのもの！だから常に充電電流 I_c = 2πfCV が流れる！',
+          bridges: ['理論：X_C = 1 ÷ (2πfC) [Ω]', '電力：I_c = V ÷ X_C = 2πfCV [A]（オームで割っただけ！）'],
           fromFormula: 'C = (ε × S) ÷ d [F] ／ X_C = 1 ÷ (2π × f × C) [Ω]',
           fromUnitLine: 'ε：誘電率[F/m] ／ S：面積[m²] ／ d：間隔[m] ／ f：周波数[Hz] ／ C：静電容量[F] ／ X_C：容量リアクタンス[Ω]',
           toFormula: 'I_c = 2π × f × C × V [A]',
           toUnitLine: 'f：周波数[Hz] ／ C：1相静電容量[F] ／ V：相電圧[V] ／ I_c：充電電流[A]' },
-        { from: 't-mag', to: 'p-gen',  color: '#fbbf24', label: '電磁誘導で巨大タービン発電機が回る！',
+
+        { id: 'r-mag-gen', from: 't-mag', to: 'p-gen', type: 'mech', color: '#38bdf8', shortTag: '誘導→発電所',
+          label: '電磁誘導で巨大タービン発電機が回る！',
+          why: '理論の「e = Bℓv（磁界の中で線を動かす＝発電）」を巨大化したのが水力・火力発電所！水の落下パワー 9.8QH で巨大タービンを回して電気を作る！',
+          bridges: ['動く速さ v ➔ 水車・タービンの回転パワー', '落下パワー 9.8QH × 効率η ＝ 発電出力 P'],
           fromFormula: 'e = B × ℓ × v [V] ／ e = N × (ΔΦ ÷ Δt) [V]',
           fromUnitLine: 'B：磁束密度[T] ／ ℓ：導体長さ[m] ／ v：速度[m/s] ／ N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s]',
           toFormula: 'P = 9.8 × Q × H × η [kW]',
           toUnitLine: 'Q：使用水量[m³/s] ／ H：有効落差[m] ／ η：総合効率[無次元] ／ P：発電出力[kW]' },
-        { from: 't-3ph', to: 'p-line', color: '#38bdf8', label: '三相√3がそのまま送電線の電圧降下に！',
+
+        { id: 'r-3ph-line', from: 't-3ph', to: 'p-line', type: 'morph', color: '#f59e0b', shortTag: '√3→電圧降下',
+          label: '三相√3がそのまま送電線の電圧降下に！',
+          why: '理論の三相交流で出てくる「√3」と「3倍」が、そのまま電力の送電線の電圧降下（√3倍）と3線合計ロス（3倍）になる！',
+          bridges: ['1線降下 I(Rcosθ+Xsinθ) × √3 ➔ 線間電圧降下 ΔV', '1線ロス I²R × 3本 ➔ 3線合計損失 P_L'],
           fromFormula: 'V_L = √3 × V_p [V] ／ P = √3 × V × I × cosθ [W]',
           fromUnitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ I：線電流[A] ／ cosθ：力率[無次元] ／ P：三相電力[W]',
           toFormula: 'ΔV = √3 × I × (R × cosθ + X × sinθ) [V] ／ P_L = 3 × I² × R [W]',
           toUnitLine: 'I：線電流[A] ／ R：1線抵抗[Ω] ／ X：1線リアクタンス[Ω] ／ ΔV：線間電圧降下[V] ／ P_L：3線合計損失[W]' },
-        { from: 't-pf',  to: 'p-line', color: '#22d3ee', label: '力率改善で送電ロスが1/cos²θに激減！',
+
+        { id: 'r-pf-line', from: 't-pf', to: 'p-line', type: 'morph', color: '#f59e0b', shortTag: 'cosθ→ロス減',
+          label: '力率改善で送電ロスが1/cos²θに激減！',
+          why: '理論の P = √3VIcosθ を I = P÷(√3Vcosθ) に変形して送電ロス 3I²R に代入すると、ロスが「cos²θ に反比例」する最重要公式が誕生！',
+          bridges: ['I = P ÷ (√3Vcosθ) を P_L = 3I²R へ代入！', '力率 cosθ を上げるだけでロスが2乗で激減！'],
           fromFormula: 'P = √3 × V × I × cosθ [W] ／ I = P ÷ (√3 × V × cosθ) [A]',
           fromUnitLine: 'P：三相電力[W] ／ V：線間電圧[V] ／ I：線電流[A] ／ cosθ：力率[無次元]',
           toFormula: 'P_L = (P² × R) ÷ (V² × cos²θ) [W]',
           toUnitLine: 'P：送電電力[W] ／ R：1線抵抗[Ω] ／ V：線間電圧[V] ／ cosθ：力率[無次元] ／ P_L：送電損失[W]' },
-        { from: 't-pf',  to: 'p-cab',  color: '#22d3ee', label: '共振・リアクタンスがフェランチ対策へ！',
+
+        { id: 'r-pf-cab', from: 't-pf', to: 'p-cab', type: 'mech', color: '#38bdf8', shortTag: 'XC→フェランチ',
+          label: '共振・リアクタンスがフェランチ対策へ！',
+          why: '深夜の軽負荷時にケーブルの静電容量 C（進み電流）が勝つと、受電端電圧が送電端より跳ね上がる「フェランチ現象」が起きる！だから分路リアクトル L で打ち消す！',
+          bridges: ['ケーブルの C（進み） ➔ 受電端電圧が上昇（フェランチ）', 'コイルの L（分路リアクトル）で C を相殺！'],
           fromFormula: 'X_L = 2π × f × L [Ω] ／ X_C = 1 ÷ (2π × f × C) [Ω]',
           fromUnitLine: 'f：周波数[Hz] ／ L：インダクタンス[H] ／ C：静電容量[F] ／ X_L, X_C：リアクタンス[Ω]',
           toFormula: 'I_c = 2π × f × C × V [A] ／ Z₀ = √(L ÷ C) [Ω]',
           toUnitLine: 'f：周波数[Hz] ／ C：静電容量[F] ／ V：相電圧[V] ／ L：インダクタンス[H] ／ Z₀：サージインピーダンス[Ω]' },
 
         // 理論 → 機械
-        { from: 't-ohm', to: 'm-dc',   color: '#60a5fa', label: '電機子回路 E=V−IaRa はオームの法則そのまま！',
+        { id: 'r-ohm-dc', from: 't-ohm', to: 'm-dc', type: 'morph', color: '#f59e0b', shortTag: 'V=IR→電機子',
+          label: '電機子回路 E=V−IaRa はオームの法則そのまま！',
+          why: '直流モーターの中の回路は、電源電圧 V から電機子抵抗による電圧降下 I_a×R_a を引いただけの超シンプルなオームの法則！',
+          bridges: ['抵抗の降下 I×R ➔ 電機子の降下 I_a×R_a', '残った電圧がモーターの逆起電力 E！'],
           fromFormula: 'V = I × R [V] ／ R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω]',
           fromUnitLine: 'V：電圧[V] ／ I：電流[A] ／ R, R₁, R₂：抵抗[Ω]',
           toFormula: 'E = V − I_a × R_a [V]',
           toUnitLine: 'E：逆起電力[V] ／ V：端子電圧[V] ／ I_a：電機子電流[A] ／ R_a：電機子抵抗[Ω]' },
-        { from: 't-mag', to: 'm-dc',   color: '#f59e0b', label: 'F=BIℓ がそのまま直流機トルク T=KTΦIa に変身！',
+
+        { id: 'r-mag-dc', from: 't-mag', to: 'm-dc', type: 'morph', color: '#f59e0b', shortTag: 'BIℓ→KTΦIa',
+          label: 'F=BIℓ がそのまま直流機トルク T=KTΦIa に変身！',
+          why: '理論の「電磁力 F=BIℓ」と「誘導起電力 e=Bℓv」が、そのまま直流モーターの回転力（トルク）と逆起電力の公式に名前を変えただけ！',
+          bridges: ['B(磁束密度) ➔ Φ(1極磁束)', 'I(電流) ➔ I_a(電機子電流)', 'ℓ(導体長) ➔ K_T・K_E(機械定数)', 'F(力) ➔ T(トルク)'],
           fromFormula: 'F = B × I × ℓ [N] ／ e = B × ℓ × v [V]',
           fromUnitLine: 'B：磁束密度[T] ／ I：電流[A] ／ ℓ：導体長さ[m] ／ v：速度[m/s] ／ F：電磁力[N] ／ e：誘導起電力[V]',
           toFormula: 'T = K_T × Φ × I_a [N·m] ／ E = K_E × Φ × N [V]',
           toUnitLine: 'K_T, K_E：機械定数[無次元] ／ Φ：1極磁束[Wb] ／ I_a：電機子電流[A] ／ N：回転速度[min⁻¹] ／ T：トルク[N·m]' },
-        { from: 't-mag', to: 'm-ind',  color: '#f59e0b', label: '回転磁界が誘導モーターを回す！',
+
+        { id: 'r-mag-ind', from: 't-mag', to: 'm-ind', type: 'mech', color: '#38bdf8', shortTag: '回転磁界→誘導機',
+          label: '回転磁界が誘導モーターを回す！',
+          why: '理論の「磁束変化→誘導起電力（ファラデーの法則）」を三相交流でグルグル回すと「回転磁界」が生まれ、中の回転子に誘導電流が流れて勝手に回る！',
+          bridges: ['ΔΦ/Δt(磁束変化) ➔ 回転磁界の速度 N_s = 120f/p', '滑り s があるから磁束が切れて回転力が生まれる！'],
           fromFormula: 'F = B × I × ℓ [N] ／ e = N × (ΔΦ ÷ Δt) [V]',
           fromUnitLine: 'B：磁束密度[T] ／ I：電流[A] ／ ℓ：導体長さ[m] ／ N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s]',
           toFormula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ N = N_s × (1 − s) [min⁻¹]',
           toUnitLine: 'f：周波数[Hz] ／ p：極数[極] ／ N_s：同期速度[min⁻¹] ／ s：滑り[無次元] ／ N：回転速度[min⁻¹]' },
-        { from: 't-3ph', to: 'm-ind',  color: '#38bdf8', label: 'Y/Δ結線と√3がそのままV結線＆Y-Δ始動(1/3)へ！',
+
+        { id: 'r-3ph-ind', from: 't-3ph', to: 'm-ind', type: 'morph', color: '#f59e0b', shortTag: 'Y/Δ→V結線',
+          label: 'Y/Δ結線と√3がそのままV結線＆Y-Δ始動(1/3)へ！',
+          why: '理論で覚えた「Yは相電圧が 1/√3 倍」を使うと、モーター始動時にY結線にするだけで始動電流とトルクが (1/√3)² ＝ 1/3 になる（Y-Δ始動）！V結線も√3倍そのまま！',
+          bridges: ['Δ→Yで相電圧 1/√3倍 ➔ 始動電流・トルクが 1/3倍！', '変圧器2台のV結線 ➔ 出力 √3×P_1（利用率86.6%）'],
           fromFormula: 'V_L = √3 × V_p [V] ／ I_L = √3 × I_p [A]',
           fromUnitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ I_L：線電流[A] ／ I_p：相電流[A]',
           toFormula: 'P_v = √3 × P_1 [kVA] ／ 利用率 = (√3 ÷ 2) × 100 [%]',
           toUnitLine: 'P_1：変圧器1台容量[kVA] ／ P_v：V結線出力[kVA] ／ 利用率：約86.6[%]' },
-        { from: 't-cap', to: 'm-pe',   color: '#a78bfa', label: 'コンデンサ誘電損が誘電加熱・キャパシタに！',
+
+        { id: 'r-cap-pe', from: 't-cap', to: 'm-pe', type: 'morph', color: '#f59e0b', shortTag: 'C→誘電加熱',
+          label: 'コンデンサ誘電損が誘電加熱・キャパシタに！',
+          why: '理論のコンデンサに挟んだ絶縁物（木材や食品）に高周波の交流をかけると、内部の誘電損 W_d = ωCV²tanδ で中から一気に温まる（電子レンジの原理）！',
+          bridges: ['理論のコンデンサエネルギー ½CV² ➔ 高周波で内部発熱！', '誘電体損 W_d = ωCV²tanδ（周波数fとV²に比例）'],
           fromFormula: 'C = (ε × S) ÷ d [F] ／ W = ½ × C × V² [J]',
           fromUnitLine: 'ε：誘電率[F/m] ／ S：極板面積[m²] ／ d：間隔[m] ／ C：静電容量[F] ／ V：電圧[V] ／ W：静電エネルギー[J]',
           toFormula: 'W_d = ω × C × V² × tanδ [W]',
           toUnitLine: 'ω：角周波数[rad/s] ／ C：静電容量[F] ／ V：印加電圧[V] ／ tanδ：誘電正接[無次元] ／ W_d：誘電体損[W]' },
-        { from: 't-pf',  to: 'm-sync', color: '#22d3ee', label: '進み/遅れの位相調整が同期調相機(V曲線)に！',
+
+        { id: 'r-pf-sync', from: 't-pf', to: 'm-sync', type: 'mech', color: '#38bdf8', shortTag: '位相→調相機',
+          label: '進み/遅れの位相調整が同期調相機(V曲線)に！',
+          why: '理論の「進み/遅れ力率」を、機械の同期電動機では界磁電流（励磁）のツマミ1つで自在に操れる！過励磁にすると「回転するコンデンサ（同期調相機）」になる！',
+          bridges: ['界磁電流を強める（過励磁） ➔ 進み電流（コンデンサ役）', '力率角 θ の変化が電圧変動率 ε = pcosθ + qsinθ に直結！'],
           fromFormula: 'P = V × I × cosθ [W] ／ Q = V × I × sinθ [var]',
           fromUnitLine: 'V：電圧[V] ／ I：電流[A] ／ P：有効電力[W] ／ Q：無効電力[var] ／ cosθ：力率[無次元]',
           toFormula: 'ε = p × cosθ + q × sinθ [%]',
           toUnitLine: 'p：百分率抵抗降下[%] ／ q：百分率リアクタンス降下[%] ／ θ：力率角[rad] ／ ε：電圧変動率[%]' },
 
         // 電力 → 機械 / 法規
-        { from: 'p-pctz', to: 'm-sync', color: '#f43f5e', label: '電力の%Zが機械では短絡比 K=100/%Zs に変身！',
+        { id: 'r-pctz-sync', from: 'p-pctz', to: 'm-sync', type: 'morph', color: '#f59e0b', shortTag: '%Z→短絡比K',
+          label: '電力の%Zが機械では短絡比 K=100/%Zs に変身！',
+          why: '電力で覚えた「%Zの逆数（100÷%Z）」は、機械の同期発電機では名前が「短絡比 K」に変わるだけで中身は100%同じ式！',
+          bridges: ['電力の I_s ÷ I_n = 100 ÷ %Z', '機械の短絡比 K = 100 ÷ %Z_s（まったく同じ！）'],
           fromFormula: 'I_s = (100 ÷ %Z) × I_n [A]',
           fromUnitLine: '%Z：百分率インピーダンス[%] ／ I_n：定格電流[A] ／ I_s：三相短絡電流[A]',
           toFormula: 'K = 100 ÷ %Z_s [無次元]',
           toUnitLine: 'K：短絡比[無次元] ／ %Z_s：百分率同期インピーダンス[%]' },
-        { from: 'p-pctz', to: 'l-pas',  color: '#f43f5e', label: '短絡・波及事故を敷地入口のPASで食い止める！',
+
+        { id: 'r-pctz-pas', from: 'p-pctz', to: 'l-pas', type: 'law', color: '#10b981', shortTag: '短絡→PAS遮断',
+          label: '短絡・波及事故を敷地入口のPASで食い止める！',
+          why: '工場内で大短絡・地絡事故が起きると周囲の地域まで停電（波及事故）する！だから法規で敷地入口のPASで切り離し、起きたら24時間以内に速報する！',
+          bridges: ['大短絡電流 I_s の発生 ➔ 敷地入口 PAS+GR で自動遮断', '波及事故は「24時間以内に速報・30日以内に詳報」'],
           fromFormula: 'I_s = (100 ÷ %Z) × I_n [A] ／ %Z₂ = %Z₁ × (P₂ ÷ P₁) [%]',
           fromUnitLine: '%Z：百分率インピーダンス[%] ／ I_n：定格電流[A] ／ I_s：短絡電流[A] ／ P₁, P₂：基準容量[MVA]',
           toFormula: '速報 ≦ 24 [時間] ／ 詳報 ≦ 30 [日]',
           toUnitLine: '対象：3,000V以上の波及事故・感電死傷事故 ／ 敷地入口：PAS＋GR＋ZCTで遮断' },
-        { from: 'p-cab',  to: 'l-ins',  color: '#a78bfa', label: 'ケーブル充電電流＆絶縁破壊から耐力試験(1.5倍)へ！',
+
+        { id: 'r-cab-ins', from: 'p-cab', to: 'l-ins', type: 'law', color: '#10b981', shortTag: '充電→耐圧1.5倍',
+          label: 'ケーブル充電電流＆絶縁破壊から耐力試験(1.5倍)へ！',
+          why: 'ケーブルは静電容量 C が大きく絶縁が命！法規では使い始める前に「最大使用電圧 E_m の1.5倍」を10分間かけて耐えるか試験し、その試験電流も I_c = 2πfCV で計算する！',
+          bridges: ['最大使用電圧 E_m = V_n × (1.15÷1.1)', '交流耐力試験 E_t = 1.5×E_m（直流なら2倍の3.0倍）'],
           fromFormula: 'I_c = 2π × f × C × V [A]',
           fromUnitLine: 'f：周波数[Hz] ／ C：静電容量[F] ／ V：試験電圧[V] ／ I_c：充電電流[A]',
           toFormula: 'E_m = V_n × (1.15 ÷ 1.1) [V] ／ E_t = 1.5 × E_m [V]',
           toUnitLine: 'V_n：公称電圧[V] ／ E_m：最大使用電圧[V] ／ E_t：交流耐力試験電圧[V]（10分間）' },
-        { from: 'p-line', to: 'l-pf',   color: '#34d399', label: '送電ロス削減の実戦計算が法規のQc=P(tan₁−tan₂)！',
+
+        { id: 'r-line-pf', from: 'p-line', to: 'l-pf', type: 'law', color: '#10b981', shortTag: 'ロス減→Qc計算',
+          label: '送電ロス削減の実戦計算が法規のQc=P(tan₁−tan₂)！',
+          why: '送電ロスを減らすために工場へコンデンサを入れて力率改善する。その「何 kvar のコンデンサを買えばいいか？」が法規B問題の超定番 Q_c = P(tanθ₁−tanθ₂)！',
+          bridges: ['改善前の無効電力 Ptanθ₁ − 改善後 Ptanθ₂ ＝ 必要容量 Q_c', '電力のロス削減を法規の設備容量計算へ直結！'],
           fromFormula: 'P_L = (P² × R) ÷ (V² × cos²θ) [W]',
           fromUnitLine: 'P：送電電力[W] ／ R：1線抵抗[Ω] ／ V：線間電圧[V] ／ cosθ：力率[無次元] ／ P_L：送電損失[W]',
           toFormula: 'Q_c = P × (tanθ₁ − tanθ₂) [kvar]',
           toUnitLine: 'P：負荷有効電力[kW] ／ tanθ₁, tanθ₂：改善前・後のtanθ[無次元] ／ Q_c：必要コンデンサ容量[kvar]' },
-        { from: 'p-gen',  to: 'l-pf',   color: '#34d399', label: '発電所の稼働・効率が需要率・負荷率・不等率へ！',
+
+        { id: 'r-gen-pf', from: 'p-gen', to: 'l-pf', type: 'law', color: '#10b981', shortTag: '稼働→需要率',
+          label: '発電所の稼働・効率が需要率・負荷率・不等率へ！',
+          why: '発電所の電気をムダなく配るために、需要家側の「最大ピークの重なり具合（不等率）」や「1日の平均稼働率（負荷率）」を法規の需給計算で管理する！',
+          bridges: ['発電設備のムダを減らす指標 ➔ 需要率・負荷率・不等率', '不等率＝各最大の和 ÷ 合成最大（必ず 1 以上！）'],
           fromFormula: 'P = 9.8 × Q × H × η [kW] ／ η_cc = (η₁ + (1 − η₁) × η₂) × 100 [%]',
           fromUnitLine: 'Q：流量[m³/s] ／ H：落差[m] ／ η：総合効率[無次元] ／ η_cc：コンバインド効率[%]',
           toFormula: '不等率 = 各最大の和 ÷ 合成最大 [倍(≧1)]',
           toUnitLine: '各最大の和：各負荷最大電力の合計[kW] ／ 合成最大：全体の最大需要電力[kW]' },
 
         // 機械 → 法規
-        { from: 'm-dc',   to: 'l-gnd',  color: '#10b981', label: '変圧器の高低圧混触をB種接地（混触防止板）で守る！',
+        { id: 'r-dc-gnd', from: 'm-dc', to: 'l-gnd', type: 'law', color: '#10b981', shortTag: '混触→B種接地',
+          label: '変圧器の高低圧混触をB種接地（混触防止板）で守る！',
+          why: '変圧器は1次(6600V)と2次(100V)が隣り合わせ。中で絶縁が破れて「混触」したら家庭に高圧が来るので、2次側に B種接地（R_B≦150/I_g）を義務付けて守る！',
+          bridges: ['変圧器の1次(高圧)と2次(低圧)の混触リスク', '地絡電流 I_g を地面に逃がし電圧上昇を150V以下に抑制'],
           fromFormula: 'E = V − I_a × R_a [V] ／ E_1 ÷ E_2 = N_1 ÷ N_2 [無次元(巻数比)]',
           fromUnitLine: 'E, V：電圧[V] ／ I_a：電流[A] ／ R_a：抵抗[Ω] ／ E_1, E_2：1次・2次電圧[V] ／ N_1, N_2：巻数[回]',
           toFormula: 'R_B ≦ 150 ÷ I_g [Ω] ／ R_p = (R_D × R_h) ÷ (R_D + R_h) [Ω]',
           toUnitLine: 'R_B：B種接地抵抗[Ω] ／ I_g：1線地絡電流[A] ／ R_D：D種接地抵抗[Ω] ／ R_h：人体抵抗[Ω]' },
-        { from: 'm-ind',  to: 'l-ins',  color: '#10b981', label: '三相/単相の結線方式で対地電圧→絶縁抵抗(0.1/0.2MΩ)が決まる！',
+
+        { id: 'r-ind-ins', from: 'm-ind', to: 'l-ins', type: 'law', color: '#10b981', shortTag: '結線→絶縁抵抗',
+          label: '三相/単相の結線方式で対地電圧→絶縁抵抗(0.1/0.2MΩ)が決まる！',
+          why: '三相200Vか単相100Vか（結線方式）で「対地電圧（地面との電圧差）」が決まり、法規のメガー絶縁抵抗の合格ライン（0.1 / 0.2 / 0.4 MΩ）が自動で決まる！',
+          bridges: ['対地電圧 150V以下 ➔ 0.1 MΩ 以上', '300V以下 ➔ 0.2 MΩ ／ 300V超 ➔ 0.4 MΩ'],
           fromFormula: 'V_L = √3 × V_p [V] ／ P_v = √3 × P_1 [kVA]',
           fromUnitLine: 'V_L：線間電圧[V] ／ V_p：相電圧[V] ／ P_1：変圧器1台容量[kVA] ／ P_v：V結線容量[kVA]',
           toFormula: '対地150V以下 ≧ 0.1 [MΩ] ／ 300V以下 ≧ 0.2 [MΩ] ／ 300V超 ≧ 0.4 [MΩ]',
           toUnitLine: '対地電圧：電線と大地間の電圧[V] ／ 絶縁抵抗：メガー測定値[MΩ]' },
-        { from: 'm-dc',   to: 'l-pf',   color: '#10b981', label: '変圧器の鉄損は24時間発生→法規の全日効率へ！',
+
+        { id: 'r-dc-pf', from: 'm-dc', to: 'l-pf', type: 'law', color: '#10b981', shortTag: '鉄損24h→全日効率',
+          label: '変圧器の鉄損は24時間発生→法規の全日効率へ！',
+          why: '変圧器の鉄損 P_i は電気を使わない夜間も「24時間ずっと」発生し続ける。これが法規B問題の「全日効率（1日の総損失）」の計算にそのまま出る！',
+          bridges: ['変圧器の鉄損 P_i [kW] ➔ 1日24時間ぶん（24×P_i）', '銅損 P_c ➔ 負荷率の2乗（m²×P_cn×時間）'],
           fromFormula: 'P_i = m² × P_cn [W]',
           fromUnitLine: 'P_i：鉄損[W] ／ P_cn：定格銅損[W] ／ m：最大効率時の負荷率[無次元]',
           toFormula: '全鉄損 = P_i × 24 [kW·h]',
           toUnitLine: 'P_i：鉄損[kW] ／ 24：1日の通電時間[h] ／ 全鉄損：1日の鉄損電力量[kW·h]' },
-        { from: 'm-pe',   to: 'l-pas',  color: '#ec4899', label: '太陽光インバータ(PCS)の単独運転防止＆サイバー法規！',
+
+        { id: 'r-pe-pas', from: 'm-pe', to: 'l-pas', type: 'law', color: '#10b981', shortTag: 'PCS→系統連系',
+          label: '太陽光インバータ(PCS)の単独運転防止＆サイバー法規！',
+          why: '太陽光発電の直流を交流に変えるパワエレ（PCS）は、電力会社の停電時に逆流させない「単独運転防止」や「10〜50kW未満＝小規模事業用」の法規ルールに直結！',
+          bridges: ['直流→交流インバータ(PCS) ➔ 系統連系で単独運転防止が必須', '10kW以上50kW未満 ➔ 小規模事業用（主任技術者選任不要）'],
           fromFormula: 'V_o = E ÷ (1 − α) [V]',
           fromUnitLine: 'E：入力直流電圧[V] ／ α：通流率[無次元] ／ V_o：昇圧後出力電圧[V]',
           toFormula: 'P_PV ≧ 10 [kW] ／ 選任不要上限 = 50 [kW]',
           toUnitLine: 'P_PV：太陽光発電出力[kW] ／ 10〜50kW未満：小規模事業用電気工作物（主任技術者選任不要）' }
       ];
 
+      // 5 Four-Subject Story Relay Routes (1-tap clarity: Theory -> Power/Machine -> Law)
+      const RELAYS = [
+        {
+          id: 'motor', label: '🧲 モーターの道',
+          headline: '理論の「電磁力」が直流モーターになり、法規の「B種接地」で守られる1本道！',
+          towns: ['t-mag', 'm-dc', 'l-gnd'],
+          roads: ['r-mag-dc', 'r-dc-gnd']
+        },
+        {
+          id: 'pctz', label: '💥 %Z・短絡の道',
+          headline: '理論の「オームの法則」が電力の「%Z」に化け、機械の「短絡比K」・法規の「PAS」へ直結！',
+          towns: ['t-ohm', 'p-pctz', 'm-sync', 'l-pas'],
+          roads: ['r-ohm-pctz', 'r-pctz-sync', 'r-pctz-pas']
+        },
+        {
+          id: 'cap', label: '🔌 絶縁・耐圧の道',
+          headline: '理論の「コンデンサ」がそのままケーブル充電電流になり、法規の「耐圧試験1.5倍」へ！',
+          towns: ['t-cap', 'p-cab', 'l-ins'],
+          roads: ['r-cap-cab', 'r-cab-ins']
+        },
+        {
+          id: 'pf', label: '📐 三相・力率の道',
+          headline: '理論の「力率三角形」が送電ロスを1/cos²θに減らし、法規B問題の「コンデンサ容量Qc」へ！',
+          towns: ['t-pf', 'p-line', 'l-pf'],
+          roads: ['r-pf-line', 'r-line-pf']
+        },
+        {
+          id: 'gen', label: '🌋 発電・効率の道',
+          headline: '理論の「電磁誘導」で巨大タービンが回り、法規の「需要率・不等率」でムダなく配る流れ！',
+          towns: ['t-mag', 'p-gen', 'l-pf'],
+          roads: ['r-mag-gen', 'r-gen-pf']
+        }
+      ];
+
       let treeUi = {
+        mode: 'relay',          // 'relay' | 'town' | 'road' | 'all'
+        relayId: 'motor',
         selectedTownId: 't-mag',
+        selectedRoadId: null,
         detailTownId: null
       };
 
-      // Pre-compile RegExps & town lookup map once
+      // Pre-compile RegExps & lookup maps once
       const TOWN_BY_ID = {};
       TOWNS.forEach(t => {
         TOWN_BY_ID[t.id] = t;
         t._re = t.quizPattern ? new RegExp(t.quizPattern) : null;
       });
+      const ROAD_BY_ID = {};
+      ROADS.forEach(r => { ROAD_BY_ID[r.id] = r; });
 
-      function getTown(id) {
-        return TOWN_BY_ID[id] || null;
-      }
+      function getTown(id) { return TOWN_BY_ID[id] || null; }
+      function getRoad(id) { return ROAD_BY_ID[id] || null; }
 
       function buildProgressMap() {
         const gqSave = (window.GQ && typeof window.GQ._getSave === 'function') ? window.GQ._getSave() : null;
@@ -29586,60 +29867,58 @@
         return { lit, total: TOWNS.length };
       }
 
-      function getConnectedGraph(startId) {
-        if (!startId) {
-          return {
-            nodeIds: new Set(TOWNS.map(t => t.id)),
-            roadIdxs: new Set(ROADS.map((_, i) => i)),
-            upstream: [],
-            downstream: []
-          };
-        }
-        const nodeIds = new Set([startId]);
-        const roadIdxs = new Set();
-        const upstream = [];
-        const downstream = [];
+      function getActiveSets() {
+        const directRoads = new Set();
+        const secondRoads = new Set();
+        const activeTowns = new Set();
 
-        const qDown = [startId];
-        const visDown = new Set([startId]);
-        while (qDown.length) {
-          const cur = qDown.shift();
-          ROADS.forEach((r, idx) => {
-            if (r.from === cur) {
-              roadIdxs.add(idx);
-              nodeIds.add(r.to);
-              if (!visDown.has(r.to)) {
-                visDown.add(r.to);
-                const toTown = getTown(r.to);
-                if (toTown) downstream.push({ town: toTown, via: r.label, formula: r.toFormula || toTown.formula, unitLine: r.toUnitLine || toTown.unitLine || '', direct: cur === startId, dir: 'down' });
-                qDown.push(r.to);
-              }
+        if (treeUi.mode === 'all') {
+          TOWNS.forEach(t => activeTowns.add(t.id));
+          ROADS.forEach(r => directRoads.add(r.id));
+        } else if (treeUi.mode === 'relay') {
+          const rel = RELAYS.find(x => x.id === treeUi.relayId) || RELAYS[0];
+          rel.towns.forEach(tid => activeTowns.add(tid));
+          rel.roads.forEach(rid => directRoads.add(rid));
+        } else if (treeUi.mode === 'road') {
+          const rd = getRoad(treeUi.selectedRoadId);
+          if (rd) {
+            directRoads.add(rd.id);
+            activeTowns.add(rd.from);
+            activeTowns.add(rd.to);
+          }
+        } else if (treeUi.selectedTownId) {
+          const tid = treeUi.selectedTownId;
+          activeTowns.add(tid);
+          const hop1Out = new Set();
+          const hop1In = new Set();
+          ROADS.forEach(r => {
+            if (r.from === tid) {
+              directRoads.add(r.id);
+              activeTowns.add(r.to);
+              hop1Out.add(r.to);
+            } else if (r.to === tid) {
+              directRoads.add(r.id);
+              activeTowns.add(r.from);
+              hop1In.add(r.from);
+            }
+          });
+          // 2nd-hop propagation (shown dashed so 1st vs 2nd hop is unmistakably clear)
+          ROADS.forEach(r => {
+            if (directRoads.has(r.id)) return;
+            if (hop1Out.has(r.from) && r.to !== tid) {
+              secondRoads.add(r.id);
+              activeTowns.add(r.to);
+            } else if (hop1In.has(r.to) && r.from !== tid) {
+              secondRoads.add(r.id);
+              activeTowns.add(r.from);
             }
           });
         }
-
-        const qUp = [startId];
-        const visUp = new Set([startId]);
-        while (qUp.length) {
-          const cur = qUp.shift();
-          ROADS.forEach((r, idx) => {
-            if (r.to === cur) {
-              roadIdxs.add(idx);
-              nodeIds.add(r.from);
-              if (!visUp.has(r.from)) {
-                visUp.add(r.from);
-                const fromTown = getTown(r.from);
-                if (fromTown) upstream.push({ town: fromTown, via: r.label, formula: r.fromFormula || fromTown.formula, unitLine: r.fromUnitLine || fromTown.unitLine || '', direct: cur === startId, dir: 'up' });
-                qUp.push(r.from);
-              }
-            }
-          });
-        }
-
-        return { nodeIds, roadIdxs, upstream, downstream };
+        return { directRoads, secondRoads, activeTowns };
       }
 
-      function curvedPath(a, b) {
+      function quadPoint(a, b, t) {
+        const tt = typeof t === 'number' ? t : 0.5;
         const mx = (a.x + b.x) / 2;
         const my = (a.y + b.y) / 2;
         const dx = b.x - a.x;
@@ -29647,7 +29926,12 @@
         const bend = 0.14;
         const cx = mx - dy * bend;
         const cy = my + dx * bend;
-        return `M ${a.x} ${a.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x} ${b.y}`;
+        const x = (1 - tt) * (1 - tt) * a.x + 2 * (1 - tt) * tt * cx + tt * tt * b.x;
+        const y = (1 - tt) * (1 - tt) * a.y + 2 * (1 - tt) * tt * cy + tt * tt * b.y;
+        const tx = 2 * (1 - tt) * (cx - a.x) + 2 * tt * (b.x - cx);
+        const ty = 2 * (1 - tt) * (cy - a.y) + 2 * tt * (b.y - cy);
+        const angle = Math.atan2(ty, tx) * 180 / Math.PI;
+        return { x, y, cx, cy, angle, d: `M ${a.x} ${a.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x} ${b.y}` };
       }
 
       function renderKeepingScroll() {
@@ -29658,10 +29942,12 @@
 
       function onTownTap(id) {
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
-        if (treeUi.selectedTownId === id) {
+        if (treeUi.mode === 'town' && treeUi.selectedTownId === id) {
           treeUi.detailTownId = id;
         } else {
+          treeUi.mode = 'town';
           treeUi.selectedTownId = id;
+          treeUi.selectedRoadId = null;
           treeUi.detailTownId = null;
         }
         renderKeepingScroll();
@@ -29669,21 +29955,44 @@
 
       function selectTown(id) {
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.mode = 'town';
         treeUi.selectedTownId = id;
+        treeUi.selectedRoadId = null;
+        treeUi.detailTownId = null;
+        renderKeepingScroll();
+      }
+
+      function selectRelay(id) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.mode = 'relay';
+        treeUi.relayId = id;
+        treeUi.selectedRoadId = null;
+        treeUi.detailTownId = null;
+        renderKeepingScroll();
+      }
+
+      function selectRoad(id) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.mode = 'road';
+        treeUi.selectedRoadId = id;
         treeUi.detailTownId = null;
         renderKeepingScroll();
       }
 
       function resetSelection() {
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.mode = 'all';
         treeUi.selectedTownId = null;
+        treeUi.selectedRoadId = null;
         treeUi.detailTownId = null;
         renderKeepingScroll();
       }
 
       function openDetail(id) {
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.mode = 'town';
         treeUi.selectedTownId = id;
+        treeUi.selectedRoadId = null;
         treeUi.detailTownId = id;
         renderKeepingScroll();
       }
@@ -29720,9 +30029,9 @@
       }
 
       function renderWorldSvg() {
-        const selId = treeUi.selectedTownId;
-        const graph = getConnectedGraph(selId);
-        const hasSel = !!selId;
+        const { directRoads, secondRoads, activeTowns } = getActiveSets();
+        const isAll = treeUi.mode === 'all';
+        const rel = treeUi.mode === 'relay' ? (RELAYS.find(x => x.id === treeUi.relayId) || RELAYS[0]) : null;
 
         const bg = `
           <defs>
@@ -29731,174 +30040,325 @@
               <stop offset="100%" stop-color="#061529"/>
             </radialGradient>
             <filter id="d3RoadGlow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="2.4" result="blur"/>
+              <feGaussianBlur stdDeviation="2.2" result="blur"/>
               <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
           </defs>
 
-          <rect x="0" y="0" width="360" height="510" fill="url(#d3OceanGrad)"/>
+          <rect x="0" y="0" width="360" height="432" fill="url(#d3OceanGrad)"/>
           <g stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3 5">
-            <line x1="0" y1="128" x2="360" y2="128"/>
-            <line x1="0" y1="255" x2="360" y2="255"/>
-            <line x1="0" y1="382" x2="360" y2="382"/>
-            <line x1="180" y1="0" x2="180" y2="510"/>
-          </g>
-
-          <g opacity="0.28" transform="translate(180,255)">
-            <circle r="18" fill="none" stroke="#93c5fd" stroke-width="1"/>
-            <polygon points="0,-16 4,-4 0,-7 -4,-4" fill="#fbbf24"/>
-            <polygon points="0,16 4,4 0,7 -4,4" fill="#93c5fd"/>
-            <polygon points="-16,0 -4,-4 -7,0 -4,4" fill="#93c5fd"/>
-            <polygon points="16,0 4,-4 7,0 4,4" fill="#93c5fd"/>
+            <line x1="0" y1="228" x2="360" y2="228"/>
+            <line x1="180" y1="0" x2="180" y2="432"/>
           </g>
 
           <!-- ⚡ 理論の島 -->
-          <path d="M 16 46 Q 28 18 92 20 Q 162 22 170 52 Q 176 135 168 220 Q 158 248 92 246 Q 22 244 14 206 Q 10 120 16 46 Z"
-            fill="#102a4e" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.65"/>
-          <path d="M 24 62 L 38 42 L 50 58 L 62 38 L 76 62 Z" fill="#1e3a5f" opacity="0.7"/>
-
+          <path d="M 14 38 Q 26 16 92 18 Q 162 20 170 46 Q 174 125 166 204 Q 156 226 92 224 Q 20 222 14 188 Z"
+            fill="#102a4e" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.68"/>
           <!-- 🗼 電力の島 -->
-          <path d="M 192 48 Q 204 20 272 22 Q 338 24 346 54 Q 352 135 344 218 Q 334 244 268 242 Q 198 240 190 202 Q 186 122 192 48 Z"
-            fill="#0c3044" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.65"/>
-          <path d="M 326 64 L 332 42 L 338 64 M 324 50 L 340 50" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.5" fill="none"/>
-
+          <path d="M 190 40 Q 202 18 272 20 Q 338 22 346 48 Q 350 125 342 202 Q 332 224 268 222 Q 198 220 190 186 Z"
+            fill="#0c3044" stroke="#22d3ee" stroke-width="1.8" stroke-opacity="0.68"/>
           <!-- ⚙️ 機械の島 -->
-          <path d="M 16 292 Q 26 266 94 268 Q 162 270 170 302 Q 174 388 166 468 Q 156 494 92 492 Q 24 490 14 456 Q 10 370 16 292 Z"
-            fill="#2d1f0e" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.65"/>
-          <path d="M 22 478 L 32 466 L 42 478 L 52 466 L 62 478" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="1.5" fill="none"/>
-
+          <path d="M 14 256 Q 26 238 94 240 Q 162 242 170 268 Q 174 342 166 406 Q 156 424 92 422 Q 22 420 14 392 Z"
+            fill="#2d1f0e" stroke="#f59e0b" stroke-width="1.8" stroke-opacity="0.68"/>
           <!-- ⚖️ 法規の島 -->
-          <path d="M 192 292 Q 204 266 272 268 Q 338 270 346 302 Q 350 388 344 468 Q 334 494 270 492 Q 200 490 190 456 Q 186 370 192 292 Z"
-            fill="#0a2d24" stroke="#10b981" stroke-width="2" stroke-opacity="0.65"/>
-          <path d="M 294 478 L 294 466 L 302 466 L 302 472 L 310 472 L 310 466 L 318 466 L 318 478" stroke="#10b981" stroke-opacity="0.35" stroke-width="1.5" fill="none"/>
+          <path d="M 190 256 Q 202 238 272 240 Q 338 242 346 268 Q 350 342 342 406 Q 332 424 270 422 Q 200 420 190 392 Z"
+            fill="#0a2d24" stroke="#10b981" stroke-width="1.8" stroke-opacity="0.68"/>
         `;
 
-        const roadsSvg = ROADS.map((r, idx) => {
+        const roadsSvg = ROADS.map(r => {
           const a = getTown(r.from);
           const b = getTown(r.to);
           if (!a || !b) return '';
-          const d = curvedPath(a, b);
-          const active = graph.roadIdxs.has(idx);
-          if (hasSel && !active) {
-            return `<path d="${d}" fill="none" stroke="#64748b" stroke-opacity="0.14" stroke-width="2" stroke-linecap="round"/>`;
+          const q = quadPoint(a, b, 0.5);
+          const qArr = quadPoint(a, b, 0.63);
+          const lt = LINK_TYPE[r.type] || LINK_TYPE.morph;
+          const isDir = directRoads.has(r.id);
+          const isSec = secondRoads.has(r.id);
+          const isFocusRoad = treeUi.mode === 'road' && treeUi.selectedRoadId === r.id;
+
+          if (isAll) {
+            return `
+              <g class="d3-map-road-hit" onclick="D3TREE.selectRoad('${r.id}')">
+                <path d="${q.d}" fill="none" stroke="transparent" stroke-width="12"/>
+                <path d="${q.d}" fill="none" stroke="${lt.color}" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+                <polygon points="-4,-2.8 4.5,0 -4,2.8" fill="${lt.color}" opacity="0.78"
+                  transform="translate(${qArr.x.toFixed(1)},${qArr.y.toFixed(1)}) rotate(${qArr.angle.toFixed(1)})"/>
+              </g>
+            `;
           }
+
+          if (!isDir && !isSec) {
+            return `<path d="${q.d}" fill="none" stroke="#64748b" stroke-opacity="0.14" stroke-width="1.8" stroke-linecap="round"/>`;
+          }
+
+          if (isSec) {
+            return `
+              <g class="d3-map-road-hit" onclick="D3TREE.selectRoad('${r.id}')">
+                <path d="${q.d}" fill="none" stroke="transparent" stroke-width="14"/>
+                <path d="${q.d}" fill="none" stroke="${lt.color}" stroke-opacity="0.58" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                <polygon points="-4.5,-3 5,0 -4.5,3" fill="${lt.color}" opacity="0.72"
+                  transform="translate(${qArr.x.toFixed(1)},${qArr.y.toFixed(1)}) rotate(${qArr.angle.toFixed(1)})"/>
+              </g>
+            `;
+          }
+
           return `
-            <path d="${d}" fill="none" stroke="${r.color}" stroke-opacity="${hasSel ? 0.35 : 0.25}" stroke-width="${hasSel ? 6.5 : 3.5}" stroke-linecap="round"/>
-            <path d="${d}" fill="none" stroke="${r.color}" stroke-opacity="${hasSel ? 0.98 : 0.65}" stroke-width="${hasSel ? 3 : 1.8}" stroke-linecap="round" class="${hasSel ? 'd3-map-road-active' : ''}" ${hasSel ? 'filter="url(#d3RoadGlow)"' : ''}/>
+            <g class="d3-map-road-hit" onclick="D3TREE.selectRoad('${r.id}')">
+              <path d="${q.d}" fill="none" stroke="transparent" stroke-width="18"/>
+              <path d="${q.d}" fill="none" stroke="${lt.color}" stroke-opacity="${isFocusRoad ? 0.45 : 0.32}" stroke-width="${isFocusRoad ? 9 : 7}" stroke-linecap="round"/>
+              <path d="${q.d}" fill="none" stroke="${lt.color}" stroke-opacity="0.98" stroke-width="${isFocusRoad ? 3.8 : 3}" stroke-linecap="round" class="d3-map-road-active" filter="url(#d3RoadGlow)"/>
+              <polygon points="-6,-4.4 6.5,0 -6,4.4" fill="#fef08a" stroke="#061529" stroke-width="0.9"
+                transform="translate(${qArr.x.toFixed(1)},${qArr.y.toFixed(1)}) rotate(${qArr.angle.toFixed(1)})"/>
+            </g>
           `;
         }).join('');
 
         const islandBadges = `
-          <rect x="20" y="25" width="104" height="22" rx="11" fill="#0284c7" stroke="#061529" stroke-width="1.5"/>
-          <text x="72" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">⚡ 理論の島</text>
-          <rect x="234" y="25" width="104" height="22" rx="11" fill="#0891b2" stroke="#061529" stroke-width="1.5"/>
-          <text x="286" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">🗼 電力の島</text>
-          <rect x="20" y="272" width="104" height="22" rx="11" fill="#d97706" stroke="#061529" stroke-width="1.5"/>
-          <text x="72" y="287" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">⚙️ 機械の島</text>
-          <rect x="234" y="272" width="104" height="22" rx="11" fill="#059669" stroke="#061529" stroke-width="1.5"/>
-          <text x="286" y="287" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">⚖️ 法規の島</text>
+          <rect x="20" y="20" width="96" height="20" rx="10" fill="#0284c7" stroke="#061529" stroke-width="1.2"/>
+          <text x="68" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">⚡ 理論の島</text>
+          <rect x="242" y="20" width="96" height="20" rx="10" fill="#0891b2" stroke="#061529" stroke-width="1.2"/>
+          <text x="290" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">🗼 電力の島</text>
+          <rect x="20" y="242" width="96" height="20" rx="10" fill="#d97706" stroke="#061529" stroke-width="1.2"/>
+          <text x="68" y="256" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">⚙️ 機械の島</text>
+          <rect x="242" y="242" width="96" height="20" rx="10" fill="#059669" stroke="#061529" stroke-width="1.2"/>
+          <text x="290" y="256" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">⚖️ 法規の島</text>
         `;
 
-        const selTown = selId ? getTown(selId) : null;
+        const selTown = (treeUi.mode === 'town' && treeUi.selectedTownId) ? getTown(treeUi.selectedTownId) : null;
         const ringSvg = selTown
-          ? `<circle class="d3-map-town-ring" cx="${selTown.x}" cy="${selTown.y}" r="23" fill="none" stroke="#fde047" stroke-width="3" pointer-events="none"/>`
+          ? `<circle class="d3-map-town-ring" cx="${selTown.x}" cy="${selTown.y}" r="22" fill="none" stroke="#fde047" stroke-width="3" pointer-events="none"/>`
           : '';
 
         const townsSvg = TOWNS.map(t => {
-          const active = graph.nodeIds.has(t.id);
-          const isSel = selId === t.id;
+          const active = activeTowns.has(t.id);
+          const isSel = (treeUi.mode === 'town' && treeUi.selectedTownId === t.id);
+          const stepIdx = rel ? rel.towns.indexOf(t.id) : -1;
           const rm = REGION[t.subj];
           const prog = getTownProgress(t);
-          const op = (hasSel && !active) ? 0.28 : 1;
+          const op = (!isAll && !active) ? 0.25 : 1;
           return `
             <g class="d3-map-town-pin" data-town="${t.id}" opacity="${op}" onclick="D3TREE.onTownTap('${t.id}')">
-              <circle cx="${t.x}" cy="${t.y}" r="${isSel ? 20 : 17}"
+              <circle cx="${t.x}" cy="${t.y}" r="${isSel ? 19 : 16}"
                 fill="${prog.lit ? '#064e3b' : '#0f172a'}"
-                stroke="${isSel ? '#fde047' : (prog.lit ? '#34d399' : rm.stroke)}"
-                stroke-width="${isSel ? 3.2 : (prog.lit ? 2.4 : 1.8)}"/>
-              <text x="${t.x}" y="${t.y + 6}" text-anchor="middle" font-size="${isSel ? 17 : 15}">${t.icon}</text>
-              ${prog.lit ? `<circle cx="${t.x + 13}" cy="${t.y - 13}" r="6" fill="#10b981" stroke="#061529" stroke-width="1.5"/><text x="${t.x + 13}" y="${t.y - 9.5}" text-anchor="middle" font-size="8" font-weight="900" fill="#ffffff">✓</text>` : ''}
-              <rect x="${t.x - 32}" y="${t.y + 19}" width="64" height="17" rx="8.5"
-                fill="${isSel ? '#fbbf24' : '#020617'}" fill-opacity="${isSel ? 0.98 : 0.9}"
+                stroke="${(isSel || stepIdx >= 0) ? '#fde047' : (prog.lit ? '#34d399' : rm.stroke)}"
+                stroke-width="${(isSel || stepIdx >= 0) ? 3 : (prog.lit ? 2.2 : 1.7)}"/>
+              <text x="${t.x}" y="${t.y + 5.5}" text-anchor="middle" font-size="${isSel ? 16 : 14}">${t.icon}</text>
+              ${stepIdx >= 0 ? `
+                <circle cx="${t.x + 14}" cy="${t.y - 13}" r="8" fill="#fbbf24" stroke="#061529" stroke-width="1.5"/>
+                <text x="${t.x + 14}" y="${t.y - 9.2}" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">${stepIdx + 1}</text>
+              ` : (prog.lit ? `
+                <circle cx="${t.x + 13}" cy="${t.y - 12}" r="6" fill="#10b981" stroke="#061529" stroke-width="1.4"/>
+                <text x="${t.x + 13}" y="${t.y - 8.5}" text-anchor="middle" font-size="8" font-weight="900" fill="#ffffff">✓</text>
+              ` : '')}
+              <rect x="${t.x - 31}" y="${t.y + 17}" width="62" height="16" rx="8"
+                fill="${isSel ? '#fbbf24' : '#020617'}" fill-opacity="${isSel ? 0.98 : 0.92}"
                 stroke="${isSel ? '#fef08a' : rm.stroke}" stroke-opacity="${isSel ? 1 : 0.65}" stroke-width="1"/>
-              <text x="${t.x}" y="${t.y + 31.5}" text-anchor="middle" font-size="11" font-weight="800"
+              <text x="${t.x}" y="${t.y + 28.5}" text-anchor="middle" font-size="10.5" font-weight="800"
                 fill="${isSel ? '#0f172a' : '#f8fafc'}">${esc(t.name)}</text>
             </g>
           `;
         }).join('');
 
+        // Clickable on-map road reason badges with 2D collision avoidance (not shown in cluttered 'all' overview)
+        let badgesSvg = '';
+        if (!isAll) {
+          const placedBoxes = [];
+          const activePinBoxes = TOWNS.filter(t => activeTowns.has(t.id)).map(t => ({
+            x1: t.x - 32, y1: t.y - 18, x2: t.x + 32, y2: t.y + 34
+          }));
+          const overlaps = (a, b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
+
+          badgesSvg = ROADS.filter(r => directRoads.has(r.id)).map(r => {
+            const a = getTown(r.from);
+            const b = getTown(r.to);
+            if (!a || !b) return '';
+            const lt = LINK_TYPE[r.type] || LINK_TYPE.morph;
+            const w = Math.max(70, Math.min(118, r.shortTag.length * 8.4 + 16));
+            const h = 21;
+            const tCands = [0.48, 0.34, 0.64, 0.25, 0.74];
+            let best = null;
+            let bestScore = Infinity;
+            for (const tc of tCands) {
+              const q = quadPoint(a, b, tc);
+              const bx = Math.max(w / 2 + 4, Math.min(356 - w / 2, q.x));
+              const by = Math.max(18, Math.min(416, q.y));
+              const box = { x1: bx - w / 2 - 2, y1: by - h / 2 - 2, x2: bx + w / 2 + 2, y2: by + h / 2 + 2, bx, by };
+              const badgeHits = placedBoxes.filter(p => overlaps(box, p)).length;
+              const pinHits = activePinBoxes.filter(p => overlaps(box, p)).length;
+              const score = badgeHits * 10 + pinHits * 3 + Math.abs(tc - 0.48);
+              if (score < bestScore) { bestScore = score; best = box; }
+              if (badgeHits === 0 && pinHits === 0) break;
+            }
+            for (let step = 0; step < 6; step++) {
+              if (!placedBoxes.some(p => overlaps(best, p))) break;
+              const shift = (step % 2 === 0 ? 1 : -1) * 23 * (Math.floor(step / 2) + 1);
+              const ny = Math.max(18, Math.min(416, best.by + shift));
+              best = { x1: best.bx - w / 2 - 2, y1: ny - h / 2 - 2, x2: best.bx + w / 2 + 2, y2: ny + h / 2 + 2, bx: best.bx, by: ny };
+            }
+            placedBoxes.push(best);
+            const isSel = treeUi.mode === 'road' && treeUi.selectedRoadId === r.id;
+            return `
+              <g class="d3-map-road-badge" data-road="${r.id}" onclick="D3TREE.selectRoad('${r.id}')" transform="translate(${best.bx.toFixed(1)},${best.by.toFixed(1)})">
+                <rect x="${(-w / 2).toFixed(1)}" y="-10.5" width="${w.toFixed(1)}" height="${h}" rx="10.5"
+                  fill="${isSel ? '#fde047' : lt.badgeBg}" stroke="${isSel ? '#0f172a' : '#fef08a'}" stroke-width="${isSel ? 2 : 1.3}"/>
+                <text x="0" y="3.5" text-anchor="middle" font-size="10" font-weight="900"
+                  fill="${isSel ? '#0f172a' : '#ffffff'}">${esc(r.shortTag)}</text>
+              </g>
+            `;
+          }).join('');
+        }
+
         return `
-          <svg id="d3-world-svg" viewBox="0 0 360 510" class="w-full h-auto block select-none" role="img" aria-label="電験三種 4科目ワールドマップ">
+          <svg id="d3-world-svg" viewBox="0 0 360 432" class="w-full h-auto block select-none" role="img" aria-label="電験三種 4科目ワールドマップ">
             ${bg}
             ${roadsSvg}
             ${islandBadges}
             ${ringSvg}
             ${townsSvg}
+            ${badgesSvg}
           </svg>
         `;
       }
 
-      function renderLinkedFormulaCard(lk) {
-        const rm = REGION[lk.town.subj];
-        const eq = lk.formula || lk.town.formula;
-        const nbHtml = (typeof window.renderNotebookFormula === 'function')
-          ? window.renderNotebookFormula(eq, {
-              title: `${lk.town.icon} ${lk.town.subj}・${lk.town.name} の繋がる公式`,
-              unitLine: lk.unitLine || lk.town.unitLine || '',
-              note: `${lk.dir === 'up' ? '🌱' : '🔄'} ${lk.via}`,
+      function renderBridgeCard(r, opts = {}) {
+        const fromT = getTown(r.from);
+        const toT = getTown(r.to);
+        if (!fromT || !toT) return '';
+        const fromRm = REGION[fromT.subj];
+        const toRm = REGION[toT.subj];
+        const lt = LINK_TYPE[r.type] || LINK_TYPE.morph;
+        const fromNb = (typeof window.renderNotebookFormula === 'function')
+          ? window.renderNotebookFormula(r.fromFormula || fromT.formula, {
+              title: `🌱 元になる公式（${fromT.subj}・${fromT.name}）`,
+              unitLine: r.fromUnitLine || fromT.unitLine || '',
               compact: true,
-              accent: rm.accent
+              accent: fromRm.accent
             })
-          : `<div class="p-2 rounded-lg bg-slate-950 border border-amber-400/40 text-xs font-mono text-amber-200">${esc(eq)}</div>`;
+          : `<div class="p-2 rounded-lg bg-slate-950 text-xs font-mono">${esc(r.fromFormula || fromT.formula)}</div>`;
+        const toNb = (typeof window.renderNotebookFormula === 'function')
+          ? window.renderNotebookFormula(r.toFormula || toT.formula, {
+              title: `🎯 繋がる先の公式（${toT.subj}・${toT.name}）`,
+              unitLine: r.toUnitLine || toT.unitLine || '',
+              compact: true,
+              accent: toRm.accent
+            })
+          : `<div class="p-2 rounded-lg bg-slate-950 text-xs font-mono">${esc(r.toFormula || toT.formula)}</div>`;
+
         return `
-          <div class="d3-map-formula-card">
-            <div class="d3-map-formula-card-head">
-              <div style="display:flex;align-items:center;gap:5px;min-width:0;flex:1;">
-                <span class="d3-map-subj-pill d3-solid-btn" style="background:${rm.pillBg}">${lk.dir === 'up' ? '⬅️土台' : '➡️次'}</span>
-                <span style="font-size:14px;line-height:1;flex-shrink:0;">${lk.town.icon}</span>
-                <span style="font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${lk.town.subj}・${esc(lk.town.name)}</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-                <button type="button" onclick="D3TREE.launchFormula('${lk.town.id}')" class="d3-map-mini-btn">📐公式</button>
-                <button type="button" onclick="D3TREE.selectTown('${lk.town.id}')" class="d3-sheet-move">移動</button>
+          <div class="d3-bridge-card${opts.focus ? ' is-focus' : ''}">
+            <div class="d3-bridge-top">
+              <span class="d3-bridge-type-pill d3-solid-btn" style="background:${lt.badgeBg}">${lt.label}</span>
+              <div style="display:flex;align-items:center;gap:4px;font-size:12px;font-weight:900;min-width:0;">
+                <button type="button" onclick="D3TREE.selectTown('${fromT.id}')" class="d3-map-mini-btn" style="padding:2px 6px;">${fromT.icon}${esc(fromT.name)}</button>
+                <span style="color:#f59e0b;font-weight:900;">➔</span>
+                <button type="button" onclick="D3TREE.selectTown('${toT.id}')" class="d3-map-mini-btn" style="padding:2px 6px;">${toT.icon}${esc(toT.name)}</button>
               </div>
             </div>
-            ${nbHtml}
+
+            <div class="d3-bridge-why">💡 ${escRuby(r.why || r.label)}</div>
+
+            ${Array.isArray(r.bridges) && r.bridges.length ? `
+              <div class="d3-bridge-chips">
+                ${r.bridges.map(b => `<span class="d3-bridge-chip">${escRuby(b)}</span>`).join('')}
+              </div>
+            ` : ''}
+
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              ${fromNb}
+              <div class="d3-bridge-arrow">▼ こう繋がる！ ▼</div>
+              ${toNb}
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;">
+              <button type="button" onclick="D3TREE.launchFormula('${fromT.id}')" class="d3-map-mini-btn">📐 ${esc(fromT.name)}の公式</button>
+              <button type="button" onclick="D3TREE.launchFormula('${toT.id}')" class="d3-map-mini-btn">📐 ${esc(toT.name)}の公式</button>
+              <button type="button" onclick="D3TREE.openDetail('${toT.id}')" class="d3-map-mini-btn" style="border-color:rgba(245,158,11,0.6);">⚔️ ${esc(toT.name)}へ出撃 ▶</button>
+            </div>
           </div>
         `;
       }
 
       function renderGlanceCard() {
-        const selId = treeUi.selectedTownId;
-        if (!selId) {
+        // Mode 1: Story Relay (1 -> 2 -> 3 four-subject chain)
+        if (treeUi.mode === 'relay') {
+          const rel = RELAYS.find(x => x.id === treeUi.relayId) || RELAYS[0];
+          const rds = rel.roads.map(getRoad).filter(Boolean);
           return `
             <div class="d3-map-glance-card">
-              <div class="text-xs font-extrabold text-cyan-300">👆 地図上の「町（丸いピン）」をどれかタップしてみて！</div>
+              <div>
+                <div class="text-xs font-extrabold text-cyan-300">🔗 4科目ストーリー・リレー（${esc(rel.label)}）</div>
+                <div style="font-size:13px;font-weight:900;margin-top:3px;line-height:1.45;">${esc(rel.headline)}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                ${rds.map((r, idx) => `
+                  <div class="d3-relay-step">
+                    <span class="d3-relay-num">${idx + 1}</span>
+                    ${idx < rds.length - 1 ? '<span class="d3-relay-line"></span>' : ''}
+                    ${renderBridgeCard(r, { focus: false })}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // Mode 2: Focused single Road (tapped a glowing line or badge)
+        if (treeUi.mode === 'road') {
+          const r = getRoad(treeUi.selectedRoadId);
+          if (!r) return '';
+          const fromT = getTown(r.from);
+          const toT = getTown(r.to);
+          return `
+            <div class="d3-map-glance-card">
+              <div class="d3-map-glance-head">
+                <div style="font-size:12.5px;font-weight:900;color:#fbbf24;">🛣️ タップした道の「繋がり解説」</div>
+                ${fromT ? `<button type="button" onclick="D3TREE.selectTown('${fromT.id}')" class="d3-map-mini-btn">← ${esc(fromT.name)}へ戻る</button>` : ''}
+              </div>
+              ${renderBridgeCard(r, { focus: true })}
+              ${toT ? `
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="button" onclick="D3TREE.selectTown('${toT.id}')" class="d3-map-mini-btn">この先の「${toT.icon}${esc(toT.name)}」の繋がりも見る ➔</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // Mode 3: All overview
+        if (treeUi.mode === 'all' || !treeUi.selectedTownId) {
+          return `
+            <div class="d3-map-glance-card">
+              <div class="text-xs font-extrabold text-cyan-300">👆 気になる「町」か「道（線）」をタップしてみて！</div>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">
-                ・<strong class="text-[var(--foreground)]">⚡理論・🗼電力の町</strong>をタップ → それが<strong class="text-[var(--foreground)]">⚙️機械・⚖️法規のどの公式に繋がるか</strong>道が光る！<br/>
-                ・<strong class="text-[var(--foreground)]">⚙️機械・⚖️法規の町</strong>をタップ → 解くために必要な<strong class="text-[var(--foreground)]">⚡理論・🗼電力の土台公式</strong>が光る！
+                ・上の <strong class="text-[var(--foreground)]">王道ルートボタン</strong> を押すと、4科目がどう繋がるか ①→②→③ の1本道で光ります。<br/>
+                ・地図上の <strong class="text-[var(--foreground)]">町</strong> や <strong class="text-[var(--foreground)]">吹き出しバッジ</strong> をタップすると、「なぜ繋がるのか＆記号がどう変身するか」が表示されます！
               </p>
             </div>
           `;
         }
 
-        const t = getTown(selId);
+        // Mode 4: Selected Town (shows direct Before->After Bridge Cards + 2nd-hop quick chips)
+        const t = getTown(treeUi.selectedTownId);
         if (!t) return '';
         const rm = REGION[t.subj];
-        const g = getConnectedGraph(selId);
         const prog = getTownProgress(t);
-        const directUp = g.upstream.filter(x => x.direct);
-        const indirectUp = g.upstream.filter(x => !x.direct);
-        const directDown = g.downstream.filter(x => x.direct);
-        const indirectDown = g.downstream.filter(x => !x.direct);
-        const selfNbHtml = (typeof window.renderNotebookFormula === 'function')
-          ? window.renderNotebookFormula(t.formula, {
-              title: `${t.icon} 選んだ町（${t.subj}・${t.name}）の代表公式`,
-              unitLine: t.unitLine || '',
-              compact: true,
-              accent: rm.accent
-            })
-          : `<div class="p-2 rounded-lg bg-slate-950 border border-amber-400/40 text-xs font-mono text-amber-200">${esc(t.formula)}</div>`;
+        const inRoads = ROADS.filter(r => r.to === t.id);
+        const outRoads = ROADS.filter(r => r.from === t.id);
+        const { secondRoads } = getActiveSets();
+        const hop2Towns = [];
+        const hop2Seen = new Set([t.id]);
+        inRoads.forEach(r => hop2Seen.add(r.from));
+        outRoads.forEach(r => hop2Seen.add(r.to));
+        ROADS.forEach(r => {
+          if (!secondRoads.has(r.id)) return;
+          [r.from, r.to].forEach(tid => {
+            if (!hop2Seen.has(tid)) {
+              hop2Seen.add(tid);
+              const tt = getTown(tid);
+              if (tt) hop2Towns.push(tt);
+            }
+          });
+        });
 
         return `
           <div class="d3-map-glance-card">
@@ -29910,7 +30370,7 @@
                     <span class="d3-map-subj-pill d3-solid-btn" style="background:${rm.pillBg}">${t.subj}</span>
                     <span style="font-size:14px;font-weight:900;">${esc(t.name)}</span>
                     ${prog.lit ? `<span class="d3-map-pill-stat" style="padding:1px 6px;font-size:10px;">💡済</span>` : ''}
-                    ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label.split(' ')[0]} ${fb.subj}${fb.rank}位・毎回${fb.avg}問</span>`.replace('毎回','毎回') : ''; })() : ''}
+                    ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label.split(' ')[0]} ${fb.subj}${fb.rank}位・毎回${fb.avg}問</span>` : ''; })() : ''}
                   </div>
                   <div style="font-size:11.5px;color:var(--muted-foreground);margin-top:2px;line-height:1.4;">${esc(t.oneLine)}</div>
                 </div>
@@ -29918,39 +30378,34 @@
               <button type="button" onclick="D3TREE.openDetail('${t.id}')" class="d3-map-launch-btn">詳細＆出撃 ▶</button>
             </div>
 
-            <!-- Selected Town Formula -->
-            ${selfNbHtml}
+            ${inRoads.length > 0 ? `
+              <div style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+                <div class="text-xs font-extrabold text-cyan-300">⬅️ この町を解くための「土台との繋がり」（${inRoads.length}本）：</div>
+                ${inRoads.map(r => renderBridgeCard(r)).join('')}
+              </div>
+            ` : ''}
 
-            <div style="padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;font-size:12px;">
-              ${directUp.length > 0 ? `
-                <div style="display:flex;flex-direction:column;gap:7px;">
-                  <div class="font-extrabold text-cyan-300">⬅️ これを解くための「土台の公式（元になる町）」：</div>
-                  ${directUp.map(renderLinkedFormulaCard).join('')}
-                </div>
-              ` : ''}
+            ${outRoads.length > 0 ? `
+              <div style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+                <div class="text-xs font-extrabold text-amber-300">➡️ ここから繋がる「応用・法規の道」（${outRoads.length}本）：</div>
+                ${outRoads.map(r => renderBridgeCard(r)).join('')}
+              </div>
+            ` : ''}
 
-              ${directDown.length > 0 ? `
-                <div style="display:flex;flex-direction:column;gap:7px;">
-                  <div class="font-extrabold text-amber-300">➡️ これを覚えると繋がる「次の公式（機械・法規など）」：</div>
-                  ${directDown.map(renderLinkedFormulaCard).join('')}
+            ${hop2Towns.length > 0 ? `
+              <div style="display:flex;flex-direction:column;gap:5px;padding-top:6px;border-top:1px solid var(--border);">
+                <div style="font-size:11.5px;font-weight:800;color:var(--muted-foreground);">🗺️ 破線でさらに繋がる2段階先の町（タップで繋がり表示）：</div>
+                <div class="d3-map-chip-wrap">
+                  ${hop2Towns.map(ht => `
+                    <button type="button" onclick="D3TREE.selectTown('${ht.id}')" class="d3-map-chip">
+                      <span>${ht.icon}</span>
+                      <span class="d3-map-subj-pill d3-solid-btn" style="background:${REGION[ht.subj].pillBg}">${ht.subj}</span>
+                      <span>${esc(ht.name)}</span>
+                    </button>
+                  `).join('')}
                 </div>
-              ` : ''}
-
-              ${(indirectUp.length > 0 || indirectDown.length > 0) ? `
-                <div style="display:flex;flex-direction:column;gap:5px;">
-                  <div style="font-size:11.5px;font-weight:800;color:var(--muted-foreground);">🗺️ さらに繋がる2段階先の町（タップで公式表示）：</div>
-                  <div class="d3-map-chip-wrap">
-                    ${[...indirectUp, ...indirectDown].map(x => `
-                      <button type="button" onclick="D3TREE.selectTown('${x.town.id}')" class="d3-map-chip">
-                        <span>${x.town.icon}</span>
-                        <span class="d3-map-subj-pill d3-solid-btn" style="background:${REGION[x.town.subj].pillBg}">${x.town.subj}</span>
-                        <span>${esc(x.town.name)}</span>
-                      </button>
-                    `).join('')}
-                  </div>
-                </div>
-              ` : ''}
-            </div>
+              </div>
+            ` : ''}
           </div>
         `;
       }
@@ -29961,8 +30416,7 @@
         if (!t) return '';
         const rm = REGION[t.subj];
         const prog = getTownProgress(t);
-        const g = getConnectedGraph(t.id);
-        const directLinks = [...g.upstream.filter(x => x.direct), ...g.downstream.filter(x => x.direct)];
+        const directRoads = ROADS.filter(r => r.from === t.id || r.to === t.id);
 
         const nbHtml = (typeof window.renderNotebookFormula === 'function')
           ? window.renderNotebookFormula(t.formula, { title: 'この町の代表公式（手書きノート）', unitLine: t.unitLine || '', note: `🔄 ${t.morph}`, compact: true, accent: rm.accent })
@@ -30000,11 +30454,11 @@
                 <div style="font-size:12px;line-height:1.55;">${escRuby(t.oneLine)}</div>
               </div>
 
-              <!-- 3. Direct Bridges with Connected Handwritten Formulas -->
-              ${directLinks.length > 0 ? `
-                <div style="display:flex;flex-direction:column;gap:7px;">
-                  <div class="text-xs font-extrabold text-cyan-300">🛣️ この町から繋がる公式＆理由（全${directLinks.length}本）：</div>
-                  ${directLinks.map(renderLinkedFormulaCard).join('')}
+              <!-- 3. Direct Bridges with Before->After Transformation Cards -->
+              ${directRoads.length > 0 ? `
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="text-xs font-extrabold text-cyan-300">🛣️ この町から繋がる道＆変身ポイント（全${directRoads.length}本）：</div>
+                  ${directRoads.map(r => renderBridgeCard(r)).join('')}
                 </div>
               ` : ''}
 
@@ -30033,12 +30487,12 @@
         _renderProgMap = buildProgressMap();
         const stats = getAllLitStats();
         const html = `
-          <section class="space-y-2.5 max-w-lg mx-auto">
+          <section class="space-y-2 max-w-lg mx-auto">
             <!-- Compact Map Header -->
             <div class="d3-map-header holo-panel">
               <div style="min-width:0;">
                 <h1 class="d3-map-title text-cyan-300">🗺️ 電験ワールドマップ</h1>
-                <p class="d3-map-sub">町をタップ → 繋がる道がピカッと光る！</p>
+                <p class="d3-map-sub">王道ルート・町・吹き出しをタップで「繋がり方」が見える！</p>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                 <span class="d3-map-pill-stat">💡 ${stats.lit}/${stats.total}</span>
@@ -30046,16 +30500,25 @@
               </div>
             </div>
 
-            <!-- 4-Island Illustrated World Map -->
+            <!-- 5 Four-Subject Story Relay Quick Buttons -->
+            <div class="d3-map-relay-strip" role="tablist" aria-label="4科目王道ストーリーリレー">
+              ${RELAYS.map(r => {
+                const isAct = treeUi.mode === 'relay' && treeUi.relayId === r.id;
+                return `<button type="button" onclick="D3TREE.selectRelay('${r.id}')" class="d3-map-relay-btn${isAct ? ' active d3-solid-btn' : ''}">${esc(r.label)}</button>`;
+              }).join('')}
+            </div>
+
+            <!-- 4-Island Illustrated World Map with Arrows & Clickable Reason Badges -->
             <div class="d3-map-frame d3-keep-dark">
               ${renderWorldSvg()}
-              <div class="d3-map-footer">
-                <span>💡 緑✓＝攻略済で自動点灯</span>
-                <span>👆 2回タップで公式＆出撃！</span>
+              <div class="d3-map-legend-bar">
+                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#f59e0b;"></span>🔄公式そのまま変身</span>
+                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#38bdf8;"></span>⚙️仕組みの応用</span>
+                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#10b981;"></span>🛡️安全・法規</span>
               </div>
             </div>
 
-            <!-- Instant 1-Glance Connection Bar right under the Map -->
+            <!-- Connection Story & Before->After Transformation Cards right under the Map -->
             ${renderGlanceCard()}
 
             ${renderDetailSheet()}
@@ -30066,11 +30529,12 @@
       }
 
       return {
-        renderView, onTownTap, selectTown, resetSelection, openDetail, closeDetail,
+        renderView, onTownTap, selectTown, selectRelay, selectRoad, resetSelection, openDetail, closeDetail,
         launchFormula, launchQuest, launchQuiz,
         getAllLitStats,
         _getTowns: () => TOWNS,
         _getRoads: () => ROADS,
+        _getRelays: () => RELAYS,
         _getUi: () => treeUi
       };
     })();
