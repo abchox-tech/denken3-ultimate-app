@@ -1292,6 +1292,34 @@
       font-size: 12px;
       line-height: 1.45;
     }
+    .d3-map-formula-card {
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: var(--background);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .d3-map-formula-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .d3-map-mini-btn {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-map-mini-btn:active { transform: scale(0.96); }
     .d3-no-scrollbar::-webkit-scrollbar { display: none; }
     .d3-no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     #d3-tree-sheet-backdrop {
@@ -1440,7 +1468,7 @@
 
   <script>
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 09:35 JST';
+    const APP_UPDATED_AT = '2026/12/22 09:46 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -28025,33 +28053,75 @@
       // 21 Cross-subject Bridges / Roads (directed from upstream Theory/Power -> downstream Machine/Law)
       const ROADS = [
         // 理論 → 電力
-        { from: 't-ohm', to: 'p-pctz', color: '#60a5fa', label: 'オームの法則を％表示にすると%Z！' },
-        { from: 't-cap', to: 'p-cab',  color: '#a78bfa', label: 'コンデンサの式がケーブル充電電流に！' },
-        { from: 't-mag', to: 'p-gen',  color: '#fbbf24', label: '電磁誘導で巨大タービン発電機が回る！' },
-        { from: 't-3ph', to: 'p-line', color: '#38bdf8', label: '三相√3がそのまま送電線の電圧降下に！' },
-        { from: 't-pf',  to: 'p-line', color: '#22d3ee', label: '力率改善で送電ロスが1/cos²θに激減！' },
-        { from: 't-pf',  to: 'p-cab',  color: '#22d3ee', label: '共振・リアクタンスがフェランチ対策へ！' },
+        { from: 't-ohm', to: 'p-pctz', color: '#60a5fa', label: 'オームの法則を％表示にすると%Z！',
+          fromFormula: 'V = I × R [V] ／ Z = V ÷ I [Ω]',
+          toFormula: '%Z = ((I_n × Z) ÷ V_p) × 100 [%] ／ I_s = (100 ÷ %Z) × I_n [A]' },
+        { from: 't-cap', to: 'p-cab',  color: '#a78bfa', label: 'コンデンサの式がケーブル充電電流に！',
+          fromFormula: 'C = (ε × S) ÷ d [F] ／ X_C = 1 ÷ (2π × f × C) [Ω]',
+          toFormula: 'I_c = 2π × f × C × V [A]' },
+        { from: 't-mag', to: 'p-gen',  color: '#fbbf24', label: '電磁誘導で巨大タービン発電機が回る！',
+          fromFormula: 'e = B × ℓ × v [V] ／ e = N × (ΔΦ ÷ Δt) [V]',
+          toFormula: 'P = 9.8 × Q × H × η [kW]' },
+        { from: 't-3ph', to: 'p-line', color: '#38bdf8', label: '三相√3がそのまま送電線の電圧降下に！',
+          fromFormula: 'V_L = √3 × V_p [V] ／ P = √3 × V × I × cosθ [W]',
+          toFormula: 'ΔV = √3 × I × (R × cosθ + X × sinθ) [V] ／ P_L = 3 × I² × R [W]' },
+        { from: 't-pf',  to: 'p-line', color: '#22d3ee', label: '力率改善で送電ロスが1/cos²θに激減！',
+          fromFormula: 'P = √3 × V × I × cosθ [W] ／ I = P ÷ (√3 × V × cosθ) [A]',
+          toFormula: 'P_L = (P² × R) ÷ (V² × cos²θ) [W]' },
+        { from: 't-pf',  to: 'p-cab',  color: '#22d3ee', label: '共振・リアクタンスがフェランチ対策へ！',
+          fromFormula: 'X_L = 2π × f × L [Ω] ／ X_C = 1 ÷ (2π × f × C) [Ω]',
+          toFormula: 'I_c = 2π × f × C × V [A] ／ Z₀ = √(L ÷ C) [Ω]' },
 
         // 理論 → 機械
-        { from: 't-ohm', to: 'm-dc',   color: '#60a5fa', label: '電機子回路 E=V−IaRa はオームの法則そのまま！' },
-        { from: 't-mag', to: 'm-dc',   color: '#f59e0b', label: 'F=BIℓ がそのまま直流機トルク T=KTΦIa に変身！' },
-        { from: 't-mag', to: 'm-ind',  color: '#f59e0b', label: '回転磁界が誘導モーターを回す！' },
-        { from: 't-3ph', to: 'm-ind',  color: '#38bdf8', label: 'Y/Δ結線と√3がそのままV結線＆Y-Δ始動(1/3)へ！' },
-        { from: 't-cap', to: 'm-pe',   color: '#a78bfa', label: 'コンデンサ誘電損が誘電加熱・キャパシタに！' },
-        { from: 't-pf',  to: 'm-sync', color: '#22d3ee', label: '進み/遅れの位相調整が同期調相機(V曲線)に！' },
+        { from: 't-ohm', to: 'm-dc',   color: '#60a5fa', label: '電機子回路 E=V−IaRa はオームの法則そのまま！',
+          fromFormula: 'V = I × R [V] ／ R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω]',
+          toFormula: 'E = V − I_a × R_a [V]' },
+        { from: 't-mag', to: 'm-dc',   color: '#f59e0b', label: 'F=BIℓ がそのまま直流機トルク T=KTΦIa に変身！',
+          fromFormula: 'F = B × I × ℓ [N] ／ e = B × ℓ × v [V]',
+          toFormula: 'T = K_T × Φ × I_a [N·m] ／ E = K_E × Φ × N [V]' },
+        { from: 't-mag', to: 'm-ind',  color: '#f59e0b', label: '回転磁界が誘導モーターを回す！',
+          fromFormula: 'F = B × I × ℓ [N] ／ e = N × (ΔΦ ÷ Δt) [V]',
+          toFormula: 'N_s = (120 × f) ÷ p [min⁻¹] ／ N = N_s × (1 − s) [min⁻¹]' },
+        { from: 't-3ph', to: 'm-ind',  color: '#38bdf8', label: 'Y/Δ結線と√3がそのままV結線＆Y-Δ始動(1/3)へ！',
+          fromFormula: 'V_L = √3 × V_p [V] ／ I_L = √3 × I_p [A]',
+          toFormula: 'P_v = √3 × P_1 [kVA] ／ 利用率 = √3 ÷ 2' },
+        { from: 't-cap', to: 'm-pe',   color: '#a78bfa', label: 'コンデンサ誘電損が誘電加熱・キャパシタに！',
+          fromFormula: 'C = (ε × S) ÷ d [F] ／ W = ½ × C × V² [J]',
+          toFormula: 'W_d = ω × C × V² × tanδ [W]' },
+        { from: 't-pf',  to: 'm-sync', color: '#22d3ee', label: '進み/遅れの位相調整が同期調相機(V曲線)に！',
+          fromFormula: 'P = V × I × cosθ [W] ／ Q = V × I × sinθ [var]',
+          toFormula: 'ε = p × cosθ + q × sinθ [%]' },
 
         // 電力 → 機械 / 法規
-        { from: 'p-pctz', to: 'm-sync', color: '#f43f5e', label: '電力の%Zが機械では短絡比 K=100/%Zs に変身！' },
-        { from: 'p-pctz', to: 'l-pas',  color: '#f43f5e', label: '短絡・波及事故を敷地入口のPASで食い止める！' },
-        { from: 'p-cab',  to: 'l-ins',  color: '#a78bfa', label: 'ケーブル充電電流＆絶縁破壊から耐力試験(1.5倍)へ！' },
-        { from: 'p-line', to: 'l-pf',   color: '#34d399', label: '送電ロス削減の実戦計算が法規のQc=P(tan₁−tan₂)！' },
-        { from: 'p-gen',  to: 'l-pf',   color: '#34d399', label: '発電所の稼働・効率が需要率・負荷率・不等率へ！' },
+        { from: 'p-pctz', to: 'm-sync', color: '#f43f5e', label: '電力の%Zが機械では短絡比 K=100/%Zs に変身！',
+          fromFormula: 'I_s = (100 ÷ %Z) × I_n [A]',
+          toFormula: 'K = 100 ÷ %Z_s' },
+        { from: 'p-pctz', to: 'l-pas',  color: '#f43f5e', label: '短絡・波及事故を敷地入口のPASで食い止める！',
+          fromFormula: 'I_s = (100 ÷ %Z) × I_n [A] ／ %Z₂ = %Z₁ × (P₂ ÷ P₁) [%]',
+          toFormula: '速報 ≦ 24 [時間] ／ 詳報 ≦ 30 [日]' },
+        { from: 'p-cab',  to: 'l-ins',  color: '#a78bfa', label: 'ケーブル充電電流＆絶縁破壊から耐力試験(1.5倍)へ！',
+          fromFormula: 'I_c = 2π × f × C × V [A]',
+          toFormula: 'E_m = V_n × (1.15 ÷ 1.1) [V] ／ E_t = 1.5 × E_m [V]' },
+        { from: 'p-line', to: 'l-pf',   color: '#34d399', label: '送電ロス削減の実戦計算が法規のQc=P(tan₁−tan₂)！',
+          fromFormula: 'P_L = (P² × R) ÷ (V² × cos²θ) [W]',
+          toFormula: 'Q_c = P × (tanθ₁ − tanθ₂) [kvar]' },
+        { from: 'p-gen',  to: 'l-pf',   color: '#34d399', label: '発電所の稼働・効率が需要率・負荷率・不等率へ！',
+          fromFormula: 'P = 9.8 × Q × H × η [kW] ／ η = η₁ + (1 − η₁) × η₂',
+          toFormula: '不等率 = 各最大の和 ÷ 合成最大' },
 
         // 機械 → 法規
-        { from: 'm-dc',   to: 'l-gnd',  color: '#10b981', label: '変圧器の高低圧混触をB種接地（混触防止板）で守る！' },
-        { from: 'm-ind',  to: 'l-ins',  color: '#10b981', label: '三相/単相の結線方式で対地電圧→絶縁抵抗(0.1/0.2MΩ)が決まる！' },
-        { from: 'm-dc',   to: 'l-pf',   color: '#10b981', label: '変圧器の鉄損は24時間発生→法規の全日効率へ！' },
-        { from: 'm-pe',   to: 'l-pas',  color: '#ec4899', label: '太陽光インバータ(PCS)の単独運転防止＆サイバー法規！' }
+        { from: 'm-dc',   to: 'l-gnd',  color: '#10b981', label: '変圧器の高低圧混触をB種接地（混触防止板）で守る！',
+          fromFormula: 'E = V − I_a × R_a [V] ／ E_1 ÷ E_2 = N_1 ÷ N_2',
+          toFormula: 'R_B ≦ 150 ÷ I_g [Ω] ／ R_p = (R_D × R_h) ÷ (R_D + R_h) [Ω]' },
+        { from: 'm-ind',  to: 'l-ins',  color: '#10b981', label: '三相/単相の結線方式で対地電圧→絶縁抵抗(0.1/0.2MΩ)が決まる！',
+          fromFormula: 'V_L = √3 × V_p [V] ／ P_v = √3 × P_1 [kVA]',
+          toFormula: '対地150V以下 ≧ 0.1 [MΩ] ／ 300V以下 ≧ 0.2 [MΩ] ／ 300V超 ≧ 0.4 [MΩ]' },
+        { from: 'm-dc',   to: 'l-pf',   color: '#10b981', label: '変圧器の鉄損は24時間発生→法規の全日効率へ！',
+          fromFormula: 'P_i = m² × P_cn [W]',
+          toFormula: '全鉄損 = P_i × 24 [kW·h]' },
+        { from: 'm-pe',   to: 'l-pas',  color: '#ec4899', label: '太陽光インバータ(PCS)の単独運転防止＆サイバー法規！',
+          fromFormula: 'V_o = E ÷ (1 − α) [V]',
+          toFormula: 'P_PV ≧ 10 [kW] ／ 選任不要上限 = 50 [kW]' }
       ];
 
       let treeUi = {
@@ -28119,7 +28189,7 @@
               if (!visDown.has(r.to)) {
                 visDown.add(r.to);
                 const toTown = getTown(r.to);
-                if (toTown) downstream.push({ town: toTown, via: r.label, direct: cur === startId, dir: 'down' });
+                if (toTown) downstream.push({ town: toTown, via: r.label, formula: r.toFormula || toTown.formula, direct: cur === startId, dir: 'down' });
                 qDown.push(r.to);
               }
             }
@@ -28137,7 +28207,7 @@
               if (!visUp.has(r.from)) {
                 visUp.add(r.from);
                 const fromTown = getTown(r.from);
-                if (fromTown) upstream.push({ town: fromTown, via: r.label, direct: cur === startId, dir: 'up' });
+                if (fromTown) upstream.push({ town: fromTown, via: r.label, formula: r.fromFormula || fromTown.formula, direct: cur === startId, dir: 'up' });
                 qUp.push(r.from);
               }
             }
@@ -28396,6 +28466,35 @@
         `;
       }
 
+      function renderLinkedFormulaCard(lk) {
+        const rm = REGION[lk.town.subj];
+        const eq = lk.formula || lk.town.formula;
+        const nbHtml = (typeof window.renderNotebookFormula === 'function')
+          ? window.renderNotebookFormula(eq, {
+              title: `${lk.town.icon} ${lk.town.subj}・${lk.town.name} の繋がる公式`,
+              note: `${lk.dir === 'up' ? '🌱' : '🔄'} ${lk.via}`,
+              compact: true,
+              accent: rm.accent
+            })
+          : `<div class="p-2 rounded-lg bg-slate-950 border border-amber-400/40 text-xs font-mono text-amber-200">${esc(eq)}</div>`;
+        return `
+          <div class="d3-map-formula-card">
+            <div class="d3-map-formula-card-head">
+              <div style="display:flex;align-items:center;gap:5px;min-width:0;flex:1;">
+                <span class="d3-map-subj-pill d3-solid-btn" style="background:${rm.pillBg}">${lk.dir === 'up' ? '⬅️土台' : '➡️次'}</span>
+                <span style="font-size:14px;line-height:1;flex-shrink:0;">${lk.town.icon}</span>
+                <span style="font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${lk.town.subj}・${esc(lk.town.name)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+                <button type="button" onclick="D3TREE.launchFormula('${lk.town.id}')" class="d3-map-mini-btn">📐公式</button>
+                <button type="button" onclick="D3TREE.selectTown('${lk.town.id}')" class="d3-sheet-move">移動</button>
+              </div>
+            </div>
+            ${nbHtml}
+          </div>
+        `;
+      }
+
       function renderGlanceCard() {
         const selId = treeUi.selectedTownId;
         if (!selId) {
@@ -28403,8 +28502,8 @@
             <div class="d3-map-glance-card">
               <div class="text-xs font-extrabold text-cyan-300">👆 地図上の「町（丸いピン）」をどれかタップしてみて！</div>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">
-                ・<strong class="text-[var(--foreground)]">⚡理論・🗼電力の町</strong>をタップ → それが<strong class="text-[var(--foreground)]">⚙️機械・⚖️法規のどこに繋がるか</strong>道が光る！<br/>
-                ・<strong class="text-[var(--foreground)]">⚙️機械・⚖️法規の町</strong>をタップ → 解くために必要な<strong class="text-[var(--foreground)]">⚡理論・🗼電力の土台</strong>が光る！
+                ・<strong class="text-[var(--foreground)]">⚡理論・🗼電力の町</strong>をタップ → それが<strong class="text-[var(--foreground)]">⚙️機械・⚖️法規のどの公式に繋がるか</strong>道が光る！<br/>
+                ・<strong class="text-[var(--foreground)]">⚙️機械・⚖️法規の町</strong>をタップ → 解くために必要な<strong class="text-[var(--foreground)]">⚡理論・🗼電力の土台公式</strong>が光る！
               </p>
             </div>
           `;
@@ -28415,49 +28514,62 @@
         const rm = REGION[t.subj];
         const g = getConnectedGraph(selId);
         const prog = getTownProgress(t);
+        const directUp = g.upstream.filter(x => x.direct);
+        const indirectUp = g.upstream.filter(x => !x.direct);
+        const directDown = g.downstream.filter(x => x.direct);
+        const indirectDown = g.downstream.filter(x => !x.direct);
+        const selfNbHtml = (typeof window.renderNotebookFormula === 'function')
+          ? window.renderNotebookFormula(t.formula, {
+              title: `${t.icon} 選んだ町（${t.subj}・${t.name}）の代表公式`,
+              compact: true,
+              accent: rm.accent
+            })
+          : `<div class="p-2 rounded-lg bg-slate-950 border border-amber-400/40 text-xs font-mono text-amber-200">${esc(t.formula)}</div>`;
 
         return `
           <div class="d3-map-glance-card">
             <div class="d3-map-glance-head">
-              <div class="flex items-center gap-2 min-w-0 flex-1">
-                <span class="text-2xl leading-none shrink-0">${t.icon}</span>
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+                <span style="font-size:24px;line-height:1;flex-shrink:0;">${t.icon}</span>
+                <div style="min-width:0;flex:1;">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;">
                     <span class="d3-map-subj-pill d3-solid-btn" style="background:${rm.pillBg}">${t.subj}</span>
-                    <span class="text-sm font-extrabold text-[var(--foreground)] truncate">${esc(t.name)}</span>
-                    ${prog.lit ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50">💡済</span>` : ''}
+                    <span style="font-size:14px;font-weight:900;">${esc(t.name)}</span>
+                    ${prog.lit ? `<span class="d3-map-pill-stat" style="padding:1px 6px;font-size:10px;">💡済</span>` : ''}
                   </div>
-                  <div class="text-[11.5px] text-[var(--muted-foreground)] mt-0.5 leading-snug">${esc(t.oneLine)}</div>
+                  <div style="font-size:11.5px;color:var(--muted-foreground);margin-top:2px;line-height:1.4;">${esc(t.oneLine)}</div>
                 </div>
               </div>
-              <button type="button" onclick="D3TREE.openDetail('${t.id}')" class="d3-map-launch-btn">公式＆出撃 ▶</button>
+              <button type="button" onclick="D3TREE.openDetail('${t.id}')" class="d3-map-launch-btn">詳細＆出撃 ▶</button>
             </div>
 
-            <div class="pt-2 border-t border-[var(--border)] space-y-2 text-xs">
-              ${g.upstream.length > 0 ? `
-                <div class="space-y-1">
-                  <div class="font-extrabold text-cyan-300">⬅️ これを解くための「土台（元になる町）」：</div>
-                  <div class="d3-map-chip-wrap">
-                    ${g.upstream.map(u => `
-                      <button type="button" onclick="D3TREE.selectTown('${u.town.id}')" class="d3-map-chip">
-                        <span>${u.town.icon}</span>
-                        <span class="d3-map-subj-pill d3-solid-btn" style="background:${REGION[u.town.subj].pillBg}">${u.town.subj}</span>
-                        <span>${esc(u.town.name)}</span>
-                      </button>
-                    `).join('')}
-                  </div>
+            <!-- Selected Town Formula -->
+            ${selfNbHtml}
+
+            <div style="padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;font-size:12px;">
+              ${directUp.length > 0 ? `
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div class="font-extrabold text-cyan-300">⬅️ これを解くための「土台の公式（元になる町）」：</div>
+                  ${directUp.map(renderLinkedFormulaCard).join('')}
                 </div>
               ` : ''}
 
-              ${g.downstream.length > 0 ? `
-                <div class="space-y-1">
-                  <div class="font-extrabold text-amber-300">➡️ これを覚えると繋がる「次の町（機械・法規など）」：</div>
+              ${directDown.length > 0 ? `
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div class="font-extrabold text-amber-300">➡️ これを覚えると繋がる「次の公式（機械・法規など）」：</div>
+                  ${directDown.map(renderLinkedFormulaCard).join('')}
+                </div>
+              ` : ''}
+
+              ${(indirectUp.length > 0 || indirectDown.length > 0) ? `
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <div style="font-size:11.5px;font-weight:800;color:var(--muted-foreground);">🗺️ さらに繋がる2段階先の町（タップで公式表示）：</div>
                   <div class="d3-map-chip-wrap">
-                    ${g.downstream.map(d => `
-                      <button type="button" onclick="D3TREE.selectTown('${d.town.id}')" class="d3-map-chip">
-                        <span>${d.town.icon}</span>
-                        <span class="d3-map-subj-pill d3-solid-btn" style="background:${REGION[d.town.subj].pillBg}">${d.town.subj}</span>
-                        <span>${esc(d.town.name)}</span>
+                    ${[...indirectUp, ...indirectDown].map(x => `
+                      <button type="button" onclick="D3TREE.selectTown('${x.town.id}')" class="d3-map-chip">
+                        <span>${x.town.icon}</span>
+                        <span class="d3-map-subj-pill d3-solid-btn" style="background:${REGION[x.town.subj].pillBg}">${x.town.subj}</span>
+                        <span>${esc(x.town.name)}</span>
                       </button>
                     `).join('')}
                   </div>
@@ -28512,19 +28624,11 @@
                 <div style="font-size:12px;line-height:1.55;">${escRuby(t.oneLine)}</div>
               </div>
 
-              <!-- 3. Direct Bridges & Why They Connect -->
+              <!-- 3. Direct Bridges with Connected Handwritten Formulas -->
               ${directLinks.length > 0 ? `
-                <div style="display:flex;flex-direction:column;gap:6px;">
-                  <div class="text-xs font-extrabold text-cyan-300">🛣️ この町から伸びる「つながりの理由」：</div>
-                  ${directLinks.map(lk => `
-                    <div class="d3-map-link-row">
-                      <span style="min-width:0;flex:1;">
-                        <span class="d3-map-subj-pill d3-solid-btn" style="background:${REGION[lk.town.subj].pillBg};margin-right:4px;">${lk.dir === 'up' ? '⬅️土台' : '➡️次'}</span>
-                        ${lk.town.icon} <strong>${lk.town.subj}・${esc(lk.town.name)}</strong>：${esc(lk.via)}
-                      </span>
-                      <button type="button" onclick="D3TREE.selectTown('${lk.town.id}')" class="d3-sheet-move">移動</button>
-                    </div>
-                  `).join('')}
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  <div class="text-xs font-extrabold text-cyan-300">🛣️ この町から繋がる公式＆理由（全${directLinks.length}本）：</div>
+                  ${directLinks.map(renderLinkedFormulaCard).join('')}
                 </div>
               ` : ''}
 
