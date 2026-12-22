@@ -1468,6 +1468,49 @@
       width: 2px;
       background: linear-gradient(to bottom, #38bdf8, #f59e0b, #10b981);
     }
+    .d3-town-fm-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: left;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-town-fm-toggle {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0c4a6e;
+    }
+    .d3-town-fm-toggle:active { transform: scale(0.985); }
+    .d3-town-fm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .d3-town-fm-item {
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .d3-town-fm-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
     /* ===== 🔥 Drive実測593問 出題数ランキング優先学習 (D3FREQ) ===== */
     .d3-freq-wrap { display: flex; flex-direction: column; gap: 10px; max-width: 680px; margin: 0 auto; }
     .d3-freq-hero {
@@ -1749,7 +1792,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 19:29 JST';
+    const APP_UPDATED_AT = '2026/12/22 19:50 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -29397,20 +29440,20 @@
           formula: 'R = (R₁ × R₂) ÷ (R₁ + R₂) [Ω] ／ I = V₀ ÷ (R₀ + R_L) [A]',
           unitLine: 'R₁, R₂：抵抗[Ω] ／ V₀：開放電圧[V] ／ R₀：内部抵抗[Ω] ／ R_L：負荷抵抗[Ω] ／ I：電流[A]',
           morph: '電気の渋滞（抵抗）と押し出す力（電圧）の原点！電力の%Zも機械の電機子回路も法規の接地分流もここから始まる！',
-          oneLine: '並列はバイパス車線！道が増えるほど合成抵抗は減り、これが全科目の計算土台になる！',
-          fmIds: ['fm-1', 'fm-77', 'fm-57', 'fm-5'], primaryFm: 'fm-1', fmLabel: '和分の積・テブナン',
+          oneLine: '並列はバイパス車線！道が増えるほど合成抵抗は減り、直流回路・計測・トランジスタ増幅の土台になる！',
+          fmIds: ['fm-1', 'fm-77', 'fm-57', 'fm-5', 'fm-61'], primaryFm: 'fm-1', fmLabel: '和分の積・テブナン',
           stageIds: ['1-1', 'P1-1', 'P1-9'], primaryStage: '1-1', questLabel: 'Stage 1-1（直流回路の起動）',
-          quizCategory: '理論', quizPattern: '抵抗|ブリッジ|テブナン|並列|直列|合成|消費電力|ジュール'
+          quizCategory: '理論', quizPattern: '抵抗|ブリッジ|テブナン|並列|直列|合成|消費電力|ジュール|トランジスタ'
         },
         {
           id: 't-cap', subj: '理論', x: 132, y: 80, icon: '🔌', name: '静電・絶縁',
           formula: 'C = (ε × S) ÷ d [F] ／ E = V ÷ d [V/m] ／ W = ½ × C × V² [J]',
           unitLine: 'ε：誘電率[F/m] ／ S：極板面積[m²] ／ d：極板間隔[m] ／ V：電圧[V] ／ C：静電容量[F] ／ E：電界[V/m] ／ W：静電エネルギー[J]',
           morph: '距離 d が近いほど電界 E は強く、静電容量 C は大！これが電力のケーブル充電電流＆法規の絶縁耐力へ直結！',
-          oneLine: '電気をためる2枚板のバケツ＆火花が飛ぶ限界（絶縁破壊）のルール！',
-          fmIds: ['fm-2', 'fm-3', 'fm-4', 'fm-39', 'fm-59'], primaryFm: 'fm-3', fmLabel: '平行板コンデンサ',
+          oneLine: '電気をためる2枚板のバケツ＆火花が飛ぶ限界（絶縁破壊）・電子加速のルール！',
+          fmIds: ['fm-2', 'fm-3', 'fm-4', 'fm-39', 'fm-59', 'fm-62'], primaryFm: 'fm-3', fmLabel: '平行板コンデンサ',
           stageIds: ['1-2', 'P1-1', 'P1-6'], primaryStage: 'P1-6', questLabel: 'Stage P1-6（コンデンサ・静電）',
-          quizCategory: '理論', quizPattern: 'コンデンサ|静電|電界|誘電|クーロン'
+          quizCategory: '理論', quizPattern: 'コンデンサ|静電|電界|誘電|クーロン|電子'
         },
         {
           id: 't-mag', subj: '理論', x: 56, y: 142, icon: '🧲', name: '磁気・誘導',
@@ -29418,9 +29461,9 @@
           unitLine: 'B：磁束密度[T] ／ I：電流[A] ／ ℓ：導体長さ[m] ／ v：速度[m/s] ／ N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s]',
           morph: '磁界×電流で力（モーター）、磁界×速度で電圧（発電機）！機械（モーター4兄弟）の直接の親！',
           oneLine: '磁界×電流で力、磁界×動きで発電！機械（直流機・変圧器・誘導機）は記号が変わるだけ！',
-          fmIds: ['fm-10', 'fm-38', 'fm-37'], primaryFm: 'fm-10', fmLabel: 'フレミング＆電磁誘導',
+          fmIds: ['fm-10', 'fm-38', 'fm-37', 'fm-58'], primaryFm: 'fm-10', fmLabel: 'フレミング＆電磁誘導',
           stageIds: ['1-3', '1-4', 'P1-3'], primaryStage: 'P1-3', questLabel: 'Stage P1-3（磁気・電磁誘導）',
-          quizCategory: '理論', quizPattern: '磁束|電磁誘導|フレミング|インダクタンス|導体'
+          quizCategory: '理論', quizPattern: '磁束|電磁誘導|フレミング|インダクタンス|導体|ソレノイド|コイル'
         },
         {
           id: 't-3ph', subj: '理論', x: 134, y: 144, icon: '🔺', name: '三相√3',
@@ -29437,10 +29480,10 @@
           formula: 'P = V × I × cosθ [W] ／ f₀ = 1 ÷ (2π × √(L × C)) [Hz]',
           unitLine: 'V：電圧[V] ／ I：電流[A] ／ cosθ：力率[無次元] ／ L：インダクタンス[H] ／ C：静電容量[F] ／ f₀：共振周波数[Hz]',
           morph: '生ビールの液体(有効P)と泡(無効Q)＋LとCの共振！送電ロス削減・同期調相機・法規コンデンサ計算に直結！',
-          oneLine: 'ビールの液体(有効P)と泡(無効Q)＆コイルとコンデンサの綱引き（共振）！',
-          fmIds: ['fm-6', 'fm-7', 'fm-9', 'fm-43', 'fm-40', 'fm-41', 'fm-42'], primaryFm: 'fm-9', fmLabel: '交流電力・RLC共振',
+          oneLine: 'ビールの液体(有効P)と泡(無効Q)＆コイルとコンデンサの綱引き（共振・ひずみ波）！',
+          fmIds: ['fm-6', 'fm-7', 'fm-9', 'fm-43', 'fm-40', 'fm-41', 'fm-42', 'fm-60'], primaryFm: 'fm-9', fmLabel: '交流電力・RLC共振',
           stageIds: ['1-4', 'P1-4', 'P1-8'], primaryStage: 'P1-8', questLabel: 'Stage P1-8（交流波形とRLC）',
-          quizCategory: '理論', quizPattern: '力率|有効電力|無効電力|皮相電力|リアクタンス|共振|インピーダンス'
+          quizCategory: '理論', quizPattern: '力率|有効電力|無効電力|皮相電力|リアクタンス|共振|インピーダンス|ひずみ波'
         },
 
         // 🗼 電力の島 (4 towns)
@@ -29459,10 +29502,10 @@
           formula: 'ΔV = √3 × I × (R × cosθ + X × sinθ) [V] ／ P_L = (P² × R) ÷ (V² × cos²θ) [W]',
           unitLine: 'I：線電流[A] ／ R：1線抵抗[Ω] ／ X：1線リアクタンス[Ω] ／ P：送電電力[W] ／ V：線間電圧[V] ／ P_L：送電損失[W]',
           morph: '理論の三相√3と力率cosθをそのまま送電線へ適用！高電圧＆高力率でロスが2乗で激減！',
-          oneLine: '高電圧で送るとロスが1/V²で激減！理論の三相√3と力率をそのまま現場で使う！',
-          fmIds: ['fm-14', 'fm-15', 'fm-16', 'fm-64', 'fm-66'], primaryFm: 'fm-15', fmLabel: '電圧降下・送電損失',
+          oneLine: '高電圧で送るとロスが1/V²で激減！理論の三相√3と力率・安定極限電力をそのまま現場で使う！',
+          fmIds: ['fm-14', 'fm-15', 'fm-16', 'fm-46', 'fm-64', 'fm-66'], primaryFm: 'fm-15', fmLabel: '電圧降下・送電損失',
           stageIds: ['2-2', '2-4', 'P2-2', 'P2-4', 'P2-9'], primaryStage: 'P2-9', questLabel: 'Stage P2-9（電圧降下・力率改善）',
-          quizCategory: '電力', quizPattern: '電圧降下|三相3線|単相3線|送電損失|たるみ|力率|調相'
+          quizCategory: '電力', quizPattern: '電圧降下|三相3線|単相3線|送電損失|たるみ|力率|調相|安定極限'
         },
         {
           id: 'p-pctz', subj: '電力', x: 230, y: 152, icon: '💥', name: '%Z・短絡',
@@ -29491,10 +29534,10 @@
           formula: 'T = K_T × Φ × I_a [N·m] ／ P_i = m² × P_cn [W]',
           unitLine: 'K_T：トルク定数[無次元] ／ Φ：磁束[Wb] ／ I_a：電機子電流[A] ／ P_i：鉄損[W] ／ P_cn：定格銅損[W] ／ m：負荷率[無次元]',
           morph: '理論の F=BIℓ → トルク T=K_TΦI_a、オームの法則 → 電機子回路 E=V−I_aR_a！固定損(鉄損)=変動損(銅損)で効率MAX！',
-          oneLine: '理論の磁気とオームの法則がそのまま直流機・変圧器の式に変身！新しく覚える量は激減！',
-          fmIds: ['fm-23', 'fm-24', 'fm-49'], primaryFm: 'fm-23', fmLabel: '直流機・変圧器効率',
+          oneLine: '理論の磁気とオームの法則がそのまま直流機・回転出力・変圧器の式に変身！新しく覚える量は激減！',
+          fmIds: ['fm-23', 'fm-24', 'fm-25', 'fm-49'], primaryFm: 'fm-23', fmLabel: '直流機・変圧器効率',
           stageIds: ['3-1', 'P3-1', 'P3-6'], primaryStage: '3-1', questLabel: 'Stage 3-1（変圧器・直流機）',
-          quizCategory: '機械', quizPattern: '直流|直巻|分巻|電機子|変圧器|最大効率|鉄損|銅損'
+          quizCategory: '機械', quizPattern: '直流|直巻|分巻|電機子|変圧器|最大効率|鉄損|銅損|トルク'
         },
         {
           id: 'm-ind', subj: '機械', x: 132, y: 310, icon: '🌀', name: '誘導・Y-Δ',
@@ -29520,11 +29563,11 @@
           id: 'm-pe', subj: '機械', x: 132, y: 378, icon: '💻', name: 'パワエレ熱',
           formula: 'V_o = E ÷ (1 − α) [V] ／ W_d = ω × C × V² × tanδ [W]',
           unitLine: 'E：入力直流電圧[V] ／ α：通流率[無次元] ／ V_o：出力電圧[V] ／ ω：角周波数[rad/s] ／ C：静電容量[F] ／ tanδ：誘電正接[無次元]',
-          morph: '理論のダイオード・コンデンサが、高速スイッチのインバータ・チョッパ＆電子レンジ(誘電加熱)へ進化！',
-          oneLine: '理論の半導体・コンデンサが、インバータ・チョッパ・電熱・フィードバック制御へ進化！',
-          fmIds: ['fm-28', 'fm-29', 'fm-51', 'fm-69', 'fm-70', 'fm-71', 'fm-72', 'fm-53'], primaryFm: 'fm-51', fmLabel: 'チョッパ・パワエレ',
+          morph: '理論のダイオード・コンデンサが、高速スイッチのインバータ・チョッパ＆電子レンジ(誘電加熱)・照明へ進化！',
+          oneLine: '理論の半導体・コンデンサが、インバータ・チョッパ・電熱・照明・フィードバック制御へ進化！',
+          fmIds: ['fm-28', 'fm-29', 'fm-51', 'fm-69', 'fm-70', 'fm-71', 'fm-72', 'fm-53', 'fm-27', 'fm-52'], primaryFm: 'fm-51', fmLabel: 'チョッパ・パワエレ',
           stageIds: ['3-3', '3-4', 'P3-4', 'P3-5', 'P3-10'], primaryStage: '3-3', questLabel: 'Stage 3-3（パワエレ・制御）',
-          quizCategory: '機械', quizPattern: 'インバータ|チョッパ|サイリスタ|IGBT|誘電加熱|誘導加熱|PID|フィードバック|論理'
+          quizCategory: '機械', quizPattern: 'インバータ|チョッパ|サイリスタ|IGBT|誘電加熱|誘導加熱|PID|フィードバック|論理|照明|照度|光束'
         },
 
         // ⚖️ 法規の島 (4 towns)
@@ -29805,7 +29848,8 @@
         relayId: 'motor',
         selectedTownId: 't-mag',
         selectedRoadId: null,
-        detailTownId: null
+        detailTownId: null,
+        expandedTownFmId: null
       };
 
       // Pre-compile RegExps & lookup maps once
@@ -29816,6 +29860,15 @@
       });
       const ROAD_BY_ID = {};
       ROADS.forEach(r => { ROAD_BY_ID[r.id] = r; });
+
+      let _fmMapCache = null;
+      function getFormulaObj(fid) {
+        if (!_fmMapCache && typeof getFormulaCatalog === 'function') {
+          _fmMapCache = {};
+          getFormulaCatalog().forEach(f => { _fmMapCache[f.id] = f; });
+        }
+        return (_fmMapCache && _fmMapCache[fid]) || null;
+      }
 
       function getTown(id) { return TOWN_BY_ID[id] || null; }
       function getRoad(id) { return ROAD_BY_ID[id] || null; }
@@ -30007,6 +30060,19 @@
         if (!t) return;
         treeUi.detailTownId = null;
         window.D3NAV.launchFormula(t.primaryFm);
+      }
+
+      function launchFormulaById(fid) {
+        if (!fid) return;
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.detailTownId = null;
+        window.D3NAV.launchFormula(fid);
+      }
+
+      function toggleTownFormulas(townId) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.expandedTownFmId = (treeUi.expandedTownFmId === townId) ? null : townId;
+        renderKeepingScroll();
       }
 
       function launchQuest(townId) {
@@ -30378,6 +30444,8 @@
               <button type="button" onclick="D3TREE.openDetail('${t.id}')" class="d3-map-launch-btn">詳細＆出撃 ▶</button>
             </div>
 
+            ${renderTownAllFormulasSection(t)}
+
             ${inRoads.length > 0 ? `
               <div style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
                 <div class="text-xs font-extrabold text-cyan-300">⬅️ この町を解くための「土台との繋がり」（${inRoads.length}本）：</div>
@@ -30404,6 +30472,49 @@
                     </button>
                   `).join('')}
                 </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function renderTownAllFormulasSection(t) {
+        const fms = (t.fmIds || []).map(getFormulaObj).filter(Boolean);
+        if (!fms.length) return '';
+        const isOpen = treeUi.expandedTownFmId === t.id;
+        const rm = REGION[t.subj];
+        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const masteredCnt = fms.filter(f => !!f20[f.id]).length;
+        return `
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button type="button" onclick="D3TREE.toggleTownFormulas('${t.id}')" class="d3-town-fm-toggle">
+              <span>📚 この町の全公式を${isOpen ? '閉じる' : '見る'}（全${fms.length}本${masteredCnt > 0 ? `・⭐${masteredCnt}済` : ''}）</span>
+              <span>${isOpen ? '▲' : '▼'}</span>
+            </button>
+            ${isOpen ? `
+              <div class="d3-town-fm-list">
+                ${fms.map((fm, idx) => {
+                  const done = !!f20[fm.id];
+                  const nb = (typeof window.renderNotebookFormula === 'function')
+                    ? window.renderNotebookFormula(fm.fullExpr, {
+                        unitLine: fm.symbols || '',
+                        note: fm.mnemonic || '',
+                        compact: true,
+                        accent: rm.accent
+                      })
+                    : `<div class="p-2 rounded-lg bg-slate-950 text-xs font-mono">${esc(fm.fullExpr)}</div>`;
+                  return `
+                    <div class="d3-town-fm-item">
+                      <div class="d3-town-fm-item-head">
+                        <div style="min-width:0;flex:1;font-size:12px;font-weight:900;line-height:1.35;">
+                          <span style="opacity:0.75;margin-right:4px;">${idx + 1}/${fms.length}</span>${esc(fm.title)}${done ? ' <span style="color:#10b981;">⭐済</span>' : ''}
+                        </div>
+                        <button type="button" onclick="D3TREE.launchFormulaById('${fm.id}')" class="d3-map-mini-btn">📐 ラボ ▶</button>
+                      </div>
+                      ${nb}
+                    </div>
+                  `;
+                }).join('')}
               </div>
             ` : ''}
           </div>
@@ -30447,6 +30558,9 @@
                 <div class="text-xs font-extrabold text-cyan-300">📐 この町の代表公式（手書きノート）</div>
                 ${nbHtml}
               </div>
+
+              <!-- 1.5 All Formulas belonging to this Town (100% of 77 formulas reachable from Map) -->
+              ${renderTownAllFormulasSection(t)}
 
               <!-- 2. One-Line Analogy -->
               <div style="padding:10px 12px;border-radius:12px;background:var(--background);border:1px solid var(--border);">
@@ -30492,7 +30606,7 @@
             <div class="d3-map-header holo-panel">
               <div style="min-width:0;">
                 <h1 class="d3-map-title text-cyan-300">🗺️ 電験ワールドマップ</h1>
-                <p class="d3-map-sub">王道ルート・町・吹き出しをタップで「繋がり方」が見える！</p>
+                <p class="d3-map-sub">全77公式を17の町に完全収録！王道ルート・町・吹き出しをタップ！</p>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                 <span class="d3-map-pill-stat">💡 ${stats.lit}/${stats.total}</span>
@@ -30530,7 +30644,7 @@
 
       return {
         renderView, onTownTap, selectTown, selectRelay, selectRoad, resetSelection, openDetail, closeDetail,
-        launchFormula, launchQuest, launchQuiz,
+        toggleTownFormulas, launchFormula, launchFormulaById, launchQuest, launchQuiz,
         getAllLitStats,
         _getTowns: () => TOWNS,
         _getRoads: () => ROADS,
