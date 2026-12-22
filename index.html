@@ -1134,7 +1134,6 @@
       from { stroke-dashoffset: 28; }
       to { stroke-dashoffset: 0; }
     }
-    .d3-tree-flow,
     .d3-map-road-active {
       stroke-dasharray: 8 6;
       animation: d3TreeFlow 0.95s linear infinite;
@@ -1146,12 +1145,10 @@
     .d3-map-town-ring {
       animation: d3MapTownPulse 1.5s ease-in-out infinite;
     }
-    .d3-tree-node,
     .d3-map-town-pin {
       cursor: pointer;
       transition: opacity 0.2s ease, filter 0.14s ease;
     }
-    .d3-tree-node:hover,
     .d3-map-town-pin:hover {
       filter: brightness(1.12);
     }
@@ -1280,18 +1277,6 @@
       box-shadow: 0 3px 10px rgba(245, 158, 11, 0.32);
     }
     .d3-map-launch-btn:active { transform: scale(0.96); }
-    .d3-map-link-row {
-      padding: 9px 10px;
-      border-radius: 12px;
-      background: var(--background);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      line-height: 1.45;
-    }
     .d3-map-formula-card {
       padding: 9px 10px;
       border-radius: 14px;
@@ -1584,8 +1569,24 @@
   <div id="app" class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-6 pb-28 sm:pb-24 space-y-5"></div>
 
   <script>
+    // =========================================================================
+    // 電験三種 ALL-IN-ONE 学習アプリ — 単一HTMLモジュール目次 (Architecture Map)
+    //   [Save Keys (絶対変更禁止)] kakustudy_denken3_v1 / denken3_grid_quest_v1 / denken3_commute_radio_v2 / denken3_grid_quest_idb
+    //   1. Store / Past Exams (269問) & Card Images (Base64)
+    //   2. window.MUSE_BRIDGE          : AI連携・レポート出力
+    //   3. window.renderNotebookFormula: 手書きノート数式＆単位チップ＆フリガナエンジン
+    //   4. window.D3HAPTIC & Renderers : テーマ・ホーム・ナビ・過去問シミュレータ・解析レポート
+    //   5. window.DOJO                 : バンバン過去問道場（3段階・心理ブースト）
+    //   6. window.FMCOURSE / PCTZ_DOJO : 公式77本・ラボ・数値替え・%Z完全マスター
+    //   7. window.GQ                   : クエストRPG（全57戦・基礎＋過去問ライト・無限周回・迷宮）
+    //   8. window.CR                   : 通勤30分ラジオ（聴了記録＆Lo-Fi BGM）
+    //   9. window.D3NAV                : クエスト・公式・優先過去問 共通ナビゲーション
+    //  10. window.D3FREQ               : Drive実測593問 出題数ランキング優先学習
+    //  11. window.D3TREE               : 4科目ワールドマップ（4島17町・21光る道・繋がり公式）
+    //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
+    // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 10:30 JST';
+    const APP_UPDATED_AT = '2026/12/22 10:40 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -27540,11 +27541,6 @@
     }
     window.copyQuestionForAiChat = copyQuestionForAiChat;
 
-    function renderPersonalCoachWidget() {
-      return '';
-    }
-    window.renderPersonalCoachWidget = renderPersonalCoachWidget;
-
     function getFilteredMistakes() {
       const list = Array.isArray(store.mistakeLog) ? store.mistakeLog : [];
       const cat = ui.mistakeCat || 'すべて';
@@ -28003,6 +27999,90 @@
     }
 
 
+    // ===== 🧭 共通ディープリンク＆検索キャッシュユーティリティ (window.D3NAV) =====
+    window.D3NAV = (function() {
+      function getSearchText(q) {
+        if (!q) return '';
+        if (typeof q._searchText !== 'string') {
+          q._searchText = `${q.question || ''} ${q.explanation || ''}`;
+        }
+        return q._searchText;
+      }
+
+      function launchFormula(fid) {
+        if (fid === 'PCTZ' && typeof window.openPctzMaster === 'function') {
+          window.openPctzMaster('guide');
+          return;
+        }
+        if (fid && typeof openFormulaInLab === 'function') {
+          openFormulaInLab(fid);
+          return;
+        }
+        setTab('formulas');
+      }
+
+      function launchQuest({ subj, primaryStage, stageIds, toastTag }) {
+        if (!window.GQ) return;
+        const stages = window.GQ._getStages ? window.GQ._getStages() : [];
+        const candidates = [primaryStage, ...(stageIds || [])].filter(Boolean);
+        let target = null;
+        for (const sid of candidates) {
+          const st = stages.find(s => s.id === sid);
+          if (st && window.GQ.isStageUnlocked(st)) { target = st; break; }
+        }
+        if (!target) {
+          const areaBySubj = { '理論': [11, 1], '電力': [12, 2], '機械': [13, 3], '法規': [14, 4] }[subj] || [11, 1];
+          const gqSave = window.GQ._getSave ? window.GQ._getSave() : { cleared: {} };
+          for (const aid of areaBySubj) {
+            const areaSts = stages.filter(s => s.area === aid);
+            const nextOpen = areaSts.find(s => !gqSave.cleared[s.id] && window.GQ.isStageUnlocked(s)) || areaSts.find(s => window.GQ.isStageUnlocked(s));
+            if (nextOpen) { target = nextOpen; break; }
+          }
+        }
+        setTab('quest');
+        if (target) {
+          window.GQ.openStage(target.id);
+          if (target.id !== primaryStage) {
+            triggerPraiseToast(`Stage ${primaryStage} は未解放のため、解放済みの Stage ${target.id} を開きました！（全解放モードで直接挑戦もOK）`, toastTag || '⚔️ クエスト出撃');
+            render();
+          }
+        }
+      }
+
+      function launchPrioritizedQuiz({ category, regex, priorityIds, toastMsg, toastTag }) {
+        ui.tab = 'study';
+        ui.studyMode = 'quiz';
+        ui.quizMode = 'all';
+        ui.quizCategory = category;
+        const catQs = (store.questions || []).filter(q => q.category === category);
+        let prio = [];
+        let rest = [];
+        if (Array.isArray(priorityIds)) {
+          const pSet = new Set(priorityIds);
+          prio = priorityIds;
+          rest = catQs.filter(q => !pSet.has(q.id)).map(q => q.id);
+        } else {
+          catQs.forEach(q => {
+            if (regex && regex.test(getSearchText(q))) prio.push(q.id);
+            else rest.push(q.id);
+          });
+          prio = shuffleArray(prio);
+        }
+        ui.quizOrder = [...prio, ...shuffleArray(rest)];
+        ui.quizIndex = 0;
+        ui.quizSelectedChoice = null;
+        ui.quizFillInput = '';
+        ui.quizShowHint = false;
+        ui.quizShowDiagramHint = false;
+        ui.quizResult = null;
+        if (toastMsg) triggerPraiseToast(toastMsg.replace('{n}', String(prio.length)), toastTag || '✍️ 過去問');
+        render();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+      }
+
+      return { getSearchText, launchFormula, launchQuest, launchPrioritizedQuiz };
+    })();
+
     // ===== 🔥 出題数ランキング優先学習（Googleドライブ最新9回・R04上期〜R08上期・実測593問データベース） =====
     window.D3FREQ = (function() {
       const SUBJS = [
@@ -28338,13 +28418,21 @@
         return { key: 'skip', cardCls: 'tier-skip', pillCls: 'd3-freq-pill-skip', label: '⏭️ 後回しOK', bar: '#475569' };
       }
 
+      // Pre-compile RegExps once for fast rendering
+      Object.keys(THEMES).forEach(s => {
+        THEMES[s].forEach(th => {
+          th._re = th.quizPattern ? new RegExp(th.quizPattern) : null;
+          th._reGlobal = th.quizPattern ? new RegExp(th.quizPattern, 'g') : null;
+        });
+      });
+
       function getThemeStats(th, subj) {
         const s = subj || th.subj;
         const catQs = (typeof store !== 'undefined' && store && Array.isArray(store.questions))
           ? store.questions.filter(q => q.category === s)
           : [];
-        const re = th.quizPattern ? new RegExp(th.quizPattern) : null;
-        const matched = re ? catQs.filter(q => re.test(`${q.question || ''} ${q.explanation || ''}`)) : [];
+        const re = th._re;
+        const matched = re ? catQs.filter(q => re.test(window.D3NAV.getSearchText(q))) : [];
         const solved = matched.filter(q => (q.correctCount || 0) > 0).length;
         const pct = matched.length ? Math.round((solved / matched.length) * 100) : 0;
         return { matched, total: matched.length, solved, pct };
@@ -28352,19 +28440,20 @@
 
       function getQuestionFreqInfo(q) {
         if (!q || !THEMES[q.category]) return null;
-        const txt = `${q.question || ''} ${q.explanation || ''}`;
+        if (q._freqInfoCache) return q._freqInfoCache;
+        const txt = window.D3NAV.getSearchText(q);
         let best = null;
         let bestScore = 0;
         THEMES[q.category].forEach(th => {
-          const re = new RegExp(th.quizPattern, 'g');
-          const hits = new Set(txt.match(re) || []).size;
+          const hits = th._reGlobal ? new Set(txt.match(th._reGlobal) || []).size : 0;
           if (hits > bestScore || (hits === bestScore && hits > 0 && best && th.count > best.count)) {
             bestScore = hits;
             best = th;
           }
         });
         if (!best) best = THEMES[q.category][THEMES[q.category].length - 1];
-        return { ...best, subj: q.category, tier: getTier(best) };
+        q._freqInfoCache = { ...best, subj: q.category, tier: getTier(best) };
+        return q._freqInfoCache;
       }
 
       function sortQuestionsByFreq(qs) {
@@ -28442,73 +28531,32 @@
         const th = findThemeById(themeId);
         if (!th) return;
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
-        ui.tab = 'study';
-        ui.studyMode = 'quiz';
-        ui.quizMode = 'all';
-        ui.quizCategory = th.subj;
         const st = getThemeStats(th, th.subj);
-        const matchSet = new Set(st.matched.map(q => q.id));
         const prioSorted = [...st.matched].sort((a, b) => {
           const wA = a.lastResult === 'wrong' ? 0 : ((a.attempts || 0) === 0 ? 1 : 2);
           const wB = b.lastResult === 'wrong' ? 0 : ((b.attempts || 0) === 0 ? 1 : 2);
           return wA - wB;
         }).map(q => q.id);
-        const rest = (store.questions || []).filter(q => q.category === th.subj && !matchSet.has(q.id)).map(q => q.id);
-        ui.quizOrder = [...prioSorted, ...shuffleArray(rest)];
-        ui.quizIndex = 0;
-        ui.quizSelectedChoice = null;
-        ui.quizFillInput = '';
-        ui.quizShowHint = false;
-        ui.quizShowDiagramHint = false;
-        ui.quizResult = null;
-        triggerPraiseToast(`🔥 頻出${th.rank}位「${th.name}」の過去問（${prioSorted.length}問）を先頭にセット！`, `毎回${th.avg}問`);
-        render();
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+        window.D3NAV.launchPrioritizedQuiz({
+          category: th.subj,
+          priorityIds: prioSorted,
+          toastMsg: `🔥 頻出${th.rank}位「${th.name}」の過去問（{n}問）を先頭にセット！`,
+          toastTag: `毎回${th.avg}問`
+        });
       }
 
       function launchThemeQuest(themeId) {
         const th = findThemeById(themeId);
-        if (!th || !window.GQ) return;
+        if (!th) return;
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
-        const stages = window.GQ._getStages ? window.GQ._getStages() : [];
-        const candidates = [th.primaryStage, ...(th.stageIds || [])].filter(Boolean);
-        let target = null;
-        for (const sid of candidates) {
-          const st = stages.find(s => s.id === sid);
-          if (st && window.GQ.isStageUnlocked(st)) { target = st; break; }
-        }
-        if (!target) {
-          const areaBySubj = { '理論': [11, 1], '電力': [12, 2], '機械': [13, 3], '法規': [14, 4] }[th.subj] || [11, 1];
-          const gqSave = window.GQ._getSave ? window.GQ._getSave() : { cleared: {} };
-          for (const aid of areaBySubj) {
-            const areaSts = stages.filter(s => s.area === aid);
-            const nextOpen = areaSts.find(s => !gqSave.cleared[s.id] && window.GQ.isStageUnlocked(s)) || areaSts.find(s => window.GQ.isStageUnlocked(s));
-            if (nextOpen) { target = nextOpen; break; }
-          }
-        }
-        setTab('quest');
-        if (target) {
-          window.GQ.openStage(target.id);
-          if (target.id !== th.primaryStage) {
-            triggerPraiseToast(`Stage ${th.primaryStage} は未解放のため、解放済みの Stage ${target.id} を開きました！`, '🔥 頻出クエスト');
-            render();
-          }
-        }
+        window.D3NAV.launchQuest({ subj: th.subj, primaryStage: th.primaryStage, stageIds: th.stageIds, toastTag: '🔥 頻出クエスト' });
       }
 
       function launchThemeFormula(themeId) {
         const th = findThemeById(themeId);
         if (!th) return;
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
-        if (th.primaryFm === 'PCTZ' && typeof window.openPctzMaster === 'function') {
-          window.openPctzMaster('guide');
-          return;
-        }
-        if (th.primaryFm && typeof openFormulaInLab === 'function') {
-          openFormulaInLab(th.primaryFm);
-          return;
-        }
-        setTab('formulas');
+        window.D3NAV.launchFormula(th.primaryFm);
       }
 
       function renderHomeWidget() {
@@ -28966,38 +29014,61 @@
         detailTownId: null
       };
 
+      // Pre-compile RegExps & town lookup map once
+      const TOWN_BY_ID = {};
+      TOWNS.forEach(t => {
+        TOWN_BY_ID[t.id] = t;
+        t._re = t.quizPattern ? new RegExp(t.quizPattern) : null;
+      });
+
       function getTown(id) {
-        return TOWNS.find(t => t.id === id) || null;
+        return TOWN_BY_ID[id] || null;
       }
 
-      function getTownProgress(town) {
-        const reasons = [];
-        try {
-          const gqSave = (window.GQ && typeof window.GQ._getSave === 'function') ? window.GQ._getSave() : null;
+      function buildProgressMap() {
+        const gqSave = (window.GQ && typeof window.GQ._getSave === 'function') ? window.GQ._getSave() : null;
+        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const solvedByCat = {};
+        if (typeof store !== 'undefined' && store && Array.isArray(store.questions)) {
+          store.questions.forEach(q => {
+            if ((q.correctCount || 0) > 0) {
+              (solvedByCat[q.category] || (solvedByCat[q.category] = [])).push(window.D3NAV.getSearchText(q));
+            }
+          });
+        }
+        const map = {};
+        TOWNS.forEach(town => {
+          const reasons = [];
           if (gqSave && Array.isArray(town.stageIds)) {
             const clearedAny = town.stageIds.some(sid => (gqSave.cleared && gqSave.cleared[sid]) || (gqSave.totalClearsByStage && gqSave.totalClearsByStage[sid] > 0));
             if (clearedAny) reasons.push('⚔️クエスト制覇');
           }
-        } catch (_) {}
-        try {
-          const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
           if (Array.isArray(town.fmIds) && town.fmIds.some(fid => !!f20[fid])) {
             reasons.push('⭐公式習得');
           }
-        } catch (_) {}
-        try {
-          if (typeof store !== 'undefined' && store && Array.isArray(store.questions) && town.quizPattern) {
-            const re = new RegExp(town.quizPattern);
-            const solvedCnt = store.questions.filter(q => q.category === town.quizCategory && (q.correctCount || 0) > 0 && re.test(`${q.question || ''} ${q.explanation || ''}`)).length;
-            if (solvedCnt > 0) reasons.push(`✍️過去問${solvedCnt}問`);
+          const catSolved = solvedByCat[town.quizCategory];
+          if (catSolved && catSolved.length && town._re) {
+            let cnt = 0;
+            for (let i = 0; i < catSolved.length; i++) {
+              if (town._re.test(catSolved[i])) cnt++;
+            }
+            if (cnt > 0) reasons.push(`✍️過去問${cnt}問`);
           }
-        } catch (_) {}
-        return { lit: reasons.length > 0, reasons };
+          map[town.id] = { lit: reasons.length > 0, reasons };
+        });
+        return map;
+      }
+
+      let _renderProgMap = null;
+      function getTownProgress(town) {
+        if (_renderProgMap && _renderProgMap[town.id]) return _renderProgMap[town.id];
+        return buildProgressMap()[town.id] || { lit: false, reasons: [] };
       }
 
       function getAllLitStats() {
+        const pm = _renderProgMap || buildProgressMap();
         let lit = 0;
-        TOWNS.forEach(t => { if (getTownProgress(t).lit) lit++; });
+        TOWNS.forEach(t => { if (pm[t.id] && pm[t.id].lit) lit++; });
         return { lit, total: TOWNS.length };
       }
 
@@ -29112,76 +29183,26 @@
         const t = getTown(townId);
         if (!t) return;
         treeUi.detailTownId = null;
-        const fid = t.primaryFm;
-        if (fid === 'PCTZ' && typeof window.openPctzMaster === 'function') {
-          window.openPctzMaster('guide');
-          return;
-        }
-        if (fid && typeof openFormulaInLab === 'function') {
-          openFormulaInLab(fid);
-          return;
-        }
-        setTab('formulas');
+        window.D3NAV.launchFormula(t.primaryFm);
       }
 
       function launchQuest(townId) {
         const t = getTown(townId);
-        if (!t || !window.GQ) return;
+        if (!t) return;
         treeUi.detailTownId = null;
-        const stages = window.GQ._getStages ? window.GQ._getStages() : [];
-        const candidates = [t.primaryStage, ...(t.stageIds || [])].filter(Boolean);
-        let target = null;
-        for (const sid of candidates) {
-          const st = stages.find(s => s.id === sid);
-          if (st && window.GQ.isStageUnlocked(st)) { target = st; break; }
-        }
-        if (!target) {
-          const areaBySubj = { '理論': [11, 1], '電力': [12, 2], '機械': [13, 3], '法規': [14, 4] }[t.subj] || [11, 1];
-          const gqSave = window.GQ._getSave ? window.GQ._getSave() : { cleared: {} };
-          for (const aid of areaBySubj) {
-            const areaSts = stages.filter(s => s.area === aid);
-            const nextOpen = areaSts.find(s => !gqSave.cleared[s.id] && window.GQ.isStageUnlocked(s)) || areaSts.find(s => window.GQ.isStageUnlocked(s));
-            if (nextOpen) { target = nextOpen; break; }
-          }
-        }
-        setTab('quest');
-        if (target) {
-          window.GQ.openStage(target.id);
-          if (target.id !== t.primaryStage) {
-            triggerPraiseToast(`Stage ${t.primaryStage} は未解放のため、解放済みの Stage ${target.id} を開きました！（全解放モードで直接挑戦もOK）`, '🗺️ 地図出撃');
-            render();
-          }
-        }
+        window.D3NAV.launchQuest({ subj: t.subj, primaryStage: t.primaryStage, stageIds: t.stageIds, toastTag: '🗺️ 地図出撃' });
       }
 
       function launchQuiz(townId) {
         const t = getTown(townId);
         if (!t) return;
         treeUi.detailTownId = null;
-        ui.tab = 'study';
-        ui.studyMode = 'quiz';
-        ui.quizMode = 'all';
-        ui.quizCategory = t.quizCategory;
-        const catQs = (store.questions || []).filter(q => q.category === t.quizCategory);
-        let priority = [];
-        let rest = [];
-        const re = t.quizPattern ? new RegExp(t.quizPattern) : null;
-        catQs.forEach(q => {
-          if (re && re.test(`${q.question || ''} ${q.explanation || ''}`)) priority.push(q.id);
-          else rest.push(q.id);
+        window.D3NAV.launchPrioritizedQuiz({
+          category: t.quizCategory,
+          regex: t._re,
+          toastMsg: `🗺️「${t.name}」に関連する${t.quizCategory}過去問（{n}問）を先頭にセットしました！`,
+          toastTag: '地図から過去問'
         });
-        ui.quizOrder = [...shuffleArray(priority), ...shuffleArray(rest)];
-        ui.quizIndex = 0;
-        ui.quizSelectedChoice = null;
-        ui.quizFillInput = '';
-        ui.quizShowHint = false;
-        ui.quizShowDiagramHint = false;
-        ui.quizResult = null;
-        if (priority.length > 0) {
-          triggerPraiseToast(`🗺️「${t.name}」に関連する${t.quizCategory}過去問（${priority.length}問）を先頭にセットしました！`, '地図から過去問');
-        }
-        render();
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
       }
 
       function renderWorldSvg() {
@@ -29495,8 +29516,9 @@
       }
 
       function renderView() {
+        _renderProgMap = buildProgressMap();
         const stats = getAllLitStats();
-        return `
+        const html = `
           <section class="space-y-2.5 max-w-lg mx-auto">
             <!-- Compact Map Header -->
             <div class="d3-map-header holo-panel">
@@ -29525,6 +29547,8 @@
             ${renderDetailSheet()}
           </section>
         `;
+        _renderProgMap = null;
+        return html;
       }
 
       return {
