@@ -1368,6 +1368,47 @@
       display: inline-block;
       flex-shrink: 0;
     }
+    .d3-map-legend-bar.is-stacked {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      padding: 6px 8px;
+    }
+    .d3-map-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #e2e8f0;
+      line-height: 1.3;
+    }
+    .d3-map-legend-row + .d3-map-legend-row {
+      padding-top: 4px;
+      border-top: 1px solid rgba(51, 65, 85, 0.55);
+    }
+    .d3-legend-tag {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(100, 116, 139, 0.5);
+      color: #94a3b8 !important;
+      font-size: 9px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .d3-line-swatch {
+      width: 15px;
+      height: 0;
+      display: inline-block;
+      flex-shrink: 0;
+      border-top-width: 3px;
+      border-top-style: solid;
+      border-radius: 2px;
+    }
+    .d3-line-swatch.is-dash { border-top-style: dashed; border-top-width: 2.5px; }
+    .d3-line-swatch.is-dot  { border-top-style: dotted; border-top-width: 2.5px; }
     .d3-bridge-card {
       padding: 10px 11px;
       border-radius: 14px;
@@ -2149,7 +2190,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/23 04:42 JST';
+    const APP_UPDATED_AT = '2026/12/23 05:01 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -31589,16 +31630,29 @@
 
         const mapFooterHtml = zoomTown
           ? `
-            <div class="d3-map-legend-bar" style="justify-content:space-between;">
-              <span>👆 公式タップで下に手書き表示（背景タップで閉じる）</span>
-              <span>⭐緑＝習得済（${zoomMasteredCnt}/${zoomFms.length}）</span>
+            <div class="d3-map-legend-bar is-stacked">
+              <div class="d3-map-legend-row" style="justify-content:space-between;">
+                <span class="d3-map-legend-dot"><span class="d3-line-swatch is-dash" style="border-color:#fde047;"></span>選択中の公式</span>
+                <span class="d3-map-legend-dot"><span class="d3-line-swatch" style="border-color:${REGION[zoomTown.subj].stroke};"></span>この機器の公式</span>
+                <span>⭐緑枠＝習得済(${zoomMasteredCnt}/${zoomFms.length})</span>
+              </div>
             </div>
           `
           : `
-            <div class="d3-map-legend-bar">
-              <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#f59e0b;"></span>🔄公式そのまま変身</span>
-              <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#38bdf8;"></span>⚙️仕組みの応用</span>
-              <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#10b981;"></span>🛡️安全・法規</span>
+            <div class="d3-map-legend-bar is-stacked">
+              <div class="d3-map-legend-row">
+                <span class="d3-legend-tag">系統線</span>
+                <span class="d3-map-legend-dot"><span class="d3-line-swatch" style="border-color:#5eead4;"></span>電気の流れ(送配電)</span>
+                <span class="d3-map-legend-dot"><span class="d3-line-swatch" style="border-color:#4ade80;"></span>接地線(アース⏚)</span>
+                <span class="d3-map-legend-dot"><span class="d3-line-swatch is-dot" style="border-color:#818cf8;"></span>基礎理論(土台)</span>
+              </div>
+              <div class="d3-map-legend-row">
+                <span class="d3-legend-tag">つながり線</span>
+                <span class="d3-map-legend-dot"><span class="d3-line-swatch" style="border-color:#f59e0b;"></span>公式変身</span>
+                <span class="d3-map-legend-dot"><span class="d3-line-swatch" style="border-color:#38bdf8;"></span>仕組み応用</span>
+                <span class="d3-map-legend-dot"><span class="d3-line-swatch" style="border-color:#10b981;"></span>安全・法規</span>
+                <span class="d3-map-legend-dot"><span class="d3-line-swatch is-dash" style="border-color:#94a3b8;"></span>2段階先</span>
+              </div>
             </div>
             ${selTown ? `
               <div class="d3-map-tap-hint">
