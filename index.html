@@ -1760,6 +1760,173 @@
       align-items: center;
       gap: 7px;
     }
+
+    /* =========================================================================
+       💾 SAVE / LOAD / SAFE RESET CENTER (window.D3SAVE) — Offline-Safe 360px CSS
+       ========================================================================= */
+    .d3-save-center {
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 2px solid rgba(56, 189, 248, 0.55) !important;
+    }
+    .d3-save-now-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .d3-save-now-chip {
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .d3-slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .d3-slot-card {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: var(--background);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .d3-slot-card.is-auto {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .d3-slot-card.is-filled {
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+    .d3-slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .d3-slot-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .d3-slot-time {
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted-foreground);
+      font-weight: 700;
+    }
+    .d3-slot-meta {
+      font-size: 11px;
+      color: var(--muted-foreground);
+      line-height: 1.4;
+      font-weight: 700;
+    }
+    .d3-slot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .d3-save-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .d3-save-btn.is-primary {
+      background: linear-gradient(135deg, #34d399, #10b981) !important;
+      border-color: #6ee7b7 !important;
+      color: #022c22 !important;
+      box-shadow: 0 3px 0 #047857;
+    }
+    .d3-save-btn.is-load {
+      background: linear-gradient(135deg, #38bdf8, #3b82f6) !important;
+      border-color: #7dd3fc !important;
+      color: #020617 !important;
+      box-shadow: 0 3px 0 #1d4ed8;
+    }
+    .d3-save-btn.is-amber {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+      border-color: #fde047 !important;
+      color: #0f172a !important;
+      box-shadow: 0 3px 0 #b45309;
+    }
+    .d3-save-btn.is-danger {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(251, 113, 133, 0.7);
+      color: #fb7185;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-save-btn.is-danger {
+      background: #ffe4e6;
+      border-color: #fb7185;
+      color: #be123c;
+    }
+    .d3-save-btn.is-danger-solid {
+      background: linear-gradient(135deg, #f43f5e, #e11d48) !important;
+      border-color: #fda4af !important;
+      color: #ffffff !important;
+      box-shadow: 0 3px 0 #9f1239;
+    }
+    .d3-file-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .d3-code-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .d3-code-input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--foreground);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+    .d3-reset-confirm {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(244, 63, 94, 0.12);
+      border: 2px solid rgba(251, 113, 133, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-reset-confirm {
+      background: #fff1f2;
+      border-color: #f43f5e;
+    }
+
     .d3-map-header-card {
       border-radius: 16px;
       padding: 11px 12px;
@@ -2912,7 +3079,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/23 05:56 JST';
+    const APP_UPDATED_AT = '2026/12/23 06:32 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -10106,7 +10273,8 @@
           sm: store.studyMemory || null,
           rm: store.roadmap || null,
           st: store.stats || null,
-          qd: (store.questions || []).filter(q => (q.attempts || 0) > 0).map(q => [q.id, q.attempts, q.correctCount, q.lastResult]),
+          th: (typeof ui !== 'undefined' && ui && ui.theme) ? ui.theme : (document.documentElement.getAttribute('data-theme') || 'pop'),
+          qd: (store.questions || []).filter(q => (q.attempts || 0) > 0).map(q => [q.id, q.attempts, q.correctCount, q.lastResult, q.guessFlag ? 1 : 0]),
           cd: (store.flashcards || []).filter(c => (c.repetitions || 0) > 0).map(c => [c.id, c.repetitions, c.interval, c.easeFactor])
         };
         return 'D3ALL:' + btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
@@ -10122,21 +10290,25 @@
       if (clean.startsWith('D3ALL:')) {
         try {
           const obj = JSON.parse(decodeURIComponent(escape(atob(clean.slice(6)))));
-          if (obj.gq && window.GQ && window.GQ.applyExternalSave) window.GQ.applyExternalSave(obj.gq);
-          if (obj.rd && window.CR && window.CR.applyExternalSave) window.CR.applyExternalSave(obj.rd);
-          if (obj.dj && typeof obj.dj === 'object') store.dojoStats = obj.dj;
-          if (obj.f20 && typeof obj.f20 === 'object') store.formulaTop20Mastered = obj.f20;
-          if (obj.frv && typeof obj.frv === 'object') store.formulaReverseStats = obj.frv;
-          if (obj.mr && typeof obj.mr === 'object') store.mapRewards = obj.mr;
-          if (Array.isArray(obj.mk)) store.mistakeLog = obj.mk;
-          if (obj.sm) store.studyMemory = obj.sm;
-          if (obj.rm) store.roadmap = obj.rm;
-          if (obj.st) store.stats = { ...store.stats, ...obj.st };
+          // Start from fresh defaults so loading an older/smaller code cleanly replaces state
+          const fresh = structuredClone(DEFAULT_DATA);
+          const defNotes = typeof getDefaultUserNotes === 'function' ? getDefaultUserNotes() : {};
+          fresh.flashcards.forEach(c => { if (!c.userNote && defNotes[c.id]) c.userNote = defNotes[c.id]; });
+          store.questions = fresh.questions;
+          store.flashcards = fresh.flashcards;
+          store.stats = obj.st ? { ...fresh.stats, ...obj.st } : fresh.stats;
+          store.dojoStats = (obj.dj && typeof obj.dj === 'object') ? obj.dj : { totalSolved: 0, totalCorrect: 0, sprintsCompleted: 0, examPasses: 0, bestCombo: 0, luckyBoxes: 0, highWrongCount: 0, guessRightCount: 0, dailySolved: {}, guessIds: [], passedIds: [], previewedIds: [] };
+          store.formulaTop20Mastered = (obj.f20 && typeof obj.f20 === 'object') ? obj.f20 : {};
+          store.formulaReverseStats = (obj.frv && typeof obj.frv === 'object') ? obj.frv : { solved: 0, correct: 0, bestStreak: 0 };
+          store.mapRewards = (obj.mr && typeof obj.mr === 'object') ? obj.mr : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
+          store.mistakeLog = Array.isArray(obj.mk) ? obj.mk : [];
+          store.studyMemory = obj.sm || { modeCounts: { quest: 0, calc: 0, formulas: 0, flashcards: 0, quiz: 0, radio: 0, mistakes: 0 }, timeBuckets: { morning: 0, afternoon: 0, evening: 0, night: 0 }, preferredStyle: 'auto', recentLog: [] };
+          store.roadmap = obj.rm || { step3Checks: { theory: false, power: false, machine: false, law: false }, memo: '', collapsed: false };
           if (Array.isArray(obj.qd)) {
             const byId = new Map(store.questions.map(q => [q.id, q]));
-            obj.qd.forEach(([id, att, cor, lr]) => {
+            obj.qd.forEach(([id, att, cor, lr, gf]) => {
               const q = byId.get(id);
-              if (q) { q.attempts = att; q.correctCount = cor; q.lastResult = lr; }
+              if (q) { q.attempts = att; q.correctCount = cor; q.lastResult = lr; q.guessFlag = !!gf; }
             });
           }
           if (Array.isArray(obj.cd)) {
@@ -10145,6 +10317,13 @@
               const c = byId.get(id);
               if (c) { c.repetitions = rep; c.interval = iv; c.easeFactor = ef; }
             });
+          }
+          if (obj.gq && window.GQ && window.GQ.applyExternalSave) window.GQ.applyExternalSave(obj.gq, { force: true });
+          else if (window.GQ && window.GQ.resetSave) window.GQ.resetSave();
+          if (obj.rd && window.CR && window.CR.applyExternalSave) window.CR.applyExternalSave(obj.rd, { merge: false });
+          else if (window.CR && window.CR.resetSave) window.CR.resetSave();
+          if (obj.th && typeof setAppTheme === 'function') {
+            try { setAppTheme(obj.th, true); } catch (_) {}
           }
           saveStore(true);
           if (typeof render === 'function') render();
@@ -10194,11 +10373,11 @@
     }
     window.pasteAndRestoreFromClipboard = pasteAndRestoreFromClipboard;
 
-    function syncGqToMainStore(gqSaveObj) {
+    function syncGqToMainStore(gqSaveObj, force = false) {
       try {
         if (!store || !gqSaveObj) return;
         store.gqSave = structuredClone(gqSaveObj);
-        saveStore();
+        saveStore(force);
       } catch (_) {}
     }
     window.syncGqToMainStore = syncGqToMainStore;
@@ -10210,11 +10389,11 @@
     }
     window.readGqFromMainStore = readGqFromMainStore;
 
-    function syncRadioToMainStore(radioSaveObj) {
+    function syncRadioToMainStore(radioSaveObj, force = false) {
       try {
         if (!store || !radioSaveObj) return;
         store.radioSave = structuredClone(radioSaveObj);
-        saveStore();
+        saveStore(force);
       } catch (_) {}
     }
     window.syncRadioToMainStore = syncRadioToMainStore;
@@ -10227,24 +10406,29 @@
     window.readRadioFromMainStore = readRadioFromMainStore;
 
     function exportAllBackupJson() {
+      const curTheme = (typeof ui !== 'undefined' && ui && ui.theme) ? ui.theme : (document.documentElement.getAttribute('data-theme') || 'pop');
       const payload = {
         app: 'denken3_all_in_one',
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
+        theme: curTheme,
         store: store,
         gqSave: window.GQ && window.GQ._getSave ? window.GQ._getSave() : (store.gqSave || null),
         radioState: window.CR && window.CR._getPersistPayload ? window.CR._getPersistPayload() : (window.CR && window.CR._getState ? window.CR._getState() : (store.radioSave || null))
       };
+      const now = new Date();
+      const hhmm = String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
+      const fname = `denken3_save_${todayStr()}_${hhmm}.json`;
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `denken3_save_${todayStr()}.json`;
+      a.download = fname;
       document.body.appendChild(a);
       a.click();
       setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (_) {} }, 500);
       if (typeof triggerPraiseToast === 'function') {
-        triggerPraiseToast('💾 全データ（クエスト＋弱点＋学習記録＋ラジオ）を保存しました！', 'denken3_save.json');
+        triggerPraiseToast('💾 全セーブデータ（地図・クエスト・見た目・公式・ラジオ）を保存しました！', fname);
       }
       return payload;
     }
@@ -10493,42 +10677,598 @@
     })();
 
 
-    function applyImportedBackupObject(parsed) {
+    function applyImportedBackupObject(parsed, opts = {}) {
       if (!parsed || typeof parsed !== 'object') return false;
+      const forceWrite = opts.force !== false;
       let restoredAny = false;
-      if (parsed.store && typeof parsed.store === 'object') {
-        if (Array.isArray(parsed.store.flashcards)) store.flashcards = parsed.store.flashcards;
-        if (Array.isArray(parsed.store.questions)) store.questions = parsed.store.questions;
-        if (parsed.store.stats) store.stats = parsed.store.stats;
-        if (Array.isArray(parsed.store.mistakeLog)) store.mistakeLog = parsed.store.mistakeLog;
-        if (parsed.store.studyMemory) store.studyMemory = parsed.store.studyMemory;
-        if (parsed.store.roadmap) store.roadmap = parsed.store.roadmap;
-        if (parsed.store.dojoStats && typeof parsed.store.dojoStats === 'object') store.dojoStats = parsed.store.dojoStats;
-        if (parsed.store.formulaTop20Mastered && typeof parsed.store.formulaTop20Mastered === 'object') store.formulaTop20Mastered = parsed.store.formulaTop20Mastered;
-        if (parsed.store.formulaReverseStats && typeof parsed.store.formulaReverseStats === 'object') store.formulaReverseStats = parsed.store.formulaReverseStats;
-        if (parsed.store.mapRewards && typeof parsed.store.mapRewards === 'object') store.mapRewards = parsed.store.mapRewards;
-        if (parsed.store.radioSave && typeof parsed.store.radioSave === 'object') store.radioSave = parsed.store.radioSave;
-        restoredAny = true;
-      }
-      const gqCandidate = parsed.gqSave || (parsed.cleared ? parsed : null);
-      if (gqCandidate && window.GQ && typeof window.GQ.applyExternalSave === 'function') {
-        window.GQ.applyExternalSave(gqCandidate);
-        restoredAny = true;
-      }
-      const radioCandidate = parsed.radioState || (parsed.store && parsed.store.radioSave) || null;
-      if (radioCandidate && window.CR && typeof window.CR.applyExternalSave === 'function') {
-        if (window.CR.applyExternalSave(radioCandidate)) restoredAny = true;
-      }
-      if (restoredAny) {
-        saveStore();
-        if (typeof triggerPraiseToast === 'function') {
-          triggerPraiseToast('📂 バックアップから全進捗を復元しました！', '復元完了');
+
+      // Support both compact slot snapshots (parsed.compact) and full backup JSON (parsed.store)
+      if (parsed.compact && typeof parsed.compact === 'object') {
+        const c = parsed.compact;
+        const fresh = structuredClone(DEFAULT_DATA);
+        const defNotes = typeof getDefaultUserNotes === 'function' ? getDefaultUserNotes() : {};
+        fresh.flashcards.forEach(fc => { if (!fc.userNote && defNotes[fc.id]) fc.userNote = defNotes[fc.id]; });
+
+        // Merge custom cards/questions if any
+        if (Array.isArray(c.customFcs) && c.customFcs.length) {
+          const defFcIds = new Set(fresh.flashcards.map(x => x.id));
+          c.customFcs.forEach(cf => { if (cf && cf.id && !defFcIds.has(cf.id)) fresh.flashcards.push(structuredClone(cf)); });
         }
-        if (typeof render === 'function') render();
+        if (Array.isArray(c.customQs) && c.customQs.length) {
+          const defQIds = new Set(fresh.questions.map(x => x.id));
+          c.customQs.forEach(cq => { if (cq && cq.id && !defQIds.has(cq.id)) fresh.questions.push(structuredClone(cq)); });
+        }
+
+        if (Array.isArray(c.qd)) {
+          const qById = new Map(fresh.questions.map(q => [q.id, q]));
+          c.qd.forEach(([id, att, cor, lr, gf]) => {
+            const q = qById.get(id);
+            if (q) { q.attempts = att || 0; q.correctCount = cor || 0; q.lastResult = lr || null; q.guessFlag = !!gf; }
+          });
+        }
+        if (Array.isArray(c.cd)) {
+          const cById = new Map(fresh.flashcards.map(fc => [fc.id, fc]));
+          c.cd.forEach(([id, rep, iv, ef, nr, un]) => {
+            const fc = cById.get(id);
+            if (fc) {
+              fc.repetitions = rep || 0;
+              fc.interval = iv || 0;
+              fc.easeFactor = ef || 2.5;
+              if (nr) fc.nextReviewAt = nr;
+              if (typeof un === 'string') fc.userNote = un;
+            }
+          });
+        }
+
+        store.flashcards = fresh.flashcards;
+        store.questions = fresh.questions;
+        store.stats = c.stats ? { ...fresh.stats, ...structuredClone(c.stats) } : fresh.stats;
+        store.mistakeLog = Array.isArray(c.mistakeLog) ? structuredClone(c.mistakeLog) : [];
+        store.studyMemory = c.studyMemory ? structuredClone(c.studyMemory) : { modeCounts: { quest: 0, calc: 0, formulas: 0, flashcards: 0, quiz: 0, radio: 0, mistakes: 0 }, timeBuckets: { morning: 0, afternoon: 0, evening: 0, night: 0 }, preferredStyle: 'auto', recentLog: [] };
+        store.roadmap = c.roadmap ? structuredClone(c.roadmap) : { step3Checks: { theory: false, power: false, machine: false, law: false }, memo: '', collapsed: false };
+        store.dojoStats = c.dojoStats ? structuredClone(c.dojoStats) : { totalSolved: 0, totalCorrect: 0, sprintsCompleted: 0, examPasses: 0, bestCombo: 0, luckyBoxes: 0, highWrongCount: 0, guessRightCount: 0, dailySolved: {}, guessIds: [], passedIds: [], previewedIds: [] };
+        store.formulaTop20Mastered = c.formulaTop20Mastered ? structuredClone(c.formulaTop20Mastered) : {};
+        store.formulaReverseStats = c.formulaReverseStats ? structuredClone(c.formulaReverseStats) : { solved: 0, correct: 0, bestStreak: 0 };
+        store.mapRewards = c.mapRewards ? structuredClone(c.mapRewards) : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
+        store.gqSave = c.gqSave ? structuredClone(c.gqSave) : null;
+        store.radioSave = c.radioState ? structuredClone(c.radioState) : null;
+        restoredAny = true;
+      } else if (parsed.store && typeof parsed.store === 'object') {
+        const fresh = structuredClone(DEFAULT_DATA);
+        store.flashcards = Array.isArray(parsed.store.flashcards) ? structuredClone(parsed.store.flashcards) : fresh.flashcards;
+        store.questions = Array.isArray(parsed.store.questions) ? structuredClone(parsed.store.questions) : fresh.questions;
+        store.stats = parsed.store.stats ? { ...fresh.stats, ...structuredClone(parsed.store.stats) } : fresh.stats;
+        store.mistakeLog = Array.isArray(parsed.store.mistakeLog) ? structuredClone(parsed.store.mistakeLog) : [];
+        store.studyMemory = parsed.store.studyMemory ? structuredClone(parsed.store.studyMemory) : { modeCounts: { quest: 0, calc: 0, formulas: 0, flashcards: 0, quiz: 0, radio: 0, mistakes: 0 }, timeBuckets: { morning: 0, afternoon: 0, evening: 0, night: 0 }, preferredStyle: 'auto', recentLog: [] };
+        store.roadmap = parsed.store.roadmap ? structuredClone(parsed.store.roadmap) : { step3Checks: { theory: false, power: false, machine: false, law: false }, memo: '', collapsed: false };
+        store.dojoStats = (parsed.store.dojoStats && typeof parsed.store.dojoStats === 'object') ? structuredClone(parsed.store.dojoStats) : { totalSolved: 0, totalCorrect: 0, sprintsCompleted: 0, examPasses: 0, bestCombo: 0, luckyBoxes: 0, highWrongCount: 0, guessRightCount: 0, dailySolved: {}, guessIds: [], passedIds: [], previewedIds: [] };
+        store.formulaTop20Mastered = (parsed.store.formulaTop20Mastered && typeof parsed.store.formulaTop20Mastered === 'object') ? structuredClone(parsed.store.formulaTop20Mastered) : {};
+        store.formulaReverseStats = (parsed.store.formulaReverseStats && typeof parsed.store.formulaReverseStats === 'object') ? structuredClone(parsed.store.formulaReverseStats) : { solved: 0, correct: 0, bestStreak: 0 };
+        store.mapRewards = (parsed.store.mapRewards && typeof parsed.store.mapRewards === 'object') ? structuredClone(parsed.store.mapRewards) : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
+        store.radioSave = (parsed.store.radioSave && typeof parsed.store.radioSave === 'object') ? structuredClone(parsed.store.radioSave) : null;
+        restoredAny = true;
+      }
+
+      const themeEarly = parsed.theme || (parsed.compact && parsed.compact.theme) || null;
+      if (restoredAny && themeEarly && typeof APP_THEMES !== 'undefined' && APP_THEMES.some(t => t.id === themeEarly)) {
+        ui.theme = themeEarly;
+        document.documentElement.setAttribute('data-theme', themeEarly);
+        if (typeof _syncThemeMeta === 'function') _syncThemeMeta(themeEarly);
+        try {
+          localStorage.setItem('denken3_skin_v2', themeEarly);
+          localStorage.setItem('kakustudy_theme', themeEarly);
+        } catch (_) {}
+      }
+
+      const gqCandidate = parsed.gqSave || (parsed.compact && parsed.compact.gqSave) || (parsed.cleared ? parsed : null);
+      if (gqCandidate && window.GQ && typeof window.GQ.applyExternalSave === 'function') {
+        window.GQ.applyExternalSave(gqCandidate, { force: forceWrite });
+        restoredAny = true;
+      } else if (restoredAny && window.GQ && typeof window.GQ.resetSave === 'function') {
+        window.GQ.resetSave();
+      }
+
+      const radioCandidate = parsed.radioState || (parsed.compact && parsed.compact.radioState) || (parsed.store && parsed.store.radioSave) || null;
+      if (radioCandidate && window.CR && typeof window.CR.applyExternalSave === 'function') {
+        if (window.CR.applyExternalSave(radioCandidate, { merge: false })) restoredAny = true;
+      } else if (restoredAny && window.CR && typeof window.CR.resetSave === 'function') {
+        window.CR.resetSave();
+      }
+
+      const themeCandidate = parsed.theme || (parsed.compact && parsed.compact.theme) || null;
+      if (restoredAny && themeCandidate && typeof APP_THEMES !== 'undefined' && APP_THEMES.some(t => t.id === themeCandidate)) {
+        ui.theme = themeCandidate;
+        document.documentElement.setAttribute('data-theme', themeCandidate);
+        if (typeof _syncThemeMeta === 'function') _syncThemeMeta(themeCandidate);
+        try {
+          localStorage.setItem('denken3_skin_v2', themeCandidate);
+          localStorage.setItem('kakustudy_theme', themeCandidate);
+        } catch (_) {}
+      }
+
+      if (restoredAny) {
+        saveStore(forceWrite);
+        if (!opts.silent && typeof triggerPraiseToast === 'function') {
+          triggerPraiseToast(opts.toastMsg || '📂 バックアップから全進捗を読み出しました！', opts.toastSub || '復元完了');
+        }
+        if (!opts.skipRender && typeof render === 'function') render();
       }
       return restoredAny;
     }
     window.applyImportedBackupObject = applyImportedBackupObject;
+
+    // ===== 💾 セーブスロット保存・読み出し・安心リセット管理 (window.D3SAVE) =====
+    window.D3SAVE = (function() {
+      const SLOTS_KEY = 'denken3_save_slots_v1';
+      const USER_SLOTS = [
+        { id: 'slot1', icon: '💾', name: 'セーブ枠 1' },
+        { id: 'slot2', icon: '💾', name: 'セーブ枠 2' },
+        { id: 'slot3', icon: '💾', name: 'セーブ枠 3' }
+      ];
+      let resetConfirmOpen = false;
+      let statusBanner = '';
+
+      function formatJstNow() {
+        try {
+          return new Date().toLocaleString('ja-JP', {
+            timeZone: 'Asia/Tokyo',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit'
+          });
+        } catch (_) {
+          return new Date().toISOString().slice(0, 16).replace('T', ' ');
+        }
+      }
+
+      function readSlots() {
+        try {
+          const raw = localStorage.getItem(SLOTS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        } catch (_) {}
+        return {};
+      }
+
+      function writeSlots(obj) {
+        try { localStorage.setItem(SLOTS_KEY, JSON.stringify(obj)); } catch (_) {}
+        // Mirror to IndexedDB so slots survive browser cache pressure
+        try {
+          if (typeof indexedDB !== 'undefined') {
+            const req = indexedDB.open('denken3_grid_quest_idb', 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains('saves')) db.createObjectStore('saves');
+            };
+            req.onsuccess = () => {
+              try {
+                const db = req.result;
+                const tx = db.transaction('saves', 'readwrite');
+                tx.objectStore('saves').put(obj, SLOTS_KEY);
+              } catch (_) {}
+            };
+          }
+        } catch (_) {}
+      }
+
+      function hydrateSlotsFromIdb() {
+        try {
+          if (typeof indexedDB === 'undefined') return;
+          const req = indexedDB.open('denken3_grid_quest_idb', 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('saves')) db.createObjectStore('saves');
+          };
+          req.onsuccess = () => {
+            try {
+              const db = req.result;
+              const tx = db.transaction('saves', 'readonly');
+              const getReq = tx.objectStore('saves').get(SLOTS_KEY);
+              getReq.onsuccess = () => {
+                const idbSlots = getReq.result;
+                if (idbSlots && typeof idbSlots === 'object') {
+                  const local = readSlots();
+                  let changed = false;
+                  Object.keys(idbSlots).forEach(k => {
+                    if (!local[k] && idbSlots[k]) { local[k] = idbSlots[k]; changed = true; }
+                  });
+                  if (changed) {
+                    try { localStorage.setItem(SLOTS_KEY, JSON.stringify(local)); } catch (_) {}
+                    if (typeof render === 'function' && ui.tab === 'manage') render();
+                  }
+                }
+              };
+            } catch (_) {}
+          };
+        } catch (_) {}
+      }
+      setTimeout(hydrateSlotsFromIdb, 200);
+
+      function getCurrentSummary() {
+        const gq = (window.GQ && window.GQ.getSummary) ? window.GQ.getSummary() : { clearedCount: 0, coins: 120, lap: 1, totalClearsAllLaps: 0 };
+        const mapSt = (window.D3TREE && window.D3TREE.getAllLitStats) ? window.D3TREE.getAllLitStats() : { lit: 0, total: 18 };
+        const ul = (window.D3PROG && window.D3PROG.getUnlockState) ? window.D3PROG.getUnlockState() : { questClears: 0, tickets: 0, phase: 0 };
+        const mr = (window.D3PROG && window.D3PROG.ensureRewards) ? window.D3PROG.ensureRewards() : { tickets: 0, unlockedThemes: ['pop', 'paper', 'dark'] };
+        const formulasDone = Object.values((store && store.formulaTop20Mastered) || {}).filter(Boolean).length;
+        const pastCorrect = (store && Array.isArray(store.questions)) ? store.questions.filter(q => (q.correctCount || 0) > 0).length : 0;
+        const radioPlays = (window.CR && window.CR.getSummary) ? window.CR.getSummary().totalPlays : 0;
+        const skinsUnlocked = (typeof APP_THEMES !== 'undefined')
+          ? APP_THEMES.filter(t => t.starter || (mr.unlockedThemes || []).includes(t.id)).length
+          : 3;
+        return {
+          questClears: ul.questClears,
+          mapLit: mapSt.lit,
+          mapTotal: mapSt.total,
+          tickets: mr.tickets || 0,
+          skinsUnlocked,
+          skinsTotal: (typeof APP_THEMES !== 'undefined') ? APP_THEMES.length : 16,
+          formulasDone,
+          pastCorrect,
+          coins: gq.coins || 120,
+          radioPlays,
+          totalReviews: (store && store.stats && store.stats.totalReviews) || 0,
+          theme: (typeof ui !== 'undefined' && ui && ui.theme) ? ui.theme : 'pop'
+        };
+      }
+
+      function hasAnyProgress() {
+        const s = getCurrentSummary();
+        return s.questClears > 0 || s.mapLit > 0 || s.formulasDone > 0 || s.pastCorrect > 0 || s.radioPlays > 0 || s.totalReviews > 0 || s.skinsUnlocked > 3 || s.tickets > 0;
+      }
+
+      function buildCompactSnapshot() {
+        const defQIds = new Set((DEFAULT_DATA.questions || []).map(q => q.id));
+        const defFcIds = new Set((DEFAULT_DATA.flashcards || []).map(c => c.id));
+        const defNotes = typeof getDefaultUserNotes === 'function' ? getDefaultUserNotes() : {};
+        const curTheme = (typeof ui !== 'undefined' && ui && ui.theme) ? ui.theme : (document.documentElement.getAttribute('data-theme') || 'pop');
+        return {
+          app: 'denken3_all_in_one',
+          version: 3,
+          exportedAt: new Date().toISOString(),
+          theme: curTheme,
+          compact: {
+            theme: curTheme,
+            gqSave: window.GQ && window.GQ._getSave ? structuredClone(window.GQ._getSave()) : (store.gqSave || null),
+            radioState: window.CR && window.CR._getPersistPayload ? structuredClone(window.CR._getPersistPayload()) : (store.radioSave || null),
+            stats: structuredClone(store.stats || {}),
+            dojoStats: structuredClone(store.dojoStats || {}),
+            formulaTop20Mastered: structuredClone(store.formulaTop20Mastered || {}),
+            formulaReverseStats: structuredClone(store.formulaReverseStats || {}),
+            mapRewards: structuredClone(store.mapRewards || {}),
+            mistakeLog: structuredClone((store.mistakeLog || []).slice(0, 120)),
+            studyMemory: structuredClone(store.studyMemory || {}),
+            roadmap: structuredClone(store.roadmap || {}),
+            qd: (store.questions || []).filter(q => (q.attempts || 0) > 0 || q.guessFlag).map(q => [q.id, q.attempts || 0, q.correctCount || 0, q.lastResult || null, q.guessFlag ? 1 : 0]),
+            cd: (store.flashcards || []).filter(c => (c.repetitions || 0) > 0 || (c.userNote && c.userNote !== defNotes[c.id])).map(c => [c.id, c.repetitions || 0, c.interval || 0, c.easeFactor || 2.5, c.nextReviewAt || '', c.userNote || '']),
+            customQs: (store.questions || []).filter(q => !defQIds.has(q.id)),
+            customFcs: (store.flashcards || []).filter(c => !defFcIds.has(c.id))
+          }
+        };
+      }
+
+      function saveToSlot(slotId, labelText) {
+        const slots = readSlots();
+        const sum = getCurrentSummary();
+        const defName = slotId === 'auto_backup'
+          ? '自動退避バックアップ'
+          : ((USER_SLOTS.find(u => u.id === slotId) || {}).name || slotId);
+        slots[slotId] = {
+          id: slotId,
+          label: labelText || defName,
+          savedAt: formatJstNow(),
+          ts: Date.now(),
+          summary: sum,
+          snapshot: buildCompactSnapshot()
+        };
+        writeSlots(slots);
+        if (slotId !== 'auto_backup') {
+          statusBanner = `✅「${slots[slotId].label}」に現在のセーブデータを保存しました！（${slots[slotId].savedAt}）`;
+          if (typeof triggerPraiseToast === 'function') {
+            triggerPraiseToast(`💾「${slots[slotId].label}」にセーブデータを保存しました！`, `地図 ${sum.mapLit}/${sum.mapTotal}・${sum.questClears}勝`);
+          }
+          if (typeof render === 'function') render();
+        }
+        return slots[slotId];
+      }
+
+      function loadFromSlot(slotId) {
+        const slots = readSlots();
+        const entry = slots[slotId];
+        if (!entry || !entry.snapshot) {
+          statusBanner = '⚠️ このスロットにはまだデータがありません。';
+          if (typeof render === 'function') render();
+          return false;
+        }
+        // Auto-backup current state before overwriting (unless loading the auto_backup itself!)
+        if (slotId !== 'auto_backup' && hasAnyProgress()) {
+          saveToSlot('auto_backup', '読込直前の自動バックアップ');
+        }
+        const ok = applyImportedBackupObject(entry.snapshot, {
+          force: true,
+          silent: true,
+          skipRender: true
+        });
+        if (ok) {
+          if (window.D3TREE && typeof window.D3TREE.resetSelection === 'function') window.D3TREE.resetSelection();
+          resetConfirmOpen = false;
+          statusBanner = `🎉「${entry.label}」（${entry.savedAt}）を読み出しました！`;
+          if (typeof triggerPraiseToast === 'function') {
+            triggerPraiseToast(`📂「${entry.label}」を読み出しました！`, `${entry.savedAt}`);
+          }
+          if (typeof render === 'function') render();
+        }
+        return ok;
+      }
+
+      function deleteSlot(slotId) {
+        const slots = readSlots();
+        if (!slots[slotId]) return;
+        const lbl = slots[slotId].label || slotId;
+        delete slots[slotId];
+        writeSlots(slots);
+        statusBanner = `🗑️「${lbl}」を削除しました。`;
+        if (typeof render === 'function') render();
+      }
+
+      function toggleResetConfirm(flag) {
+        resetConfirmOpen = typeof flag === 'boolean' ? flag : !resetConfirmOpen;
+        statusBanner = '';
+        if (typeof render === 'function') render();
+      }
+
+      function executeFullReset() {
+        // 1. Always protect existing progress in auto_backup slot BEFORE resetting!
+        const hadProg = hasAnyProgress();
+        if (hadProg) {
+          saveToSlot('auto_backup', 'リセット直前の自動バックアップ');
+        }
+
+        // 1.5 Reset active theme first so ensureRewards() never re-injects previous skin
+        ui.theme = 'pop';
+        document.documentElement.setAttribute('data-theme', 'pop');
+        if (typeof _syncThemeMeta === 'function') _syncThemeMeta('pop');
+        try {
+          localStorage.setItem('denken3_skin_v2', 'pop');
+          localStorage.setItem('kakustudy_theme', 'pop');
+        } catch (_) {}
+
+        // 2. Reset main store cleanly to Day-1 defaults
+        const fresh = structuredClone(DEFAULT_DATA);
+        const defNotes = typeof getDefaultUserNotes === 'function' ? getDefaultUserNotes() : {};
+        fresh.flashcards.forEach(c => { if (!c.userNote && defNotes[c.id]) c.userNote = defNotes[c.id]; });
+        fresh.mistakeLog = [];
+        fresh.studyMemory = {
+          modeCounts: { quest: 0, calc: 0, formulas: 0, flashcards: 0, quiz: 0, radio: 0, mistakes: 0 },
+          timeBuckets: { morning: 0, afternoon: 0, evening: 0, night: 0 },
+          preferredStyle: 'auto',
+          recentLog: []
+        };
+        fresh.roadmap = { step3Checks: { theory: false, power: false, machine: false, law: false }, memo: '', collapsed: false };
+        fresh.dojoStats = {
+          totalSolved: 0, totalCorrect: 0, sprintsCompleted: 0, examPasses: 0,
+          bestCombo: 0, luckyBoxes: 0, highWrongCount: 0, guessRightCount: 0,
+          dailySolved: {}, guessIds: [], passedIds: [], previewedIds: []
+        };
+        fresh.formulaTop20Mastered = {};
+        fresh.formulaReverseStats = { solved: 0, correct: 0, bestStreak: 0 };
+        fresh.mapRewards = {
+          tickets: 0,
+          claimedNodes: {},
+          claimedRows: {},
+          claimedFull: false,
+          unlockedThemes: ['pop', 'paper', 'dark'],
+          unlockAllMode: false,
+          seenPhase: 0,
+          lastGachaSkin: null,
+          recentGrant: null
+        };
+        fresh.gqSave = null;
+        fresh.radioSave = null;
+        store = fresh;
+
+        // 3. Reset Quest RPG (all 7 mirrors + IndexedDB) & Radio
+        if (window.GQ && typeof window.GQ.resetSave === 'function') window.GQ.resetSave();
+        if (window.CR && typeof window.CR.resetSave === 'function') window.CR.resetSave();
+
+        // 4. Reset active theme to default starter 'pop'
+        ui.theme = 'pop';
+        document.documentElement.setAttribute('data-theme', 'pop');
+        if (typeof _syncThemeMeta === 'function') _syncThemeMeta('pop');
+        try {
+          localStorage.setItem('denken3_skin_v2', 'pop');
+          localStorage.setItem('kakustudy_theme', 'pop');
+        } catch (_) {}
+
+        // 5. Force-save fresh store to localStorage + IndexedDB so reload stays at Day-1!
+        saveStore(true);
+
+        // 6. Reset transient UI & jump to ultra-simple Day-1 Home!
+        if (window.D3TREE && typeof window.D3TREE.resetSelection === 'function') window.D3TREE.resetSelection();
+        resetConfirmOpen = false;
+        statusBanner = hadProg
+          ? '🔄 初期状態にリセットしました！（リセット前のデータは「🛡️自動退避バックアップ」に自動保存済みです）'
+          : '🔄 初期状態にリセットしました！';
+        ui.tab = 'dashboard';
+        if (typeof triggerPraiseToast === 'function') {
+          triggerPraiseToast(
+            hadProg ? '🔄 初期状態にリセットしました！（⚙️設定からいつでも元に戻せます）' : '🔄 初期状態にリセットしました！',
+            'Day-1 スタート！'
+          );
+        }
+        if (typeof render === 'function') render();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+        return true;
+      }
+
+      function importFromCodeInput() {
+        const inp = document.getElementById('d3-save-code-input');
+        const raw = String(inp ? inp.value : '').trim();
+        if (!raw) {
+          statusBanner = '⚠️ 読み出したい引継ぎコード（D3ALL:... または GQ1:...）を貼り付けてください。';
+          if (typeof render === 'function') render();
+          return false;
+        }
+        if (hasAnyProgress()) saveToSlot('auto_backup', 'コード読込直前の自動バックアップ');
+        let ok = false;
+        if (raw.startsWith('D3ALL:')) {
+          ok = importFullTransferCode(raw);
+        } else if (raw.startsWith('GQ1:') && window.GQ && window.GQ.importSaveCode) {
+          ok = !!window.GQ.importSaveCode(raw);
+        } else if (raw.startsWith('{')) {
+          try { ok = applyImportedBackupObject(JSON.parse(raw), { force: true }); } catch (_) { ok = false; }
+        }
+        statusBanner = ok
+          ? '🎉 引継ぎコードからセーブデータを読み出しました！'
+          : '⚠️ コード形式が正しくありません（D3ALL:... の全文を貼り付けてください）。';
+        if (typeof render === 'function') render();
+        return ok;
+      }
+
+      function renderSlotCard(meta, entry, isAuto = false) {
+        const s = entry && entry.summary ? entry.summary : null;
+        return `
+          <div class="d3-slot-card ${isAuto ? 'is-auto' : (entry ? 'is-filled' : '')}" data-slot="${meta.id}">
+            <div class="d3-slot-head">
+              <div class="d3-slot-title">
+                <span>${meta.icon}</span>
+                <span>${esc(entry ? entry.label : meta.name)}</span>
+              </div>
+              <span class="d3-slot-time">${entry ? `🕒 ${esc(entry.savedAt)}` : '空き枠'}</span>
+            </div>
+            <div class="d3-slot-meta">
+              ${s
+                ? `⚔️${s.questClears}勝 ／ 🗺️地図 ${s.mapLit}/${s.mapTotal} ／ 🎟️${s.tickets}枚 ／ 🎨${s.skinsUnlocked}/${s.skinsTotal}種 ／ 📐公式${s.formulasDone}本 ／ ✍️過去問${s.pastCorrect}問`
+                : 'まだ保存されていません。「保存」を押すと今の進捗をいつでも戻せるように退避できます。'}
+            </div>
+            <div class="d3-slot-actions">
+              ${entry ? `
+                <button type="button" onclick="D3SAVE.loadFromSlot('${meta.id}')" class="d3-save-btn is-load">
+                  📂 このデータを読み出す
+                </button>
+              ` : ''}
+              ${!isAuto ? `
+                <button type="button" onclick="D3SAVE.saveToSlot('${meta.id}')" class="d3-save-btn is-primary">
+                  💾 ${entry ? '現在データで上書き保存' : 'ここに今の進捗を保存'}
+                </button>
+              ` : ''}
+              ${entry ? `
+                <button type="button" onclick="D3SAVE.deleteSlot('${meta.id}')" class="d3-save-btn" title="この枠を削除" style="padding:7px 9px;">
+                  🗑️
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPanel() {
+        const slots = readSlots();
+        const cur = getCurrentSummary();
+        const autoEntry = slots.auto_backup || null;
+
+        return `
+          <div class="holo-panel d3-save-center" id="d3-save-center">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+              <div>
+                <h2 style="margin:0;font-size:15px;font-weight:900;" class="text-cyan-300">💾 セーブデータ保存・読み出し・リセット</h2>
+                <p style="margin:3px 0 0;font-size:11px;color:var(--muted-foreground);line-height:1.45;">
+                  リセット前に今の進捗を保存しておけば、あとから<strong>1タップで完全復元</strong>できます！
+                </p>
+              </div>
+              <button type="button" onclick="setTab('dashboard')" class="d3-hdr-btn" style="flex-shrink:0;">← ホーム</button>
+            </div>
+
+            <!-- Current Save Summary -->
+            <div class="d3-save-now-bar">
+              <span style="font-size:10.5px;color:var(--muted-foreground);width:100%;">📊 現在のデータ：</span>
+              <span class="d3-save-now-chip">⚔️ ${cur.questClears}勝</span>
+              <span class="d3-save-now-chip">🗺️ ${cur.mapLit}/${cur.mapTotal}完成</span>
+              <span class="d3-save-now-chip">🎟️ ${cur.tickets}枚</span>
+              <span class="d3-save-now-chip">🎨 ${cur.skinsUnlocked}/${cur.skinsTotal}種</span>
+              <span class="d3-save-now-chip">📐 公式${cur.formulasDone}</span>
+              <span class="d3-save-now-chip">🪙 ${cur.coins}</span>
+            </div>
+
+            ${statusBanner ? `
+              <div class="anim-pop" style="padding:9px 11px;border-radius:12px;background:rgba(16,185,129,0.16);border:1.5px solid rgba(52,211,153,0.65);font-size:11.5px;font-weight:800;line-height:1.45;">
+                ${esc(statusBanner)}
+              </div>
+            ` : ''}
+
+            <!-- 1. In-Browser Save Slots (3 User Slots + Automatic Pre-Reset Backup!) -->
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:12px;font-weight:900;">📦 ① アプリ内セーブ枠（リセットしても消えません！）</div>
+              <div class="d3-slot-list">
+                ${autoEntry ? renderSlotCard({ id: 'auto_backup', icon: '🛡️', name: 'リセット直前の自動バックアップ' }, autoEntry, true) : ''}
+                ${USER_SLOTS.map(m => renderSlotCard(m, slots[m.id] || null, false)).join('')}
+              </div>
+            </div>
+
+            <!-- 2. File Save / Load (.json) & Transfer Code (D3ALL:) -->
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
+              <div style="font-size:12px;font-weight:900;">📁 ② 端末ファイル（.json）＆ 引継ぎコードで保存・読み出し</div>
+              <div class="d3-file-grid">
+                <button type="button" onclick="exportAllBackupJson()" class="d3-save-btn is-primary" style="padding:10px 8px;">
+                  💾 ファイル保存(.json)
+                </button>
+                <button type="button" onclick="triggerImportBackupFile()" class="d3-save-btn is-load" style="padding:10px 8px;">
+                  📂 ファイルから読み出す
+                </button>
+              </div>
+              <div class="d3-code-row">
+                <input id="d3-save-code-input" type="text" placeholder="D3ALL:... コードを貼って読み出し" class="d3-code-input" />
+                <button type="button" onclick="D3SAVE.importFromCodeInput()" class="d3-save-btn is-load" style="padding:7px 10px;">📥 読込</button>
+                <button type="button" onclick="copyFullTransferCode()" class="d3-save-btn is-amber" style="padding:7px 10px;">📋 コピー</button>
+              </div>
+            </div>
+
+            <!-- 3. Safe 2-Step Full Reset -->
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
+              <div style="font-size:12px;font-weight:900;" class="text-rose-300">🔄 ③ 一旦リセットして最初からやり直す</div>
+              ${!resetConfirmOpen ? `
+                <button type="button" onclick="D3SAVE.toggleResetConfirm(true)" class="d3-save-btn is-danger" style="width:100%;padding:10px 12px;">
+                  🔄 進捗を一旦リセットして最初から遊ぶ（自動退避つき）
+                </button>
+              ` : `
+                <div class="d3-reset-confirm anim-pop">
+                  <div style="font-size:12px;font-weight:900;line-height:1.45;">
+                    ⚠️ クエスト・地図・チケット・見た目・公式・過去問・ラジオをすべて初期状態（0勝）に戻しますか？
+                  </div>
+                  <div style="font-size:11px;color:var(--muted-foreground);line-height:1.45;">
+                    🛡️ <strong>安心保護：</strong>実行する直前に、現在のデータは自動で<strong>「🛡️ リセット直前の自動バックアップ」</strong>枠に保存されます！いつでも1タップで元に戻せます。
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button type="button" onclick="exportAllBackupJson()" class="d3-save-btn is-amber" style="width:100%;">
+                      💾 念のため端末ファイル(.json)にも保存しておく
+                    </button>
+                    <button type="button" onclick="D3SAVE.executeFullReset()" class="d3-save-btn is-danger-solid" style="flex:1;min-width:160px;padding:10px 12px;">
+                      ⚠️ はい、最初からやり直す
+                    </button>
+                    <button type="button" onclick="D3SAVE.toggleResetConfirm(false)" class="d3-save-btn" style="padding:10px 14px;">
+                      キャンセル
+                    </button>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      return {
+        renderPanel,
+        saveToSlot,
+        loadFromSlot,
+        deleteSlot,
+        toggleResetConfirm,
+        executeFullReset,
+        importFromCodeInput,
+        getCurrentSummary,
+        buildCompactSnapshot,
+        readSlots
+      };
+    })();
 
     function triggerImportBackupFile() {
       const inp = document.createElement('input');
@@ -10541,7 +11281,13 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result || '{}'));
-            const ok = applyImportedBackupObject(parsed);
+            if (window.D3SAVE && typeof window.D3SAVE.saveToSlot === 'function') {
+              const sum = window.D3SAVE.getCurrentSummary();
+              if (sum.questClears > 0 || sum.mapLit > 0 || sum.formulasDone > 0 || sum.pastCorrect > 0) {
+                window.D3SAVE.saveToSlot('auto_backup', 'ファイル読込直前の自動バックアップ');
+              }
+            }
+            const ok = applyImportedBackupObject(parsed, { force: true });
             if (!ok && typeof triggerPraiseToast === 'function') {
               triggerPraiseToast('⚠️ 対応していないセーブファイル形式でした', '確認してください');
             }
@@ -13198,9 +13944,9 @@
           </nav>
 
           ${ui.praiseToast ? `
-            <div class="anim-pop d3-keep-dark" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;background:#020617;border:1.5px solid rgba(34,211,238,0.65);font-size:11.5px;font-weight:800;">
+            <div class="anim-pop d3-keep-dark" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;padding:7px 10px;border-radius:12px;background:#020617;border:1.5px solid rgba(34,211,238,0.65);font-size:11.5px;font-weight:800;">
               <span style="color:#67e8f9 !important;min-width:0;">⚡ ${esc(ui.praiseToast.msg)}</span>
-              <span style="flex-shrink:0;white-space:nowrap;padding:2px 7px;border-radius:7px;background:#fbbf24;color:#0f172a !important;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;">${esc(ui.praiseToast.sub)}</span>
+              <span style="flex-shrink:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 7px;border-radius:7px;background:#fbbf24;color:#0f172a !important;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;">${esc(ui.praiseToast.sub)}</span>
             </div>
           ` : ''}
         </header>
@@ -17450,19 +18196,25 @@
     }
 
     function resetAll() {
+      if (window.D3SAVE && typeof window.D3SAVE.toggleResetConfirm === 'function') {
+        ui.tab = 'manage';
+        window.D3SAVE.toggleResetConfirm(true);
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+        return;
+      }
       if (!confirm('学習履歴と問題データを初期状態に戻しますか？')) return;
       store = structuredClone(DEFAULT_DATA);
-      saveStore();
-      ui.statusMsg = 'データを初期化しました。';
+      saveStore(true);
       render();
     }
 
     function renderManage() {
       return `
         <section class="space-y-4">
+          ${window.D3SAVE && typeof window.D3SAVE.renderPanel === 'function' ? window.D3SAVE.renderPanel() : ''}
           <div>
             <h1 class="text-xl font-bold">問題・設定管理</h1>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">自分の資格試験に合わせてカードや問題を追加・バックアップできます。</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">自分の資格試験に合わせてカードや問題を追加・設定できます。</p>
             <div class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-slate-900/70 border border-cyan-500/40 text-[11px] font-mono text-cyan-300">🕒 アプリ最終更新：${APP_UPDATED_AT}</div>
             <div class="mt-3 holo-panel rounded-2xl p-3.5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -17601,7 +18353,8 @@
             <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
               <h2 class="text-sm font-bold">データ管理</h2>
               <div class="flex flex-wrap gap-2">
-                <button onclick="exportJson()" class="px-3.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold">JSONエクスポート</button>
+                <button onclick="exportAllBackupJson()" class="px-3.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold">💾 全データJSON保存</button>
+                <button onclick="triggerImportBackupFile()" class="px-3.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold">📂 JSONから読み出す</button>
                 <button onclick="resetAll()" class="px-3.5 py-2 rounded-lg border border-[var(--error)] text-[var(--error)] text-xs font-semibold">初期データにリセット</button>
               </div>
             </div>
@@ -25488,7 +26241,7 @@
 
     let save = loadSave();
 
-    function writeIdbBackup(dataObj) {
+    function writeIdbBackup(dataObj, force = false) {
       try {
         if (typeof indexedDB === 'undefined') return;
         const req = indexedDB.open('denken3_grid_quest_idb', 1);
@@ -25504,7 +26257,7 @@
             const getReq = os.get(SAVE_KEY);
             getReq.onsuccess = () => {
               const existing = normalizeSave(getReq.result);
-              if (!existing || saveRichness(dataObj) >= saveRichness(existing)) {
+              if (force || !existing || saveRichness(dataObj) >= saveRichness(existing)) {
                 os.put(dataObj, SAVE_KEY);
               }
             };
@@ -25539,28 +26292,46 @@
       } catch (_) {}
     }
 
-    function persist() {
+    function persist(force = false) {
       const json = JSON.stringify(save);
       try { localStorage.setItem(SAVE_KEY, json); storageOk = true; } catch (_) { storageOk = false; }
-      try { if (typeof window.syncGqToMainStore === 'function') window.syncGqToMainStore(save); } catch (_) {}
+      try { if (typeof window.syncGqToMainStore === 'function') window.syncGqToMainStore(save, force); } catch (_) {}
       try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(SAVE_KEY, json); } catch (_) {}
       try { document.cookie = `denken3_gq_v1=${encodeURIComponent(json)}; max-age=31536000; path=/; SameSite=Lax`; } catch (_) {}
       try { window.name = 'GQ_SAVE:' + json; } catch (_) {}
       try {
-        const code = getSaveCode();
-        if (code && location.protocol !== 'data:' && history && typeof history.replaceState === 'function') {
-          history.replaceState(null, '', '#gq=' + encodeURIComponent(code));
+        if (location.protocol !== 'data:' && history && typeof history.replaceState === 'function') {
+          const isBlank = Object.keys(save.cleared || {}).length === 0 && (save.xp || 0) === 0 && (save.lap || 1) === 1;
+          if (force && isBlank) {
+            history.replaceState(null, '', location.pathname + location.search);
+          } else {
+            const code = getSaveCode();
+            if (code) history.replaceState(null, '', '#gq=' + encodeURIComponent(code));
+          }
         }
       } catch (_) {}
-      writeIdbBackup(save);
+      writeIdbBackup(save, force);
     }
 
-    function applyExternalSave(obj) {
+    function applyExternalSave(obj, opts = {}) {
       const norm = normalizeSave(obj);
       if (!norm) return false;
       save = norm;
-      persist();
-      render();
+      persist(!!opts.force);
+      if (!opts.skipRender) render();
+      return true;
+    }
+
+    function resetSave() {
+      stopTimer();
+      save = { cleared: {}, coins: 120, xp: 0, collection: [], taBest: 0, dungeonBest: 0, freeMode: false, lap: 1, lapHistory: [], totalClearsByStage: {}, choiceMode: 'auto' };
+      ui.screen = 'map';
+      ui.lastReward = null;
+      ui.lastGachaItem = null;
+      ui.lastUnlockedTitle = '';
+      ui.showLapConfirm = false;
+      ui.dg = null;
+      persist(true);
       return true;
     }
 
@@ -28000,7 +28771,7 @@
       _getUi: () => ui,
       _getStages: () => STAGES,
       _getGachaItems: () => GACHA_ITEMS,
-      applyExternalSave, isEphemeralPreview, _getVariants: () => QUEST_VARIANTS, _getStep1Map: () => QUEST_STEP1_MAP, getQuestQuestionTier, _getQuestTierMap: () => QUEST_TIER_MAP
+      applyExternalSave, resetSave, isEphemeralPreview, _getVariants: () => QUEST_VARIANTS, _getStep1Map: () => QUEST_STEP1_MAP, getQuestQuestionTier, _getQuestTierMap: () => QUEST_TIER_MAP
     };
 
     })();
@@ -28241,16 +29012,28 @@
       };
     }
 
-    function saveRadioState(syncMain = true) {
+    function saveRadioState(syncMain = true, force = false) {
       const payload = buildPersistPayload();
       try {
         localStorage.setItem(RADIO_SAVE_KEY, JSON.stringify(payload));
       } catch (_) {}
       if (syncMain) {
         try {
-          if (typeof window.syncRadioToMainStore === 'function') window.syncRadioToMainStore(payload);
+          if (typeof window.syncRadioToMainStore === 'function') window.syncRadioToMainStore(payload, force);
         } catch (_) {}
       }
+    }
+
+    function resetSave() {
+      try { stopRadio(); } catch (_) {}
+      st.listened = [];
+      st.playCounts = {};
+      st.totalPlays = 0;
+      st.dailyPlays = {};
+      st.lastPlayedAt = '';
+      st.idx = 0;
+      saveRadioState(true, true);
+      return true;
     }
 
     function getTrackPlayCount(trackId) {
@@ -28952,7 +29735,7 @@
       selectCourse, setRate, setPitch, setVoiceName, applyVoicePreset, previewVoice,
       toggleBgm, setBgmVol, setPauseSec, copyFullScript, jumpToTrack,
       toggleLoop, toggleShuffle, playRandomNow, togglePlaylist,
-      recordTrackListen, getTrackPlayCount, getSummary, applyExternalSave,
+      recordTrackListen, getTrackPlayCount, getSummary, applyExternalSave, resetSave,
       _getState: () => st, _getPersistPayload: buildPersistPayload, _getCompactSave,
       getPlaylist, getBasePlaylist, estimateMinutes, splitSentences, scoreVoice
     };
