@@ -957,14 +957,12 @@
       color: #0f172a !important;
     }
 
-    /* Keep dark SVG canvases rich dark so all 96 SVGs stay crisp & high-contrast! */
-    html[data-theme="paper"] #app svg,
-    html[data-theme="modern"] #app svg {
+    /* Keep dark SVG canvases rich dark so all SVGs stay crisp & high-contrast! */
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app svg {
       background-color: #0b1324 !important;
       border-color: #334155 !important;
     }
-    html[data-theme="paper"] #app .bg-\[\#071124\],
-    html[data-theme="modern"] #app .bg-\[\#071124\] {
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .bg-\[\#071124\] {
       background-color: #0b1324 !important;
     }
 
@@ -977,38 +975,38 @@
     html[data-theme="modern"] #app .border-slate-700 { border-color: #cbd5e1 !important; }
 
     /* High-contrast ink remapping for light themes (excluding solid saturated buttons & dark keeps) */
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-white:not(.bg-rose-500):not(.bg-rose-600):not(.bg-emerald-500):not(.bg-emerald-600):not(.bg-indigo-500):not(.bg-indigo-600):not(.bg-blue-500):not(.bg-blue-600):not(.bg-sky-500):not(.bg-orange-500):not(.bg-amber-600):not(.bg-cyan-600):not(.bg-purple-600):not(.d3-solid-btn),
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-slate-100,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-slate-200 {
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-white:not(.bg-rose-500):not(.bg-rose-600):not(.bg-emerald-500):not(.bg-emerald-600):not(.bg-indigo-500):not(.bg-indigo-600):not(.bg-blue-500):not(.bg-blue-600):not(.bg-sky-500):not(.bg-orange-500):not(.bg-amber-600):not(.bg-cyan-600):not(.bg-purple-600):not(.d3-solid-btn),
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-slate-100,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-slate-200 {
       color: #0f172a !important;
     }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-slate-300 { color: #334155 !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-slate-400 { color: #475569 !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-cyan-200,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-cyan-300 { color: #0369a1 !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-amber-200,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-amber-300 { color: #b45309 !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-emerald-200,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-emerald-300 { color: #047857 !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-indigo-200,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-indigo-300 { color: #4338ca !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-rose-200,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-rose-300 { color: #be123c !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-purple-200,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-purple-300 { color: #6d28d9 !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .text-orange-300 { color: #c2410c !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-slate-300 { color: #334155 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-slate-400 { color: #475569 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-cyan-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-cyan-300 { color: #0369a1 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-amber-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-amber-300 { color: #b45309 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-emerald-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-emerald-300 { color: #047857 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-indigo-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-indigo-300 { color: #4338ca !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-rose-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-rose-300 { color: #be123c !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-purple-200,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-purple-300 { color: #6d28d9 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .text-orange-300 { color: #c2410c !important; }
 
     /* Keep text inside solid dark/colored badges or buttons readable (even offline) */
     .d3-keep-dark { background-color: #0f172a !important; color: #f8fafc !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .d3-keep-dark,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .d3-keep-dark * { color: #f8fafc !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .d3-keep-dark,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .d3-keep-dark * { color: #f8fafc !important; }
     @media (max-width: 639px) { .d3-desktop-nav { display: none !important; } }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-gradient-to-r.text-slate-950,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-amber-400.text-slate-950,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-cyan-400.text-slate-950,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-emerald-400.text-slate-950,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-indigo-400.text-slate-950,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .bg-rose-400.text-slate-950 { color: #0f172a !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .bg-gradient-to-r.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .bg-amber-400.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .bg-cyan-400.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .bg-emerald-400.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .bg-indigo-400.text-slate-950,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .bg-rose-400.text-slate-950 { color: #0f172a !important; }
 
     /* Reactor hero on light themes */
     html[data-theme="paper"] #app .reactor-hero {
@@ -1023,8 +1021,8 @@
     }
 
     /* Math I / ℓ and Ruby contrast on light themes (crimson I & blue ℓ!) */
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .math-I { color: #b91c1c !important; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .math-ell { color: #0369a1 !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .math-I { color: #b91c1c !important; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .math-ell { color: #0369a1 !important; }
     html[data-theme="paper"] ruby.sym-ruby > rt {
       color: #92400e !important;
       background: #fef3c7 !important;
@@ -1046,6 +1044,730 @@
       border-color: rgba(245, 158, 11, 0.45);
     }
 
+
+    /* =========================================================================
+       🎨 11 NEW GACHA-UNLOCKABLE SKINS (Total 16 Themes!)
+          Light (2): sakura, matcha
+          Dark (9):  forest, sunset, ocean, retro, blueprint, lavender, gold, aurora, neon
+       ========================================================================= */
+
+    /* --- 🌸 SAKURA (Light R) --- */
+    html[data-theme="sakura"] {
+      --background: #fff5f7;
+      --foreground: #2d1420;
+      --card: #ffffff;
+      --border: #fbcfe8;
+      --primary: #db2777;
+      --primary-foreground: #ffffff;
+      --muted-foreground: #7c4d63;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #e11d48;
+      --glow: rgba(219, 39, 119, 0.22);
+      --nav-bg: rgba(255, 250, 252, 0.97);
+      --nav-border: #fbcfe8;
+      --nav-active-bg: #fce7f3;
+      --nav-active-fg: #9d174d;
+      --nav-muted: #8b5c72;
+    }
+    html[data-theme="sakura"] body {
+      background-color: #fff5f7;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 114, 182, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(251, 146, 60, 0.10), transparent 34%);
+    }
+    html[data-theme="sakura"] #bg-electric-canvas { display: none !important; }
+    html[data-theme="sakura"] .holo-panel {
+      background: #ffffff !important;
+      background-image: none !important;
+      border: 2px solid #fbcfe8 !important;
+      box-shadow: 0 4px 0 #f9a8d4, 0 8px 20px -10px rgba(190, 24, 93, 0.14) !important;
+      backdrop-filter: none; -webkit-backdrop-filter: none; color: #2d1420;
+    }
+    html[data-theme="sakura"] .holo-panel::before,
+    html[data-theme="sakura"] .holo-panel::after,
+    html[data-theme="sakura"] .holo-scanner::after { display: none; }
+    html[data-theme="sakura"] .cyber-blueprint { background-image: none !important; }
+    html[data-theme="sakura"] #app :is(.bg-slate-950, .bg-slate-950\/95, .bg-slate-950\/90, .bg-slate-950\/85, .bg-slate-950\/80, .bg-slate-950\/75, .bg-slate-950\/70, .bg-slate-950\/60, .bg-slate-900, .bg-slate-900\/95, .bg-slate-900\/90, .bg-slate-900\/85, .bg-slate-900\/80, .bg-slate-900\/70, .bg-slate-900\/60, .gq-panel, .gq-root .panel):not(svg):not(.d3-keep-dark),
+    html[data-theme="sakura"] #app [class*="from-indigo-950"],
+    html[data-theme="sakura"] #app [class*="from-amber-950"],
+    html[data-theme="sakura"] #app [class*="from-emerald-950"],
+    html[data-theme="sakura"] #app [class*="from-cyan-950"],
+    html[data-theme="sakura"] #app [class*="bg-indigo-950"],
+    html[data-theme="sakura"] #app [class*="bg-amber-950"],
+    html[data-theme="sakura"] #app [class*="bg-emerald-950"],
+    html[data-theme="sakura"] #app [class*="bg-cyan-950"],
+    html[data-theme="sakura"] #app [class*="bg-purple-950"],
+    html[data-theme="sakura"] #app [class*="bg-rose-950"] {
+      background-color: #fff1f5 !important;
+      background-image: none !important;
+      border-color: #fbcfe8 !important;
+      color: #2d1420 !important;
+    }
+    html[data-theme="sakura"] #app .bg-slate-800 { background-color: #fce7f3 !important; }
+    html[data-theme="sakura"] #app .border-slate-800,
+    html[data-theme="sakura"] #app .border-slate-700 { border-color: #f9a8d4 !important; }
+    html[data-theme="sakura"] #app .reactor-hero {
+      background: linear-gradient(135deg, #fff1f5 0%, #fce7f3 100%) !important;
+      border: 2px solid #f472b6 !important;
+      box-shadow: 0 4px 0 #db2777 !important;
+    }
+    html[data-theme="sakura"] ruby.sym-ruby > rt { color: #9d174d !important; background: #fce7f3 !important; border-color: #f472b6 !important; }
+    html[data-theme="sakura"] #app .btn-pulse { background: linear-gradient(180deg, #ec4899 0%, #db2777 100%) !important; color: #ffffff !important; box-shadow: 0 4px 0 #9d174d !important; }
+
+    /* --- 🍵 MATCHA (Light R) --- */
+    html[data-theme="matcha"] {
+      --background: #f1f6ee;
+      --foreground: #14291c;
+      --card: #fbfdf9;
+      --border: #c6dfc0;
+      --primary: #15803d;
+      --primary-foreground: #ffffff;
+      --muted-foreground: #4c6b57;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --glow: rgba(21, 128, 61, 0.22);
+      --nav-bg: rgba(251, 253, 249, 0.97);
+      --nav-border: #c6dfc0;
+      --nav-active-bg: #dcfce7;
+      --nav-active-fg: #166534;
+      --nav-muted: #587662;
+    }
+    html[data-theme="matcha"] body {
+      background-color: #f1f6ee;
+      background-image: radial-gradient(rgba(74, 124, 89, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    html[data-theme="matcha"] #bg-electric-canvas { display: none !important; }
+    html[data-theme="matcha"] .holo-panel {
+      background: #fbfdf9 !important;
+      background-image: none !important;
+      border: 2px solid #c6dfc0 !important;
+      box-shadow: 0 4px 0 #b4d4ad, 0 8px 20px -10px rgba(20, 83, 45, 0.14) !important;
+      backdrop-filter: none; -webkit-backdrop-filter: none; color: #14291c;
+    }
+    html[data-theme="matcha"] .holo-panel::before,
+    html[data-theme="matcha"] .holo-panel::after,
+    html[data-theme="matcha"] .holo-scanner::after { display: none; }
+    html[data-theme="matcha"] .cyber-blueprint { background-image: none !important; }
+    html[data-theme="matcha"] #app :is(.bg-slate-950, .bg-slate-950\/95, .bg-slate-950\/90, .bg-slate-950\/85, .bg-slate-950\/80, .bg-slate-950\/75, .bg-slate-950\/70, .bg-slate-950\/60, .bg-slate-900, .bg-slate-900\/95, .bg-slate-900\/90, .bg-slate-900\/85, .bg-slate-900\/80, .bg-slate-900\/70, .bg-slate-900\/60, .gq-panel, .gq-root .panel):not(svg):not(.d3-keep-dark),
+    html[data-theme="matcha"] #app [class*="from-indigo-950"],
+    html[data-theme="matcha"] #app [class*="from-amber-950"],
+    html[data-theme="matcha"] #app [class*="from-emerald-950"],
+    html[data-theme="matcha"] #app [class*="from-cyan-950"],
+    html[data-theme="matcha"] #app [class*="bg-indigo-950"],
+    html[data-theme="matcha"] #app [class*="bg-amber-950"],
+    html[data-theme="matcha"] #app [class*="bg-emerald-950"],
+    html[data-theme="matcha"] #app [class*="bg-cyan-950"],
+    html[data-theme="matcha"] #app [class*="bg-purple-950"],
+    html[data-theme="matcha"] #app [class*="bg-rose-950"] {
+      background-color: #f0f7ed !important;
+      background-image: none !important;
+      border-color: #c6dfc0 !important;
+      color: #14291c !important;
+    }
+    html[data-theme="matcha"] #app .bg-slate-800 { background-color: #d9ebd4 !important; }
+    html[data-theme="matcha"] #app .border-slate-800,
+    html[data-theme="matcha"] #app .border-slate-700 { border-color: #b4d4ad !important; }
+    html[data-theme="matcha"] #app .reactor-hero {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+      border: 2px solid #22c55e !important;
+      box-shadow: 0 4px 0 #15803d !important;
+    }
+    html[data-theme="matcha"] ruby.sym-ruby > rt { color: #166534 !important; background: #dcfce7 !important; border-color: #4ade80 !important; }
+    html[data-theme="matcha"] #app .btn-pulse { background: linear-gradient(180deg, #22c55e 0%, #15803d 100%) !important; color: #ffffff !important; box-shadow: 0 4px 0 #14532d !important; }
+
+    /* --- 🌲 FOREST (Dark R) --- */
+    html[data-theme="forest"] {
+      --background: #0a1a14; --foreground: #ecfdf5; --card: #122920; --border: #255442;
+      --primary: #34d399; --primary-foreground: #022c22; --muted-foreground: #86b8a5;
+      --success: #4ade80; --warning: #fbbf24; --error: #fb7185; --glow: rgba(52, 211, 153, 0.32);
+      --nav-bg: rgba(9, 24, 18, 0.96); --nav-border: #255442; --nav-active-bg: #34d399; --nav-active-fg: #022c22; --nav-muted: #86b8a5;
+    }
+    html[data-theme="forest"] body { background-color: #0a1a14; background-image: radial-gradient(circle at 18% 10%, rgba(52, 211, 153, 0.14), transparent 40%), radial-gradient(circle at 86% 20%, rgba(163, 230, 53, 0.09), transparent 36%); }
+    html[data-theme="forest"] #bg-electric-canvas { opacity: 0.10; }
+    html[data-theme="forest"] .holo-panel { background: #122920; border: 2px solid #255442; box-shadow: 0 5px 0 #05110c; backdrop-filter: none; }
+    html[data-theme="forest"] .holo-panel::before, html[data-theme="forest"] .holo-panel::after { display: none; }
+
+    /* --- 🌇 SUNSET (Dark SR) --- */
+    html[data-theme="sunset"] {
+      --background: #1c0f16; --foreground: #fff7ed; --card: #2d1822; --border: #6b2d43;
+      --primary: #fb923c; --primary-foreground: #270902; --muted-foreground: #dba4b5;
+      --success: #34d399; --warning: #facc15; --error: #fb7185; --glow: rgba(251, 146, 60, 0.35);
+      --nav-bg: rgba(26, 12, 20, 0.96); --nav-border: #6b2d43; --nav-active-bg: #fb923c; --nav-active-fg: #270902; --nav-muted: #cfa0b0;
+    }
+    html[data-theme="sunset"] body { background-color: #1c0f16; background-image: radial-gradient(circle at 20% 0%, rgba(251, 146, 60, 0.2), transparent 42%), radial-gradient(circle at 85% 15%, rgba(244, 63, 94, 0.16), transparent 38%); }
+    html[data-theme="sunset"] #bg-electric-canvas { opacity: 0.11; }
+    html[data-theme="sunset"] .holo-panel { background: #2d1822; border: 2px solid #6b2d43; box-shadow: 0 5px 0 #12080d; backdrop-filter: none; }
+    html[data-theme="sunset"] .holo-panel::before, html[data-theme="sunset"] .holo-panel::after { display: none; }
+
+    /* --- 🌊 OCEAN (Dark SR) --- */
+    html[data-theme="ocean"] {
+      --background: #061826; --foreground: #e0f2fe; --card: #0c293f; --border: #1e5377;
+      --primary: #38bdf8; --primary-foreground: #041b29; --muted-foreground: #8cc2df;
+      --success: #2dd4bf; --warning: #fbbf24; --error: #fb7185; --glow: rgba(56, 189, 248, 0.34);
+      --nav-bg: rgba(5, 22, 36, 0.96); --nav-border: #1e5377; --nav-active-bg: #2dd4bf; --nav-active-fg: #042f2e; --nav-muted: #82b8d6;
+    }
+    html[data-theme="ocean"] body { background-color: #061826; background-image: radial-gradient(circle at 12% 8%, rgba(45, 212, 191, 0.16), transparent 42%), radial-gradient(circle at 90% 25%, rgba(56, 189, 248, 0.16), transparent 40%); }
+    html[data-theme="ocean"] #bg-electric-canvas { opacity: 0.14; }
+    html[data-theme="ocean"] .holo-panel { background: #0c293f; border: 2px solid #1e5377; box-shadow: 0 5px 0 #030e18; backdrop-filter: none; }
+    html[data-theme="ocean"] .holo-panel::before, html[data-theme="ocean"] .holo-panel::after { display: none; }
+
+    /* --- 👾 RETRO 8-BIT (Dark SR) --- */
+    html[data-theme="retro"] {
+      --background: #141028; --foreground: #f8fafc; --card: #211a42; --border: #5b48b5;
+      --primary: #facc15; --primary-foreground: #1e1b4b; --muted-foreground: #b8aee8;
+      --success: #4ade80; --warning: #facc15; --error: #ff4d6d; --glow: rgba(250, 204, 21, 0.32);
+      --nav-bg: rgba(18, 13, 38, 0.97); --nav-border: #5b48b5; --nav-active-bg: #facc15; --nav-active-fg: #141028; --nav-muted: #b0a4e2;
+    }
+    html[data-theme="retro"] body { background-color: #141028; background-image: linear-gradient(rgba(91, 72, 181, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(91, 72, 181, 0.12) 1px, transparent 1px); background-size: 16px 16px; }
+    html[data-theme="retro"] #bg-electric-canvas { opacity: 0.08; }
+    html[data-theme="retro"] .holo-panel { background: #211a42; border: 2px solid #7c68d8; box-shadow: 4px 4px 0 #0b0818; border-radius: 14px !important; backdrop-filter: none; }
+    html[data-theme="retro"] .holo-panel::before, html[data-theme="retro"] .holo-panel::after { display: none; }
+
+    /* --- 📐 BLUEPRINT CAD (Dark SR) --- */
+    html[data-theme="blueprint"] {
+      --background: #082349; --foreground: #f0f9ff; --card: #0e3265; --border: #3b82f6;
+      --primary: #7dd3fc; --primary-foreground: #082349; --muted-foreground: #a5ccf4;
+      --success: #4ade80; --warning: #fde047; --error: #fb7185; --glow: rgba(125, 211, 252, 0.34);
+      --nav-bg: rgba(7, 30, 63, 0.97); --nav-border: #3b82f6; --nav-active-bg: #f8fafc; --nav-active-fg: #082349; --nav-muted: #9ac5f0;
+    }
+    html[data-theme="blueprint"] body { background-color: #082349; background-image: linear-gradient(rgba(147, 197, 253, 0.11) 1px, transparent 1px), linear-gradient(90deg, rgba(147, 197, 253, 0.11) 1px, transparent 1px); background-size: 20px 20px; }
+    html[data-theme="blueprint"] #bg-electric-canvas { opacity: 0.08; }
+    html[data-theme="blueprint"] .holo-panel { background: #0e3265; border: 1.8px solid #60a5fa; box-shadow: 0 5px 0 #04152e; backdrop-filter: none; }
+    html[data-theme="blueprint"] .holo-panel::before, html[data-theme="blueprint"] .holo-panel::after { display: none; }
+
+    /* --- 🔮 LAVENDER (Dark SR) --- */
+    html[data-theme="lavender"] {
+      --background: #140f24; --foreground: #f5f3ff; --card: #22193c; --border: #6d48b8;
+      --primary: #c084fc; --primary-foreground: #1e0a36; --muted-foreground: #bfaee3;
+      --success: #34d399; --warning: #fbbf24; --error: #fb7185; --glow: rgba(192, 132, 252, 0.36);
+      --nav-bg: rgba(18, 13, 34, 0.97); --nav-border: #6d48b8; --nav-active-bg: #c084fc; --nav-active-fg: #1b0a33; --nav-muted: #b5a4dc;
+    }
+    html[data-theme="lavender"] body { background-color: #140f24; background-image: radial-gradient(circle at 18% 8%, rgba(192, 132, 252, 0.18), transparent 40%), radial-gradient(circle at 86% 18%, rgba(244, 114, 182, 0.14), transparent 36%); }
+    html[data-theme="lavender"] #bg-electric-canvas { opacity: 0.12; }
+    html[data-theme="lavender"] .holo-panel { background: #22193c; border: 2px solid #6d48b8; box-shadow: 0 5px 0 #0b0716; backdrop-filter: none; }
+    html[data-theme="lavender"] .holo-panel::before, html[data-theme="lavender"] .holo-panel::after { display: none; }
+
+    /* --- 👑 GOLD SUBSTATION (Dark SSR) --- */
+    html[data-theme="gold"] {
+      --background: #161108; --foreground: #fefce8; --card: #251d0d; --border: #b4861e;
+      --primary: #facc15; --primary-foreground: #1c1303; --muted-foreground: #d8c38c;
+      --success: #4ade80; --warning: #facc15; --error: #fb7185; --glow: rgba(250, 204, 21, 0.44);
+      --nav-bg: rgba(20, 15, 7, 0.97); --nav-border: #ca9a24; --nav-active-bg: linear-gradient(135deg, #fde047, #f59e0b); --nav-active-fg: #1c1303; --nav-muted: #c9b47f;
+    }
+    html[data-theme="gold"] body { background-color: #161108; background-image: radial-gradient(circle at 20% 0%, rgba(250, 204, 21, 0.2), transparent 42%), radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.14), transparent 38%); }
+    html[data-theme="gold"] #bg-electric-canvas { opacity: 0.13; }
+    html[data-theme="gold"] .holo-panel { background: linear-gradient(180deg, #2a200e 0%, #1f170a 100%); border: 2px solid #ca9a24; box-shadow: 0 5px 0 #0c0903, 0 0 18px -6px rgba(250, 204, 21, 0.35); backdrop-filter: none; }
+    html[data-theme="gold"] .holo-panel::before { border-top-color: #fde047; border-left-color: #fde047; }
+    html[data-theme="gold"] .holo-panel::after { border-bottom-color: #f59e0b; border-right-color: #f59e0b; }
+
+    /* --- 🌌 AURORA POLAR (Dark SSR) --- */
+    html[data-theme="aurora"] {
+      --background: #071422; --foreground: #ecfeff; --card: #0f2438; --border: #2a7f8e;
+      --primary: #2dd4bf; --primary-foreground: #042f2e; --muted-foreground: #96d1d8;
+      --success: #34d399; --warning: #fde047; --error: #fb7185; --glow: rgba(45, 212, 191, 0.4);
+      --nav-bg: rgba(7, 19, 32, 0.96); --nav-border: #2a7f8e; --nav-active-bg: linear-gradient(135deg, #2dd4bf, #a855f7); --nav-active-fg: #ffffff; --nav-muted: #8cc2cc;
+    }
+    html[data-theme="aurora"] body { background-color: #071422; background-image: radial-gradient(circle at 12% 6%, rgba(45, 212, 191, 0.24), transparent 44%), radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.22), transparent 42%), radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.12), transparent 50%); }
+    html[data-theme="aurora"] #bg-electric-canvas { opacity: 0.16; }
+    html[data-theme="aurora"] .holo-panel { background: linear-gradient(155deg, rgba(15, 36, 56, 0.96), rgba(22, 26, 58, 0.94)); border: 2px solid #2dd4bf; box-shadow: 0 5px 0 #040d17, 0 0 20px -8px rgba(45, 212, 191, 0.45); backdrop-filter: none; }
+    html[data-theme="aurora"] .holo-panel::before, html[data-theme="aurora"] .holo-panel::after { display: none; }
+
+    /* --- 🌆 NEON TOKYO (Dark SSR) --- */
+    html[data-theme="neon"] {
+      --background: #10051b; --foreground: #fdf2f8; --card: #1d0b30; --border: #a21caf;
+      --primary: #f43f5e; --primary-foreground: #ffffff; --muted-foreground: #d8a9e2;
+      --success: #22d3ee; --warning: #fde047; --error: #fb7185; --glow: rgba(244, 63, 94, 0.45);
+      --nav-bg: rgba(15, 5, 26, 0.97); --nav-border: #c026d3; --nav-active-bg: linear-gradient(135deg, #f43f5e, #22d3ee); --nav-active-fg: #ffffff; --nav-muted: #c89ad6;
+    }
+    html[data-theme="neon"] body { background-color: #10051b; background-image: radial-gradient(circle at 14% 8%, rgba(244, 63, 94, 0.22), transparent 40%), radial-gradient(circle at 86% 14%, rgba(34, 211, 238, 0.20), transparent 40%); }
+    html[data-theme="neon"] #bg-electric-canvas { opacity: 0.18; }
+    html[data-theme="neon"] .holo-panel { background: linear-gradient(160deg, #1f0b34 0%, #140826 100%); border: 2px solid #c026d3; box-shadow: 0 5px 0 #080210, 0 0 22px -8px rgba(244, 63, 94, 0.45); backdrop-filter: none; }
+    html[data-theme="neon"] .holo-panel::before { border-top-color: #22d3ee; border-left-color: #22d3ee; }
+    html[data-theme="neon"] .holo-panel::after { border-bottom-color: #f43f5e; border-right-color: #f43f5e; }
+
+    /* =========================================================================
+       🏗️ MONTHLY-GOAL BUILDING MAP + 🎟️ SKIN GACHA + 🔓 PROGRESSIVE UNLOCK UI
+       ========================================================================= */
+    .d3-eq-unbuilt {
+      filter: grayscale(0.84) brightness(0.68) contrast(0.92);
+      transition: filter 0.35s ease, opacity 0.25s ease;
+    }
+    .d3-eq-built {
+      filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.45));
+      transition: filter 0.35s ease;
+    }
+    .d3-month-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 2px 1px 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .d3-month-strip::-webkit-scrollbar { display: none; }
+    .d3-month-btn {
+      flex-shrink: 0;
+      padding: 5px 9px;
+      border-radius: 11px;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1.5px solid var(--border);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .d3-month-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #7dd3fc;
+      color: #ffffff !important;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    }
+    .d3-month-btn.is-done:not(.active) {
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+    .d3-ticket-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0f172a !important;
+      border: 1.5px solid #fef08a;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.38);
+    }
+    .d3-ticket-pill.is-empty {
+      background: var(--background);
+      color: var(--muted-foreground) !important;
+      border-color: var(--border);
+      box-shadow: none;
+    }
+    @keyframes d3TicketPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .d3-ticket-pulse { animation: d3TicketPulse 1.6s ease-in-out infinite; }
+    .d3-skin-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 10px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .d3-skin-card.is-active {
+      border-color: #facc15;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+    }
+    .d3-skin-card.is-locked {
+      opacity: 0.68;
+      border-style: dashed;
+    }
+    .d3-swatch-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .d3-rarity-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #ffffff !important;
+    }
+    .d3-rarity-N   { background: #475569; }
+    .d3-rarity-R   { background: #0284c7; }
+    .d3-rarity-SR  { background: #9333ea; }
+    .d3-rarity-SSR { background: linear-gradient(90deg, #f59e0b, #ec4899); }
+    .d3-unlock-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      white-space: nowrap;
+    }
+    .d3-unlock-step-pill.is-done {
+      border-color: rgba(52, 211, 153, 0.6);
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-unlock-step-pill.is-done {
+      color: #047857;
+    }
+    .d3-unlock-step-pill.is-next {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-unlock-step-pill.is-next {
+      color: #b45309;
+    }
+
+
+    /* =========================================================================
+       💎 OFFLINE-SAFE SELF-CONTAINED LAYOUT CSS (Header / Home / Skins / Unlocks)
+          Ensures crisp 360px layout even when offline without Tailwind CDN!
+       ========================================================================= */
+    #app {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 10px 10px 118px;
+      box-sizing: border-box;
+    }
+    #app > section, #app > div { margin-top: 10px; }
+    .d3-hdr-bar {
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .d3-hdr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .d3-hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .d3-hdr-logo {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fbbf24, #22d3ee);
+      color: #020617 !important;
+      font-weight: 900;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(34, 211, 238, 0.35);
+    }
+    .d3-hdr-title-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    .d3-hdr-lv {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #67e8f9;
+      white-space: nowrap;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-hdr-lv {
+      background: #e0f2fe; border-color: #38bdf8; color: #0369a1;
+    }
+    .d3-hdr-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 2px;
+    }
+    .d3-hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .d3-hdr-osc { display: none; }
+    @media (min-width: 768px) {
+      .d3-hdr-osc {
+        display: flex;
+        align-items: center;
+        background: rgba(2, 6, 23, 0.85);
+        border: 1px solid rgba(6, 182, 212, 0.35);
+        border-radius: 8px;
+        padding: 3px 6px;
+      }
+    }
+    .d3-hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-hdr-btn.is-active {
+      background: #fbbf24 !important;
+      color: #0f172a !important;
+      border-color: #fde047 !important;
+    }
+    .d3-hdr-btn.is-ticket {
+      background: linear-gradient(135deg, #fbbf24, #f97316) !important;
+      color: #0f172a !important;
+      border-color: #fef08a !important;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+    }
+    .d3-hdr-btn.is-haptic-on {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #34d399;
+    }
+    .d3-hdr-tbadge {
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fde047 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .d3-ticket-banner {
+      width: 100%;
+      max-width: 512px;
+      margin: 10px auto 0;
+      padding: 11px 13px;
+      border-radius: 16px;
+      border: 2px solid #fef08a;
+      background: linear-gradient(90deg, #fbbf24, #fb923c, #fb7185);
+      color: #0f172a !important;
+      font-weight: 900;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(180, 83, 9, 0.7), 0 8px 18px -6px rgba(245, 158, 11, 0.45);
+      box-sizing: border-box;
+    }
+    .d3-ticket-banner-cta {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #fde047 !important;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .d3-home-actions {
+      max-width: 512px;
+      margin: 10px auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .d3-home-act-btn {
+      padding: 12px 11px;
+      border-radius: 16px;
+      border: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      color: #0f172a !important;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.45);
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    .d3-home-act-btn.is-quest {
+      background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%) !important;
+      color: #020617 !important;
+      box-shadow: 0 4px 0 #1d4ed8, 0 8px 18px -6px rgba(34, 211, 238, 0.45) !important;
+    }
+    .d3-home-act-btn.is-formula {
+      background: linear-gradient(135deg, #fbbf24 0%, #fb923c 100%) !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 0 #b45309, 0 8px 18px -6px rgba(251, 191, 36, 0.4) !important;
+    }
+    .d3-home-act-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+    }
+    .d3-home-act-pill {
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: rgba(2, 6, 23, 0.82);
+      color: #e0f2fe !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .d3-home-act-title { font-size: 13.5px; font-weight: 900; line-height: 1.25; color: #020617 !important; }
+    .d3-home-act-sub { font-size: 10.5px; font-weight: 700; line-height: 1.3; opacity: 0.88; color: #0f172a !important; }
+    .d3-unlock-card {
+      max-width: 512px;
+      margin: 10px auto 0;
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+    .d3-unlock-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .d3-unlock-toggle {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      color: var(--muted-foreground);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-unlock-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    /* Skins Gacha & Collection Self-Contained Grid */
+    .d3-skins-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .d3-skins-hero {
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      text-align: center;
+    }
+    .d3-skins-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .d3-skins-stat-box {
+      padding: 8px 6px;
+      border-radius: 13px;
+      background: var(--background);
+      border: 1.5px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .d3-skin-reveal {
+      padding: 14px;
+      border-radius: 16px;
+      background: #0b1324 !important;
+      border: 2px solid #fbbf24;
+      color: #f8fafc !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.3);
+    }
+    .d3-skin-roll-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: none;
+      background: linear-gradient(90deg, #fbbf24, #fb923c, #fb7185) !important;
+      color: #0f172a !important;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #b45309, 0 8px 20px -6px rgba(245, 158, 11, 0.5) !important;
+    }
+    .d3-skin-roll-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none !important;
+    }
+    .d3-skins-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (min-width: 640px) {
+      .d3-skins-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .d3-clear-ticket-box {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 2px solid #fbbf24;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .d3-clear-milestone-box {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(34, 211, 238, 0.18);
+      border: 2px solid #67e8f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .d3-map-header-card {
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     /* =========================================================================
        👆 3D TACTILE PUSH-BUTTONS (Chunky press feel on mobile!)
        ========================================================================= */
@@ -1060,10 +1782,10 @@
     #d3-calc-fab:active {
       transform: translateY(2.5px) scale(0.985) !important;
     }
-    :is(html[data-theme="pop"], html[data-theme="paper"], html[data-theme="meter"], html[data-theme="modern"]) #app button:is(.bg-gradient-to-r, .bg-amber-400, .bg-cyan-400, .bg-emerald-400, .bg-indigo-400, .bg-rose-400, .bg-sky-500, .bg-rose-500, .bg-emerald-500) {
+    html[data-theme]:not([data-theme="dark"]) #app button:is(.bg-gradient-to-r, .bg-amber-400, .bg-cyan-400, .bg-emerald-400, .bg-indigo-400, .bg-rose-400, .bg-sky-500, .bg-rose-500, .bg-emerald-500) {
       box-shadow: 0 3.5px 0 rgba(0, 0, 0, 0.34), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
     }
-    :is(html[data-theme="pop"], html[data-theme="paper"], html[data-theme="meter"], html[data-theme="modern"]) #app button:is(.bg-gradient-to-r, .bg-amber-400, .bg-cyan-400, .bg-emerald-400, .bg-indigo-400, .bg-rose-400, .bg-sky-500, .bg-rose-500, .bg-emerald-500):active:not(:disabled) {
+    html[data-theme]:not([data-theme="dark"]) #app button:is(.bg-gradient-to-r, .bg-amber-400, .bg-cyan-400, .bg-emerald-400, .bg-indigo-400, .bg-rose-400, .bg-sky-500, .bg-rose-500, .bg-emerald-500):active:not(:disabled) {
       box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28) !important;
     }
     html[data-theme="pop"] #app .btn-pulse {
@@ -1192,7 +1914,7 @@
       color: #34d399;
       white-space: nowrap;
     }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-map-pill-stat {
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-map-pill-stat {
       color: #047857;
     }
     .d3-map-reset-btn {
@@ -1465,7 +2187,7 @@
       color: #fde68a;
       line-height: 1.5;
     }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-bridge-chip {
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-bridge-chip {
       background: #fef3c7;
       border-color: #f59e0b;
       color: #78350f;
@@ -1477,7 +2199,7 @@
       color: #fbbf24;
       line-height: 1.1;
     }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-bridge-arrow {
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-bridge-arrow {
       color: #b45309;
     }
     .d3-relay-step {
@@ -1525,7 +2247,7 @@
       cursor: pointer;
       text-align: left;
     }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-town-fm-toggle {
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-town-fm-toggle {
       background: #e0f2fe;
       border-color: #0284c7;
       color: #0c4a6e;
@@ -1614,7 +2336,7 @@
       background: transparent !important;
       background-color: transparent !important;
     }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .d3-map-frame svg.d3-star-svg {
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app .d3-map-frame svg.d3-star-svg {
       background: transparent !important;
       background-color: transparent !important;
     }
@@ -1753,8 +2475,8 @@
       50% { stroke-opacity: 0.35; }
     }
     .d3-eq-sel-box { animation: d3EqSelPulse 1.3s ease-in-out infinite; }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app svg.d3-mini-eq,
-    :is(html[data-theme="paper"], html[data-theme="modern"]) #app svg.d3-fm-ico,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app svg.d3-mini-eq,
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) #app svg.d3-fm-ico,
     #app svg.d3-mini-eq,
     #app svg.d3-fm-ico {
       background: transparent !important;
@@ -1925,7 +2647,7 @@
       background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.55);
       color: #34d399; font-size: 10.5px; font-weight: 900; white-space: nowrap;
     }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-freq-badge { color: #047857; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-freq-badge { color: #047857; }
     .d3-freq-sub { margin: 0; font-size: 11.5px; color: var(--muted-foreground); line-height: 1.45; }
     .d3-freq-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .d3-freq-tab {
@@ -1951,7 +2673,7 @@
       font-size: 11px; font-weight: 900; color: #f59e0b;
       display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
     }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-freq-rec-kicker { color: #b45309; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-freq-rec-kicker { color: #b45309; }
     .d3-freq-rec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .d3-freq-go {
       flex-shrink: 0; padding: 8px 11px; border-radius: 12px; border: none;
@@ -1998,7 +2720,7 @@
     .d3-freq-pill-b { background: #475569; color: #ffffff; }
     .d3-freq-pill-skip { background: #334155; color: #e2e8f0; }
     .d3-freq-pill-bprob { background: rgba(245,158,11,0.18); color: #f59e0b; border: 1px solid rgba(245,158,11,0.5); }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-freq-pill-bprob { color: #b45309; }
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-freq-pill-bprob { color: #b45309; }
     .d3-freq-bar-track { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; }
     .d3-freq-bar-fill { height: 100%; border-radius: 999px; }
     .d3-freq-tip {
@@ -2079,7 +2801,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    :is(html[data-theme="paper"], html[data-theme="modern"]) .d3-sheet-move {
+    :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-sheet-move {
       color: #0369a1;
     }
     .d3-sheet-quest-btn {
@@ -2177,7 +2899,7 @@
     // 電験三種 ALL-IN-ONE 学習アプリ — 単一HTMLモジュール目次 (Architecture Map)
     //   [Save Keys (絶対変更禁止)] kakustudy_denken3_v1 / denken3_grid_quest_v1 / denken3_commute_radio_v2 / denken3_grid_quest_idb
     //   1. Store / Past Exams (269問) & Card Images (Base64)
-    //   2. window.MUSE_BRIDGE          : AI連携・レポート出力
+    //   2. window.D3PROG               : 地図完成チケット・見た目ガチャ(16種)・段階解放エンジン
     //   3. window.renderNotebookFormula: 手書きノート数式＆単位チップ＆フリガナエンジン
     //   4. window.D3HAPTIC & Renderers : テーマ・ホーム・ナビ・過去問シミュレータ・解析レポート
     //   5. window.DOJO                 : バンバン過去問道場（3段階・心理ブースト）
@@ -2190,7 +2912,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/23 05:01 JST';
+    const APP_UPDATED_AT = '2026/12/23 05:56 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -8884,6 +9606,9 @@
         if (!parsed.formulaTop20Mastered || typeof parsed.formulaTop20Mastered !== 'object') {
           parsed.formulaTop20Mastered = {};
         }
+        if (!parsed.mapRewards || typeof parsed.mapRewards !== 'object') {
+          parsed.mapRewards = { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
+        }
         if (!parsed.formulaReverseStats || typeof parsed.formulaReverseStats !== 'object') {
           parsed.formulaReverseStats = { solved: 0, correct: 0, bestStreak: 0 };
         } else {
@@ -9376,6 +10101,7 @@
           dj: store.dojoStats || null,
           f20: store.formulaTop20Mastered || {},
           frv: store.formulaReverseStats || null,
+          mr: store.mapRewards || null,
           mk: (store.mistakeLog || []).slice(0, 60),
           sm: store.studyMemory || null,
           rm: store.roadmap || null,
@@ -9401,6 +10127,7 @@
           if (obj.dj && typeof obj.dj === 'object') store.dojoStats = obj.dj;
           if (obj.f20 && typeof obj.f20 === 'object') store.formulaTop20Mastered = obj.f20;
           if (obj.frv && typeof obj.frv === 'object') store.formulaReverseStats = obj.frv;
+          if (obj.mr && typeof obj.mr === 'object') store.mapRewards = obj.mr;
           if (Array.isArray(obj.mk)) store.mistakeLog = obj.mk;
           if (obj.sm) store.studyMemory = obj.sm;
           if (obj.rm) store.roadmap = obj.rm;
@@ -9523,324 +10250,245 @@
     }
     window.exportAllBackupJson = exportAllBackupJson;
 
-    // ===== 🤖 Meta AIエージェント「Muse (muse.ai)」連携ブリッジ（ワンタップ質問＆Googleドライブ用レポート出力） =====
-    window.MUSE_BRIDGE = (function() {
-      const MUSE_URL = 'https://muse.ai/';
-      const MUSE_ANDROID_PKG = 'com.facebook.aura';
-      const MUSE_ANDROID_INTENT = `intent://muse.ai/#Intent;scheme=https;package=${MUSE_ANDROID_PKG};S.browser_fallback_url=${encodeURIComponent(MUSE_URL)};end`;
+    // ===== 🎟️ 地図完成チケット・見た目ガチャ(16種)・段階解放エンジン (window.D3PROG) =====
+    window.D3PROG = (function() {
+      const STARTER_THEME_IDS = ['pop', 'paper', 'dark'];
+      const RARITY_WEIGHTS = { R: 55, SR: 33, SSR: 12 };
 
-      function getMuseLaunchInfo() {
-        const ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
-        if (/Android/i.test(ua)) {
-          return {
-            href: MUSE_ANDROID_INTENT,
-            targetAttr: '',
-            label: '📱 Museアプリを開いて貼り付ける',
-            hint: 'Android版 Muse from Meta アプリを直接起動します（未導入時はWeb版へ）'
-          };
+      const PHASES = [
+        { phase: 0, reqClears: 0, icon: '🌱', title: 'スタート（超シンプル）', short: '地図＋クエスト＋公式', desc: 'まずは電気系統マップから最初の1戦へ！', tab: 'quest' },
+        { phase: 1, reqClears: 1, icon: '🎨', title: '見た目ガチャ解放！', short: '見た目ガチャ', desc: '地図が完成するたびに🎟️チケット獲得！全16種のデザインを集めよう', tab: 'skins' },
+        { phase: 2, reqClears: 2, icon: '✍️', title: '過去問＆7ヶ月作戦＆迷宮解放！', short: '過去問＆作戦', desc: 'バンバン過去問道場・7ヶ月作戦表・ランダム迷宮・60秒スプリントがオープン！', tab: 'quiz' },
+        { phase: 3, reqClears: 4, icon: '🎧', title: '30分ラジオ＆頻出ランキング解放！', short: 'ラジオ＆頻出', desc: '耳で聴ける30分ラジオ講義とDrive実測593問の出題数ランキングがオープン！', tab: 'radio' },
+        { phase: 4, reqClears: 6, icon: '👑', title: '全機能マスターモード解放！', short: '全機能マスター', desc: 'パーソナル学習ナビ・合格3ステップ・4科目得点戦略がすべて揃いました！', tab: 'dashboard' }
+      ];
+
+      function ensureRewards() {
+        if (typeof store === 'undefined' || !store) {
+          return { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: [...STARTER_THEME_IDS], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
         }
-        if (/iPhone|iPad|iPod/i.test(ua)) {
-          return {
-            href: MUSE_URL,
-            targetAttr: '',
-            label: '📱 Museアプリを開いて貼り付ける',
-            hint: 'iOSのUniversal LinkでMuseアプリを起動します'
-          };
+        if (!store.mapRewards || typeof store.mapRewards !== 'object') {
+          store.mapRewards = {};
         }
+        const mr = store.mapRewards;
+        if (typeof mr.tickets !== 'number' || !Number.isFinite(mr.tickets) || mr.tickets < 0) mr.tickets = 0;
+        if (!mr.claimedNodes || typeof mr.claimedNodes !== 'object') mr.claimedNodes = {};
+        if (!mr.claimedRows || typeof mr.claimedRows !== 'object') mr.claimedRows = {};
+        mr.claimedFull = !!mr.claimedFull;
+        if (!Array.isArray(mr.unlockedThemes)) mr.unlockedThemes = [];
+        STARTER_THEME_IDS.forEach(id => { if (!mr.unlockedThemes.includes(id)) mr.unlockedThemes.push(id); });
+        // Preserve any previously selected skin so existing users never lose their active theme
+        try {
+          const prevSkin = localStorage.getItem('denken3_skin_v2');
+          if (prevSkin && typeof APP_THEMES !== 'undefined' && APP_THEMES.some(t => t.id === prevSkin) && !mr.unlockedThemes.includes(prevSkin)) {
+            mr.unlockedThemes.push(prevSkin);
+          }
+        } catch (_) {}
+        mr.unlockAllMode = !!mr.unlockAllMode;
+        if (typeof mr.seenPhase !== 'number') mr.seenPhase = 0;
+        return mr;
+      }
+
+      function getQuestClearCount() {
+        if (!window.GQ || typeof window.GQ._getSave !== 'function') return 0;
+        const gs = window.GQ._getSave();
+        if (!gs) return 0;
+        const clearedKeys = gs.cleared ? Object.keys(gs.cleared).length : 0;
+        const totalByStage = gs.totalClearsByStage
+          ? Object.values(gs.totalClearsByStage).reduce((acc, v) => acc + (Number(v) || 0), 0)
+          : 0;
+        const lapBonus = Math.max(0, (Number(gs.lap) || 1) - 1) * 57;
+        return Math.max(clearedKeys + lapBonus, totalByStage);
+      }
+
+      function getLitMapCount() {
+        if (!window.D3TREE || typeof window.D3TREE.getAllLitStats !== 'function') return 0;
+        try { return window.D3TREE.getAllLitStats().lit || 0; } catch (_) { return 0; }
+      }
+
+      function getUnlockState() {
+        const mr = ensureRewards();
+        const questClears = getQuestClearCount();
+        const litCount = getLitMapCount();
+        let phase = 0;
+        if (mr.unlockAllMode) {
+          phase = 4;
+        } else if (questClears >= 6) {
+          phase = 4;
+        } else if (questClears >= 4) {
+          phase = 3;
+        } else if (questClears >= 2) {
+          phase = 2;
+        } else if (questClears >= 1 || litCount >= 1 || mr.tickets > 0) {
+          phase = 1;
+        }
+        const nextPhaseObj = PHASES.find(p => p.phase === phase + 1) || null;
         return {
-          href: MUSE_URL,
-          targetAttr: 'target="_blank" rel="noopener noreferrer"',
-          label: '🚀 Muse（muse.ai）を開いて貼り付ける',
-          hint: 'PCブラウザでは muse.ai を新しいタブで開きます'
+          phase,
+          questClears,
+          litCount,
+          unlockAllMode: mr.unlockAllMode,
+          tickets: mr.tickets,
+          hasSkinGacha: phase >= 1,
+          hasQuizTab: phase >= 2,
+          hasSevenMonthPlan: phase >= 2,
+          hasQuestAdvanced: phase >= 2,
+          hasRadioTab: phase >= 3,
+          hasFreqWidget: phase >= 3,
+          hasFullDashboard: phase >= 4,
+          nextPhase: nextPhaseObj,
+          remainingForNext: nextPhaseObj ? Math.max(0, nextPhaseObj.reqClears - questClears) : 0,
+          phases: PHASES
         };
       }
 
-      function copyTextSafe(str) {
-        try {
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            return navigator.clipboard.writeText(str).then(() => true).catch(() => fallbackCopy(str));
-          }
-        } catch {}
-        return Promise.resolve(fallbackCopy(str));
+      function getPhaseMeta(pNum) {
+        return PHASES.find(p => p.phase === pNum) || PHASES[0];
       }
 
-      function fallbackCopy(str) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = str;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          return !!ok;
-        } catch {
-          return false;
+      function isThemeUnlocked(id) {
+        const mr = ensureRewards();
+        return STARTER_THEME_IDS.includes(id) || mr.unlockedThemes.includes(id);
+      }
+
+      function getUnlockedThemeIds() {
+        return ensureRewards().unlockedThemes;
+      }
+
+      function syncMapTickets(silent = false) {
+        if (!window.D3TREE || typeof window.D3TREE.buildProgressMap !== 'function' || typeof window.D3TREE._getTowns !== 'function') {
+          return { earned: 0, reasons: [], tickets: ensureRewards().tickets };
         }
-      }
+        const mr = ensureRewards();
+        const pm = window.D3TREE.buildProgressMap();
+        const towns = window.D3TREE._getTowns();
+        let earned = 0;
+        const reasons = [];
 
-      function closeModal() {
-        const el = document.getElementById('muse-bridge-modal');
-        if (el) el.remove();
-      }
-
-      function openModal(title, subtitle, promptText, copied) {
-        closeModal();
-        const launch = getMuseLaunchInfo();
-        const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-        const wrap = document.createElement('div');
-        wrap.id = 'muse-bridge-modal';
-        wrap.className = 'fixed inset-0 z-[9999] bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-3';
-        wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.86);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;';
-        wrap.innerHTML = `
-          <div class="w-full max-w-lg rounded-3xl bg-slate-900 border-2 border-indigo-400/70 shadow-2xl p-4 sm:p-5 space-y-3 text-slate-100 max-h-[88vh] overflow-y-auto" style="width:100%;max-width:32rem;max-height:88vh;overflow-y:auto;background:#0f172a;border:2px solid rgba(129,140,248,0.7);border-radius:20px;padding:16px;color:#f1f5f9;box-sizing:border-box;">
-            <div class="flex items-start justify-between gap-2" style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
-              <div>
-                <div class="text-sm sm:text-base font-extrabold text-indigo-200">🤖 ${esc(title)}</div>
-                <div class="text-[11px] text-slate-300 mt-0.5">${esc(subtitle)}</div>
-              </div>
-              <button type="button" onclick="MUSE_BRIDGE.closeModal()"
-                class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer">✕</button>
-            </div>
-
-            <div class="p-2.5 rounded-xl border text-xs font-extrabold ${
-              copied ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-amber-500/20 border-amber-400 text-amber-200'
-            }" style="margin-top:10px;padding:10px;border-radius:12px;font-size:12px;">
-              ${copied
-                ? '✅ Muse用の質問・レポート文をコピーしました！下のボタンで Museアプリを開いてそのまま貼り付けて送信してください。'
-                : '📋 下の「もう一度コピー」を押してから、Museアプリを開いて貼り付けてください。'}
-            </div>
-
-            <textarea id="muse-bridge-textarea" readonly rows="8"
-              class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-[11px] font-mono text-slate-200 leading-relaxed resize-none" style="width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border-radius:12px;background:#020617;color:#e2e8f0;border:1px solid #334155;font-size:11px;line-height:1.5;"></textarea>
-
-            <div class="grid grid-cols-1 gap-2" style="display:grid;gap:8px;margin-top:10px;">
-              <a id="muse-app-launch-link" href="${launch.href}" ${launch.targetAttr}
-                class="py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm text-center shadow-lg block" style="display:block;text-align:center;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,#818cf8,#22d3ee,#6ee7b7);color:#020617;font-weight:800;text-decoration:none;">
-                ${launch.label}
-              </a>
-              <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                ${canNativeShare ? `
-                  <button type="button" onclick="MUSE_BRIDGE.shareToApp()"
-                    class="py-2.5 px-3 rounded-2xl bg-indigo-500/25 border border-indigo-400/70 text-indigo-100 font-extrabold text-xs cursor-pointer">
-                    📤 共有からMuseへ送る
-                  </button>
-                ` : ''}
-                <button type="button" onclick="MUSE_BRIDGE.recopyFromModal()"
-                  class="py-2.5 px-3 rounded-2xl bg-slate-800 border border-indigo-400/60 text-indigo-200 font-extrabold text-xs cursor-pointer ${canNativeShare ? '' : 'col-span-2'}">
-                  📋 もう一度コピーする
-                </button>
-              </div>
-              <div class="text-[10px] text-slate-400 text-center">${esc(launch.hint)}</div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-[11px]" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;margin-top:8px;border-top:1px solid #1e293b;">
-              <a href="${MUSE_URL}" target="_blank" rel="noopener noreferrer"
-                class="text-slate-400 underline hover:text-slate-200">🌐 ブラウザ版(muse.ai)で開く</a>
-              <button type="button" onclick="MUSE_BRIDGE.downloadDriveReport()"
-                class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold cursor-pointer">
-                💾 Drive用レポート(.md)保存
-              </button>
-            </div>
-          </div>
-        `;
-        wrap.addEventListener('click', (e) => { if (e.target === wrap) closeModal(); });
-        document.body.appendChild(wrap);
-        const ta = document.getElementById('muse-bridge-textarea');
-        if (ta) ta.value = promptText;
-      }
-
-      function shareToApp() {
-        const ta = document.getElementById('muse-bridge-textarea');
-        if (!ta || !navigator.share) return;
-        navigator.share({ title: '電験三種 Muse家庭教師', text: ta.value }).catch(() => {});
-      }
-
-      function recopyFromModal() {
-        const ta = document.getElementById('muse-bridge-textarea');
-        if (!ta) return;
-        copyTextSafe(ta.value).then((ok) => {
-          if (typeof triggerPraiseToast === 'function') {
-            triggerPraiseToast(ok ? '📋 Muse用テキストをコピーしました！' : 'テキスト欄を長押ししてコピーしてください', 'Muse連携');
+        towns.forEach(t => {
+          if (pm[t.id] && pm[t.id].lit && !mr.claimedNodes[t.id]) {
+            mr.claimedNodes[t.id] = true;
+            earned += 1;
+            reasons.push(`${t.name}完成 (+1🎟️)`);
           }
         });
-      }
 
-      function launchPrompt(title, subtitle, promptText) {
-        copyTextSafe(promptText).then((copied) => {
-          openModal(title, subtitle, promptText, copied);
-          if (copied && typeof triggerPraiseToast === 'function') {
-            triggerPraiseToast('🤖 Muse用の質問をコピーしました！', '貼り付けて送信');
+        ['理論', '電力', '機械', '法規'].forEach(subj => {
+          const rowTowns = towns.filter(t => t.subj === subj);
+          if (rowTowns.length > 0 && rowTowns.every(t => pm[t.id] && pm[t.id].lit) && !mr.claimedRows[subj]) {
+            mr.claimedRows[subj] = true;
+            earned += 2;
+            reasons.push(`${subj}エリア完成 (+2🎟️)`);
           }
         });
-      }
 
-      function askQuestion(qId, yourAnsText = '') {
-        const q = (store.questions || []).find(x => x.id === qId);
-        if (!q) return;
-        const choicesTxt = q.type === 'multiple-choice' && Array.isArray(q.choices)
-          ? q.choices.map((c, i) => `(${i + 1}) ${c}`).join('\n')
-          : '';
-        const correctTxt = q.type === 'multiple-choice'
-          ? `(${q.correctChoiceIndex + 1}) ${(q.choices && q.choices[q.correctChoiceIndex]) || ''}`
-          : ((q.acceptedAnswers && q.acceptedAnswers[0]) || '');
-        const lines = [
-          '電験三種の家庭教師として、次の過去問を初心者にもイメージできるよう超わかりやすく教えてください！',
-          '',
-          `【科目・出典】${q.category}${q.sourceExam ? ' / ' + q.sourceExam : ''}`,
-          `【問題文】\n${q.question}`,
-          choicesTxt ? `【選択肢】\n${choicesTxt}` : '',
-          yourAnsText ? `【自分の解答】${yourAnsText}` : '',
-          `【正解】${correctTxt}`,
-          q.formula ? `【関連公式】${q.formula}` : '',
-          q.explanation ? `【アプリの解説】${q.explanation}` : '',
-          '',
-          '【教えてほしいこと】',
-          '1. 中学生でもわかる身近なたとえ・構造イメージ',
-          '2. なぜこの公式・答えになるのかのステップ解説（単位つき）',
-          '3. 本番で引っかかりやすいポイントと、練習用の超簡単な類題を1問'
-        ].filter(Boolean).join('\n');
-        launchPrompt('Muse家庭教師に質問（過去問）', `${q.category} ${q.sourceExam || q.id}`, lines);
-      }
-
-      function askFormula(fmId) {
-        const cat = typeof getFormulaCatalog === 'function' ? getFormulaCatalog() : [];
-        const f = cat.find(x => x.id === fmId);
-        if (!f) return;
-        const lines = [
-          '電験三種の家庭教師として、次の公式を忘れずに本番で使いこなせるように教えてください！',
-          '',
-          `【科目】${f.category}`,
-          `【公式名】${f.title}`,
-          `【公式】${f.fullExpr}`,
-          f.symbols ? `【記号と単位】${f.symbols}` : '',
-          f.mnemonic ? `【語呂】${f.mnemonic}` : '',
-          '',
-          '【教えてほしいこと】',
-          '1. 分子と分母を絶対に逆転しない物理イメージ',
-          '2. 極端な値（0や2倍）を入れたときの直感的な検算方法',
-          '3. この公式を使う超基本の練習問題（数字が簡単なもの）を1問'
-        ].filter(Boolean).join('\n');
-        launchPrompt('Muse家庭教師に質問（公式）', `${f.category} / ${f.title}`, lines);
-      }
-
-      function askMistake(mistakeId) {
-        const m = (store.mistakeLog || []).find(x => x.id === mistakeId);
-        if (!m) return;
-        const reasonObj = (typeof MISTAKE_REASONS !== 'undefined' && m.reason)
-          ? MISTAKE_REASONS.find(r => r.id === m.reason) : null;
-        const lines = [
-          '電験三種の勉強で間違えた「弱点問題」です。同じミスを二度としないように徹底的に教えてください！',
-          '',
-          `【科目】${m.category || ''}（${m.source || '演習'}）`,
-          `【問題】\n${m.question || m.title || ''}`,
-          m.yourAnswer ? `【自分の誤答】${m.yourAnswer}` : '',
-          m.correctAnswer ? `【正解】${m.correctAnswer}` : '',
-          reasonObj ? `【つまずき原因】${reasonObj.icon}${reasonObj.short}` : '',
-          m.formula ? `【公式】${m.formula}` : '',
-          '',
-          '【お願い】',
-          '1. なぜ自分の誤答をしてしまいやすいのか、原因を1行で指摘',
-          '2. 図やたとえ話を使った分かりやすい解説',
-          '3. 似た数値替え確認問題を1問出してください（答えは私が答えてから教えてください）'
-        ].filter(Boolean).join('\n');
-        launchPrompt('Muse家庭教師に質問（弱点ノート）', `${m.category || ''} / ${m.title || '弱点問題'}`, lines);
-      }
-
-      function buildProgressReport() {
-        const nowStr = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
-        const qs = store.questions || [];
-        const cats = ['理論', '電力', '機械', '法規'];
-        const ds = store.dojoStats || {};
-        const dojoSummary = window.DOJO && window.DOJO.getSummary ? window.DOJO.getSummary() : null;
-        const top20Mastered = Object.values(store.formulaTop20Mastered || {}).filter(Boolean).length;
-        const activeMistakes = (store.mistakeLog || []).filter(m => !m.mastered);
-        const revStats = store.formulaReverseStats || { solved: 0, correct: 0 };
-
-        const catLines = cats.map(c => {
-          const sub = qs.filter(q => q.category === c);
-          const mastered = sub.filter(q => q.lastResult === 'correct' && !q.guessFlag).length;
-          const wrong = sub.filter(q => q.lastResult === 'wrong').length;
-          const pct = sub.length ? Math.round((mastered / sub.length) * 100) : 0;
-          return `- ${c}：習得 ${mastered}/${sub.length}問 (${pct}%) ／ 直近誤答 ${wrong}問`;
-        }).join('\n');
-
-        const weakLines = activeMistakes.slice(0, 10).map((m, idx) => {
-          const reasonObj = (typeof MISTAKE_REASONS !== 'undefined' && m.reason)
-            ? MISTAKE_REASONS.find(r => r.id === m.reason) : null;
-          const rTag = reasonObj ? ` [${reasonObj.short}]` : '';
-          const qShort = String(m.question || m.title || '').replace(/\s+/g, ' ').slice(0, 85);
-          return `${idx + 1}. [${m.category || '-'}]${rTag} ${qShort}\n   - 自分の誤答：${m.yourAnswer || '記録なし'} ／ 正解：${m.correctAnswer || '-'}`;
-        }).join('\n');
-
-        return [
-          `# 電験三種 ALL-IN-ONE 学習進捗＆弱点レポート（Muse連携用）`,
-          `- 更新日時：${nowStr} (JST)`,
-          `- 学習アプリURL：https://abchox-tech.github.io/denken3-ultimate-app/`,
-          '',
-          '## 📊 現在の学習サマリー',
-          `- 連続学習：${(store.stats && store.stats.streakDays) || 0}日`,
-          `- バンバン過去問道場：今日 ${dojoSummary ? dojoSummary.todaySolved : 0}問 ／ 累計 ${ds.totalSolved || 0}問 ／ 60点合格 ${ds.examPasses || 0}回`,
-          `- 最頻出${(window.FMCOURSE && window.FMCOURSE.TOP20_IDS) ? window.FMCOURSE.TOP20_IDS.length : 30}公式・暗記コース：習得 ${top20Mastered} / ${(window.FMCOURSE && window.FMCOURSE.TOP20_IDS) ? window.FMCOURSE.TOP20_IDS.length : 30}本`,
-          `- 記号→公式 逆引きクイズ：${revStats.correct || 0} / ${revStats.solved || 0}問正解`,
-          `- 未克服の弱点ノート：${activeMistakes.length}問`,
-          '',
-          '## 📚 4科目別・公式過去問（全' + qs.length + '問）制覇状況',
-          catLines,
-          '',
-          '## 📕 未克服の弱点ノート（優先TOP10）',
-          weakLines || '（現在、未克服の弱点はありません！素晴らしいです！）',
-          '',
-          '---',
-          '## 🤖 Museへのお願い（このまま送信OK！）',
-          '上記の私の電験三種の進捗と弱点をもとに、次の3つをお願いします：',
-          '1. **最優先で潰すべき弱点TOP3**の超かみ砕き解説と覚え方',
-          '2. **明日の15分学習メニュー**（どの科目・どのモードを何分やるか）の作成',
-          '3. 無理なく続けられる**毎日の復習リマインド提案**'
-        ].join('\n');
-      }
-
-      function shareReport() {
-        const report = buildProgressReport();
-        launchPrompt(
-          'Museへ学習・弱点レポートを連携',
-          '進捗・4科目制覇率・弱点TOP10を自動作成しました',
-          report
-        );
-      }
-
-      function downloadDriveReport() {
-        const report = buildProgressReport();
-        try {
-          const blob = new Blob([report], { type: 'text/markdown;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'denken3_muse_report.md';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          if (typeof triggerPraiseToast === 'function') {
-            triggerPraiseToast('💾 Googleドライブ連携用レポートを保存しました！', 'denken3_muse_report.md');
-          }
-        } catch {
-          shareReport();
+        if (towns.length > 0 && towns.every(t => pm[t.id] && pm[t.id].lit) && !mr.claimedFull) {
+          mr.claimedFull = true;
+          earned += 3;
+          reasons.push('全18設備コンプ (+3🎟️)');
         }
+
+        if (earned > 0) {
+          mr.tickets += earned;
+          mr.recentGrant = { count: earned, labels: reasons, ts: Date.now() };
+          if (typeof saveStore === 'function') saveStore();
+          if (!silent && typeof triggerPraiseToast === 'function') {
+            triggerPraiseToast(`🎟️ 地図完成ボーナス！ガチャチケット +${earned}枚 GET！`, reasons[0] || '見た目ガチャへ！');
+          }
+        }
+        return { earned, reasons, tickets: mr.tickets };
       }
 
-      function openCustomPrompt(title, subtitle, promptText) {
-        launchPrompt(title, subtitle, promptText);
+      function rollSkinGacha(payMode = 'ticket') {
+        const mr = ensureRewards();
+        const locked = (typeof APP_THEMES !== 'undefined' ? APP_THEMES : []).filter(t => !isThemeUnlocked(t.id));
+
+        if (payMode === 'coins') {
+          const gqCoins = (window.GQ && window.GQ.getSummary) ? window.GQ.getSummary().coins : 0;
+          if (gqCoins < 150) {
+            if (typeof triggerPraiseToast === 'function') triggerPraiseToast('コインが足りません（150🪙必要）', 'クエストで集めよう');
+            return null;
+          }
+          if (!locked.length) {
+            if (typeof triggerPraiseToast === 'function') triggerPraiseToast('🎉 全16種の見た目をコンプリート済みです！', 'コンプ達成');
+            return null;
+          }
+          if (window.GQ && typeof window.GQ.spendStudyCoin === 'function') {
+            if (!window.GQ.spendStudyCoin(150)) return null;
+          }
+        } else {
+          if (mr.tickets < 1) {
+            if (typeof triggerPraiseToast === 'function') triggerPraiseToast('🎟️ チケットがありません！地図の設備を1つ完成させてGETしよう！', '地図完成で+1🎟️');
+            return null;
+          }
+          mr.tickets -= 1;
+        }
+
+        if (!locked.length) {
+          if (window.GQ && typeof window.GQ.earnStudyCoin === 'function') window.GQ.earnStudyCoin(150);
+          mr.lastGachaSkin = { id: null, isNew: false, allComplete: true, bonusCoins: 150, ts: Date.now() };
+          if (typeof saveStore === 'function') saveStore();
+          if (typeof spawnCelebration === 'function') spawnCelebration('👑 コンプ済ボーナス +150🪙!', true);
+          if (typeof render === 'function') render();
+          return mr.lastGachaSkin;
+        }
+
+        // Weighted roll among locked themes (guaranteed NEW!)
+        let totalW = 0;
+        const pool = locked.map(t => {
+          const w = RARITY_WEIGHTS[t.rarity] || 30;
+          totalW += w;
+          return { theme: t, w };
+        });
+        let r = Math.random() * totalW;
+        let picked = pool[0].theme;
+        for (const item of pool) {
+          r -= item.w;
+          if (r <= 0) { picked = item.theme; break; }
+        }
+
+        mr.unlockedThemes.push(picked.id);
+        mr.lastGachaSkin = { id: picked.id, isNew: true, allComplete: false, bonusCoins: 0, ts: Date.now() };
+        if (typeof saveStore === 'function') saveStore();
+        if (window.D3HAPTIC) window.D3HAPTIC.success();
+        if (typeof spawnCelebration === 'function') {
+          spawnCelebration(`${picked.icon} [${picked.rarity}] ${picked.name} GET!`, true);
+        }
+        if (typeof render === 'function') render();
+        return mr.lastGachaSkin;
+      }
+
+      function toggleUnlockAllMode(forceVal) {
+        const mr = ensureRewards();
+        mr.unlockAllMode = typeof forceVal === 'boolean' ? forceVal : !mr.unlockAllMode;
+        if (typeof saveStore === 'function') saveStore();
+        if (typeof triggerPraiseToast === 'function') {
+          triggerPraiseToast(
+            mr.unlockAllMode ? '🔓 全コンテンツを一括解放しました！' : '🔒 クエスト進捗に応じた段階解放モードに切替えました',
+            mr.unlockAllMode ? 'フルモードON' : 'シンプルモードON'
+          );
+        }
+        if (typeof render === 'function') render();
+      }
+
+      function clearRecentGrant() {
+        const mr = ensureRewards();
+        mr.recentGrant = null;
+        if (typeof saveStore === 'function') saveStore();
       }
 
       return {
-        MUSE_URL, MUSE_ANDROID_PKG, MUSE_ANDROID_INTENT,
-        getMuseLaunchInfo, shareToApp, openCustomPrompt,
-        askQuestion, askFormula, askMistake,
-        buildProgressReport, shareReport, downloadDriveReport,
-        closeModal, recopyFromModal
+        ensureRewards,
+        getUnlockState,
+        getPhaseMeta,
+        getQuestClearCount,
+        isThemeUnlocked,
+        getUnlockedThemeIds,
+        syncMapTickets,
+        rollSkinGacha,
+        toggleUnlockAllMode,
+        clearRecentGrant,
+        PHASES
       };
     })();
 
@@ -9858,6 +10506,7 @@
         if (parsed.store.dojoStats && typeof parsed.store.dojoStats === 'object') store.dojoStats = parsed.store.dojoStats;
         if (parsed.store.formulaTop20Mastered && typeof parsed.store.formulaTop20Mastered === 'object') store.formulaTop20Mastered = parsed.store.formulaTop20Mastered;
         if (parsed.store.formulaReverseStats && typeof parsed.store.formulaReverseStats === 'object') store.formulaReverseStats = parsed.store.formulaReverseStats;
+        if (parsed.store.mapRewards && typeof parsed.store.mapRewards === 'object') store.mapRewards = parsed.store.mapRewards;
         if (parsed.store.radioSave && typeof parsed.store.radioSave === 'object') store.radioSave = parsed.store.radioSave;
         restoredAny = true;
       }
@@ -11782,7 +12431,9 @@
       if (tab !== 'quest' && window.GQ && typeof window.GQ.stopTimer === 'function') {
         window.GQ.stopTimer();
       }
-      if (tab === 'formulas' || tab === 'flashcards' || tab === 'quiz') {
+      if (tab === 'tree') {
+        ui.tab = 'dashboard';
+      } else if (tab === 'formulas' || tab === 'flashcards' || tab === 'quiz') {
         ui.tab = 'study';
         ui.studyMode = tab;
       } else {
@@ -12191,11 +12842,26 @@
     }
 
     const APP_THEMES = [
-      { id: 'pop',    icon: '🎮', name: 'ポップ',   desc: '厚底3Dボタン＆ビタミンカラーでゲーム感覚！', bar: '#131f24' },
-      { id: 'paper',  icon: '☕', name: '紙ノート', desc: '生成り紙×付箋トーンで長時間でも目がラク！', bar: '#f8f3e8' },
-      { id: 'meter',  icon: '🎛️', name: '計器',     desc: 'LEDバー＆物理スイッチ感の電気テスター風！', bar: '#14171a' },
-      { id: 'modern', icon: '🫧', name: 'モダン',   desc: '白基調＆高コントラストの今どき洗練UI！', bar: '#f3f6fb' },
-      { id: 'dark',   icon: '⚡', name: 'サイバー', desc: '従来の黒×ネオン・コックピットデザイン', bar: '#040814' }
+      // Free Starters (3)
+      { id: 'pop',       icon: '🎮', name: 'ポップ',       rarity: 'N',   starter: true,  light: false, desc: '厚底3Dボタン＆ビタミンカラーでゲーム感覚！', bar: '#131f24', swatches: ['#131f24','#1c2e36','#58cc02','#1cb0f6'] },
+      { id: 'paper',     icon: '☕', name: '紙ノート',     rarity: 'N',   starter: true,  light: true,  desc: '生成り紙×付箋トーンで長時間でも目がラク！', bar: '#f8f3e8', swatches: ['#f8f3e8','#fffdf8','#d97706','#059669'] },
+      { id: 'dark',      icon: '⚡', name: 'サイバー',     rarity: 'N',   starter: true,  light: false, desc: '王道の黒×ネオン・コックピットデザイン',     bar: '#040814', swatches: ['#040814','#0c1428','#22d3ee','#38bdf8'] },
+      // Gacha R (5)
+      { id: 'meter',     icon: '🎛️', name: '計器パネル',   rarity: 'R',   starter: false, light: false, desc: 'LEDバー＆物理スイッチ感の電気テスター風！', bar: '#14171a', swatches: ['#14171a','#1f2429','#f59e0b','#22c55e'] },
+      { id: 'modern',    icon: '🫧', name: 'モダン白',     rarity: 'R',   starter: false, light: true,  desc: '白基調＆高コントラストの今どき洗練UI！',   bar: '#f3f6fb', swatches: ['#f3f6fb','#ffffff','#4f46e5','#0284c7'] },
+      { id: 'sakura',    icon: '🌸', name: '桜カフェ',     rarity: 'R',   starter: false, light: true,  desc: 'やさしい春色ピンクでほっこり暗記モード！', bar: '#fff5f7', swatches: ['#fff5f7','#ffffff','#db2777','#f472b6'] },
+      { id: 'matcha',    icon: '🍵', name: '抹茶和紙',     rarity: 'R',   starter: false, light: true,  desc: '目に優しい和紙グリーンで集中力アップ！',   bar: '#f1f6ee', swatches: ['#f1f6ee','#fbfdf9','#15803d','#65a30d'] },
+      { id: 'forest',    icon: '🌲', name: '森林ラボ',     rarity: 'R',   starter: false, light: false, desc: '深い森×エメラルドの落ち着く研究室カラー', bar: '#0a1a14', swatches: ['#0a1a14','#122920','#34d399','#a3e635'] },
+      // Gacha SR (5)
+      { id: 'sunset',    icon: '🌇', name: '夕焼け送電',   rarity: 'SR',  starter: false, light: false, desc: '茜色の送電鉄塔を映すドラマチック暖色！',   bar: '#1c0f16', swatches: ['#1c0f16','#2d1822','#fb923c','#f43f5e'] },
+      { id: 'ocean',     icon: '🌊', name: '深海ケーブル', rarity: 'SR',  starter: false, light: false, desc: '海底送電ケーブル＆澄んだディープマリン！', bar: '#061826', swatches: ['#061826','#0c293f','#38bdf8','#2dd4bf'] },
+      { id: 'retro',     icon: '👾', name: 'レトロ8bit',   rarity: 'SR',  starter: false, light: false, desc: 'ドットゲーム風フレーム＆ビビッド蛍光色！', bar: '#141028', swatches: ['#141028','#211a42','#facc15','#4ade80'] },
+      { id: 'blueprint', icon: '📐', name: '青写真CAD',    rarity: 'SR',  starter: false, light: false, desc: '電気設計者のための青焼き図面スタイル！',   bar: '#082349', swatches: ['#082349','#0e3265','#7dd3fc','#f8fafc'] },
+      { id: 'lavender',  icon: '🔮', name: '夜空ラベンダー',rarity: 'SR', starter: false, light: false, desc: '幻想的なミッドナイト紫＆星明かりGlow！',   bar: '#140f24', swatches: ['#140f24','#22193c','#c084fc','#f472b6'] },
+      // Gacha SSR (3)
+      { id: 'gold',      icon: '👑', name: '黄金変電所',   rarity: 'SSR', starter: false, light: false, desc: '重厚な黒金プレミアム・電気主任マスター仕様', bar: '#161108', swatches: ['#161108','#251d0d','#facc15','#fbbf24'] },
+      { id: 'aurora',    icon: '🌌', name: 'オーロラ極光', rarity: 'SSR', starter: false, light: false, desc: 'エメラルド×バイオレットが揺らめく極光UI！', bar: '#071422', swatches: ['#071422','#0f2438','#2dd4bf','#a855f7'] },
+      { id: 'neon',      icon: '🌆', name: 'ネオン東京',   rarity: 'SSR', starter: false, light: false, desc: 'サイバーピンク×シアンが煌めく未来都市！', bar: '#10051b', swatches: ['#10051b','#1d0b30','#f43f5e','#22d3ee'] }
     ];
 
     window.D3HAPTIC = (function() {
@@ -12237,14 +12903,21 @@
       if (meta && found) meta.setAttribute('content', found.bar);
     }
 
-    function setAppTheme(theme) {
-      const valid = APP_THEMES.some(t => t.id === theme) ? theme : 'pop';
-      ui.theme = valid;
-      document.documentElement.setAttribute('data-theme', valid);
-      _syncThemeMeta(valid);
+    function setAppTheme(theme, force = false) {
+      const target = APP_THEMES.find(t => t.id === theme) || APP_THEMES[0];
+      if (!force && window.D3PROG && !window.D3PROG.isThemeUnlocked(target.id)) {
+        if (typeof triggerPraiseToast === 'function') {
+          triggerPraiseToast(`🔒「${target.icon} ${target.name}」は見た目ガチャで解放できます！`, '地図完成で🎟️GET');
+        }
+        setTab('skins');
+        return;
+      }
+      ui.theme = target.id;
+      document.documentElement.setAttribute('data-theme', target.id);
+      _syncThemeMeta(target.id);
       try {
-        localStorage.setItem('denken3_skin_v2', valid);
-        localStorage.setItem('kakustudy_theme', valid);
+        localStorage.setItem('denken3_skin_v2', target.id);
+        localStorage.setItem('kakustudy_theme', target.id);
       } catch (_) {}
       if (window.D3HAPTIC) window.D3HAPTIC.success();
       render();
@@ -12428,20 +13101,24 @@
 
     // Renderers
     function renderBottomThumbNav(dueCount) {
+      const ul = window.D3PROG ? window.D3PROG.getUnlockState() : { hasQuizTab: true, hasRadioTab: true };
       const activeId = (ui.tab === 'study')
         ? (ui.studyMode === 'formulas' ? 'formulas' : 'quiz')
-        : (ui.tab === 'dashboard' || ui.tab === 'quest' || ui.tab === 'tree' || ui.tab === 'radio' ? ui.tab : '');
+        : (ui.tab === 'dashboard' || ui.tab === 'tree' ? 'dashboard' : (ui.tab === 'quest' || ui.tab === 'radio' ? ui.tab : ''));
       const items = [
         { id: 'dashboard', ico: '🏠', label: 'ホーム',   fn: "setTab('dashboard')" },
         { id: 'quest',     ico: '⚔️', label: 'クエスト', fn: "setTab('quest')" },
-        { id: 'tree',      ico: '🗺️', label: '地図',     fn: "setTab('tree')" },
-        { id: 'formulas',  ico: '📐', label: '公式',     fn: "setTab('formulas')" },
-        { id: 'quiz',      ico: '✍️', label: '過去問',   fn: "setTab('quiz')", badge: dueCount > 0 ? dueCount : 0 },
-        { id: 'radio',     ico: '🎧', label: 'ラジオ',   fn: "setTab('radio')" }
+        { id: 'formulas',  ico: '📐', label: '公式',     fn: "setTab('formulas')" }
       ];
+      if (ul.hasQuizTab) {
+        items.push({ id: 'quiz', ico: '✍️', label: '過去問', fn: "setTab('quiz')", badge: dueCount > 0 ? dueCount : 0 });
+      }
+      if (ul.hasRadioTab) {
+        items.push({ id: 'radio', ico: '🎧', label: 'ラジオ', fn: "setTab('radio')" });
+      }
       return `
         <nav id="d3-bottom-nav" aria-label="メインナビゲーション">
-          <div class="d3-bnav-inner">
+          <div class="d3-bnav-inner" style="grid-template-columns:repeat(${items.length}, minmax(0, 1fr));">
             ${items.map(it => `
               <button type="button" onclick="${it.fn}" class="d3-bnav-btn ${activeId === it.id ? 'active' : ''}">
                 <span class="d3-bnav-ico">${it.ico}</span>
@@ -12456,85 +13133,74 @@
 
     function renderHeader(dueCount) {
       const prof = getPlayerProfile();
-      const curTheme = ui.theme || document.documentElement.getAttribute('data-theme') || 'pop';
-      const gq = window.GQ ? window.GQ.getSummary() : { clearedCount: 0, totalStages: 17, coins: 0, atkPct: 0, baseDmg: 100 };
+      const curThemeId = ui.theme || document.documentElement.getAttribute('data-theme') || 'pop';
+      const curThemeObj = APP_THEMES.find(t => t.id === curThemeId) || APP_THEMES[0];
+      const gq = window.GQ ? window.GQ.getSummary() : { clearedCount: 0, totalStages: 57, coins: 0, atkPct: 0, baseDmg: 100 };
+      const ul = window.D3PROG ? window.D3PROG.getUnlockState() : { phase: 4, tickets: 0, hasSkinGacha: true, hasQuizTab: true, hasRadioTab: true };
       const hapticOn = !window.D3HAPTIC || window.D3HAPTIC.isEnabled();
       const tabs = [
-        { id: 'dashboard', label: '🏠 ホーム' },
+        { id: 'dashboard', label: '🏠 ホーム＆地図' },
         { id: 'quest', label: `⚔️ クエスト (${gq.clearedCount}/${gq.totalStages})` },
-        { id: 'tree', label: '🗺️ 4科目地図' },
-        { id: 'study', label: '📚 学習・計算', badge: dueCount },
-        { id: 'radio', label: '🎧 30分ラジオ' }
+        { id: 'formulas', label: '📐 公式暗記' }
       ];
+      if (ul.hasQuizTab) tabs.push({ id: 'quiz', label: '✍️ 過去問・学習', badge: dueCount });
+      if (ul.hasRadioTab) tabs.push({ id: 'radio', label: '🎧 30分ラジオ' });
+      const activeDeskTab = (ui.tab === 'study') ? (ui.studyMode === 'formulas' ? 'formulas' : 'quiz') : (ui.tab === 'tree' ? 'dashboard' : ui.tab);
+
       return `
-        <header class="holo-panel rounded-2xl p-3 sm:p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 to-cyan-400 text-slate-950 font-extrabold grid place-items-center text-lg shadow">⚡</div>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-extrabold text-sm sm:text-lg leading-tight">電験三種 ALL-IN-ONE</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
-                    ${prof.badge} Lv.${prof.level}
-                  </span>
+        <header class="holo-panel d3-hdr-bar rounded-2xl p-3 sm:p-4 space-y-2.5">
+          <div class="d3-hdr-row">
+            <div class="d3-hdr-left">
+              <div onclick="setTab('dashboard')" class="d3-hdr-logo">⚡</div>
+              <div style="min-width:0;">
+                <div class="d3-hdr-title-line">
+                  <span>電験三種</span>
+                  <span class="d3-hdr-lv">${prof.badge} Lv.${prof.level}</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono mt-0.5">
-                  <span class="font-extrabold text-amber-300">🔥${store.stats.streakDays}日</span>
-                  <span class="font-extrabold text-emerald-300">🪙${gq.coins}</span>
-                  <span class="text-[var(--muted-foreground)]">🕒 ${APP_UPDATED_AT}</span>
+                <div class="d3-hdr-meta">
+                  <span class="font-extrabold text-amber-300" style="font-weight:800;">🔥${store.stats.streakDays}日</span>
+                  <span class="font-extrabold text-emerald-300" style="font-weight:800;">🪙${gq.coins}</span>
                 </div>
               </div>
             </div>
 
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <div class="hidden md:flex items-center gap-1.5 bg-slate-950/80 border border-cyan-500/30 rounded-lg px-2 py-1 d3-keep-dark">
+            <div class="d3-hdr-right">
+              <div class="d3-hdr-osc d3-keep-dark">
                 <canvas id="three-phase-osc" width="90" height="24" class="rounded"></canvas>
               </div>
-              <div class="flex items-center bg-[var(--background)] border border-[var(--border)] rounded-xl p-0.5 gap-0.5" title="デザイン着せ替え">
-                ${APP_THEMES.map(t => `
-                  <button type="button" onclick="setAppTheme('${t.id}')" title="${t.name}：${t.desc}"
-                    class="px-2 py-1 rounded-lg text-xs font-extrabold cursor-pointer ${
-                      curTheme === t.id
-                        ? 'bg-amber-400 text-slate-950 shadow-sm'
-                        : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-                    }">${t.icon}</button>
-                `).join('')}
-              </div>
+              <button type="button" onclick="setTab('skins')" title="見た目ガチャ＆着せ替え（全16種）"
+                class="d3-hdr-btn ${ui.tab === 'skins' ? 'is-active' : (ul.tickets > 0 ? 'is-ticket d3-ticket-pulse' : '')}">
+                <span>${curThemeObj.icon}</span>
+                <span>見た目</span>
+                ${ul.tickets > 0 ? `<span class="d3-hdr-tbadge d3-keep-dark">🎟️${ul.tickets}</span>` : ''}
+              </button>
               <button type="button" onclick="D3HAPTIC.toggle()" title="タップ振動のON/OFF"
-                class="px-2 py-1.5 rounded-xl text-[11px] font-extrabold border cursor-pointer ${
-                  hapticOn
-                    ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300'
-                    : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'
-                }">${hapticOn ? '📳' : '🔕'}</button>
+                class="d3-hdr-btn ${hapticOn ? 'is-haptic-on' : ''}">${hapticOn ? '📳' : '🔕'}</button>
               <button type="button" onclick="setTab('manage')" title="設定・データ管理"
-                class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
-                  ui.tab === 'manage'
-                    ? 'bg-amber-400 text-slate-950 border-amber-300'
-                    : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)]'
-                }">
+                class="d3-hdr-btn ${ui.tab === 'manage' ? 'is-active' : ''}">
                 ⚙️
               </button>
             </div>
           </div>
 
-          <!-- Desktop top nav (on mobile, fixed bottom thumb nav frees 90px of screen!) -->
-          <nav class="d3-desktop-nav hidden sm:grid sm:grid-cols-5 gap-1.5">
+          <!-- Desktop top nav -->
+          <nav class="d3-desktop-nav hidden sm:grid gap-1.5" style="grid-template-columns:repeat(${tabs.length}, minmax(0, 1fr));">
             ${tabs.map(t => `
               <button onclick="setTab('${t.id}')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-                ui.tab === t.id
+                activeDeskTab === t.id
                   ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-md'
                   : 'bg-[var(--background)]/75 border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
               }">
                 <span>${t.label}</span>
-                ${t.badge > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[11px] font-mono ${ui.tab === t.id ? 'bg-slate-950 text-cyan-300 d3-keep-dark' : 'bg-[var(--primary)] text-white d3-solid-btn'}">${t.badge}</span>` : ''}
+                ${t.badge > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[11px] font-mono ${activeDeskTab === t.id ? 'bg-slate-950 text-cyan-300 d3-keep-dark' : 'bg-[var(--primary)] text-white d3-solid-btn'}">${t.badge}</span>` : ''}
               </button>
             `).join('')}
           </nav>
 
           ${ui.praiseToast ? `
-            <div class="anim-pop flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-400/60 text-cyan-300 text-xs font-extrabold">
-              <span>⚡ ${esc(ui.praiseToast.msg)}</span>
-              <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono text-[11px]">${esc(ui.praiseToast.sub)}</span>
+            <div class="anim-pop d3-keep-dark" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;background:#020617;border:1.5px solid rgba(34,211,238,0.65);font-size:11.5px;font-weight:800;">
+              <span style="color:#67e8f9 !important;min-width:0;">⚡ ${esc(ui.praiseToast.msg)}</span>
+              <span style="flex-shrink:0;white-space:nowrap;padding:2px 7px;border-radius:7px;background:#fbbf24;color:#0f172a !important;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:900;">${esc(ui.praiseToast.sub)}</span>
             </div>
           ` : ''}
         </header>
@@ -13308,80 +13974,274 @@
       `;
     }
 
+    function renderSkinsView() {
+      if (window.D3PROG) window.D3PROG.syncMapTickets(true);
+      const mr = window.D3PROG ? window.D3PROG.ensureRewards() : { tickets: 0, unlockedThemes: ['pop', 'paper', 'dark'], lastGachaSkin: null };
+      const ul = window.D3PROG ? window.D3PROG.getUnlockState() : { phase: 4, tickets: 0, litCount: 0 };
+      const gq = window.GQ ? window.GQ.getSummary() : { coins: 0 };
+      const mapStats = (window.D3TREE && window.D3TREE.getAllLitStats) ? window.D3TREE.getAllLitStats() : { lit: 0, total: 18 };
+      const curThemeId = ui.theme || document.documentElement.getAttribute('data-theme') || 'pop';
+      const unlockedSet = new Set(mr.unlockedThemes || []);
+      const unlockedCount = APP_THEMES.filter(t => t.starter || unlockedSet.has(t.id)).length;
+      const remainingLocked = APP_THEMES.length - unlockedCount;
+      const lastRoll = mr.lastGachaSkin;
+      const lastTheme = lastRoll && lastRoll.id ? APP_THEMES.find(t => t.id === lastRoll.id) : null;
+
+      return `
+        <section class="d3-skins-wrap">
+          <!-- Hero Skin Gacha Card -->
+          <div class="holo-panel d3-skins-hero border-2 border-amber-400/65">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;text-align:left;">
+              <div style="min-width:0;flex:1;">
+                <h1 style="margin:0;font-size:16px;font-weight:900;line-height:1.25;" class="text-amber-300">🎨 見た目ガチャ＆着せ替え（全${APP_THEMES.length}種）</h1>
+                <p style="margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--muted-foreground);">
+                  地図の設備が完成するたびに <strong>🎟️ガチャチケット</strong> を獲得！ダブりなしで新しい見た目が解放されます！
+                </p>
+              </div>
+              <button type="button" onclick="setTab('dashboard')" class="d3-hdr-btn" style="flex-shrink:0;">
+                ← 地図
+              </button>
+            </div>
+
+            <div class="d3-skins-stats">
+              <div class="d3-skins-stat-box" style="border-color:rgba(251,191,36,0.5);">
+                <div style="font-size:10px;color:var(--muted-foreground);">所持チケット</div>
+                <div style="font-size:16px;font-weight:900;" class="text-amber-300">🎟️ ${mr.tickets}枚</div>
+              </div>
+              <div class="d3-skins-stat-box" style="border-color:rgba(56,189,248,0.5);">
+                <div style="font-size:10px;color:var(--muted-foreground);">見た目収集</div>
+                <div style="font-size:16px;font-weight:900;" class="text-cyan-300">${unlockedCount}/${APP_THEMES.length}</div>
+              </div>
+              <div class="d3-skins-stat-box" style="border-color:rgba(52,211,153,0.5);">
+                <div style="font-size:10px;color:var(--muted-foreground);">地図完成</div>
+                <div style="font-size:16px;font-weight:900;" class="text-emerald-300">${mapStats.lit}/${mapStats.total}</div>
+              </div>
+            </div>
+
+            ${lastTheme ? `
+              <div class="anim-pop d3-skin-reveal d3-keep-dark">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="d3-rarity-tag d3-rarity-${lastTheme.rarity}">${lastTheme.rarity}</span>
+                  <span style="font-size:12px;font-weight:900;color:#fde047 !important;">✨ NEW LOOK 解放！！</span>
+                </div>
+                <div style="font-size:32px;line-height:1.1;">${lastTheme.icon}</div>
+                <div style="font-size:16px;font-weight:900;">${esc(lastTheme.name)}</div>
+                <div style="font-size:11px;opacity:0.85;">${esc(lastTheme.desc)}</div>
+                <div class="d3-swatch-bar" style="width:170px;margin:2px 0;">
+                  ${lastTheme.swatches.map(c => `<span style="background:${c}"></span>`).join('')}
+                </div>
+                <div style="margin-top:4px;">
+                  ${curThemeId === lastTheme.id
+                    ? `<span style="display:inline-block;padding:5px 12px;border-radius:10px;background:rgba(16,185,129,0.25);border:1.5px solid #34d399;color:#a7f3d0 !important;font-size:11.5px;font-weight:900;">✅ ただいま適用中！</span>`
+                    : `<button type="button" onclick="setAppTheme('${lastTheme.id}')" style="padding:8px 16px;border-radius:11px;border:none;background:linear-gradient(90deg,#fbbf24,#fde047);color:#0f172a !important;font-size:12px;font-weight:900;cursor:pointer;">✨ 今すぐこの見た目に着替える！</button>`
+                  }
+                </div>
+              </div>
+            ` : (lastRoll && lastRoll.allComplete ? `
+              <div class="anim-pop d3-skin-reveal d3-keep-dark" style="border-color:#34d399;">
+                <div style="font-size:12px;font-weight:900;">👑 全16種の見た目をコンプリート済み！チケットをボーナス +${lastRoll.bonusCoins}🪙 に変換しました！</div>
+              </div>
+            ` : '')}
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button type="button" onclick="D3PROG.rollSkinGacha('ticket')" ${mr.tickets < 1 ? 'disabled' : ''} class="d3-skin-roll-btn">
+                ${mr.tickets >= 1
+                  ? (remainingLocked > 0
+                      ? `🎰 チケット1枚で見た目ガチャを引く！（NEW確定・残り${remainingLocked}種）`
+                      : `🎰 チケット1枚でボーナス変換（+150🪙）`)
+                  : `🎟️ チケットが0枚（地図の設備を1つ完成させてGET！）`}
+              </button>
+
+              ${remainingLocked > 0 ? `
+                <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+                  <button type="button" onclick="D3PROG.rollSkinGacha('coins')" ${gq.coins < 150 ? 'disabled' : ''} class="d3-hdr-btn" style="font-size:11px;opacity:${gq.coins < 150 ? '0.45' : '1'};">
+                    🪙 コイン150枚でも引ける（所持 ${gq.coins}🪙）
+                  </button>
+                  ${ul.phase >= 1 ? `
+                    <button type="button" onclick="setTab('quest'); GQ.setScreen('gacha');" class="d3-hdr-btn" style="font-size:11px;">
+                      ⚙️ 設備ガチャ(攻撃UP)へ
+                    </button>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+
+            <div style="padding:8px 10px;border-radius:12px;background:var(--background);border:1px solid var(--border);font-size:11px;color:var(--muted-foreground);line-height:1.45;text-align:left;">
+              🎟️ <strong style="color:var(--foreground);">チケットの集め方：</strong>
+              地図の設備1つ完成で <strong class="text-amber-300">+1枚</strong>（最大18枚）／ 月間エリア完成で <strong class="text-amber-300">+2枚</strong> ／ 全18設備コンプで <strong class="text-amber-300">+3枚</strong>！
+            </div>
+          </div>
+
+          <!-- 16 Skins Shelf -->
+          <div class="holo-panel" style="border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <h2 style="margin:0;font-size:14px;font-weight:900;">✨ 着せ替えコレクション（タップで即チェンジ）</h2>
+              <span style="font-size:11.5px;font-family:ui-monospace,monospace;font-weight:900;white-space:nowrap;flex-shrink:0;" class="text-emerald-300">${unlockedCount}/${APP_THEMES.length} 解放済</span>
+            </div>
+
+            <div class="d3-skins-grid">
+              ${APP_THEMES.map(t => {
+                const owned = t.starter || unlockedSet.has(t.id);
+                const active = curThemeId === t.id;
+                return `
+                  <button type="button" onclick="${owned ? `setAppTheme('${t.id}')` : `D3PROG.rollSkinGacha('ticket')`}"
+                    class="d3-skin-card ${active ? 'is-active' : ''} ${owned ? '' : 'is-locked'}">
+                    <div class="d3-swatch-bar">
+                      ${t.swatches.map(c => `<span style="background:${c}"></span>`).join('')}
+                    </div>
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="d3-rarity-tag d3-rarity-${t.rarity}">${t.starter ? '初期' : t.rarity}</span>
+                      <span class="text-[10px] font-extrabold ${active ? 'text-amber-300' : (owned ? 'text-emerald-300' : 'text-[var(--muted-foreground)]')}">
+                        ${active ? '✅ 適用中' : (owned ? (t.light ? '☀️ライト' : '🌙ダーク') : '🔒 ガチャ')}
+                      </span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold leading-tight">${owned ? t.icon : '🔒'} ${esc(t.name)}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] leading-snug">${esc(t.desc)}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderUnlockRoadmapCard(ul) {
+      if (ul.phase >= 4 && !ul.unlockAllMode) return '';
+      const next = ul.nextPhase;
+      return `
+        <div class="holo-panel d3-unlock-card">
+          <div class="d3-unlock-top">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:11.5px;font-weight:900;line-height:1.35;" class="text-cyan-300">
+                ${next
+                  ? `🔓 クエストを進めて機能解放！（現在 ${ul.questClears}勝 → あと${Math.max(1, ul.remainingForNext)}勝で「${next.icon}${next.short}」）`
+                  : '👑 全コンテンツ解放済み！'}
+              </div>
+              ${next ? `<div style="font-size:10.5px;color:var(--muted-foreground);margin-top:2px;line-height:1.4;">${esc(next.desc)}</div>` : ''}
+            </div>
+            <button type="button" onclick="D3PROG.toggleUnlockAllMode()" class="d3-unlock-toggle">
+              ${ul.unlockAllMode ? '🔒 段階解放へ' : '🔓 全機能開く'}
+            </button>
+          </div>
+          <div class="d3-unlock-pills">
+            ${ul.phases.slice(1).map(p => {
+              const done = ul.phase >= p.phase;
+              const isNext = next && next.phase === p.phase;
+              return `
+                <span class="d3-unlock-step-pill ${done ? 'is-done' : (isNext ? 'is-next' : '')}">
+                  <span>${done ? '✅' : (isNext ? '▶' : '🔒')}</span>
+                  <span>${p.reqClears}勝:${p.icon}${p.short}</span>
+                </span>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     function renderDashboard(dueCount) {
+      const ul = window.D3PROG ? window.D3PROG.getUnlockState() : { phase: 4, tickets: 0, questClears: 0, hasSkinGacha: true, hasSevenMonthPlan: true, hasFreqWidget: true, hasFullDashboard: true };
       const gq = window.GQ ? window.GQ.getSummary() : null;
       const radioSummary = window.CR && window.CR.getSummary ? window.CR.getSummary() : null;
       const dojoSummary = window.DOJO && window.DOJO.getSummary ? window.DOJO.getSummary() : null;
+      const activeMonth = (window.D3TREE && window.D3TREE.getActiveMonthGoal) ? window.D3TREE.getActiveMonthGoal() : { period: '12〜1月', subj: '理論', fmCat: '理論' };
+
       return `
-        <section class="space-y-5">
-          ${window.GQ && window.GQ.renderLivePowerGrid ? `<div class="gq-root">${window.GQ.renderLivePowerGrid()}</div>` : ''}
-          ${window.D3FREQ && window.D3FREQ.renderHomeWidget ? window.D3FREQ.renderHomeWidget() : ''}
-          ${renderPersonalStudyNavigator()}
-          ${renderSevenMonthPlan()}
-          ${renderPassRoadmap()}
-          ${renderPassStrategySection()}
+        <section class="space-y-4">
+          <!-- 1. Monthly-Goal Building Electrical System Map -->
+          ${window.D3TREE && window.D3TREE.renderView ? window.D3TREE.renderView({ embedded: true }) : ''}
 
-          <!-- Unified 4-Pillar Quick Launch -->
-          <div class="holo-panel rounded-3xl p-4 sm:p-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-sm sm:text-base font-extrabold text-cyan-300">🚀 迷ったらここからスタート（4つの柱）</div>
-              ${gq ? `<div class="text-xs font-mono text-slate-300">次戦：Stage ${esc(gq.nextStageId)}「${esc(gq.nextStageTitle)}」</div>` : ''}
-            </div>
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <button onclick="setTab('quest')"
-                class="card-lift p-4 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
-                <div class="text-2xl">⚔️</div>
-                <div class="text-sm sm:text-base font-extrabold">クエストRPG</div>
-                <div class="text-[11px] font-bold opacity-90">まずはここ！やさしい4択74問で基礎固め</div>
-              </button>
+          <!-- 2. Ticket Ready Banner (when Gacha Tickets > 0) -->
+          ${ul.tickets > 0 ? `
+            <button type="button" onclick="setTab('skins')" class="d3-ticket-banner anim-pop">
+              <span style="text-align:left;line-height:1.35;">🎟️ 地図完成チケット <strong>${ul.tickets}枚</strong> あり！ダブりなしで新しい見た目をGETしよう！</span>
+              <span class="d3-ticket-banner-cta d3-keep-dark">🎰 引く →</span>
+            </button>
+          ` : ''}
 
-              <button onclick="startFormulaCalcDrill('すべて');"
-                class="card-lift p-4 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-400 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
-                <div class="text-2xl">🔢</div>
-                <div class="text-sm sm:text-base font-extrabold">数値替え計算</div>
-                <div class="text-[11px] font-bold opacity-90">全75公式・毎回数字が変わる特訓</div>
+          <!-- 3. Ultra-Simple Primary Action Dock (Always clear, extra-focused on Day 1!) -->
+          ${ul.phase < 4 ? `
+            <div class="d3-home-actions">
+              <button type="button" onclick="setTab('quest')" class="d3-home-act-btn is-quest">
+                <div class="d3-home-act-top">
+                  <span style="font-size:20px;line-height:1;">⚔️</span>
+                  <span class="d3-home-act-pill d3-keep-dark">${gq ? `次:${esc(gq.nextStageId)}` : '開始'}</span>
+                </div>
+                <div class="d3-home-act-title">${ul.questClears === 0 ? '最初のクエストへ！' : 'クエスト出撃！'}</div>
+                <div class="d3-home-act-sub">クリアで地図完成＆🎟️GET</div>
               </button>
 
-              <button onclick="launchPastExamDojo(5, 'すべて', 'lv1', 'test')"
-                class="card-lift p-4 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-400 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
-                <div class="text-2xl">⚡</div>
-                <div class="text-sm sm:text-base font-extrabold">バンバン過去問道場</div>
-                <div class="text-[11px] font-bold opacity-90">${
-                  dojoSummary && dojoSummary.todaySolved > 0
-                    ? `🌱Lv.1〜3・今日 ${dojoSummary.todaySolved}問・制覇 ${dojoSummary.masteredCount}/${store.questions.length}問`
-                    : `🌱Lv.1超入門から・ヒント＆2択＆答え見対応`
-                }</div>
+              <button type="button" onclick="openFormulaTop20('${activeMonth.fmCat || '理論'}')" class="d3-home-act-btn is-formula">
+                <div class="d3-home-act-top">
+                  <span style="font-size:20px;line-height:1;">⭐</span>
+                  <span class="d3-home-act-pill d3-keep-dark">${esc(activeMonth.period)}</span>
+                </div>
+                <div class="d3-home-act-title">今月の公式暗記</div>
+                <div class="d3-home-act-sub">${esc(activeMonth.fmCat === 'すべて' ? '4科目' : activeMonth.fmCat)}の公式で地図を点灯</div>
               </button>
+            </div>
+          ` : ''}
 
-              <button onclick="setTab('radio')"
-                class="card-lift p-4 rounded-2xl bg-gradient-to-br from-indigo-400 to-purple-500 text-white text-left space-y-1 shadow-lg cursor-pointer">
-                <div class="text-2xl">🎧</div>
-                <div class="text-sm sm:text-base font-extrabold">30分ラジオ講義</div>
-                <div class="text-[11px] font-bold opacity-90">${
-                  radioSummary && radioSummary.totalPlays > 0
-                    ? `聴了 ${radioSummary.uniqueCount}話・累計 ${radioSummary.totalPlays}回${radioSummary.todayPlays > 0 ? `（今日${radioSummary.todayPlays}回）` : ''}`
-                    : 'たとえ話28話・癒しBGM付'
-                }</div>
-              </button>
+          <!-- 4. Progressive Unlock Roadmap (shows until Phase 4) -->
+          ${renderUnlockRoadmapCard(ul)}
+
+          <!-- 5. Phase 2+ Unlock: 7-Month Monthly Goal Plan -->
+          ${ul.hasSevenMonthPlan ? renderSevenMonthPlan() : ''}
+
+          <!-- 6. Phase 3+ Unlock: Drive 593Q Frequency Ranking Widget -->
+          ${ul.hasFreqWidget && window.D3FREQ && window.D3FREQ.renderHomeWidget ? window.D3FREQ.renderHomeWidget() : ''}
+
+          <!-- 7. Phase 4 Unlock: Personal Navigator, 3-Step Roadmap, Pass Strategy & 4-Pillar Launch -->
+          ${ul.hasFullDashboard ? `
+            ${renderPersonalStudyNavigator()}
+            ${renderPassRoadmap()}
+            ${renderPassStrategySection()}
+
+            <div class="holo-panel rounded-3xl p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-sm sm:text-base font-extrabold text-cyan-300">🚀 迷ったらここからスタート（4つの柱）</div>
+                ${gq ? `<div class="text-xs font-mono text-slate-300">次戦：Stage ${esc(gq.nextStageId)}「${esc(gq.nextStageTitle)}」</div>` : ''}
+              </div>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <button onclick="setTab('quest')"
+                  class="card-lift p-4 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
+                  <div class="text-2xl">⚔️</div>
+                  <div class="text-sm sm:text-base font-extrabold">クエストRPG</div>
+                  <div class="text-[11px] font-bold opacity-90">クリアで地図完成＆🎟️チケット</div>
+                </button>
+
+                <button onclick="startFormulaCalcDrill('すべて');"
+                  class="card-lift p-4 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-400 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
+                  <div class="text-2xl">🔢</div>
+                  <div class="text-sm sm:text-base font-extrabold">数値替え計算</div>
+                  <div class="text-[11px] font-bold opacity-90">全77公式・毎回数字が変わる特訓</div>
+                </button>
+
+                <button onclick="launchPastExamDojo(5, 'すべて', 'lv1', 'test')"
+                  class="card-lift p-4 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-400 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
+                  <div class="text-2xl">⚡</div>
+                  <div class="text-sm sm:text-base font-extrabold">バンバン過去問道場</div>
+                  <div class="text-[11px] font-bold opacity-90">${
+                    dojoSummary && dojoSummary.todaySolved > 0
+                      ? `🌱Lv.1〜3・今日 ${dojoSummary.todaySolved}問・制覇 ${dojoSummary.masteredCount}/${store.questions.length}問`
+                      : `🌱Lv.1超入門から・ヒント＆2択＆答え見対応`
+                  }</div>
+                </button>
+
+                <button onclick="setTab('radio')"
+                  class="card-lift p-4 rounded-2xl bg-gradient-to-br from-indigo-400 to-purple-500 text-white text-left space-y-1 shadow-lg cursor-pointer d3-solid-btn">
+                  <div class="text-2xl">🎧</div>
+                  <div class="text-sm sm:text-base font-extrabold">30分ラジオ講義</div>
+                  <div class="text-[11px] font-bold opacity-90">${
+                    radioSummary && radioSummary.totalPlays > 0
+                      ? `聴了 ${radioSummary.uniqueCount}話・累計 ${radioSummary.totalPlays}回${radioSummary.todayPlays > 0 ? `（今日${radioSummary.todayPlays}回）` : ''}`
+                      : 'たとえ話28話・癒しBGM付'
+                  }</div>
+                </button>
+              </div>
             </div>
-          </div>
-          <!-- 🤖 Meta AI Agent Muse Integration Bar -->
-          <div class="holo-panel rounded-2xl p-3.5 sm:p-4 border border-indigo-400/50 bg-gradient-to-r from-indigo-950/60 via-slate-950/85 to-cyan-950/50 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="space-y-0.5 min-w-0">
-              <div class="text-xs sm:text-sm font-extrabold text-indigo-200">🤖 AIエージェント「Muse」連携（家庭教師＆復習計画）</div>
-              <div class="text-[11px] text-slate-300">弱点ノート・制覇率をワンタップでMuseへ渡して解説や学習リマインドを任せられます</div>
-            </div>
-            <div class="flex flex-wrap gap-1.5 shrink-0">
-              <button type="button" onclick="MUSE_BRIDGE.shareReport()"
-                class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-400 to-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer shadow-sm">
-                🤖 弱点レポートをMuseへ
-              </button>
-              <button type="button" onclick="MUSE_BRIDGE.downloadDriveReport()"
-                class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-emerald-400/50 text-emerald-200 text-xs font-bold cursor-pointer">
-                💾 Drive用(.md)
-              </button>
-            </div>
-          </div>
+          ` : ''}
         </section>
       `;
     }
@@ -15840,10 +16700,6 @@
                       🔁 まだ不安（あとでテスト +2🪙）
                     </button>
                   </div>
-                  <button type="button" onclick="MUSE_BRIDGE.askQuestion('${q.id}')"
-                    class="w-full py-2 px-3 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 font-extrabold text-xs hover:bg-indigo-500/30 cursor-pointer">
-                    🤖 この問題をMuse家庭教師に詳しく聞く（コピー＆起動）
-                  </button>
                 </div>
               </div>
             `;
@@ -16040,10 +16896,6 @@
                     <button type="button" onclick="DOJO.nextQuestion()"
                       class="btn-pulse w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-emerald-400 to-teal-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg cursor-pointer">
                       ${st.curIdx + 1 < st.queue.length ? `➡ 次の問題へ（${st.curIdx + 2} / ${st.queue.length}）` : '🏆 スプリント結果を見る →'}
-                    </button>
-                    <button type="button" onclick="MUSE_BRIDGE.askQuestion('${q.id}', '${esc(q.type === 'multiple-choice' && st.selectedChoice !== null && q.choices[st.selectedChoice] ? q.choices[st.selectedChoice] : (st.selectedWord || ''))}')"
-                      class="w-full py-2 px-3 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 font-extrabold text-xs hover:bg-indigo-500/30 cursor-pointer">
-                      🤖 この問題をMuse家庭教師に詳しく聞く（コピー＆起動）
                     </button>
                     ${(st.lastStatus === 'wrong' || st.lastStatus === 'high_wrong' || st.lastStatus === 'pass') ? `
                       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">
@@ -16501,11 +17353,7 @@
                         ` : ''}
                       </div>
                       ${getQuestionDiagramHtml(q)}
-                      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <button type="button" onclick="MUSE_BRIDGE.askQuestion('${q.id}')"
-                          class="px-3 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold hover:bg-indigo-500/30 cursor-pointer">
-                          🤖 Muse家庭教師に聞く
-                        </button>
+                      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
                         <button onclick="nextQuiz()"
                           class="btn-pulse px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg">
                           次のミッションへ進む →
@@ -16616,33 +17464,37 @@
             <h1 class="text-xl font-bold">問題・設定管理</h1>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">自分の資格試験に合わせてカードや問題を追加・バックアップできます。</p>
             <div class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-slate-900/70 border border-cyan-500/40 text-[11px] font-mono text-cyan-300">🕒 アプリ最終更新：${APP_UPDATED_AT}</div>
-            <div class="mt-3 holo-panel rounded-2xl p-3.5 space-y-2.5">
+            <div class="mt-3 holo-panel rounded-2xl p-3.5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="text-xs sm:text-sm font-extrabold">🎨 デザイン着せ替え ＆ 手触り設定</div>
-                <button type="button" onclick="D3HAPTIC.toggle()"
-                  class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border cursor-pointer ${
-                    (!window.D3HAPTIC || window.D3HAPTIC.isEnabled())
-                      ? 'bg-emerald-400 text-slate-950 border-emerald-300'
-                      : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]'
-                  }">
-                  ${(!window.D3HAPTIC || window.D3HAPTIC.isEnabled()) ? '📳 タップ振動 ON' : '🔕 タップ振動 OFF'}
-                </button>
+                <div class="text-xs sm:text-sm font-extrabold">🎨 見た目着せ替え(全16種) ＆ 段階解放設定</div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="setTab('skins')"
+                    class="px-3 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-[11px] font-extrabold cursor-pointer shadow-sm">
+                    🎰 見た目ガチャ＆全16種へ ${window.D3PROG && D3PROG.getUnlockState().tickets > 0 ? `(🎟️${D3PROG.getUnlockState().tickets})` : ''}
+                  </button>
+                  <button type="button" onclick="D3HAPTIC.toggle()"
+                    class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold border cursor-pointer ${
+                      (!window.D3HAPTIC || window.D3HAPTIC.isEnabled())
+                        ? 'bg-emerald-400 text-slate-950 border-emerald-300'
+                        : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]'
+                    }">
+                    ${(!window.D3HAPTIC || window.D3HAPTIC.isEnabled()) ? '📳 振動ON' : '🔕 振動OFF'}
+                  </button>
+                </div>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                ${APP_THEMES.map(t => {
-                  const active = (ui.theme || 'pop') === t.id;
-                  return `
-                    <button type="button" onclick="setAppTheme('${t.id}')"
-                      class="p-2.5 rounded-xl border-2 text-left space-y-0.5 cursor-pointer ${
-                        active
-                          ? 'bg-amber-400 text-slate-950 border-amber-300'
-                          : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'
-                      }">
-                      <div class="text-sm font-extrabold">${t.icon} ${t.name}</div>
-                      <div class="text-[10px] leading-snug ${active ? 'text-slate-900 font-bold' : 'text-[var(--muted-foreground)]'}">${t.desc}</div>
-                    </button>
-                  `;
-                }).join('')}
+              <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <div class="font-extrabold">🔓 コンテンツ解放モード</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">クエストを進めるほど機能が段階解放されます（今すぐ全機能を開くことも可能）</div>
+                </div>
+                <button type="button" onclick="D3PROG.toggleUnlockAllMode()"
+                  class="px-3 py-1.5 rounded-xl font-extrabold text-xs border cursor-pointer ${
+                    (window.D3PROG && D3PROG.getUnlockState().unlockAllMode)
+                      ? 'bg-emerald-400 text-slate-950 border-emerald-300'
+                      : 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50'
+                  }">
+                  ${(window.D3PROG && D3PROG.getUnlockState().unlockAllMode) ? '🔓 全機能解放中（段階に戻す）' : '🔒 段階解放中（全機能を開く）'}
+                </button>
               </div>
             </div>
             <div class="mt-2 p-2.5 rounded-xl bg-slate-900/60 border border-indigo-400/35 text-[11px] text-slate-300 leading-relaxed">
@@ -22057,9 +22909,6 @@
                     ${cd.result === 'correct' ? '🎉 正解！素晴らしい計算力です！ (+8 🪙)' : `💥 惜しい！正解は ${esc(p.ansStr)} ${esc(p.mainUnit)} です`}
                   </div>
                   <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="MUSE_BRIDGE.askFormula('${p.fmId}')" class="px-2.5 py-1 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-xs font-extrabold text-indigo-200 cursor-pointer">
-                      🤖 Museに聞く
-                    </button>
                     <button onclick="openFormulaInLab('${p.fmId}')" class="px-2.5 py-1 rounded-xl bg-slate-900 border border-cyan-400/50 text-xs font-bold text-cyan-300 cursor-pointer">
                       🧪 ラボで動きを確認
                     </button>
@@ -22174,10 +23023,6 @@
                 <button onclick="startFormulaCalcDrill(cfg.category, cfg.id)"
                   class="px-2.5 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold cursor-pointer shadow-sm">
                   🔢 この公式で計算特訓
-                </button>
-                <button type="button" onclick="MUSE_BRIDGE.askFormula(cfg.id)"
-                  class="px-2.5 py-1 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold cursor-pointer">
-                  🤖 Museに聞く
                 </button>
               </div>
             </div>
@@ -22644,6 +23489,7 @@
         }
         if (typeof recordActivity === 'function') recordActivity();
         saveStore();
+        if (remembered && window.D3PROG) window.D3PROG.syncMapTickets(false);
         st.flashIdx = (st.flashIdx + 1) % st.flashQueue.length;
         st.flashRevealed = false;
         const nextId = st.flashQueue[st.flashIdx];
@@ -22656,6 +23502,7 @@
         if (mastered[fmId]) delete mastered[fmId];
         else mastered[fmId] = true;
         saveStore();
+        if (window.D3PROG) window.D3PROG.syncMapTickets(false);
         render();
       }
 
@@ -22866,7 +23713,6 @@
                       <button type="button" onclick="openFormulaInLab('${curItem.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-400/50 text-emerald-300 font-bold cursor-pointer">🧪 ラボで体感</button>
                       <button type="button" onclick="startFormulaCalcDrill('${esc(curItem.category)}', '${curItem.id}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-400/50 text-amber-300 font-bold cursor-pointer">🔢 この公式で計算特訓</button>
                       <button type="button" onclick="openFormulaReverseQuiz('${esc(curCat)}', 'top20')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-cyan-300 font-bold cursor-pointer">🔍 記号逆引きクイズへ</button>
-                      <button type="button" onclick="MUSE_BRIDGE.askFormula('${curItem.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 font-extrabold cursor-pointer">🤖 Museに覚え方を聞く</button>
                     </div>
                   </div>
                 `}
@@ -23439,43 +24285,6 @@
         render();
       }
 
-      function askCurrentInMuse() {
-        const p = ensureProb();
-        if (!window.MUSE_BRIDGE) return;
-        const st = STAGES.find(s => s.id === stageId) || STAGES[0];
-        const prompt = [
-          '電験三種の「％Z（パーセントインピーダンス）」を完璧にするために特訓中です。以下の問題を初心者にも一発で腑に落ちるように教えてください！',
-          '',
-          `【単元】${st.title}`,
-          `【問題】\n${p.question}`,
-          `【使う公式】${p.formula}`,
-          `【計算ステップ】\n${p.steps.join('\n')}`,
-          '',
-          '【お願い】',
-          '1. なぜこの式になるのか、イメージで1〜2行解説',
-          '2. 計算ミスしやすいポイント（単位・√3・逆比など）',
-          '3. 似た数値替え練習問題を1問だけ出してください（答えは私が答えてから教えてください）'
-        ].join('\n');
-        if (typeof window.MUSE_BRIDGE.shareReport === 'function') {
-          // Use internal clipboard + modal via askFormula-style direct launch if exposed, else copy + open modal
-          const taTmp = document.createElement('textarea');
-          taTmp.value = prompt;
-          document.body.appendChild(taTmp);
-          taTmp.select();
-          try { document.execCommand('copy'); } catch {}
-          document.body.removeChild(taTmp);
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(prompt).catch(() => {});
-          }
-          // Open Muse modal directly using askFormula or custom modal helper
-          if (typeof window.MUSE_BRIDGE.openCustomPrompt === 'function') {
-            window.MUSE_BRIDGE.openCustomPrompt('Muse家庭教師に質問（%Z特訓）', st.title, prompt);
-          } else {
-            window.MUSE_BRIDGE.askFormula('fm-28');
-          }
-        }
-      }
-
       function renderSubTab() {
         const m = getMastery();
         const masteredCount = STAGES.filter(s => (m[s.id] || 0) >= 2).length;
@@ -23713,10 +24522,6 @@
                         </button>
                       `}
                     </div>
-                    <button type="button" onclick="PCTZ_DOJO.askCurrentInMuse()"
-                      class="w-full py-2 px-3 rounded-xl bg-indigo-500/20 border border-indigo-400/60 text-indigo-200 text-xs font-extrabold cursor-pointer">
-                      🤖 この％Z問題をMuseアプリに詳しく聞く
-                    </button>
                   </div>
                 ` : ''}
               </div>
@@ -23763,7 +24568,7 @@
       }
 
       return {
-        renderSubTab, setView, selectStage, nextProblem, toggleHint, answer, updateSim, askCurrentInMuse,
+        renderSubTab, setView, selectStage, nextProblem, toggleHint, answer, updateSim,
         _getVisuals: () => PCTZ_VISUALS
       };
     })();
@@ -25705,6 +26510,7 @@
         const rate = ui.correctCount / answeredDenom;
         const passed = ui.enemyHp <= 0 || (ui.correctCount / st.questions.length) >= 0.6;
         if (passed) {
+          const prevUnlockPhase = window.D3PROG ? window.D3PROG.getUnlockState().phase : 4;
           const stars = rate >= 1.0 ? 3 : (rate >= 0.75 ? 2 : 1);
           const wasCleared = !!save.cleared[st.id];
           save.cleared[st.id] = Math.max(save.cleared[st.id] || 0, stars);
@@ -25721,8 +26527,15 @@
           const nextSt = findNextStage(st);
           ui.lastUnlockedTitle = (!wasCleared && nextSt) ? `Stage ${nextSt.id}「${nextSt.title}」が解放された！` : '';
           persist();
+          const ticketRes = window.D3PROG ? window.D3PROG.syncMapTickets(false) : { earned: 0, reasons: [] };
+          const newUnlockPhase = window.D3PROG ? window.D3PROG.getUnlockState().phase : 4;
+          ui.lastReward.mapTickets = ticketRes.earned || 0;
+          ui.lastReward.mapReasons = ticketRes.reasons || [];
+          ui.lastReward.unlockedMilestone = (newUnlockPhase > prevUnlockPhase && window.D3PROG)
+            ? window.D3PROG.getPhaseMeta(newUnlockPhase)
+            : null;
           if (window.D3HAPTIC && typeof window.D3HAPTIC.success === 'function') window.D3HAPTIC.success();
-          spawnFx('🎉 STAGE CLEAR!!', true, true);
+          spawnFx(ticketRes.earned > 0 ? `🎟️ チケット+${ticketRes.earned} GET!` : '🎉 STAGE CLEAR!!', true, true);
         } else {
           ui.lastReward = { passed: false, stars: 0, coins: 15, xp: 20 };
           save.coins += 15;
@@ -26316,14 +27129,16 @@
               class="px-3 py-1.5 rounded-xl text-xs font-extrabold border ${ui.screen==='map'?'bg-cyan-400 text-slate-950 border-cyan-300':'bg-slate-900 text-slate-200 border-slate-700'}">
               🗺️ クエストマップ
             </button>
-            <button onclick="GQ.openDungeon('すべて')"
-              class="px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${ui.screen==='dungeon'?'bg-gradient-to-r from-purple-400 to-cyan-400 text-slate-950 border-purple-300':'bg-slate-900 text-purple-300 border-purple-500/50 hover:border-purple-400'}">
-              🏰 ランダム迷宮${save.dungeonBest ? ` (B${save.dungeonBest}F)` : ''}
-            </button>
-            <button onclick="GQ.openTimeAttack()"
-              class="px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${ui.screen==='time_attack'?'bg-rose-500 text-white border-rose-400':'bg-slate-900 text-rose-300 border-rose-500/40'}">
-              ⏱️ 60秒停電復旧
-            </button>
+            ${(!window.D3PROG || window.D3PROG.getUnlockState().hasQuestAdvanced) ? `
+              <button onclick="GQ.openDungeon('すべて')"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${ui.screen==='dungeon'?'bg-gradient-to-r from-purple-400 to-cyan-400 text-slate-950 border-purple-300':'bg-slate-900 text-purple-300 border-purple-500/50 hover:border-purple-400'}">
+                🏰 ランダム迷宮${save.dungeonBest ? ` (B${save.dungeonBest}F)` : ''}
+              </button>
+              <button onclick="GQ.openTimeAttack()"
+                class="px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${ui.screen==='time_attack'?'bg-rose-500 text-white border-rose-400':'bg-slate-900 text-rose-300 border-rose-500/40'}">
+                ⏱️ 60秒停電復旧
+              </button>
+            ` : ''}
             <button onclick="GQ.setScreen('gacha')"
               class="px-3 py-1.5 rounded-xl text-xs font-extrabold border ${ui.screen==='gacha'?'bg-amber-400 text-slate-950 border-amber-300':'bg-slate-900 text-amber-300 border-amber-500/40'}">
               🎰 デバイスガチャ
@@ -26359,7 +27174,7 @@
                   <div class="text-[11px] text-slate-300">スマホ・PCのダウンロードに保存しておけば、チャットを閉じても更新しても1タップで完全復元できます！</div>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                  <button onclick="exportAllBackupJson()" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold cursor-pointer">💾 ファイル保存</button> <button type="button" onclick="MUSE_BRIDGE.downloadDriveReport()" class="px-3 py-1.5 rounded-xl bg-indigo-400 hover:bg-indigo-300 text-slate-950 text-xs font-extrabold cursor-pointer">🤖 Muse用(.md)保存</button>
+                  <button onclick="exportAllBackupJson()" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold cursor-pointer">💾 ファイル保存</button>
                   <button onclick="triggerImportBackupFile()" class="px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold cursor-pointer">📂 ファイルから復元</button>
                 </div>
               </div>
@@ -26420,224 +27235,12 @@
       }
     }
 
-    function renderLivePowerGrid() {
-      const lv = getLevelInfo();
-      const clearedTotal = lv.clearedCount;
-      const pct = Math.round((clearedTotal / STAGES.length) * 100);
-      const a1All = STAGES.filter(s => s.area === 1 || s.area === 11);
-      const a2All = STAGES.filter(s => s.area === 2 || s.area === 12);
-      const a3All = STAGES.filter(s => s.area === 3 || s.area === 13);
-      const a4All = STAGES.filter(s => s.area === 4 || s.area === 14);
-      const a1 = a1All.filter(s => save.cleared[s.id]).length;
-      const a2 = a2All.filter(s => save.cleared[s.id]).length;
-      const a3 = a3All.filter(s => save.cleared[s.id]).length;
-      const a4 = a4All.filter(s => save.cleared[s.id]).length;
-      const finalCleared = !!save.cleared['FINAL'] || clearedTotal >= STAGES.length || (save.lap || 1) >= 2;
-
-      const hasG1 = save.collection.includes('g1'); // ZnO避雷器
-      const hasG2 = save.collection.includes('g2'); // 超伝導VVVF
-      const hasG3 = save.collection.includes('g3'); // 50万V鉄塔
-      const hasG4 = save.collection.includes('g4'); // GIS
-      const hasG5 = save.collection.includes('g5'); // 純金V結線トランス
-      const hasG6 = save.collection.includes('g6'); // 同期調相機
-
-      const atkPct = getAttackBonusPercent();
-      const outputMW = clearedTotal * 50 + atkPct * 5;
-      const freqText = clearedTotal === 0
-        ? (lv.lap >= 2 ? '49.50 Hz（新周回スタンバイ）' : '48.20 Hz（停電警報）')
-        : clearedTotal < STAGES.length
-        ? `${(49.15 + (clearedTotal / Math.max(1, STAGES.length)) * 0.85).toFixed(2)} Hz（系統復旧中）`
-        : '50.00 Hz（完全同期）';
-      const freqCls = clearedTotal === 0 ? 'text-rose-400' : clearedTotal < STAGES.length ? 'text-amber-300' : 'text-emerald-300';
-
-      // Power line activation states
-      const line1On = a1 >= 1 || save.freeMode;
-      const line2On = a2 >= 1 || a1 >= 4;
-      const line3On = a3 >= 1 || a2 >= 4;
-      const cityLitCount = Math.min(24, Math.round((clearedTotal / STAGES.length) * 24));
-
-      // Build 24 city windows across 5 buildings
-      const buildings = [
-        { x: 690, y: 145, w: 34, h: 95, cols: 2, rows: 3 },
-        { x: 730, y: 112, w: 40, h: 128, cols: 2, rows: 3 },
-        { x: 776, y: 88,  w: 44, h: 152, cols: 2, rows: 4 },
-        { x: 826, y: 126, w: 34, h: 114, cols: 2, rows: 2 },
-        { x: 866, y: 152, w: 32, h: 88,  cols: 2, rows: 2 }
-      ];
-      let winIdx = 0;
-      const cityWindowsSvg = buildings.map((b, bIdx) => {
-        const bLit = clearedTotal >= (bIdx * 3 + 1);
-        let rects = `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="3" fill="${bLit ? '#0f2544' : '#081020'}" stroke="${bLit ? '#38bdf8' : '#1e293b'}" stroke-width="1.2"/>`;
-        for (let r = 0; r < b.rows; r++) {
-          for (let c = 0; c < b.cols; c++) {
-            const lit = winIdx < cityLitCount;
-            const wx = b.x + 6 + c * ((b.w - 14) / Math.max(1, b.cols - 1) * 0.72);
-            const wy = b.y + 12 + r * 22;
-            const color = finalCleared ? (winIdx % 2 === 0 ? '#fde047' : '#22d3ee') : (winIdx % 3 === 0 ? '#fbbf24' : '#38bdf8');
-            rects += `<rect x="${wx.toFixed(1)}" y="${wy}" width="8" height="11" rx="1.5" fill="${lit ? color : '#111827'}" opacity="${lit ? '0.95' : '0.6'}"/>`;
-            winIdx++;
-          }
-        }
-        return rects;
-      }).join('');
-
-      return `
-        <div class="panel rounded-3xl p-4 sm:p-5 border-2 ${finalCleared ? 'border-amber-400/80' : 'border-cyan-400/50'} space-y-3.5 overflow-hidden">
-          <!-- Telemetry Top Row -->
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-extrabold ${clearedTotal === 0 ? 'bg-rose-500/20 text-rose-300 border border-rose-400/50' : 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/50'}">
-                🌃 LIVE POWER GRID BUILDER
-              </span>
-              <span class="text-xs sm:text-sm font-extrabold text-white">停電の街に明かりを灯せ！</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-mono">
-              <span>📡 <strong class="${freqCls}">${freqText}</strong></span>
-              <span>🔋 出力 <strong class="text-amber-300">${outputMW} MW</strong></span>
-              <span>💡 復旧 <strong class="text-cyan-300">${pct}%</strong></span>
-            </div>
-          </div>
-
-          <!-- Interactive Animated SVG Skyline -->
-          <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950">
-            <svg viewBox="0 0 920 265" class="w-full h-auto block select-none" role="img" aria-label="電験三種 ライブ電力網マップ">
-              <defs>
-                <linearGradient id="gqSky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="${finalCleared ? '#0b1d45' : clearedTotal >= 8 ? '#07142e' : '#030712'}"/>
-                  <stop offset="100%" stop-color="${finalCleared ? '#132a4a' : '#0b1328'}"/>
-                </linearGradient>
-                <linearGradient id="gqAuroraGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-                  <stop offset="35%" stop-color="#22d3ee" stop-opacity="0.35"/>
-                  <stop offset="65%" stop-color="#fbbf24" stop-opacity="0.35"/>
-                  <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="gqGround" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0f172a"/>
-                  <stop offset="100%" stop-color="#020617"/>
-                </linearGradient>
-              </defs>
-
-              <!-- Night Sky -->
-              <rect x="0" y="0" width="920" height="265" fill="url(#gqSky)"/>
-              <!-- Stars -->
-              <circle cx="80" cy="34" r="1.2" fill="#e2e8f0" opacity="0.6"/>
-              <circle cx="195" cy="24" r="1.5" fill="#bae6fd" opacity="0.7"/>
-              <circle cx="340" cy="40" r="1.1" fill="#fde68a" opacity="0.5"/>
-              <circle cx="485" cy="22" r="1.4" fill="#e2e8f0" opacity="0.6"/>
-              <circle cx="620" cy="36" r="1.2" fill="#bae6fd" opacity="0.7"/>
-              <circle cx="760" cy="26" r="1.5" fill="#fde68a" opacity="0.7"/>
-              <circle cx="855" cy="44" r="1.2" fill="#e2e8f0" opacity="0.6"/>
-
-              <!-- Victory / High-Power Aurora -->
-              ${(finalCleared || clearedTotal >= 12) ? `<path class="gq-aurora" d="M 40 72 Q 260 18 470 58 T 890 42 L 890 95 Q 620 115 440 88 T 40 105 Z" fill="url(#gqAuroraGrad)"/>` : ''}
-
-              <!-- Horizon & Ground -->
-              <rect x="0" y="236" width="920" height="29" fill="url(#gqGround)"/>
-              <line x1="0" y1="236" x2="920" y2="236" stroke="${clearedTotal > 0 ? '#22d3ee' : '#1e293b'}" stroke-opacity="0.45" stroke-width="1.5"/>
-
-              <!-- ===== POWER LINES BETWEEN ZONES ===== -->
-              <!-- Plant -> Tower 1 -->
-              <path d="M 168 134 Q 218 164 268 118" fill="none" stroke="${line1On ? '#0ea5e9' : '#1e293b'}" stroke-width="3"/>
-              ${line1On ? `<path class="gq-flow-line" d="M 168 134 Q 218 164 268 118" fill="none" stroke="#67e8f9" stroke-width="2.5"/>` : ''}
-              <!-- Tower 1 -> Tower 2 -->
-              <path d="M 284 118 Q 338 156 392 118" fill="none" stroke="${line2On ? (hasG3 ? '#f59e0b' : '#22d3ee') : '#1e293b'}" stroke-width="${hasG3 ? '3.5' : '3'}"/>
-              ${line2On ? `<path class="${hasG3 ? 'gq-flow-fast' : 'gq-flow-line'}" d="M 284 118 Q 338 156 392 118" fill="none" stroke="${hasG3 ? '#fde047' : '#67e8f9'}" stroke-width="2.5"/>` : ''}
-              <!-- Tower 2 -> Substation/Factory -->
-              <path d="M 408 118 Q 454 162 500 156" fill="none" stroke="${line2On ? '#34d399' : '#1e293b'}" stroke-width="3"/>
-              ${line2On ? `<path class="gq-flow-line" d="M 408 118 Q 454 162 500 156" fill="none" stroke="#6ee7b7" stroke-width="2.5"/>` : ''}
-              <!-- Factory -> City Grid -->
-              <path d="M 632 184 Q 662 198 690 178" fill="none" stroke="${line3On ? '#fbbf24' : '#1e293b'}" stroke-width="3"/>
-              ${line3On ? `<path class="gq-flow-fast" d="M 632 184 Q 662 198 690 178" fill="none" stroke="#fef08a" stroke-width="2.5"/>` : ''}
-
-              <!-- ===== ZONE 1: 理論・発電所リアクター (Clickable) ===== -->
-              <g onclick="GQ.openAreaNextStage(1)" style="cursor:pointer">
-                <title>AREA 1 理論（クリックで出撃）</title>
-                <!-- Cooling Tower -->
-                <path d="M 38 236 L 52 130 L 92 130 L 106 236 Z" fill="${a1 > 0 ? '#0c2744' : '#0b1220'}" stroke="${a1 > 0 ? '#22d3ee' : '#334155'}" stroke-width="1.5"/>
-                ${a1 >= 2 ? `<path d="M 58 122 Q 72 98 68 82" fill="none" stroke="#67e8f9" stroke-width="2" opacity="0.55"/>` : ''}
-                <!-- Main Reactor Hall -->
-                <rect x="96" y="148" width="84" height="88" rx="6" fill="${a1 > 0 ? '#0f294a' : '#0a101d'}" stroke="${a1 > 0 ? '#22d3ee' : '#334155'}" stroke-width="1.6"/>
-                <!-- Reactor Core Spinner -->
-                <circle cx="138" cy="192" r="22" fill="#020617" stroke="${a1 > 0 ? '#22d3ee' : '#334155'}" stroke-width="2"/>
-                <g class="${a1 > 0 ? 'gq-spin' : ''}">
-                  <line x1="138" y1="174" x2="138" y2="210" stroke="${a1 > 0 ? '#38bdf8' : '#475569'}" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="120" y1="192" x2="156" y2="192" stroke="${a1 > 0 ? '#38bdf8' : '#475569'}" stroke-width="3" stroke-linecap="round"/>
-                </g>
-                <circle cx="138" cy="192" r="6" fill="${a1 > 0 ? '#67e8f9' : '#334155'}"/>
-                <!-- Status Beacon -->
-                <circle cx="168" cy="134" r="4.5" fill="${a1 > 0 ? '#22d3ee' : '#f43f5e'}" class="${a1 === 0 ? 'gq-blink' : ''}"/>
-                ${hasG2 ? `<text x="138" y="142" text-anchor="middle" font-size="11" fill="#67e8f9" font-weight="bold">⚡VVVF搭載</text>` : ''}
-                <text x="108" y="255" text-anchor="middle" font-size="11" fill="#67e8f9" font-weight="bold">① 理論 (${a1}/${a1All.length})</text>
-              </g>
-
-              <!-- ===== ZONE 2: 電力・50万V超高圧鉄塔 (Clickable) ===== -->
-              <g onclick="GQ.openAreaNextStage(2)" style="cursor:pointer">
-                <title>AREA 2 電力（クリックで出撃）</title>
-                <!-- Tower 1 -->
-                <path d="M 256 236 L 276 96 L 296 236 M 252 120 L 300 120 M 260 156 L 292 156 M 266 196 L 286 196" fill="none" stroke="${a2 > 0 || hasG3 ? '#fbbf24' : '#475569'}" stroke-width="2.2" stroke-linejoin="round"/>
-                <!-- Tower 2 -->
-                <path d="M 380 236 L 400 96 L 420 236 M 376 120 L 424 120 M 384 156 L 416 156 M 390 196 L 410 196" fill="none" stroke="${a2 >= 2 || hasG3 ? '#fbbf24' : '#475569'}" stroke-width="2.2" stroke-linejoin="round"/>
-                <!-- ZnO Arrester / 500kV Upgrade Glow -->
-                ${hasG1 ? `<circle cx="276" cy="94" r="7" fill="#fbbf24" opacity="0.35"/><circle cx="276" cy="94" r="3" fill="#fef08a"/>` : ''}
-                ${hasG3 ? `<circle cx="400" cy="94" r="7" fill="#f97316" opacity="0.4"/><circle cx="400" cy="94" r="3" fill="#fde047"/>` : ''}
-                <text x="338" y="255" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="bold">② 電力 (${a2}/${a2All.length})</text>
-              </g>
-
-              <!-- ===== ZONE 3: 機械・変電所＆モーター工場 (Clickable) ===== -->
-              <g onclick="GQ.openAreaNextStage(3)" style="cursor:pointer">
-                <title>AREA 3 機械（クリックで出撃）</title>
-                <rect x="492" y="152" width="144" height="84" rx="6" fill="${a3 > 0 ? '#063029' : '#0b1220'}" stroke="${a3 > 0 ? '#34d399' : '#334155'}" stroke-width="1.6"/>
-                <!-- Sawtooth Factory Roof -->
-                <path d="M 492 152 L 516 130 L 540 152 L 564 130 L 588 152 L 612 130 L 636 152" fill="${a3 > 0 ? '#064e3b' : '#0f172a'}" stroke="${a3 > 0 ? '#34d399' : '#334155'}" stroke-width="1.4"/>
-                <!-- Spinning Motor Gear -->
-                <circle cx="534" cy="196" r="18" fill="#020617" stroke="${a3 > 0 ? '#34d399' : '#475569'}" stroke-width="2"/>
-                <g class="${a3 > 0 ? 'gq-spin' : ''}">
-                  <rect x="531" y="182" width="6" height="28" rx="2" fill="${a3 > 0 ? '#34d399' : '#475569'}"/>
-                  <rect x="520" y="193" width="28" height="6" rx="2" fill="${a3 > 0 ? '#34d399' : '#475569'}"/>
-                </g>
-                <!-- Transformer & GIS Unit -->
-                <rect x="572" y="176" width="48" height="44" rx="4" fill="${hasG5 ? '#451a03' : '#0f172a'}" stroke="${hasG4 || hasG5 || hasG6 ? '#fbbf24' : (a3 > 0 ? '#34d399' : '#334155')}" stroke-width="1.6"/>
-                <text x="596" y="202" text-anchor="middle" font-size="10" fill="${a3 > 0 || hasG5 ? '#fde047' : '#64748b'}" font-weight="bold">${hasG5 ? 'V結線' : (hasG4 ? 'GIS' : 'TR')}</text>
-                <text x="564" y="255" text-anchor="middle" font-size="11" fill="#34d399" font-weight="bold">③ 機械 (${a3}/${a3All.length})</text>
-              </g>
-
-              <!-- ===== ZONE 4: 法規・中央指令タワー＆超高層ビル街 (Clickable) ===== -->
-              <g onclick="GQ.openAreaNextStage(4)" style="cursor:pointer">
-                <title>AREA 4 法規（クリックで出撃）</title>
-                <!-- Central Command Antenna -->
-                <line x1="798" y1="88" x2="798" y2="54" stroke="${a4 > 0 ? '#c084fc' : '#475569'}" stroke-width="2.2"/>
-                <circle cx="798" cy="52" r="4.5" fill="${finalCleared ? '#fde047' : a4 > 0 ? '#c084fc' : '#f43f5e'}" class="${!finalCleared ? 'gq-blink' : ''}"/>
-                ${cityWindowsSvg}
-                <text x="794" y="255" text-anchor="middle" font-size="11" fill="#c084fc" font-weight="bold">④ 法規 (${a4}/${a4All.length})</text>
-              </g>
-            </svg>
-          </div>
-
-          <!-- Owned Gacha Devices Installed Dock -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span class="font-extrabold text-slate-300 mr-1">🏭 設置設備 (${save.collection.length}/${GACHA_ITEMS.length})：</span>
-              ${GACHA_ITEMS.map(it => {
-                const owned = save.collection.includes(it.id);
-                return owned
-                  ? `<span title="${esc(it.name)}（${esc(it.buff)}）" class="px-2 py-0.5 rounded-lg bg-slate-900 border border-amber-400/50 text-amber-200 font-bold">${it.icon} ${esc(it.rarity)}</span>`
-                  : `<span title="未設置（ガチャで解放）" class="px-1.5 py-0.5 rounded-lg bg-slate-950/70 border border-dashed border-slate-700 text-slate-600">？</span>`;
-              }).join('')}
-            </div>
-            <button onclick="GQ.setScreen('gacha')" class="px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 text-xs font-extrabold hover:bg-amber-500/30">
-              🎰 ガチャで設備を増やす
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
     function renderMap() {
       const lv = getLevelInfo();
       const lapMeta = getLapMeta(lv.lap);
       const nextLapMeta = getLapMeta(lv.lap + 1);
-      const activeChapter = getActiveChapter();
+      const hasAdv = !window.D3PROG || window.D3PROG.getUnlockState().hasQuestAdvanced;
+      const activeChapter = hasAdv ? getActiveChapter() : 'basic';
       const basicStages = STAGES.filter(s => !s.chapter || s.chapter === 1);
       const pastStages = STAGES.filter(s => s.chapter === 2);
       const curChapterStages = activeChapter === 'past' ? pastStages : basicStages;
@@ -26655,32 +27258,31 @@
       });
       const lapBonusPreview = Math.min(500, 150 + lv.clearedCount * 10);
       const curChoiceLabel = save.choiceMode === '4' ? '🟢 ずっと4択ライト' : save.choiceMode === '5' ? '🔥 5択本番' : (lv.lap < 3 ? '✨ 周回自動（現在4択ライト）' : '✨ 周回自動（現在5択本番）');
-
       return `
         <section class="space-y-4">
-          <!-- Live Power Grid Builder Visualizer -->
-          ${renderLivePowerGrid()}
-
           <!-- Next Mission Hero Banner -->
           <div class="panel rounded-3xl p-4 sm:p-6 border-cyan-400/50 bg-gradient-to-r from-slate-950 via-blue-950/80 to-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-extrabold">
-                <span class="text-cyan-300">⚡ 全57戦・復旧率 ${Math.round(lv.clearedCount / STAGES.length * 100)}%</span>
-                <span class="px-2 py-0.5 rounded-full bg-purple-500/25 border border-purple-400/60 text-purple-200">👑 ${lapMeta.label}：${lapMeta.title}</span>
+                <span class="text-cyan-300">⚡ クリア進捗 ${lv.clearedCount}/${STAGES.length}戦</span>
+                ${hasAdv ? `<span class="px-2 py-0.5 rounded-full bg-purple-500/25 border border-purple-400/60 text-purple-200">👑 ${lapMeta.label}：${lapMeta.title}</span>` : `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200">🎟️ クリアで地図完成＆チケットGET！</span>`}
               </div>
-              <h1 class="text-lg sm:text-2xl font-extrabold leading-snug">基礎17戦＋過去問ライト40戦！何周でも遊び倒そう！</h1>
-              <p class="text-xs text-slate-300 leading-relaxed">難問カット＆4択ライト化した<strong>過去問226問（40戦）</strong>を追加！クリア後は<strong>2周目・3周目…</strong>へ突入して報酬倍率＆本試験5択に挑戦！</p>
-              <div class="flex flex-wrap gap-2 pt-1">
-                <button onclick="GQ.openDungeon('すべて')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-400 to-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer shadow-sm">🏰 ランダム迷宮(300問)</button>
-                <button onclick="GQ.openRandomStage()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-400/60 text-amber-200 text-xs font-extrabold cursor-pointer">🎲 ランダム出撃</button>
-              </div>
+              <h1 class="text-lg sm:text-2xl font-extrabold leading-snug">${hasAdv ? '基礎17戦＋過去問ライト40戦！何周でも遊び倒そう！' : 'まずは1勝！やさしい4択で地図の設備を完成させよう！'}</h1>
+              <p class="text-xs text-slate-300 leading-relaxed">${hasAdv ? '難問カット＆4択ライト化した<strong>過去問226問（40戦）</strong>収録！クリアでホームの電気系統マップが完成＆<strong>🎟️見た目ガチャチケット</strong>が貯まります！' : '1ステージクリアするごとにホームの電気系統マップが光り、<strong>🎟️見た目ガチャチケット</strong>や新コンテンツがどんどん解放されます！'}</p>
+              ${hasAdv ? `
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button onclick="GQ.openDungeon('すべて')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-400 to-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer shadow-sm">🏰 ランダム迷宮(300問)</button>
+                  <button onclick="GQ.openRandomStage()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-400/60 text-amber-200 text-xs font-extrabold cursor-pointer">🎲 ランダム出撃</button>
+                </div>
+              ` : ''}
             </div>
             <button onclick="GQ.openStage('${nextStage.id}')"
-              class="card-hover shrink-0 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl">
+              class="btn-pulse card-hover shrink-0 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl">
               ▶ 次のステージへ出撃！<br/><span class="text-[11px] font-bold">Stage ${nextStage.id}：${esc(nextStage.title)}</span>
             </button>
           </div>
 
+          ${hasAdv ? `
           <!-- 👑 New Game+ / Infinite Multi-Lap Card -->
           <div class="panel rounded-2xl p-3.5 sm:p-4 border-2 border-purple-400/50 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -26779,6 +27381,7 @@
               </div>
             ` : ''}
           </div>
+          ` : ''}
 
           <!-- Area Progression Map -->
           <div class="space-y-4">
@@ -27133,6 +27736,26 @@
             </div>
           ` : ''}
 
+          ${r.passed && r.mapTickets > 0 ? `
+            <div class="d3-clear-ticket-box anim-pop">
+              <div style="font-size:13.5px;font-weight:900;" class="text-amber-200">🎟️ 地図が完成へ前進！見た目ガチャチケット +${r.mapTickets}枚 GET!!</div>
+              <div style="font-size:11px;" class="text-amber-100">${esc((r.mapReasons || []).join(' ／ '))}</div>
+              <button onclick="setTab('skins')" style="padding:8px 16px;border-radius:11px;border:none;background:linear-gradient(90deg,#fbbf24,#fde047);color:#0f172a !important;font-size:12px;font-weight:900;cursor:pointer;">
+                🎰 今すぐ見た目ガチャを引く！ →
+              </button>
+            </div>
+          ` : ''}
+
+          ${r.passed && r.unlockedMilestone ? `
+            <div class="d3-clear-milestone-box anim-pop">
+              <div style="font-size:13.5px;font-weight:900;" class="text-cyan-200">🎉 新コンテンツ解放！！ ${r.unlockedMilestone.icon} ${esc(r.unlockedMilestone.title)}</div>
+              <div style="font-size:11px;" class="text-slate-200">${esc(r.unlockedMilestone.desc)}</div>
+              <button onclick="setTab('${r.unlockedMilestone.tab}')" style="padding:8px 16px;border-radius:11px;border:none;background:#22d3ee;color:#0f172a !important;font-size:12px;font-weight:900;cursor:pointer;">
+                🚀 解放されたコンテンツを見る →
+              </button>
+            </div>
+          ` : ''}
+
           ${ui.lastUnlockedTitle ? `
             <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/25 via-cyan-500/25 to-amber-500/25 border-2 border-emerald-400 font-extrabold text-sm text-emerald-200 animate-pulse">
               🔓 NEW UNLOCK!! ${esc(ui.lastUnlockedTitle)}
@@ -27240,6 +27863,12 @@
       return `
         <section class="space-y-5">
           <div class="panel rounded-3xl p-5 sm:p-6 border-2 border-amber-400/60 text-center space-y-4">
+            <div class="flex flex-wrap justify-center gap-2 pb-1">
+              <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">⚙️ 設備ガチャ(🪙コイン)</span>
+              <button type="button" onclick="setTab('skins')" class="px-3 py-1 rounded-full bg-slate-900 border border-amber-400/60 text-amber-200 text-xs font-extrabold cursor-pointer">
+                🎨 見た目ガチャ(🎟️${window.D3PROG ? D3PROG.getUnlockState().tickets : 0}枚) へ →
+              </button>
+            </div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-amber-300">🎰 電験デバイスガチャ（全12種コレクション）</h1>
             <p class="text-xs sm:text-sm text-slate-300">ステージクリアやタイムアタックで貯めた電力コイン（1回 100🪙）でレア機器をゲット！集めるほど獲得コイン＆攻撃力がアップします。</p>
             <div class="flex flex-wrap items-center justify-center gap-3 font-mono text-sm sm:text-base font-extrabold text-white">
@@ -27321,9 +27950,21 @@
       return save.coins;
     }
 
+    function spendStudyCoin(amount) {
+      if (save.coins < amount) return false;
+      save.coins -= amount;
+      persist();
+      return true;
+    }
+
     function getSummary() {
       const lv = getLevelInfo();
-      const nextStage = STAGES.find(s => !save.cleared[s.id] && isStageUnlocked(s)) || STAGES[STAGES.length - 1];
+      const basicFirst = (!window.D3PROG || !window.D3PROG.getUnlockState().hasQuestAdvanced)
+        ? STAGES.filter(s => !s.chapter || s.chapter === 1)
+        : STAGES;
+      const nextStage = basicFirst.find(s => !save.cleared[s.id] && isStageUnlocked(s))
+        || STAGES.find(s => !save.cleared[s.id] && isStageUnlocked(s))
+        || STAGES[STAGES.length - 1];
       return {
         clearedCount: lv.clearedCount,
         basicCleared: lv.basicCleared,
@@ -27346,7 +27987,7 @@
     }
 
     return {
-      renderView, renderLivePowerGrid, setScreen, stopTimer, earnStudyCoin, getSummary,
+      renderView, setScreen, stopTimer, earnStudyCoin, spendStudyCoin, getSummary,
       openStage, openAreaNextStage, openRandomStage, openDungeon, enterDungeonDoor, pickDungeonFountain, answerDungeon, advanceDungeonFloor, startBattle, useSkill, answerBattle, nextBattleStep,
       toggleDetailExp, openTimeAttack, startTimeAttack, answerTimeAttack,
       rollGacha, toggleFreeMode,
@@ -28900,16 +29541,6 @@
             `).join('')}
 
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/80 text-[11px]">
-            <button type="button" onclick="MUSE_BRIDGE.shareReport()"
-              class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-400 to-cyan-400 text-slate-950 font-extrabold cursor-pointer">
-              🤖 弱点まとめをMuseへ送る
-            </button>
-            <button type="button" onclick="MUSE_BRIDGE.downloadDriveReport()"
-              class="px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-400/50 text-emerald-200 font-bold cursor-pointer">
-              💾 Drive用レポート(.md)保存
-            </button>
-          </div>
         </div>
       `;
 
@@ -29012,7 +29643,6 @@
                       ${nextBtnLabel}
                     </button>
                     ${m.fmId ? `<button onclick="openFormulaInLab('${m.fmId}')" class="px-3 py-2 rounded-xl bg-slate-900 border border-cyan-400/50 text-cyan-300 text-xs font-bold cursor-pointer">🧪 ラボで実験</button>` : ''}
-                    <button type="button" onclick="MUSE_BRIDGE.askMistake('${m.id}')" class="px-3 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-xs font-extrabold cursor-pointer">🤖 Museに聞く</button>
                   </div>
                 </div>
               ` : ''}
@@ -29067,7 +29697,6 @@
                   ` : ''}
 
                   <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="MUSE_BRIDGE.askMistake('${m.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/50 text-[11px] font-extrabold text-indigo-200 cursor-pointer">🤖 Museに聞く</button>
                     ${m.fmId ? `
                       <button onclick="openFormulaInLab('${m.fmId}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-[11px] font-bold text-cyan-300 cursor-pointer">🧪 ラボで実験</button>
                       <button onclick="startFormulaCalcDrill('${esc(m.category)}', '${m.fmId}')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">🔢 この公式で数値替え再挑戦</button>
@@ -30319,17 +30948,53 @@
         }
       ];
 
+      const MONTH_GOALS = [
+        { id: 'm1', period: '12〜1月', label: '12-1月 ⚡理論', subj: '理論', fmCat: '理論', headline: 'まずは基礎理論5設備を完成！(+7🎟️獲得チャンス)', rowY: 273 },
+        { id: 'm2', period: '2月',     label: '2月 🗼電力',   subj: '電力', fmCat: '電力', headline: '発電→送電→%Z→ケーブルの4設備を点灯！(+6🎟️)', rowY: 0 },
+        { id: 'm3', period: '3月',     label: '3月 🏭機械',   subj: '機械', fmCat: '機械', headline: '変圧器・直流・誘導・同期・パワエレ5設備を制覇！(+7🎟️)', rowY: 91 },
+        { id: 'm4', period: '4月',     label: '4月 🛡️法規',   subj: '法規', fmCat: '法規', headline: '接地⏚・離隔・事業法・力率計算4設備を仕上げ！(+6🎟️)', rowY: 182 },
+        { id: 'm5', period: '5〜7月',  label: '5-7月 🏆総仕上げ', subj: 'ALL', fmCat: 'すべて', headline: '全18設備コンプリートで+3🎟️＆4科目合格圏へ！', rowY: -1 }
+      ];
+      function detectCurrentMonthGoalId() {
+        const d = new Date();
+        const ym = d.getFullYear() * 100 + (d.getMonth() + 1);
+        if (ym <= 202701) return 'm1';
+        if (ym === 202702) return 'm2';
+        if (ym === 202703) return 'm3';
+        if (ym === 202704) return 'm4';
+        return 'm5';
+      }
+
       let treeUi = {
-        mode: 'relay',          // 'relay' | 'town' | 'road' | 'all' | 'townZoom'
+        mode: 'all',            // 'all' | 'relay' | 'town' | 'road' | 'townZoom'
         relayId: 'motor',
-        selectedTownId: 't-mag',
+        selectedTownId: null,
         selectedRoadId: null,
         detailTownId: null,
         expandedTownFmId: null,
         zoomTownId: null,
         zoomFmIdx: 0,
-        zoomBurstPlay: false
+        zoomBurstPlay: false,
+        monthGoalId: detectCurrentMonthGoalId(),
+        previewFull: false
       };
+
+      function getActiveMonthGoal() {
+        return MONTH_GOALS.find(m => m.id === treeUi.monthGoalId) || MONTH_GOALS[0];
+      }
+
+      function selectMonthGoal(id) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.monthGoalId = id;
+        if (treeUi.mode === 'townZoom') { treeUi.mode = 'all'; treeUi.zoomTownId = null; }
+        renderKeepingScroll();
+      }
+
+      function togglePreviewFull() {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.previewFull = !treeUi.previewFull;
+        renderKeepingScroll();
+      }
 
       // Pre-compile RegExps & lookup maps once
       const TOWN_BY_ID = {};
@@ -30969,21 +31634,39 @@
         const isZoom = treeUi.mode === 'townZoom' && !!treeUi.zoomTownId;
         const rel = treeUi.mode === 'relay' ? (RELAYS.find(x => x.id === treeUi.relayId) || RELAYS[0]) : null;
 
+        const mg = getActiveMonthGoal();
+        const showFull = !!treeUi.previewFull;
+        const rowLitCnt = (s) => TOWNS.filter(t => t.subj === s && getTownProgress(t).lit).length;
+        const pLit = rowLitCnt('電力');
+        const mLit = rowLitCnt('機械');
+        const lLit = rowLitCnt('法規');
+        const tLit = rowLitCnt('理論');
+        const pOn = showFull || pLit > 0;
+        const mOn = showFull || mLit > 0;
+        const lOn = showFull || lLit > 0;
+        const tOn = showFull || tLit > 0;
+
+        const targetStripe = (mg.rowY >= 0) ? `
+          <rect x="1.5" y="${mg.rowY + 1.5}" width="357" height="88" rx="4" fill="none" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <rect x="0" y="${mg.rowY}" width="4" height="91" fill="#fbbf24"/>
+        ` : '';
+
         const bg = `
           ${EQ_DEFS_SVG}
-          <!-- Sleek dark engineering 4-row system diagram (360x364) -->
+          <!-- Sleek dark engineering 4-row system diagram (360x364) with progressive build-up! -->
           <rect x="0" y="0" width="360" height="364" fill="#0c1d33"/>
-          <rect x="0" y="0"   width="360" height="91" fill="#0e2a47"/>
-          <rect x="0" y="91"  width="360" height="91" fill="#122130"/>
-          <rect x="0" y="182" width="360" height="91" fill="#0c2925"/>
-          <rect x="0" y="273" width="360" height="91" fill="#111d3a"/>
+          <rect x="0" y="0"   width="360" height="91" fill="${pOn ? '#0e2a47' : '#0b1e34'}"/>
+          <rect x="0" y="91"  width="360" height="91" fill="${mOn ? '#122130' : '#0d1a28'}"/>
+          <rect x="0" y="182" width="360" height="91" fill="${lOn ? '#0c2925' : '#0a1e1d'}"/>
+          <rect x="0" y="273" width="360" height="91" fill="${tOn ? '#111d3a' : '#0d162e'}"/>
+          ${targetStripe}
 
           <line x1="8" y1="91"  x2="352" y2="91"  stroke="#334e70" stroke-width="1"/>
           <line x1="8" y1="182" x2="352" y2="182" stroke="#2d5a53" stroke-width="1"/>
-          <line x1="8" y1="273" x2="352" y2="273" stroke="#6366f1" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <line x1="8" y1="273" x2="352" y2="273" stroke="#6366f1" stroke-opacity="${tOn ? 0.85 : 0.45}" stroke-width="1.3" stroke-dasharray="3 3"/>
 
-          <!-- Subtle purple dotted lines rising from Theory foundation -->
-          <g fill="none" stroke="#818cf8" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="2.5 2.5">
+          <!-- Purple dotted lines rising from Theory foundation -->
+          <g fill="none" stroke="#818cf8" stroke-opacity="${tOn ? 0.78 : 0.32}" stroke-width="1.2" stroke-dasharray="2.5 2.5">
             <path d="M 38 302 L 38 273"/>
             <path d="M 109 302 L 109 273"/>
             <path d="M 180 302 L 180 273"/>
@@ -30991,37 +31674,49 @@
             <path d="M 322 302 L 322 273"/>
           </g>
 
-          <!-- Real-world glowing mint-teal power system busbars -->
+          <!-- Real-world power system busbars (blueprint dashed when unbuilt -> glowing animated flow when built!) -->
           <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 46 48 L 314 48" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="7"/>
-            <path d="M 46 48 L 314 48" stroke="#5eead4" stroke-width="2.1" class="d3-map-road-active"/>
-            <path d="M 18 48 C 5 70, 5 106, 38 139" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="7"/>
-            <path d="M 18 48 C 5 70, 5 106, 38 139" stroke="#5eead4" stroke-width="2.2" class="d3-map-road-active"/>
-            <path d="M 38 139 L 322 139" stroke="#2dd4bf" stroke-opacity="0.3" stroke-width="6.5"/>
-            <path d="M 38 139 L 322 139" stroke="#5eead4" stroke-width="2" class="d3-map-road-active"/>
-            <path d="M 38 139 L 38 182 L 46 230" stroke="#4ade80" stroke-opacity="0.34" stroke-width="6.5"/>
-            <path d="M 38 139 L 38 182 L 46 230" stroke="#4ade80" stroke-width="2.2" class="d3-map-road-active"/>
-            <path d="M 322 139 L 314 230 L 226 230" stroke="#2dd4bf" stroke-opacity="0.28" stroke-width="5"/>
-            <path d="M 322 139 L 314 230 L 226 230" stroke="#5eead4" stroke-width="1.6"/>
+            ${pOn ? `
+              <path d="M 46 48 L 314 48" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="7"/>
+              <path d="M 46 48 L 314 48" stroke="#5eead4" stroke-width="2.1" class="d3-map-road-active"/>
+            ` : `<path d="M 46 48 L 314 48" stroke="#334e70" stroke-width="1.8" stroke-dasharray="4 4"/>`}
+            ${(pOn || mOn) ? `
+              <path d="M 18 48 C 5 70, 5 106, 38 139" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="7"/>
+              <path d="M 18 48 C 5 70, 5 106, 38 139" stroke="#5eead4" stroke-width="2.2" class="d3-map-road-active"/>
+            ` : `<path d="M 18 48 C 5 70, 5 106, 38 139" stroke="#334e70" stroke-width="1.8" stroke-dasharray="4 4"/>`}
+            ${mOn ? `
+              <path d="M 38 139 L 322 139" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="6.5"/>
+              <path d="M 38 139 L 322 139" stroke="#5eead4" stroke-width="2" class="d3-map-road-active"/>
+            ` : `<path d="M 38 139 L 322 139" stroke="#334e70" stroke-width="1.8" stroke-dasharray="4 4"/>`}
+            ${lOn ? `
+              <path d="M 38 139 L 38 182 L 46 230" stroke="#4ade80" stroke-opacity="0.36" stroke-width="6.5"/>
+              <path d="M 38 139 L 38 182 L 46 230" stroke="#4ade80" stroke-width="2.2" class="d3-map-road-active"/>
+              <path d="M 322 139 L 314 230 L 226 230" stroke="#2dd4bf" stroke-opacity="0.3" stroke-width="5"/>
+              <path d="M 322 139 L 314 230 L 226 230" stroke="#5eead4" stroke-width="1.6"/>
+            ` : `
+              <path d="M 38 139 L 38 182 L 46 230" stroke="#2d5a53" stroke-width="1.8" stroke-dasharray="4 4"/>
+              <path d="M 322 139 L 314 230 L 226 230" stroke="#2d5a53" stroke-width="1.5" stroke-dasharray="4 4"/>
+            `}
           </g>
 
-          <!-- Section headers & voltage flow badges -->
-          <text x="10" y="15" font-size="10.5" font-weight="900" fill="#7dd3fc">電力会社・送電系統</text>
+          <!-- Section headers, monthly goal badges & completion counters -->
+          <text x="10" y="15" font-size="10.2" font-weight="900" fill="#7dd3fc">2月目標｜電力・送電 (${pLit}/4)${mg.subj === '電力' ? ' 🔥' : ''}</text>
           <rect x="266" y="4" width="86" height="15" rx="7.5" fill="#082f49" stroke="#38bdf8" stroke-width="1"/>
           <text x="309" y="14.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#bae6fd">特高→高圧6.6kV</text>
 
-          <text x="82" y="106" font-size="10.5" font-weight="900" fill="#fcd34d">受電変圧器・負荷設備（工場）</text>
-          <rect x="5" y="96" width="54" height="15" rx="7.5" fill="#450a0a" stroke="#f87171" stroke-width="1"/>
+          <text x="64" y="106" font-size="10.2" font-weight="900" fill="#fcd34d">3月目標｜変圧器・機械工場 (${mLit}/5)${mg.subj === '機械' ? ' 🔥' : ''}</text>
+          <rect x="6" y="96" width="52" height="15" rx="7.5" fill="#450a0a" stroke="#f87171" stroke-width="1"/>
           <text x="32" y="106.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fecaca">6.6kV▼</text>
 
-          <text x="82" y="197" font-size="10.5" font-weight="900" fill="#6ee7b7">保安・街の設備・接地（法規）</text>
+          <text x="58" y="197" font-size="10.2" font-weight="900" fill="#6ee7b7">4月目標｜保安・街の設備・法規 (${lLit}/4)${mg.subj === '法規' ? ' 🔥' : ''}</text>
           <rect x="8" y="187" width="44" height="15" rx="7.5" fill="#052e16" stroke="#4ade80" stroke-width="1"/>
           <text x="30" y="197.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#bbf7d0">B種⏚</text>
 
-          <text x="10" y="288" font-size="10.5" font-weight="900" fill="#c4b5fd">基礎理論（機器と点線でつながる5法則）</text>
+          <text x="10" y="288" font-size="10.2" font-weight="900" fill="#c4b5fd">12-1月目標｜基礎理論の5法則 (${tLit}/5)${mg.subj === '理論' ? ' 🔥' : ''}</text>
+          ${mg.subj === '理論' ? `<rect x="278" y="277" width="74" height="15" rx="7.5" fill="#78350f" stroke="#fbbf24" stroke-width="1"/><text x="315" y="287.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fef08a">🔥今月の目標</text>` : ''}
 
-          <rect x="76" y="41" width="30" height="12" rx="6" fill="#042f2e" stroke="#2dd4bf" stroke-width="0.9"/>
-          <text x="91" y="49.8" text-anchor="middle" font-size="7.5" font-weight="900" fill="#99f6e4">特高▶</text>
+          <rect x="76" y="41" width="30" height="12" rx="6" fill="#042f2e" stroke="${pOn ? '#2dd4bf' : '#475569'}" stroke-width="0.9"/>
+          <text x="91" y="49.8" text-anchor="middle" font-size="7.5" font-weight="900" fill="${pOn ? '#99f6e4' : '#94a3b8'}">特高▶</text>
         `;
 
         // Clean default view: cross-subject roads only appear when a story/town/road is selected!
@@ -31065,26 +31760,35 @@
           const stepIdx = (!isZoom && rel) ? rel.towns.indexOf(t.id) : -1;
           const rm = REGION[t.subj];
           const prog = getTownProgress(t);
-          const op = isZoom ? (isZoomTarget ? 0 : 0.24) : ((!isAll && !active) ? 0.26 : 1);
+          const isLitOrPreview = showFull || prog.lit;
+          const isMonthTarget = mg.subj === 'ALL' || mg.subj === t.subj;
+          const baseOp = isLitOrPreview ? 1 : (isMonthTarget ? 0.84 : 0.58);
+          const op = isZoom ? (isZoomTarget ? 0 : 0.24) : ((!isAll && !active) ? 0.24 : baseOp);
           const clickAttr = isZoom ? '' : ` onclick="D3TREE.onTownTap('${t.id}')"`;
           const pw = t.pw || 64;
           const hw = pw / 2;
           return `
-            <g class="d3-map-town-pin" data-town="${t.id}" opacity="${op}"${clickAttr}>
+            <g class="d3-map-town-pin" data-town="${t.id}" data-built="${prog.lit ? '1' : '0'}" opacity="${op}"${clickAttr}>
               <rect x="${t.x - hw}" y="${t.y - 22}" width="${pw}" height="58" rx="8" fill="transparent"/>
               ${isSel ? `<rect class="d3-eq-sel-box" x="${t.x - hw + 2}" y="${t.y - 20}" width="${pw - 4}" height="40" rx="8" fill="#fbbf24" fill-opacity="0.18" stroke="#fde047" stroke-width="2.2"/>` : ''}
-              <g transform="translate(${t.x},${t.y})">${equipSvg(t.id)}</g>
+              <g class="${isLitOrPreview ? 'd3-eq-built' : 'd3-eq-unbuilt'}" transform="translate(${t.x},${t.y})">${equipSvg(t.id)}</g>
               ${stepIdx >= 0 ? `
                 <circle cx="${t.x + 21}" cy="${t.y - 13}" r="7" fill="#fbbf24" stroke="#061529" stroke-width="1.3"/>
                 <text x="${t.x + 21}" y="${t.y - 9.5}" text-anchor="middle" font-size="9" font-weight="900" fill="#0f172a">${stepIdx + 1}</text>
               ` : (prog.lit ? `
-                <circle cx="${t.x + 20}" cy="${t.y - 13}" r="6" fill="#10b981" stroke="#061529" stroke-width="1.3"/>
-                <text x="${t.x + 20}" y="${t.y - 9.5}" text-anchor="middle" font-size="8" font-weight="900" fill="#ffffff">✓</text>
-              ` : '')}
+                <circle cx="${t.x + 20}" cy="${t.y - 13}" r="6.5" fill="#10b981" stroke="#061529" stroke-width="1.3"/>
+                <text x="${t.x + 20}" y="${t.y - 9.3}" text-anchor="middle" font-size="8.2" font-weight="900" fill="#ffffff">✓</text>
+              ` : (!showFull && isMonthTarget ? `
+                <circle cx="${t.x + 20}" cy="${t.y - 13}" r="5.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2 1.5"/>
+                <text x="${t.x + 20}" y="${t.y - 10}" text-anchor="middle" font-size="6.8" font-weight="900" fill="#fde047">🎟</text>
+              ` : ''))}
               <rect x="${t.x - hw}" y="${t.y + 19}" width="${pw}" height="15" rx="7.5"
-                fill="${isSel ? '#fbbf24' : rm.pillBg}" stroke="${isSel ? '#fef08a' : rm.stroke}" stroke-width="${isSel ? 1.4 : 1.1}"/>
+                fill="${isSel ? '#fbbf24' : (isLitOrPreview ? rm.pillBg : '#0f172a')}"
+                stroke="${isSel ? '#fef08a' : (isLitOrPreview ? rm.stroke : (isMonthTarget ? '#f59e0b' : '#475569'))}"
+                stroke-dasharray="${(!isSel && !isLitOrPreview) ? '2.5 2' : 'none'}"
+                stroke-width="${isSel ? 1.4 : 1.1}"/>
               <text x="${t.x}" y="${t.y + 30}" text-anchor="middle" font-size="9.5" font-weight="900"
-                fill="${isSel ? '#0f172a' : '#f8fafc'}">${esc(t.name)}</text>
+                fill="${isSel ? '#0f172a' : (isLitOrPreview ? '#f8fafc' : '#cbd5e1')}">${esc(t.name)}</text>
             </g>
           `;
         }).join('');
@@ -31251,15 +31955,26 @@
           `;
         }
 
-        // Mode 3: All overview
+        // Mode 3: All overview (compact monthly goal tip)
         if (treeUi.mode === 'all' || !treeUi.selectedTownId) {
+          const mg = getActiveMonthGoal();
+          const targetTowns = mg.subj === 'ALL' ? TOWNS : TOWNS.filter(t => t.subj === mg.subj);
+          const nextUnbuilt = targetTowns.find(t => !getTownProgress(t).lit) || targetTowns[0];
           return `
-            <div class="d3-map-glance-card">
-              <div class="text-xs font-extrabold text-cyan-300">👆 気になる「電気設備」か「点線」をタップしてみて！</div>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">
-                ・町を <strong class="text-[var(--foreground)]">1回タップ</strong> すると他科目へ繋がる線が光り、<strong class="text-[var(--foreground)]">もう一度タップ</strong> するとその町の全公式が放射状にパッと広がります！<br/>
-                ・上の <strong class="text-[var(--foreground)]">王道ルートボタン</strong> や <strong class="text-[var(--foreground)]">吹き出しバッジ</strong> を押すと、記号の変身ポイントまで分かります。
-              </p>
+            <div class="d3-map-glance-card" style="padding:10px 12px;gap:7px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div style="min-width:0;flex:1;">
+                  <div class="text-xs font-extrabold text-cyan-300">👆 設備をタップで繋がり表示 ／ 2回タップで公式アイコン展開！</div>
+                  <div style="font-size:11px;color:var(--muted-foreground);margin-top:2px;">
+                    ${nextUnbuilt ? `次のおすすめ設備：<strong style="color:var(--foreground);">${nextUnbuilt.icon}${esc(nextUnbuilt.name)}</strong>（完成で <strong>+1🎟️</strong>）` : '🏆 この月のエリアは全設備完成済み！'}
+                  </div>
+                </div>
+                ${nextUnbuilt ? `
+                  <button type="button" onclick="D3TREE.launchQuest('${nextUnbuilt.id}')" class="d3-map-launch-btn" style="padding:6px 10px;font-size:11px;">
+                    ⚔️ ${esc(nextUnbuilt.name)}へ出撃 ▶
+                  </button>
+                ` : ''}
+              </div>
             </div>
           `;
         }
@@ -31303,6 +32018,16 @@
                 </div>
               </div>
               <button type="button" onclick="D3TREE.openTownZoom('${t.id}')" class="d3-map-launch-btn">✨ ${(t.fmIds || []).length}公式に広げる ▶</button>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" onclick="D3TREE.launchQuest('${t.id}')" class="d3-sheet-quest-btn" style="flex:1;min-width:150px;padding:7px 10px;font-size:11.5px;">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⚔️ ${esc(t.name)}のクエストへ</span>
+                <span style="flex-shrink:0;margin-left:4px;">${prog.lit ? '再戦→' : '+1🎟️→'}</span>
+              </button>
+              <button type="button" onclick="D3TREE.launchFormula('${t.id}')" class="d3-map-mini-btn" style="padding:7px 10px;border-color:rgba(251,191,36,0.6);">
+                📐 公式暗記
+              </button>
             </div>
 
             ${renderTownAllFormulasSection(t)}
@@ -31619,9 +32344,14 @@
         `;
       }
 
-      function renderView() {
+      function renderView(opts = {}) {
         _renderProgMap = buildProgressMap();
         const stats = getAllLitStats();
+        const mg = getActiveMonthGoal();
+        const ul = window.D3PROG ? window.D3PROG.getUnlockState() : { phase: 4, tickets: 0 };
+        const monthTowns = mg.subj === 'ALL' ? TOWNS : TOWNS.filter(t => t.subj === mg.subj);
+        const monthLit = monthTowns.filter(t => getTownProgress(t).lit).length;
+        const monthPct = monthTowns.length ? Math.round((monthLit / monthTowns.length) * 100) : 0;
         const zoomTown = (treeUi.mode === 'townZoom' && treeUi.zoomTownId) ? getTown(treeUi.zoomTownId) : null;
         const selTown = (treeUi.mode === 'town' && treeUi.selectedTownId) ? getTown(treeUi.selectedTownId) : null;
         const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
@@ -31663,28 +32393,55 @@
           `;
 
         const html = `
-          <section class="space-y-2 max-w-lg mx-auto">
-            <!-- Compact Map Header -->
-            <div class="d3-map-header holo-panel">
-              <div style="min-width:0;">
-                <h1 class="d3-map-title text-cyan-300">🗺️ 電験ワールドマップ</h1>
-                <p class="d3-map-sub">発電→鉄塔→変圧器→工場→接地⏚！2回目タップでアイコン付き全77公式が展開！</p>
+          <div class="space-y-2 max-w-lg mx-auto">
+            <!-- Monthly Goal & Building Progress Header -->
+            <div class="holo-panel d3-map-header-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                    <h1 class="d3-map-title text-cyan-300">🗺️ 電気系統マップ</h1>
+                    <span class="d3-map-pill-stat">🏗️ ${stats.lit}/${stats.total}完成</span>
+                  </div>
+                  <p class="d3-map-sub">クエストや公式暗記で設備が点灯！完成ごとに🎟️チケットGET！</p>
+                </div>
+                <button type="button" onclick="setTab('skins')" class="d3-ticket-pill ${ul.tickets > 0 ? 'd3-ticket-pulse' : 'is-empty'}">
+                  <span>🎟️ ${ul.tickets}枚</span>
+                  <span>${ul.tickets > 0 ? 'ガチャ▶' : '見た目'}</span>
+                </button>
               </div>
-              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-                <span class="d3-map-pill-stat">💡 ${stats.lit}/${stats.total}</span>
-                <button type="button" onclick="D3TREE.resetSelection()" class="d3-map-reset-btn">🌐 全体</button>
+
+              <!-- Monthly Goal Selector Strip -->
+              <div class="d3-month-strip" role="tablist" aria-label="月間目標エリア切替">
+                ${MONTH_GOALS.map(m => {
+                  const mList = m.subj === 'ALL' ? TOWNS : TOWNS.filter(t => t.subj === m.subj);
+                  const mDone = mList.filter(t => getTownProgress(t).lit).length;
+                  const isAct = treeUi.monthGoalId === m.id;
+                  const isAllDone = mDone >= mList.length;
+                  return `<button type="button" onclick="D3TREE.selectMonthGoal('${m.id}')" class="d3-month-btn${isAct ? ' active d3-solid-btn' : ''}${isAllDone ? ' is-done' : ''}">${esc(m.label)} <span style="opacity:0.85;font-size:10px;">${isAllDone ? '✅' : `${mDone}/${mList.length}`}</span></button>`;
+                }).join('')}
+              </div>
+
+              <!-- Active Month Goal Progress Bar + View Controls -->
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="min-width:0;flex:1;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:800;margin-bottom:3px;">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🎯 ${esc(mg.period)}：${esc(mg.headline)}</span>
+                    <span class="font-mono text-amber-300" style="flex-shrink:0;margin-left:6px;">${monthPct}%</span>
+                  </div>
+                  <div style="width:100%;height:6px;border-radius:999px;background:rgba(148,163,184,0.28);overflow:hidden;">
+                    <div style="height:100%;border-radius:999px;background:linear-gradient(90deg,#fbbf24,#22d3ee,#34d399);transition:width 0.3s ease;width:${Math.max(4, monthPct)}%;"></div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+                  <button type="button" onclick="D3TREE.togglePreviewFull()" class="d3-map-reset-btn" style="padding:4px 7px;font-size:10.5px;">
+                    ${treeUi.previewFull ? '🏗️ 進捗表示' : '👀 完成図'}
+                  </button>
+                  ${treeUi.mode !== 'all' ? `<button type="button" onclick="D3TREE.resetSelection()" class="d3-map-reset-btn" style="padding:4px 7px;font-size:10.5px;">🌐 全体</button>` : ''}
+                </div>
               </div>
             </div>
 
-            <!-- 5 Four-Subject Story Relay Quick Buttons -->
-            <div class="d3-map-relay-strip" role="tablist" aria-label="4科目王道ストーリーリレー">
-              ${RELAYS.map(r => {
-                const isAct = treeUi.mode === 'relay' && treeUi.relayId === r.id;
-                return `<button type="button" onclick="D3TREE.selectRelay('${r.id}')" class="d3-map-relay-btn${isAct ? ' active d3-solid-btn' : ''}">${esc(r.label)}</button>`;
-              }).join('')}
-            </div>
-
-            <!-- 4-Island Illustrated World Map (Starburst expands directly on top!) -->
+            <!-- 4-Row Real-Equipment Building Electrical System Map (Starburst expands directly on top!) -->
             <div class="d3-map-frame d3-keep-dark">
               <div class="d3-map-canvas">
                 ${renderWorldSvg()}
@@ -31695,8 +32452,18 @@
 
             ${zoomTown ? renderZoomBottomPanel(zoomTown) : renderGlanceCard()}
 
+            <!-- 4-Subject Story Relay Strip (unlocked cleanly from Phase 1+) -->
+            ${ul.phase >= 1 ? `
+              <div class="d3-map-relay-strip" role="tablist" aria-label="4科目王道ストーリーリレー">
+                ${RELAYS.map(r => {
+                  const isAct = treeUi.mode === 'relay' && treeUi.relayId === r.id;
+                  return `<button type="button" onclick="D3TREE.selectRelay('${r.id}')" class="d3-map-relay-btn${isAct ? ' active d3-solid-btn' : ''}">${esc(r.label)}</button>`;
+                }).join('')}
+              </div>
+            ` : ''}
+
             ${renderDetailSheet()}
-          </section>
+          </div>
         `;
         if (zoomTown) treeUi.zoomBurstPlay = false;
         _renderProgMap = null;
@@ -31707,6 +32474,7 @@
         renderView, onTownTap, openTownZoom, exitTownZoom, selectZoomFormula,
         selectTown, selectRelay, selectRoad, resetSelection, openDetail, closeDetail,
         toggleTownFormulas, launchFormula, launchFormulaById, launchQuest, launchQuiz,
+        selectMonthGoal, togglePreviewFull, getActiveMonthGoal, buildProgressMap,
         getAllLitStats,
         _getTowns: () => TOWNS,
         _getRoads: () => ROADS,
@@ -31716,12 +32484,13 @@
     })();
 
     function render() {
+      if (window.D3PROG) window.D3PROG.syncMapTickets(true);
       const dueCount = store.flashcards.filter(isDue).length;
       const app = document.getElementById('app');
       let body = '';
-      if (ui.tab === 'dashboard') body = renderDashboard(dueCount);
+      if (ui.tab === 'dashboard' || ui.tab === 'tree') body = renderDashboard(dueCount);
       else if (ui.tab === 'quest') body = window.GQ ? window.GQ.renderView() : '';
-      else if (ui.tab === 'tree') body = window.D3TREE ? window.D3TREE.renderView() : '';
+      else if (ui.tab === 'skins') body = renderSkinsView();
       else if (ui.tab === 'study') body = renderStudyHub(dueCount);
       else if (ui.tab === 'formulas') body = renderStudyHub(dueCount);
       else if (ui.tab === 'flashcards') { ui.studyMode = 'flashcards'; body = renderStudyHub(dueCount); }
