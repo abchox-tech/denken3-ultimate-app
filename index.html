@@ -1511,40 +1511,57 @@
       justify-content: space-between;
       gap: 6px;
     }
-    /* ===== ✨ 町の放射状スターバースト公式マップ（2回目タップ展開） ===== */
-    .d3-star-frame {
-      background: radial-gradient(circle at 50% 48%, #0f2c4c 0%, #061529 100%);
-      border: 2px solid var(--border);
-      border-radius: 20px;
+    /* ===== ✨ 4科目地図の島の上にそのまま展開するスターバースト公式マップ（2回目タップ展開） ===== */
+    .d3-map-canvas {
+      position: relative;
+      width: 100%;
       overflow: hidden;
-      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.42);
-      color: #f8fafc;
     }
-    .d3-star-topbar {
+    .d3-map-canvas > svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .d3-star-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      user-select: none;
+    }
+    .d3-star-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      cursor: pointer;
+    }
+    .d3-star-floatbar {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      right: 8px;
+      z-index: 8;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      background: rgba(6, 21, 41, 0.92);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: rgba(6, 21, 41, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      backdrop-filter: blur(4px);
+      pointer-events: auto;
     }
     .d3-star-back-btn {
-      padding: 5px 10px;
-      border-radius: 10px;
+      padding: 3px 9px;
+      border-radius: 8px;
       background: rgba(15, 23, 42, 0.95);
       border: 1.5px solid rgba(56, 189, 248, 0.55);
       color: #e0f2fe;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-    }
-    .d3-star-back-btn:active { transform: scale(0.96); }
-    .d3-star-stage {
-      position: relative;
-      width: 100%;
-      user-select: none;
+      flex-shrink: 0;
     }
     .d3-star-svg {
       position: absolute;
@@ -1552,45 +1569,73 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
+      z-index: 3;
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+    :is(html[data-theme="paper"], html[data-theme="modern"]) #app .d3-map-frame svg.d3-star-svg {
+      background: transparent !important;
+      background-color: transparent !important;
     }
     @keyframes d3StarHubPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5), 0 0 18px rgba(56, 189, 248, 0.42); }
       50% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0), 0 0 24px rgba(251, 191, 36, 0.4); }
     }
-    .d3-star-hub {
+    .d3-star-origin {
       position: absolute;
-      transform: translate(-50%, -50%);
-      width: 72px;
-      height: 72px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 35% 30%, #1e3a8a, #0f172a 76%);
-      border: 2.5px solid #38bdf8;
+      transform: translate(-50%, -38%);
+      z-index: 6;
       display: flex;
       flex-direction: column;
       align-items: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    #app .d3-map-frame.d3-keep-dark button.d3-star-origin:active:not(:disabled) {
+      transform: translate(-50%, -38%) scale(0.95) !important;
+    }
+    .d3-star-origin-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #1e3a8a, #0f172a 76%);
+      border: 2.5px solid #fde047;
+      display: flex;
+      align-items: center;
       justify-content: center;
-      text-align: center;
-      color: #f8fafc;
-      z-index: 4;
+      font-size: 17px;
+      line-height: 1;
       animation: d3StarHubPulse 2.4s ease-in-out infinite;
     }
-    .d3-star-hub.is-compact {
-      width: 64px;
-      height: 64px;
+    .d3-star-origin-pill {
+      margin-top: 2px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #fbbf24;
+      border: 1px solid #fef08a;
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+    #app .d3-map-frame.d3-keep-dark .d3-star-origin-pill {
+      color: #0f172a !important;
     }
     @keyframes d3StarBurst {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.32); }
-      72% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+      0% { opacity: 0; transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px))) scale(0.24); }
+      74% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
       100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     }
     .d3-star-node {
       position: absolute;
       transform: translate(-50%, -50%);
-      z-index: 5;
+      z-index: 7;
       border-radius: 13px;
-      padding: 6px 7px;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1.8px solid rgba(56, 189, 248, 0.65);
+      padding: 5px 7px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.8px solid rgba(56, 189, 248, 0.72);
       color: #f8fafc;
       text-align: center;
       cursor: pointer;
@@ -1598,29 +1643,34 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      gap: 1.5px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.52);
       transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+    .d3-star-node.is-compact {
+      padding: 3.5px 6px;
+      gap: 1px;
+      border-radius: 11px;
     }
     .d3-star-node.is-burst {
       animation: d3StarBurst 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .d3-star-node:hover { border-color: #fde047; }
-    #app .d3-star-frame button.d3-star-node:active:not(:disabled) {
+    #app .d3-map-frame.d3-keep-dark button.d3-star-node:active:not(:disabled) {
       transform: translate(-50%, -50%) scale(0.96) !important;
     }
     .d3-star-node.is-mastered:not(.is-selected) {
       border-color: #34d399;
       background: rgba(6, 78, 59, 0.94);
     }
-    #app .d3-star-frame .d3-star-node.is-selected {
+    #app .d3-map-frame.d3-keep-dark .d3-star-node.is-selected {
       background: linear-gradient(135deg, #fef08a, #fbbf24) !important;
       border: 2.2px solid #ffffff;
       color: #0f172a !important;
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35), 0 6px 18px rgba(251, 191, 36, 0.38);
-      z-index: 6;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.38), 0 6px 18px rgba(251, 191, 36, 0.42);
+      z-index: 8;
     }
-    #app .d3-star-frame .d3-star-node.is-selected .d3-star-node-title {
+    #app .d3-map-frame.d3-keep-dark .d3-star-node.is-selected .d3-star-node-title {
       color: #0f172a !important;
     }
     .d3-star-node-title {
@@ -1631,6 +1681,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
+    }
+    .d3-star-node.is-compact .d3-star-node-title {
+      font-size: 10.5px;
     }
     .d3-star-node-eq {
       font-family: 'Klee One', 'Noto Sans JP', Georgia, serif;
@@ -1643,11 +1696,14 @@
       text-overflow: ellipsis;
       max-width: 100%;
     }
-    #app .d3-star-frame .d3-star-node.is-selected .d3-star-node-eq {
+    .d3-star-node.is-compact .d3-star-node-eq {
+      font-size: 9.5px;
+    }
+    #app .d3-map-frame.d3-keep-dark .d3-star-node.is-selected .d3-star-node-eq {
       color: #78350f !important;
       opacity: 1;
     }
-    #app .d3-star-frame.d3-keep-dark .d3-star-gold-text {
+    #app .d3-map-frame.d3-keep-dark .d3-star-gold-text {
       color: #fde047 !important;
     }
     .d3-map-tap-hint {
@@ -1960,7 +2016,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 20:47 JST';
+    const APP_UPDATED_AT = '2026/12/22 21:14 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -30131,84 +30187,168 @@
         return { short, mini };
       }
 
-      function getStarLayout(n) {
-        // Collision-free geometry in 360px coordinate space for ALL town formula counts (2..10)
+      function getOverlayStarLayout(town, n) {
+        // Collision-free coordinates directly on top of the 360x432 4-island map,
+        // fanning outward from the town's actual pin (town.x, town.y) while keeping
+        // the top floatbar (y>=46), bottom edge (y<=424), side margins, and origin pin clear.
+        const tx = town ? town.x : 180;
+        const ty = town ? town.y : 216;
+        const mirror = (pts) => (tx < 180) ? pts : pts.map(p => ({ x: 360 - p.x, y: p.y, w: p.w }));
+
         if (n <= 2) {
+          const ny = ty < 216 ? ty + 106 : ty - 112;
           return {
-            h: 224,
-            hub: { x: 180, y: 62 },
+            compact: false,
             nodes: [
-              { x: 92,  y: 168, w: 152 },
-              { x: 268, y: 168, w: 152 }
+              { x: 92,  y: ny, w: 156 },
+              { x: 268, y: ny, w: 156 }
             ].slice(0, Math.max(1, n))
           };
         }
         if (n === 3) {
+          if (ty < 216) {
+            return {
+              compact: false,
+              nodes: [
+                { x: tx >= 180 ? 102 : 258, y: 142, w: 152 },
+                { x: 92,  y: 266, w: 152 },
+                { x: 268, y: 266, w: 152 }
+              ]
+            };
+          }
           return {
-            h: 268,
-            hub: { x: 180, y: 140 },
+            compact: false,
             nodes: [
-              { x: 180, y: 34,  w: 148 },
-              { x: 268, y: 222, w: 148 },
-              { x: 92,  y: 222, w: 148 }
+              { x: 92,  y: 184, w: 152 },
+              { x: 268, y: 184, w: 152 },
+              { x: tx < 180 ? 258 : 102, y: Math.min(352, ty), w: 152 }
             ]
           };
         }
         if (n === 4) {
+          if (ty < 216) {
+            return {
+              compact: false,
+              nodes: [
+                { x: 92,  y: 248, w: 154 },
+                { x: 268, y: 248, w: 154 },
+                { x: 92,  y: 326, w: 154 },
+                { x: 268, y: 326, w: 154 }
+              ]
+            };
+          }
+          if (ty < 340) {
+            return {
+              compact: false,
+              nodes: [
+                { x: 92,  y: 126, w: 154 },
+                { x: 268, y: 126, w: 154 },
+                { x: 268, y: 210, w: 154 },
+                { x: tx < 180 ? 256 : 104, y: 312, w: 154 }
+              ]
+            };
+          }
           return {
-            h: 268,
-            hub: { x: 180, y: 134 },
+            compact: false,
             nodes: [
-              { x: 88,  y: 44,  w: 148 },
-              { x: 272, y: 44,  w: 148 },
-              { x: 272, y: 224, w: 148 },
-              { x: 88,  y: 224, w: 148 }
+              { x: 92,  y: 152, w: 154 },
+              { x: 268, y: 152, w: 154 },
+              { x: 92,  y: 248, w: 154 },
+              { x: 268, y: 248, w: 154 }
             ]
           };
         }
         if (n === 5) {
+          if (ty < 120) {
+            return {
+              compact: false,
+              nodes: mirror([
+                { x: 246, y: 86,  w: 156 },
+                { x: 266, y: 174, w: 156 },
+                { x: 266, y: 264, w: 156 },
+                { x: 180, y: 354, w: 156 },
+                { x: 92,  y: 224, w: 156 }
+              ])
+            };
+          }
+          if (ty < 216) {
+            return {
+              compact: false,
+              nodes: mirror([
+                { x: 246, y: 78,  w: 156 },
+                { x: 266, y: 160, w: 156 },
+                { x: 266, y: 250, w: 156 },
+                { x: 180, y: 344, w: 156 },
+                { x: 92,  y: 258, w: 156 }
+              ])
+            };
+          }
           return {
-            h: 292,
-            hub: { x: 180, y: 146 },
+            compact: false,
             nodes: [
-              { x: 180, y: 34,  w: 142 },
-              { x: 294, y: 106, w: 124 },
-              { x: 262, y: 244, w: 138 },
-              { x: 98,  y: 244, w: 138 },
-              { x: 66,  y: 106, w: 124 }
+              { x: 92,  y: 90,  w: 154 },
+              { x: 268, y: 90,  w: 154 },
+              { x: 268, y: 178, w: 154 },
+              { x: 92,  y: 178, w: 154 },
+              { x: tx < 180 ? 268 : 92, y: 294, w: 154 }
             ]
           };
         }
         if (n === 6) {
+          if (ty < 216) {
+            return {
+              compact: false,
+              nodes: [
+                { x: 92,  y: 184, w: 156 },
+                { x: 268, y: 184, w: 156 },
+                { x: 92,  y: 270, w: 156 },
+                { x: 268, y: 270, w: 156 },
+                { x: 92,  y: 356, w: 156 },
+                { x: 268, y: 356, w: 156 }
+              ]
+            };
+          }
           return {
-            h: 306,
-            hub: { x: 180, y: 152 },
+            compact: false,
             nodes: [
-              { x: 180, y: 32,  w: 142 },
-              { x: 294, y: 100, w: 124 },
-              { x: 294, y: 204, w: 124 },
-              { x: 180, y: 272, w: 142 },
-              { x: 66,  y: 204, w: 124 },
-              { x: 66,  y: 100, w: 124 }
+              { x: 92,  y: 80,  w: 156 },
+              { x: 268, y: 80,  w: 156 },
+              { x: 92,  y: 162, w: 156 },
+              { x: 268, y: 162, w: 156 },
+              { x: 92,  y: 244, w: 156 },
+              { x: 268, y: 244, w: 156 }
             ]
           };
         }
-        // 7..10 formulas: top-center hub fanning cleanly into symmetric left/right wings
+        if (n === 7) {
+          return {
+            compact: true,
+            nodes: mirror([
+              { x: 92,  y: 74,  w: 156 },
+              { x: 268, y: 74,  w: 156 },
+              { x: 268, y: 138, w: 156 },
+              { x: 268, y: 202, w: 156 },
+              { x: 268, y: 278, w: 156 },
+              { x: 92,  y: 278, w: 156 },
+              { x: 180, y: 354, w: 156 }
+            ])
+          };
+        }
+        // 8..10 formulas: compact 2-column grid clearly separated from the origin pin
         const half = Math.ceil(n / 2);
         const rowH = 54;
-        const startY = 112;
-        const h = startY + (half - 1) * rowH + 38;
+        const startY = ty >= 216 ? 68 : 148;
         const nodes = [];
         for (let i = 0; i < n; i++) {
           const isLeft = i < half;
           const row = isLeft ? i : (i - half);
           nodes.push({
-            x: isLeft ? 88 : 272,
+            x: isLeft ? 92 : 268,
             y: startY + row * rowH,
             w: 156
           });
         }
-        return { h, hub: { x: 180, y: 46 }, nodes };
+        return { compact: true, nodes };
       }
 
       function getTown(id) { return TOWN_BY_ID[id] || null; }
@@ -30360,8 +30500,7 @@
         treeUi.zoomBurstPlay = true;
         treeUi.selectedRoadId = null;
         treeUi.detailTownId = null;
-        render();
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+        renderKeepingScroll();
       }
 
       function exitTownZoom() {
@@ -30479,6 +30618,7 @@
       function renderWorldSvg() {
         const { directRoads, secondRoads, activeTowns } = getActiveSets();
         const isAll = treeUi.mode === 'all';
+        const isZoom = treeUi.mode === 'townZoom' && !!treeUi.zoomTownId;
         const rel = treeUi.mode === 'relay' ? (RELAYS.find(x => x.id === treeUi.relayId) || RELAYS[0]) : null;
 
         const bg = `
@@ -30523,6 +30663,10 @@
           const isDir = directRoads.has(r.id);
           const isSec = secondRoads.has(r.id);
           const isFocusRoad = treeUi.mode === 'road' && treeUi.selectedRoadId === r.id;
+
+          if (isZoom) {
+            return `<path d="${q.d}" fill="none" stroke="#64748b" stroke-opacity="0.14" stroke-width="1.6" stroke-linecap="round"/>`;
+          }
 
           if (isAll) {
             return `
@@ -30572,20 +30716,24 @@
           <text x="290" y="256" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">⚖️ 法規の島</text>
         `;
 
-        const selTown = (treeUi.mode === 'town' && treeUi.selectedTownId) ? getTown(treeUi.selectedTownId) : null;
+        const selTown = (isZoom && treeUi.zoomTownId)
+          ? getTown(treeUi.zoomTownId)
+          : ((treeUi.mode === 'town' && treeUi.selectedTownId) ? getTown(treeUi.selectedTownId) : null);
         const ringSvg = selTown
           ? `<circle class="d3-map-town-ring" cx="${selTown.x}" cy="${selTown.y}" r="22" fill="none" stroke="#fde047" stroke-width="3" pointer-events="none"/>`
           : '';
 
         const townsSvg = TOWNS.map(t => {
           const active = activeTowns.has(t.id);
-          const isSel = (treeUi.mode === 'town' && treeUi.selectedTownId === t.id);
-          const stepIdx = rel ? rel.towns.indexOf(t.id) : -1;
+          const isZoomTarget = isZoom && treeUi.zoomTownId === t.id;
+          const isSel = (treeUi.mode === 'town' && treeUi.selectedTownId === t.id) || isZoomTarget;
+          const stepIdx = (!isZoom && rel) ? rel.towns.indexOf(t.id) : -1;
           const rm = REGION[t.subj];
           const prog = getTownProgress(t);
-          const op = (!isAll && !active) ? 0.25 : 1;
+          const op = isZoom ? (isZoomTarget ? 0 : 0.22) : ((!isAll && !active) ? 0.25 : 1);
+          const clickAttr = isZoom ? '' : ` onclick="D3TREE.onTownTap('${t.id}')"`;
           return `
-            <g class="d3-map-town-pin" data-town="${t.id}" opacity="${op}" onclick="D3TREE.onTownTap('${t.id}')">
+            <g class="d3-map-town-pin" data-town="${t.id}" opacity="${op}"${clickAttr}>
               <circle cx="${t.x}" cy="${t.y}" r="${isSel ? 19 : 16}"
                 fill="${prog.lit ? '#064e3b' : '#0f172a'}"
                 stroke="${(isSel || stepIdx >= 0) ? '#fde047' : (prog.lit ? '#34d399' : rm.stroke)}"
@@ -30607,9 +30755,9 @@
           `;
         }).join('');
 
-        // Clickable on-map road reason badges with 2D collision avoidance (not shown in cluttered 'all' overview)
+        // Clickable on-map road reason badges with 2D collision avoidance (not shown in cluttered 'all' overview or 'townZoom' overlay)
         let badgesSvg = '';
-        if (!isAll) {
+        if (!isAll && !isZoom) {
           const placedBoxes = [];
           const activePinBoxes = TOWNS.filter(t => activeTowns.has(t.id)).map(t => ({
             x1: t.x - 32, y1: t.y - 18, x2: t.x + 32, y2: t.y + 34
@@ -30979,30 +31127,31 @@
         `;
       }
 
-      function renderTownStarburst(t) {
+      function renderTownStarOverlay(t) {
         const fms = (t.fmIds || []).map(getFormulaObj).filter(Boolean);
         const rm = REGION[t.subj];
-        const lay = getStarLayout(fms.length);
+        const lay = getOverlayStarLayout(t, fms.length);
         const selIdx = Math.max(0, Math.min(treeUi.zoomFmIdx || 0, Math.max(0, fms.length - 1)));
         const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
-        const masteredCnt = fms.filter(f => !!f20[f.id]).length;
         const playBurst = !!treeUi.zoomBurstPlay;
+        const txPct = (t.x / 360 * 100).toFixed(2);
+        const tyPct = (t.y / 432 * 100).toFixed(2);
 
         const spokesSvg = fms.map((fm, i) => {
           const pt = lay.nodes[i];
           if (!pt) return '';
           const isSel = i === selIdx;
-          const mx = (lay.hub.x + pt.x) / 2;
-          const my = (lay.hub.y + pt.y) / 2;
-          const dx = pt.x - lay.hub.x;
-          const dy = pt.y - lay.hub.y;
-          const bend = fms.length >= 7 ? 0.16 : 0.08;
+          const mx = (t.x + pt.x) / 2;
+          const my = (t.y + pt.y) / 2;
+          const dx = pt.x - t.x;
+          const dy = pt.y - t.y;
+          const bend = 0.08;
           const cx = mx - dy * bend;
           const cy = my + dx * bend;
-          const d = `M ${lay.hub.x} ${lay.hub.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${pt.x} ${pt.y}`;
+          const d = `M ${t.x} ${t.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${pt.x} ${pt.y}`;
           return `
-            <path d="${d}" fill="none" stroke="${isSel ? '#fbbf24' : rm.stroke}" stroke-opacity="${isSel ? 0.4 : 0.24}" stroke-width="${isSel ? 8 : 4.5}" stroke-linecap="round"/>
-            <path d="${d}" fill="none" stroke="${isSel ? '#fde047' : rm.stroke}" stroke-opacity="${isSel ? 1 : 0.74}" stroke-width="${isSel ? 3 : 1.8}" stroke-linecap="round" class="${isSel ? 'd3-map-road-active' : ''}"/>
+            <path d="${d}" fill="none" stroke="${isSel ? '#fbbf24' : rm.stroke}" stroke-opacity="${isSel ? 0.45 : 0.28}" stroke-width="${isSel ? 8 : 4.5}" stroke-linecap="round"/>
+            <path d="${d}" fill="none" stroke="${isSel ? '#fde047' : rm.stroke}" stroke-opacity="${isSel ? 1 : 0.82}" stroke-width="${isSel ? 3 : 2}" stroke-linecap="round" class="${isSel ? 'd3-map-road-active' : ''}"/>
           `;
         }).join('');
 
@@ -31013,50 +31162,42 @@
           const done = !!f20[fm.id];
           const sh = getFormulaShort(fm);
           const leftPct = (pt.x / 360 * 100).toFixed(2);
-          const topPct = (pt.y / lay.h * 100).toFixed(2);
+          const topPct = (pt.y / 432 * 100).toFixed(2);
           const widthPct = (pt.w / 360 * 100).toFixed(2);
+          const bx = ((t.x - pt.x) * 0.91).toFixed(1);
+          const by = ((t.y - pt.y) * 0.91).toFixed(1);
           const prefix = done ? (isSel ? '✓ ' : '⭐') : `${i + 1}. `;
           return `
             <button type="button" onclick="D3TREE.selectZoomFormula(${i})"
               data-fm-idx="${i}" data-fm-id="${fm.id}"
-              class="d3-star-node d3-solid-btn${isSel ? ' is-selected' : ''}${done ? ' is-mastered' : ''}${playBurst ? ' is-burst' : ''}"
-              style="left:${leftPct}%;top:${topPct}%;width:${widthPct}%;${playBurst ? `animation-delay:${i * 45}ms;` : ''}">
+              class="d3-star-node d3-solid-btn${lay.compact ? ' is-compact' : ''}${isSel ? ' is-selected' : ''}${done ? ' is-mastered' : ''}${playBurst ? ' is-burst' : ''}"
+              style="left:${leftPct}%;top:${topPct}%;width:${widthPct}%;--bx:${bx}px;--by:${by}px;${playBurst ? `animation-delay:${i * 42}ms;` : ''}">
               <div class="d3-star-node-title">${prefix}${esc(sh.short)}</div>
               <div class="d3-star-node-eq">${esc(sh.mini)}</div>
             </button>
           `;
         }).join('');
 
-        const hubLeft = (lay.hub.x / 360 * 100).toFixed(2);
-        const hubTop = (lay.hub.y / lay.h * 100).toFixed(2);
-        const isCompactHub = fms.length >= 7;
-
         return `
-          <div class="d3-star-frame d3-keep-dark" data-star-town="${t.id}">
-            <div class="d3-star-topbar">
-              <button type="button" onclick="D3TREE.exitTownZoom()" class="d3-star-back-btn d3-solid-btn">⬅️ 4科目地図へ戻る</button>
+          <div class="d3-star-overlay" data-star-town="${t.id}">
+            <div class="d3-star-backdrop" onclick="D3TREE.exitTownZoom()"
+              style="background:radial-gradient(circle at ${txPct}% ${tyPct}%, rgba(6,21,41,0.14) 0%, rgba(4,12,26,0.58) 72%);"></div>
+
+            <div class="d3-star-floatbar">
               <div class="d3-star-gold-text" style="font-size:11.5px;font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.icon} ${esc(t.name)}（全${fms.length}公式）</div>
+              <button type="button" onclick="D3TREE.exitTownZoom()" class="d3-star-back-btn d3-solid-btn">✕ 閉じる</button>
             </div>
 
-            <div class="d3-star-stage" style="aspect-ratio: 360 / ${lay.h};">
-              <svg class="d3-star-svg" viewBox="0 0 360 ${lay.h}" preserveAspectRatio="none" aria-hidden="true">
-                <circle cx="${lay.hub.x}" cy="${lay.hub.y}" r="${fms.length <= 6 ? 102 : 64}" fill="none" stroke="${rm.stroke}" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 5"/>
-                ${spokesSvg}
-              </svg>
+            <svg class="d3-star-svg" viewBox="0 0 360 432" preserveAspectRatio="none" aria-hidden="true">
+              ${spokesSvg}
+            </svg>
 
-              <div class="d3-star-hub${isCompactHub ? ' is-compact' : ''}" style="left:${hubLeft}%;top:${hubTop}%;border-color:${rm.stroke};">
-                <div style="font-size:${isCompactHub ? '17px' : '20px'};line-height:1;">${t.icon}</div>
-                <div style="font-size:${isCompactHub ? '9.5px' : '10.5px'};font-weight:900;line-height:1.15;margin-top:2px;padding:0 3px;">${esc(t.name)}</div>
-                <div class="d3-star-gold-text" style="font-size:9.5px;font-weight:900;">${fms.length}公式</div>
-              </div>
+            <button type="button" onclick="D3TREE.exitTownZoom()" class="d3-star-origin d3-solid-btn" style="left:${txPct}%;top:${tyPct}%;" aria-label="${esc(t.name)}を閉じる">
+              <div class="d3-star-origin-circle" style="border-color:${rm.stroke};">${t.icon}</div>
+              <div class="d3-star-origin-pill">${esc(t.name)}</div>
+            </button>
 
-              ${nodesHtml}
-            </div>
-
-            <div class="d3-map-legend-bar" style="justify-content:space-between;">
-              <span>👆 周りの公式をタップで下に手書き表示！</span>
-              <span>⭐緑＝習得済（${masteredCnt}/${fms.length}）</span>
-            </div>
+            ${nodesHtml}
           </div>
         `;
       }
@@ -31146,29 +31287,30 @@
         const stats = getAllLitStats();
         const zoomTown = (treeUi.mode === 'townZoom' && treeUi.zoomTownId) ? getTown(treeUi.zoomTownId) : null;
         const selTown = (treeUi.mode === 'town' && treeUi.selectedTownId) ? getTown(treeUi.selectedTownId) : null;
-        const mainStageHtml = zoomTown
-          ? `${renderTownStarburst(zoomTown)}${renderZoomBottomPanel(zoomTown)}`
-          : `
-            <!-- 4-Island Illustrated World Map with Arrows & Clickable Reason Badges -->
-            <div class="d3-map-frame d3-keep-dark">
-              ${renderWorldSvg()}
-              <div class="d3-map-legend-bar">
-                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#f59e0b;"></span>🔄公式そのまま変身</span>
-                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#38bdf8;"></span>⚙️仕組みの応用</span>
-                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#10b981;"></span>🛡️安全・法規</span>
-              </div>
-              ${selTown ? `
-                <div class="d3-map-tap-hint">
-                  <span class="d3-map-tap-hint-txt">👆 もう一度「${esc(selTown.name)}」をタップで ${(selTown.fmIds || []).length}公式に広がる！</span>
-                  <button type="button" onclick="D3TREE.openTownZoom('${selTown.id}')" class="d3-map-tap-hint-btn">✨ 展開 ▶</button>
-                </div>
-              ` : ''}
-            </div>
+        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const zoomFms = zoomTown ? (zoomTown.fmIds || []).map(getFormulaObj).filter(Boolean) : [];
+        const zoomMasteredCnt = zoomTown ? zoomFms.filter(f => !!f20[f.id]).length : 0;
 
-            <!-- Connection Story & Before->After Transformation Cards right under the Map -->
-            ${renderGlanceCard()}
+        const mapFooterHtml = zoomTown
+          ? `
+            <div class="d3-map-legend-bar" style="justify-content:space-between;">
+              <span>👆 公式タップで下に手書き表示（背景タップで閉じる）</span>
+              <span>⭐緑＝習得済（${zoomMasteredCnt}/${zoomFms.length}）</span>
+            </div>
+          `
+          : `
+            <div class="d3-map-legend-bar">
+              <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#f59e0b;"></span>🔄公式そのまま変身</span>
+              <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#38bdf8;"></span>⚙️仕組みの応用</span>
+              <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#10b981;"></span>🛡️安全・法規</span>
+            </div>
+            ${selTown ? `
+              <div class="d3-map-tap-hint">
+                <span class="d3-map-tap-hint-txt">👆 もう一度「${esc(selTown.name)}」をタップで ${(selTown.fmIds || []).length}公式に広がる！</span>
+                <button type="button" onclick="D3TREE.openTownZoom('${selTown.id}')" class="d3-map-tap-hint-btn">✨ 展開 ▶</button>
+              </div>
+            ` : ''}
           `;
-        if (zoomTown) treeUi.zoomBurstPlay = false;
 
         const html = `
           <section class="space-y-2 max-w-lg mx-auto">
@@ -31176,7 +31318,7 @@
             <div class="d3-map-header holo-panel">
               <div style="min-width:0;">
                 <h1 class="d3-map-title text-cyan-300">🗺️ 電験ワールドマップ</h1>
-                <p class="d3-map-sub">1回タップで線が光り、2回目タップで全公式に広がる！（全77公式収録）</p>
+                <p class="d3-map-sub">1回タップで線が光り、2回目タップで島の上に全公式が広がる！（全77公式収録）</p>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                 <span class="d3-map-pill-stat">💡 ${stats.lit}/${stats.total}</span>
@@ -31192,11 +31334,21 @@
               }).join('')}
             </div>
 
-            ${mainStageHtml}
+            <!-- 4-Island Illustrated World Map (Starburst expands directly on top!) -->
+            <div class="d3-map-frame d3-keep-dark">
+              <div class="d3-map-canvas">
+                ${renderWorldSvg()}
+                ${zoomTown ? renderTownStarOverlay(zoomTown) : ''}
+              </div>
+              ${mapFooterHtml}
+            </div>
+
+            ${zoomTown ? renderZoomBottomPanel(zoomTown) : renderGlanceCard()}
 
             ${renderDetailSheet()}
           </section>
         `;
+        if (zoomTown) treeUi.zoomBurstPlay = false;
         _renderProgMap = null;
         return html;
       }
