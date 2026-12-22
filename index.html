@@ -1511,6 +1511,174 @@
       justify-content: space-between;
       gap: 6px;
     }
+    /* ===== ✨ 町の放射状スターバースト公式マップ（2回目タップ展開） ===== */
+    .d3-star-frame {
+      background: radial-gradient(circle at 50% 48%, #0f2c4c 0%, #061529 100%);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.42);
+      color: #f8fafc;
+    }
+    .d3-star-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(6, 21, 41, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .d3-star-back-btn {
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-star-back-btn:active { transform: scale(0.96); }
+    .d3-star-stage {
+      position: relative;
+      width: 100%;
+      user-select: none;
+    }
+    .d3-star-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    @keyframes d3StarHubPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5), 0 0 18px rgba(56, 189, 248, 0.42); }
+      50% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0), 0 0 24px rgba(251, 191, 36, 0.4); }
+    }
+    .d3-star-hub {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #1e3a8a, #0f172a 76%);
+      border: 2.5px solid #38bdf8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #f8fafc;
+      z-index: 4;
+      animation: d3StarHubPulse 2.4s ease-in-out infinite;
+    }
+    .d3-star-hub.is-compact {
+      width: 64px;
+      height: 64px;
+    }
+    @keyframes d3StarBurst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.32); }
+      72% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    .d3-star-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      border-radius: 13px;
+      padding: 6px 7px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1.8px solid rgba(56, 189, 248, 0.65);
+      color: #f8fafc;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+    .d3-star-node.is-burst {
+      animation: d3StarBurst 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .d3-star-node:hover { border-color: #fde047; }
+    #app .d3-star-frame button.d3-star-node:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(0.96) !important;
+    }
+    .d3-star-node.is-mastered:not(.is-selected) {
+      border-color: #34d399;
+      background: rgba(6, 78, 59, 0.94);
+    }
+    #app .d3-star-frame .d3-star-node.is-selected {
+      background: linear-gradient(135deg, #fef08a, #fbbf24) !important;
+      border: 2.2px solid #ffffff;
+      color: #0f172a !important;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35), 0 6px 18px rgba(251, 191, 36, 0.38);
+      z-index: 6;
+    }
+    #app .d3-star-frame .d3-star-node.is-selected .d3-star-node-title {
+      color: #0f172a !important;
+    }
+    .d3-star-node-title {
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .d3-star-node-eq {
+      font-family: 'Klee One', 'Noto Sans JP', Georgia, serif;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.15;
+      opacity: 0.92;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    #app .d3-star-frame .d3-star-node.is-selected .d3-star-node-eq {
+      color: #78350f !important;
+      opacity: 1;
+    }
+    #app .d3-star-frame.d3-keep-dark .d3-star-gold-text {
+      color: #fde047 !important;
+    }
+    .d3-map-tap-hint {
+      padding: 6px 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    #app .d3-map-frame.d3-keep-dark .d3-map-tap-hint-txt {
+      color: #fde68a !important;
+      min-width: 0;
+      flex: 1;
+    }
+    #app .d3-map-frame.d3-keep-dark .d3-map-tap-hint-btn {
+      padding: 4px 10px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #0f172a !important;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     /* ===== 🔥 Drive実測593問 出題数ランキング優先学習 (D3FREQ) ===== */
     .d3-freq-wrap { display: flex; flex-direction: column; gap: 10px; max-width: 680px; margin: 0 auto; }
     .d3-freq-hero {
@@ -1792,7 +1960,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/22 19:50 JST';
+    const APP_UPDATED_AT = '2026/12/22 20:47 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -29441,9 +29609,9 @@
           unitLine: 'R₁, R₂：抵抗[Ω] ／ V₀：開放電圧[V] ／ R₀：内部抵抗[Ω] ／ R_L：負荷抵抗[Ω] ／ I：電流[A]',
           morph: '電気の渋滞（抵抗）と押し出す力（電圧）の原点！電力の%Zも機械の電機子回路も法規の接地分流もここから始まる！',
           oneLine: '並列はバイパス車線！道が増えるほど合成抵抗は減り、直流回路・計測・トランジスタ増幅の土台になる！',
-          fmIds: ['fm-1', 'fm-77', 'fm-57', 'fm-5', 'fm-61'], primaryFm: 'fm-1', fmLabel: '和分の積・テブナン',
+          fmIds: ['fm-1', 'fm-77', 'fm-57', 'fm-41', 'fm-61'], primaryFm: 'fm-1', fmLabel: '和分の積・テブナン',
           stageIds: ['1-1', 'P1-1', 'P1-9'], primaryStage: '1-1', questLabel: 'Stage 1-1（直流回路の起動）',
-          quizCategory: '理論', quizPattern: '抵抗|ブリッジ|テブナン|並列|直列|合成|消費電力|ジュール|トランジスタ'
+          quizCategory: '理論', quizPattern: '抵抗|ブリッジ|テブナン|並列|直列|合成|消費電力|ジュール|トランジスタ|分流|倍率'
         },
         {
           id: 't-cap', subj: '理論', x: 132, y: 80, icon: '🔌', name: '静電・絶縁',
@@ -29461,7 +29629,7 @@
           unitLine: 'B：磁束密度[T] ／ I：電流[A] ／ ℓ：導体長さ[m] ／ v：速度[m/s] ／ N：巻数[回] ／ ΔΦ：磁束変化[Wb] ／ Δt：時間[s]',
           morph: '磁界×電流で力（モーター）、磁界×速度で電圧（発電機）！機械（モーター4兄弟）の直接の親！',
           oneLine: '磁界×電流で力、磁界×動きで発電！機械（直流機・変圧器・誘導機）は記号が変わるだけ！',
-          fmIds: ['fm-10', 'fm-38', 'fm-37', 'fm-58'], primaryFm: 'fm-10', fmLabel: 'フレミング＆電磁誘導',
+          fmIds: ['fm-10', 'fm-38', 'fm-37', 'fm-58', 'fm-5'], primaryFm: 'fm-10', fmLabel: 'フレミング＆電磁誘導',
           stageIds: ['1-3', '1-4', 'P1-3'], primaryStage: 'P1-3', questLabel: 'Stage P1-3（磁気・電磁誘導）',
           quizCategory: '理論', quizPattern: '磁束|電磁誘導|フレミング|インダクタンス|導体|ソレノイド|コイル'
         },
@@ -29481,7 +29649,7 @@
           unitLine: 'V：電圧[V] ／ I：電流[A] ／ cosθ：力率[無次元] ／ L：インダクタンス[H] ／ C：静電容量[F] ／ f₀：共振周波数[Hz]',
           morph: '生ビールの液体(有効P)と泡(無効Q)＋LとCの共振！送電ロス削減・同期調相機・法規コンデンサ計算に直結！',
           oneLine: 'ビールの液体(有効P)と泡(無効Q)＆コイルとコンデンサの綱引き（共振・ひずみ波）！',
-          fmIds: ['fm-6', 'fm-7', 'fm-9', 'fm-43', 'fm-40', 'fm-41', 'fm-42', 'fm-60'], primaryFm: 'fm-9', fmLabel: '交流電力・RLC共振',
+          fmIds: ['fm-6', 'fm-7', 'fm-9', 'fm-43', 'fm-40', 'fm-42', 'fm-60'], primaryFm: 'fm-9', fmLabel: '交流電力・RLC共振',
           stageIds: ['1-4', 'P1-4', 'P1-8'], primaryStage: 'P1-8', questLabel: 'Stage P1-8（交流波形とRLC）',
           quizCategory: '理論', quizPattern: '力率|有効電力|無効電力|皮相電力|リアクタンス|共振|インピーダンス|ひずみ波'
         },
@@ -29844,12 +30012,15 @@
       ];
 
       let treeUi = {
-        mode: 'relay',          // 'relay' | 'town' | 'road' | 'all'
+        mode: 'relay',          // 'relay' | 'town' | 'road' | 'all' | 'townZoom'
         relayId: 'motor',
         selectedTownId: 't-mag',
         selectedRoadId: null,
         detailTownId: null,
-        expandedTownFmId: null
+        expandedTownFmId: null,
+        zoomTownId: null,
+        zoomFmIdx: 0,
+        zoomBurstPlay: false
       };
 
       // Pre-compile RegExps & lookup maps once
@@ -29861,6 +30032,87 @@
       const ROAD_BY_ID = {};
       ROADS.forEach(r => { ROAD_BY_ID[r.id] = r; });
 
+      // Crisp short titles & mini math strings for all 77 formulas on Starburst nodes
+      const FM_SHORT_MAP = {
+        'fm-1':  ['和分の積',         'R = R₁R₂÷(R₁+R₂)'],
+        'fm-2':  ['クーロンの法則',   'F = Q₁Q₂÷4πεr²'],
+        'fm-3':  ['平行板コンデンサ', 'C = εS ÷ d'],
+        'fm-4':  ['静電エネルギー',   'W = ½CV²'],
+        'fm-5':  ['磁気エネルギー',   'W = ½LI²'],
+        'fm-6':  ['XL・XCリアクタンス','XL=ωL / XC=1/ωC'],
+        'fm-7':  ['RLC共振周波数',    'f₀ = 1÷2π√LC'],
+        'fm-8':  ['三相 Y/Δ結線',     'VL=√3Vp / IL=√3Ip'],
+        'fm-9':  ['三相電力 P・Q・S', 'P = √3VIcosθ'],
+        'fm-10': ['電磁誘導・電磁力', 'e=NΔΦ/Δt / F=BIℓ'],
+        'fm-11': ['水力発電出力',     'P = 9.8QHη'],
+        'fm-12': ['揚水発電・効率',   'PM = 9.8QH÷η'],
+        'fm-13': ['火力熱効率 η',     'η = 3600W÷BH'],
+        'fm-14': ['電線のたるみ D',   'D = WS² ÷ 8T'],
+        'fm-15': ['送配電の電圧降下', 'ΔV = √3I(Rcos+Xsin)'],
+        'fm-16': ['送電損失 PL',      'PL = P²r÷(V²cos²θ)'],
+        'fm-17': ['%Z・短絡電流 Is',  'Is = (100÷%Z)In'],
+        'fm-18': ['変圧器の負荷分担', 'PA:PB = Pn/%Z比'],
+        'fm-19': ['ケーブル充電電流', 'Ic = ωCV÷√3'],
+        'fm-20': ['同期速度 Ns',      'Ns = 120f ÷ p'],
+        'fm-21': ['滑り s・回転速度', 'N = Ns(1 − s)'],
+        'fm-22': ['二次入力・出力比', 'P₂:Pc₂:Pm = 1:s:1−s'],
+        'fm-23': ['変圧器最大効率',   'Pi = m²Pc'],
+        'fm-24': ['直流機起電力 E',   'E = kΦN'],
+        'fm-25': ['回転機出力とトルク','P = ωT = 2πNT÷60'],
+        'fm-26': ['短絡比 K',         'K = 100 ÷ %Zs'],
+        'fm-27': ['水平面照度 Eh',    'Eh = (I/h²)cos³θ'],
+        'fm-28': ['閉ループ伝達関数', 'W = G÷(1+GH)'],
+        'fm-29': ['電熱・比熱の計算', 'Q = mcΔT'],
+        'fm-30': ['需要・負荷・不等率','最大÷設備 / 平均÷最大'],
+        'fm-31': ['B種接地抵抗 Rb',   'Rb ≦ 150 ÷ Ig'],
+        'fm-32': ['力率改善コンデンサ','Qc = P(tanθ₁−tanθ₂)'],
+        'fm-33': ['絶縁耐力試験',     'Et = 1.5 × Em'],
+        'fm-34': ['絶縁抵抗基準値',   '0.1 / 0.2 / 0.4 MΩ'],
+        'fm-35': ['風圧荷重（甲乙丙）','甲種 = 980 Pa'],
+        'fm-36': ['1線地絡電流 Ig',   'Ig = 1+切上げ(...)'],
+        'fm-37': ['磁気回路オーム',   'NI = ΦRm'],
+        'fm-38': ['直線電流の磁界',   'H = I ÷ 2πr'],
+        'fm-39': ['コンデンサ直列',   'C = C₁C₂÷(C₁+C₂)'],
+        'fm-40': ['時定数 τ(RC/RL)',  'τ = CR / L÷R'],
+        'fm-41': ['分流器・倍率器',   'Rs=ra/(m-1) / Rm=(m-1)rv'],
+        'fm-42': ['オペアンプ増幅',   'Av = −R₂÷R₁'],
+        'fm-43': ['RLC直列Z・相互M',  'Z = √(R²+(XL−XC)²)'],
+        'fm-44': ['水車の比速度 Ns',  'Ns = N√P ÷ H^(5/4)'],
+        'fm-45': ['電圧変動率 ε',     'ε = pcosθ + qsinθ'],
+        'fm-46': ['安定極限電力 P',   'P = (VsVr÷X)sinδ'],
+        'fm-47': ['質量欠損 E=Δmc²',  'E = Δm × c²'],
+        'fm-48': ['V結線出力・利用率','Pv=√3P₁ / 86.6%'],
+        'fm-49': ['直流機トルク T',   'T = k′ΦIa'],
+        'fm-50': ['同期発電機出力',   'P = (EV÷Xs)sinδ'],
+        'fm-51': ['降圧・昇圧チョッパ','Vo=αE / E÷(1−α)'],
+        'fm-52': ['照明「光束法」',   'E = FNUM ÷ A'],
+        'fm-53': ['電気分解 W=KIt',   'W = K × I × t'],
+        'fm-54': ['変圧器の全日効率', '24×Pi + Σm²Pct'],
+        'fm-55': ['支線張力 T',       'T = Th ÷ sinθ'],
+        'fm-56': ['風力発電出力 P',   'P = ½ρAv³Cp'],
+        'fm-57': ['最大電力供給',     'Pmax = V₀²÷4R₀'],
+        'fm-58': ['円形・ソレノイド', 'H=NI/2r / NI/ℓ'],
+        'fm-59': ['導体球・同軸容量', 'C=4πεa / 2πε÷ln'],
+        'fm-60': ['ひずみ波実効値',   'I = √(I₀²+I₁²+I₃²)'],
+        'fm-61': ['トランジスタ増幅', 'Ic = hFE × Ib'],
+        'fm-62': ['電子の加速',       '½mv² = eV'],
+        'fm-63': ['コンバインド効率', 'ηcc = ηg+(1−ηg)ηs'],
+        'fm-64': ['周波数・電圧制御', 'P→周波数 / Q→電圧'],
+        'fm-65': ['サージインピーダンス','Z₀ = √(L ÷ C)'],
+        'fm-66': ['単相3線式・損失',  'In=0 / 損失1/4倍'],
+        'fm-67': ['ケーブル誘電損',   'Wd = 2πfCV²tanδ'],
+        'fm-68': ['単相誘導機始動法', 'コンデンサ＞分相＞くま'],
+        'fm-69': ['整流平均電圧 Ed',  '0.90E / 1.35Vcosα'],
+        'fm-70': ['ヒートポンプCOP',  'COPh = COPc + 1'],
+        'fm-71': ['最終値定理・PID',  'lim sF(s) / PID'],
+        'fm-72': ['2の補数・半加算器','ビット反転 + 1'],
+        'fm-73': ['建造物との離隔',   '高圧上2m・横1.2m'],
+        'fm-74': ['混触防止・地絡保護','混触板=B種 / ZCT+GR'],
+        'fm-75': ['高圧受電 CB/PF・S','300kVA以下 PF・S'],
+        'fm-76': ['電気用品 PSE',     '◇特定 / ○特定以外'],
+        'fm-77': ['テブナンの定理',   'I = V₀÷(R₀+R_L)']
+      };
+
       let _fmMapCache = null;
       function getFormulaObj(fid) {
         if (!_fmMapCache && typeof getFormulaCatalog === 'function') {
@@ -29868,6 +30120,95 @@
           getFormulaCatalog().forEach(f => { _fmMapCache[f.id] = f; });
         }
         return (_fmMapCache && _fmMapCache[fid]) || null;
+      }
+
+      function getFormulaShort(fm) {
+        if (!fm) return { short: '', mini: '' };
+        const hit = FM_SHORT_MAP[fm.id];
+        if (hit) return { short: hit[0], mini: hit[1] };
+        const short = String(fm.title || '').replace(/（[^）]*）/g, '').slice(0, 10);
+        const mini = String(fm.fullExpr || '').split('／')[0].replace(/\[[^\]]+\]/g, '').replace(/（[^）]*）/g, '').trim().slice(0, 18);
+        return { short, mini };
+      }
+
+      function getStarLayout(n) {
+        // Collision-free geometry in 360px coordinate space for ALL town formula counts (2..10)
+        if (n <= 2) {
+          return {
+            h: 224,
+            hub: { x: 180, y: 62 },
+            nodes: [
+              { x: 92,  y: 168, w: 152 },
+              { x: 268, y: 168, w: 152 }
+            ].slice(0, Math.max(1, n))
+          };
+        }
+        if (n === 3) {
+          return {
+            h: 268,
+            hub: { x: 180, y: 140 },
+            nodes: [
+              { x: 180, y: 34,  w: 148 },
+              { x: 268, y: 222, w: 148 },
+              { x: 92,  y: 222, w: 148 }
+            ]
+          };
+        }
+        if (n === 4) {
+          return {
+            h: 268,
+            hub: { x: 180, y: 134 },
+            nodes: [
+              { x: 88,  y: 44,  w: 148 },
+              { x: 272, y: 44,  w: 148 },
+              { x: 272, y: 224, w: 148 },
+              { x: 88,  y: 224, w: 148 }
+            ]
+          };
+        }
+        if (n === 5) {
+          return {
+            h: 292,
+            hub: { x: 180, y: 146 },
+            nodes: [
+              { x: 180, y: 34,  w: 142 },
+              { x: 294, y: 106, w: 124 },
+              { x: 262, y: 244, w: 138 },
+              { x: 98,  y: 244, w: 138 },
+              { x: 66,  y: 106, w: 124 }
+            ]
+          };
+        }
+        if (n === 6) {
+          return {
+            h: 306,
+            hub: { x: 180, y: 152 },
+            nodes: [
+              { x: 180, y: 32,  w: 142 },
+              { x: 294, y: 100, w: 124 },
+              { x: 294, y: 204, w: 124 },
+              { x: 180, y: 272, w: 142 },
+              { x: 66,  y: 204, w: 124 },
+              { x: 66,  y: 100, w: 124 }
+            ]
+          };
+        }
+        // 7..10 formulas: top-center hub fanning cleanly into symmetric left/right wings
+        const half = Math.ceil(n / 2);
+        const rowH = 54;
+        const startY = 112;
+        const h = startY + (half - 1) * rowH + 38;
+        const nodes = [];
+        for (let i = 0; i < n; i++) {
+          const isLeft = i < half;
+          const row = isLeft ? i : (i - half);
+          nodes.push({
+            x: isLeft ? 88 : 272,
+            y: startY + row * rowH,
+            w: 156
+          });
+        }
+        return { h, hub: { x: 180, y: 46 }, nodes };
       }
 
       function getTown(id) { return TOWN_BY_ID[id] || null; }
@@ -29995,14 +30336,47 @@
 
       function onTownTap(id) {
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        // 1st tap: highlight connected roads & badges on World Map; 2nd tap: burst open Starburst Formula Map!
         if (treeUi.mode === 'town' && treeUi.selectedTownId === id) {
-          treeUi.detailTownId = id;
-        } else {
-          treeUi.mode = 'town';
-          treeUi.selectedTownId = id;
-          treeUi.selectedRoadId = null;
-          treeUi.detailTownId = null;
+          openTownZoom(id);
+          return;
         }
+        treeUi.mode = 'town';
+        treeUi.selectedTownId = id;
+        treeUi.selectedRoadId = null;
+        treeUi.detailTownId = null;
+        treeUi.zoomTownId = null;
+        treeUi.zoomBurstPlay = false;
+        renderKeepingScroll();
+      }
+
+      function openTownZoom(id) {
+        if (!getTown(id)) return;
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.mode = 'townZoom';
+        treeUi.selectedTownId = id;
+        treeUi.zoomTownId = id;
+        treeUi.zoomFmIdx = 0;
+        treeUi.zoomBurstPlay = true;
+        treeUi.selectedRoadId = null;
+        treeUi.detailTownId = null;
+        render();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+      }
+
+      function exitTownZoom() {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.mode = 'town';
+        treeUi.selectedTownId = treeUi.zoomTownId || treeUi.selectedTownId || 't-mag';
+        treeUi.zoomTownId = null;
+        treeUi.zoomBurstPlay = false;
+        renderKeepingScroll();
+      }
+
+      function selectZoomFormula(idx) {
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        treeUi.zoomFmIdx = idx;
+        treeUi.zoomBurstPlay = false;
         renderKeepingScroll();
       }
 
@@ -30012,6 +30386,8 @@
         treeUi.selectedTownId = id;
         treeUi.selectedRoadId = null;
         treeUi.detailTownId = null;
+        treeUi.zoomTownId = null;
+        treeUi.zoomBurstPlay = false;
         renderKeepingScroll();
       }
 
@@ -30021,6 +30397,8 @@
         treeUi.relayId = id;
         treeUi.selectedRoadId = null;
         treeUi.detailTownId = null;
+        treeUi.zoomTownId = null;
+        treeUi.zoomBurstPlay = false;
         renderKeepingScroll();
       }
 
@@ -30029,6 +30407,8 @@
         treeUi.mode = 'road';
         treeUi.selectedRoadId = id;
         treeUi.detailTownId = null;
+        treeUi.zoomTownId = null;
+        treeUi.zoomBurstPlay = false;
         renderKeepingScroll();
       }
 
@@ -30038,6 +30418,8 @@
         treeUi.selectedTownId = null;
         treeUi.selectedRoadId = null;
         treeUi.detailTownId = null;
+        treeUi.zoomTownId = null;
+        treeUi.zoomBurstPlay = false;
         renderKeepingScroll();
       }
 
@@ -30396,8 +30778,8 @@
             <div class="d3-map-glance-card">
               <div class="text-xs font-extrabold text-cyan-300">👆 気になる「町」か「道（線）」をタップしてみて！</div>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">
-                ・上の <strong class="text-[var(--foreground)]">王道ルートボタン</strong> を押すと、4科目がどう繋がるか ①→②→③ の1本道で光ります。<br/>
-                ・地図上の <strong class="text-[var(--foreground)]">町</strong> や <strong class="text-[var(--foreground)]">吹き出しバッジ</strong> をタップすると、「なぜ繋がるのか＆記号がどう変身するか」が表示されます！
+                ・町を <strong class="text-[var(--foreground)]">1回タップ</strong> すると他科目へ繋がる線が光り、<strong class="text-[var(--foreground)]">もう一度タップ</strong> するとその町の全公式が放射状にパッと広がります！<br/>
+                ・上の <strong class="text-[var(--foreground)]">王道ルートボタン</strong> や <strong class="text-[var(--foreground)]">吹き出しバッジ</strong> を押すと、記号の変身ポイントまで分かります。
               </p>
             </div>
           `;
@@ -30441,7 +30823,7 @@
                   <div style="font-size:11.5px;color:var(--muted-foreground);margin-top:2px;line-height:1.4;">${esc(t.oneLine)}</div>
                 </div>
               </div>
-              <button type="button" onclick="D3TREE.openDetail('${t.id}')" class="d3-map-launch-btn">詳細＆出撃 ▶</button>
+              <button type="button" onclick="D3TREE.openTownZoom('${t.id}')" class="d3-map-launch-btn">✨ ${(t.fmIds || []).length}公式に広げる ▶</button>
             </div>
 
             ${renderTownAllFormulasSection(t)}
@@ -30597,16 +30979,204 @@
         `;
       }
 
+      function renderTownStarburst(t) {
+        const fms = (t.fmIds || []).map(getFormulaObj).filter(Boolean);
+        const rm = REGION[t.subj];
+        const lay = getStarLayout(fms.length);
+        const selIdx = Math.max(0, Math.min(treeUi.zoomFmIdx || 0, Math.max(0, fms.length - 1)));
+        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const masteredCnt = fms.filter(f => !!f20[f.id]).length;
+        const playBurst = !!treeUi.zoomBurstPlay;
+
+        const spokesSvg = fms.map((fm, i) => {
+          const pt = lay.nodes[i];
+          if (!pt) return '';
+          const isSel = i === selIdx;
+          const mx = (lay.hub.x + pt.x) / 2;
+          const my = (lay.hub.y + pt.y) / 2;
+          const dx = pt.x - lay.hub.x;
+          const dy = pt.y - lay.hub.y;
+          const bend = fms.length >= 7 ? 0.16 : 0.08;
+          const cx = mx - dy * bend;
+          const cy = my + dx * bend;
+          const d = `M ${lay.hub.x} ${lay.hub.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${pt.x} ${pt.y}`;
+          return `
+            <path d="${d}" fill="none" stroke="${isSel ? '#fbbf24' : rm.stroke}" stroke-opacity="${isSel ? 0.4 : 0.24}" stroke-width="${isSel ? 8 : 4.5}" stroke-linecap="round"/>
+            <path d="${d}" fill="none" stroke="${isSel ? '#fde047' : rm.stroke}" stroke-opacity="${isSel ? 1 : 0.74}" stroke-width="${isSel ? 3 : 1.8}" stroke-linecap="round" class="${isSel ? 'd3-map-road-active' : ''}"/>
+          `;
+        }).join('');
+
+        const nodesHtml = fms.map((fm, i) => {
+          const pt = lay.nodes[i];
+          if (!pt) return '';
+          const isSel = i === selIdx;
+          const done = !!f20[fm.id];
+          const sh = getFormulaShort(fm);
+          const leftPct = (pt.x / 360 * 100).toFixed(2);
+          const topPct = (pt.y / lay.h * 100).toFixed(2);
+          const widthPct = (pt.w / 360 * 100).toFixed(2);
+          const prefix = done ? (isSel ? '✓ ' : '⭐') : `${i + 1}. `;
+          return `
+            <button type="button" onclick="D3TREE.selectZoomFormula(${i})"
+              data-fm-idx="${i}" data-fm-id="${fm.id}"
+              class="d3-star-node d3-solid-btn${isSel ? ' is-selected' : ''}${done ? ' is-mastered' : ''}${playBurst ? ' is-burst' : ''}"
+              style="left:${leftPct}%;top:${topPct}%;width:${widthPct}%;${playBurst ? `animation-delay:${i * 45}ms;` : ''}">
+              <div class="d3-star-node-title">${prefix}${esc(sh.short)}</div>
+              <div class="d3-star-node-eq">${esc(sh.mini)}</div>
+            </button>
+          `;
+        }).join('');
+
+        const hubLeft = (lay.hub.x / 360 * 100).toFixed(2);
+        const hubTop = (lay.hub.y / lay.h * 100).toFixed(2);
+        const isCompactHub = fms.length >= 7;
+
+        return `
+          <div class="d3-star-frame d3-keep-dark" data-star-town="${t.id}">
+            <div class="d3-star-topbar">
+              <button type="button" onclick="D3TREE.exitTownZoom()" class="d3-star-back-btn d3-solid-btn">⬅️ 4科目地図へ戻る</button>
+              <div class="d3-star-gold-text" style="font-size:11.5px;font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.icon} ${esc(t.name)}（全${fms.length}公式）</div>
+            </div>
+
+            <div class="d3-star-stage" style="aspect-ratio: 360 / ${lay.h};">
+              <svg class="d3-star-svg" viewBox="0 0 360 ${lay.h}" preserveAspectRatio="none" aria-hidden="true">
+                <circle cx="${lay.hub.x}" cy="${lay.hub.y}" r="${fms.length <= 6 ? 102 : 64}" fill="none" stroke="${rm.stroke}" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 5"/>
+                ${spokesSvg}
+              </svg>
+
+              <div class="d3-star-hub${isCompactHub ? ' is-compact' : ''}" style="left:${hubLeft}%;top:${hubTop}%;border-color:${rm.stroke};">
+                <div style="font-size:${isCompactHub ? '17px' : '20px'};line-height:1;">${t.icon}</div>
+                <div style="font-size:${isCompactHub ? '9.5px' : '10.5px'};font-weight:900;line-height:1.15;margin-top:2px;padding:0 3px;">${esc(t.name)}</div>
+                <div class="d3-star-gold-text" style="font-size:9.5px;font-weight:900;">${fms.length}公式</div>
+              </div>
+
+              ${nodesHtml}
+            </div>
+
+            <div class="d3-map-legend-bar" style="justify-content:space-between;">
+              <span>👆 周りの公式をタップで下に手書き表示！</span>
+              <span>⭐緑＝習得済（${masteredCnt}/${fms.length}）</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderZoomBottomPanel(t) {
+        const fms = (t.fmIds || []).map(getFormulaObj).filter(Boolean);
+        const rm = REGION[t.subj];
+        const prog = getTownProgress(t);
+        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const selIdx = Math.max(0, Math.min(treeUi.zoomFmIdx || 0, Math.max(0, fms.length - 1)));
+        const selFm = fms[selIdx] || null;
+        const directRoads = ROADS.filter(r => r.from === t.id || r.to === t.id);
+
+        const nbHtml = selFm
+          ? ((typeof window.renderNotebookFormula === 'function')
+              ? window.renderNotebookFormula(selFm.fullExpr, {
+                  unitLine: selFm.symbols || '',
+                  note: selFm.mnemonic || '',
+                  compact: true,
+                  accent: rm.accent
+                })
+              : `<div class="p-2 rounded-lg bg-slate-950 text-xs font-mono">${esc(selFm.fullExpr)}</div>`)
+          : '';
+
+        const prevIdx = fms.length > 1 ? (selIdx - 1 + fms.length) % fms.length : 0;
+        const nextIdx = fms.length > 1 ? (selIdx + 1) % fms.length : 0;
+
+        return `
+          ${selFm ? `
+            <div class="d3-map-glance-card" data-zoom-formula="${selFm.id}">
+              <div class="d3-map-glance-head">
+                <div style="min-width:0;flex:1;">
+                  <div style="font-size:13px;font-weight:900;line-height:1.35;">
+                    <span style="color:#f59e0b;margin-right:4px;">${selIdx + 1}/${fms.length}</span>${esc(selFm.title)}${f20[selFm.id] ? ' <span style="color:#10b981;font-size:11px;">⭐習得済</span>' : ''}
+                  </div>
+                </div>
+                <button type="button" onclick="D3TREE.launchFormulaById('${selFm.id}')" class="d3-map-launch-btn" style="padding:5px 10px;font-size:11px;">📐 ラボで特訓 ▶</button>
+              </div>
+
+              ${nbHtml}
+
+              ${fms.length > 1 ? `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <button type="button" onclick="D3TREE.selectZoomFormula(${prevIdx})" class="d3-map-mini-btn">◀ 前の公式</button>
+                  <span style="font-size:11px;font-weight:800;color:var(--muted-foreground);">${selIdx + 1} / ${fms.length} 本目</span>
+                  <button type="button" onclick="D3TREE.selectZoomFormula(${nextIdx})" class="d3-map-mini-btn">次の公式 ▶</button>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <div class="d3-map-glance-card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <span class="d3-map-subj-pill d3-solid-btn" style="background:${rm.pillBg}">${t.subj}</span>
+              <span style="font-size:13.5px;font-weight:900;">${t.icon} ${esc(t.name)}</span>
+              ${prog.lit ? `<span class="d3-map-pill-stat" style="padding:1px 6px;font-size:10px;">💡済</span>` : ''}
+              ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label.split(' ')[0]} ${fb.subj}${fb.rank}位・毎回${fb.avg}問</span><button type="button" onclick="D3FREQ.openBoard('${t.subj}')" class="d3-map-mini-btn">ランキング ▶</button>` : ''; })() : ''}
+            </div>
+            <div style="padding:8px 10px;border-radius:10px;background:var(--background);border:1px solid var(--border);font-size:12px;line-height:1.5;">
+              <span style="font-weight:900;color:#f59e0b;">💡 イメージ：</span>${escRuby(t.oneLine)}
+            </div>
+            <button type="button" onclick="D3TREE.launchQuest('${t.id}')" class="d3-sheet-quest-btn">
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⚔️ クエスト出撃：${esc(t.questLabel)}</span>
+              <span style="flex-shrink:0;margin-left:8px;">出撃 →</span>
+            </button>
+            <div class="d3-sheet-subgrid">
+              <button type="button" onclick="D3TREE.launchQuiz('${t.id}')" class="d3-sheet-subbtn" style="border-color:rgba(52,211,153,0.55);">
+                ✍️ ${esc(t.subj)}の関連過去問
+              </button>
+              <button type="button" onclick="D3TREE.exitTownZoom()" class="d3-sheet-subbtn" style="border-color:rgba(56,189,248,0.55);">
+                ⬅️ 4科目地図へ戻る
+              </button>
+            </div>
+          </div>
+
+          ${directRoads.length > 0 ? `
+            <div class="d3-map-glance-card">
+              <div class="text-xs font-extrabold text-cyan-300">🛣️ この町から繋がる他科目の道（全${directRoads.length}本）：</div>
+              ${directRoads.map(r => renderBridgeCard(r)).join('')}
+            </div>
+          ` : ''}
+        `;
+      }
+
       function renderView() {
         _renderProgMap = buildProgressMap();
         const stats = getAllLitStats();
+        const zoomTown = (treeUi.mode === 'townZoom' && treeUi.zoomTownId) ? getTown(treeUi.zoomTownId) : null;
+        const selTown = (treeUi.mode === 'town' && treeUi.selectedTownId) ? getTown(treeUi.selectedTownId) : null;
+        const mainStageHtml = zoomTown
+          ? `${renderTownStarburst(zoomTown)}${renderZoomBottomPanel(zoomTown)}`
+          : `
+            <!-- 4-Island Illustrated World Map with Arrows & Clickable Reason Badges -->
+            <div class="d3-map-frame d3-keep-dark">
+              ${renderWorldSvg()}
+              <div class="d3-map-legend-bar">
+                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#f59e0b;"></span>🔄公式そのまま変身</span>
+                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#38bdf8;"></span>⚙️仕組みの応用</span>
+                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#10b981;"></span>🛡️安全・法規</span>
+              </div>
+              ${selTown ? `
+                <div class="d3-map-tap-hint">
+                  <span class="d3-map-tap-hint-txt">👆 もう一度「${esc(selTown.name)}」をタップで ${(selTown.fmIds || []).length}公式に広がる！</span>
+                  <button type="button" onclick="D3TREE.openTownZoom('${selTown.id}')" class="d3-map-tap-hint-btn">✨ 展開 ▶</button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Connection Story & Before->After Transformation Cards right under the Map -->
+            ${renderGlanceCard()}
+          `;
+        if (zoomTown) treeUi.zoomBurstPlay = false;
+
         const html = `
           <section class="space-y-2 max-w-lg mx-auto">
             <!-- Compact Map Header -->
             <div class="d3-map-header holo-panel">
               <div style="min-width:0;">
                 <h1 class="d3-map-title text-cyan-300">🗺️ 電験ワールドマップ</h1>
-                <p class="d3-map-sub">全77公式を17の町に完全収録！王道ルート・町・吹き出しをタップ！</p>
+                <p class="d3-map-sub">1回タップで線が光り、2回目タップで全公式に広がる！（全77公式収録）</p>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
                 <span class="d3-map-pill-stat">💡 ${stats.lit}/${stats.total}</span>
@@ -30622,18 +31192,7 @@
               }).join('')}
             </div>
 
-            <!-- 4-Island Illustrated World Map with Arrows & Clickable Reason Badges -->
-            <div class="d3-map-frame d3-keep-dark">
-              ${renderWorldSvg()}
-              <div class="d3-map-legend-bar">
-                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#f59e0b;"></span>🔄公式そのまま変身</span>
-                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#38bdf8;"></span>⚙️仕組みの応用</span>
-                <span class="d3-map-legend-dot"><span class="d3-map-dot-swatch" style="background:#10b981;"></span>🛡️安全・法規</span>
-              </div>
-            </div>
-
-            <!-- Connection Story & Before->After Transformation Cards right under the Map -->
-            ${renderGlanceCard()}
+            ${mainStageHtml}
 
             ${renderDetailSheet()}
           </section>
@@ -30643,7 +31202,8 @@
       }
 
       return {
-        renderView, onTownTap, selectTown, selectRelay, selectRoad, resetSelection, openDetail, closeDetail,
+        renderView, onTownTap, openTownZoom, exitTownZoom, selectZoomFormula,
+        selectTown, selectRelay, selectRoad, resetSelection, openDetail, closeDetail,
         toggleTownFormulas, launchFormula, launchFormulaById, launchQuest, launchQuiz,
         getAllLitStats,
         _getTowns: () => TOWNS,
