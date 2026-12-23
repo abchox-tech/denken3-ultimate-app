@@ -3108,7 +3108,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/23 10:30 JST';
+    const APP_UPDATED_AT = '2026/12/23 16:50 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -14953,6 +14953,15 @@
           <!-- 1. Monthly-Goal Building Electrical System Map -->
           ${window.D3TREE && window.D3TREE.renderView ? window.D3TREE.renderView({ embedded: true }) : ''}
 
+          <!-- 1.9 次の一手（公式テスト or 次のクエスト） -->
+          ${(() => {
+            if (!window.GQ) return '';
+            const g = GQ.getPendingGate && GQ.getPendingGate();
+            if (g) return `<button type="button" onclick="GQ.goGate('${g.fid}')" class="d3-ticket-banner anim-pop" style="border-color:#f59e0b;"><span style="text-align:left;line-height:1.35;">🔑 次の一手：公式「${esc(g.title)}」をテスト（🔥${g.streak}/3）<br><span style="font-size:11px;opacity:.85;">3回連続正解で Stage ${esc(g.stageId)} が開く</span></span><span class="d3-ticket-banner-cta d3-keep-dark">🎯 開始 →</span></button>`;
+            const sm = GQ.getSummary();
+            return `<button type="button" onclick="setTab('quest'); GQ.openStage('${sm.nextStageId}')" class="d3-ticket-banner anim-pop"><span style="text-align:left;line-height:1.35;">⚔️ 次の一手：Stage ${esc(sm.nextStageId)} に出撃</span><span class="d3-ticket-banner-cta d3-keep-dark">▶ 出撃</span></button>`;
+          })()}
+
           <!-- 2. Ticket Ready Banner (when Gacha Tickets > 0) -->
           ${ul.tickets > 0 ? `
             <button type="button" onclick="setTab('skins')" class="d3-ticket-banner anim-pop">
@@ -21256,6 +21265,23 @@
       }
     };
 
+    window.D3FMSTREAK.nextActionHtml = function (fid) {
+      try {
+        const n = window.D3FMSTREAK.get(fid);
+        const mastered = !!(store.formulaTop20Mastered && store.formulaTop20Mastered[fid]);
+        const dots = '●'.repeat(Math.min(3, n)) + '○'.repeat(3 - Math.min(3, n));
+        if (!mastered) {
+          return `<div class="text-xs font-extrabold text-center py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">🔥 習得ゲージ ${mastered ? '' : dots}（3回連続正解で⭐習得）</div>`;
+        }
+        const g = window.GQ && GQ.getPendingGate ? GQ.getPendingGate() : null;
+        const opened = window.GQ ? GQ.getSummary() : null;
+        let btns = '';
+        if (!g && opened) btns += `<button onclick="ui.studyMode='formulas'; setTab('quest'); GQ.openStage('${opened.nextStageId}')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-amber-400 text-slate-950 font-extrabold text-sm btn-pulse">▶ 次のクエストへ出撃！（Stage ${esc(opened.nextStageId)}）</button>`;
+        if (g && g.fid !== fid) btns += `<button onclick="startFormulaDrillFor('${g.fid}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 font-extrabold text-sm">🎯 次の鍵：公式「${esc(g.title)}」をテスト →</button>`;
+        return `<div class="space-y-2"><div class="text-sm font-extrabold text-center text-emerald-400">⭐ 習得！ ${g ? '' : 'クエストが開きました！'}</div>${btns}</div>`;
+      } catch (e) { return ''; }
+    };
+
     function startFormulaDrillFor(fid) {
       const f = getFormulaCatalog().find(x => x.id === fid);
       if (!f) return;
@@ -25701,6 +25727,7 @@
                     </div>
                   ` : ''}
 
+                  ${window.D3FMSTREAK ? window.D3FMSTREAK.nextActionHtml(item.id) : ''}
                   <button onclick="nextFormulaDrill()" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm hover:opacity-90 transition">
                     次の公式チェックへ →
                   </button>
@@ -26661,8 +26688,45 @@
         const basicCleared = STAGES.filter(s => (!s.chapter || s.chapter === 1) && !!save.cleared[s.id]).length;
         return allBosses || basicCleared >= 12 || (save.lap || 1) >= 2;
       }
+      if (save.cleared[stage.id]) return true;
       const prev = STAGES.find(s => s.num === stage.num - 1 && s.area === stage.area);
-      return prev ? !!save.cleared[prev.id] : true;
+      return prev ? (!!save.cleared[prev.id] && !getGateAfter(prev.id)) : true;
+    }
+
+    // 🔑 公式ゲート：ステージ攻略後、その町の「最初の公式」を3回連続正解するまで次のステージは開かない
+    function getGateAfter(prevId) {
+      try {
+        if (!window.D3TREE || !window.D3TREE._getTowns) return null;
+        const cat = getFormulaCatalog();
+        const m = (store && store.formulaTop20Mastered) || {};
+        for (const t of window.D3TREE._getTowns()) {
+          if (t.primaryStage !== prevId) continue;
+          const fid = (t.fmIds || []).find(id => cat.some(f => f.id === id));
+          if (fid && !m[fid]) {
+            const f = cat.find(x => x.id === fid);
+            return { fid, title: f.title, streak: (store.fmStreak && store.fmStreak[fid]) || 0, town: t.name, fromStage: prevId };
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+    function gateForStage(stage) {
+      if (!stage || save.freeMode || save.cleared[stage.id]) return null;
+      const prev = STAGES.find(s => s.num === stage.num - 1 && s.area === stage.area);
+      return (prev && save.cleared[prev.id]) ? getGateAfter(prev.id) : null;
+    }
+    function getPendingGate() {
+      const hasAdv = !window.D3PROG || window.D3PROG.getUnlockState().hasQuestAdvanced;
+      const pool = hasAdv ? STAGES : STAGES.filter(s => !s.chapter || s.chapter === 1);
+      for (const st of pool) {
+        if (save.cleared[st.id]) continue;
+        const g = gateForStage(st);
+        if (g) return Object.assign({ stageId: st.id, stageTitle: st.title }, g);
+      }
+      return null;
+    }
+    function goGate(fid) {
+      if (typeof startFormulaDrillFor === 'function') startFormulaDrillFor(fid);
     }
 
     function findNextStage(st) {
@@ -27377,7 +27441,8 @@
           save.xp += rewardXp;
           ui.lastReward = { passed: true, stars, coins: rewardCoins, xp: rewardXp, lapMult: lapMeta.coinMult, totalStageClears: save.totalClearsByStage[st.id] };
           const nextSt = findNextStage(st);
-          ui.lastUnlockedTitle = (!wasCleared && nextSt) ? `Stage ${nextSt.id}「${nextSt.title}」が解放された！` : '';
+          const _gate = nextSt ? getGateAfter(st.id) : null;
+          ui.lastUnlockedTitle = (!wasCleared && nextSt) ? (_gate ? `次のStage ${nextSt.id}は、公式「${_gate.title}」を3回連続正解で解放！` : `Stage ${nextSt.id}「${nextSt.title}」が解放された！`) : '';
           persist();
           const ticketRes = window.D3PROG ? window.D3PROG.syncMapTickets(false) : { earned: 0, reasons: [] };
           const newUnlockPhase = window.D3PROG ? window.D3PROG.getUnlockState().phase : 4;
@@ -28112,6 +28177,12 @@
       const curChoiceLabel = save.choiceMode === '4' ? '🟢 ずっと4択ライト' : save.choiceMode === '5' ? '🔥 5択本番' : (lv.lap < 3 ? '✨ 周回自動（現在4択ライト）' : '✨ 周回自動（現在5択本番）');
       return `
         <section class="space-y-4">
+          ${(() => { const g = getPendingGate(); return g ? `
+            <button type="button" onclick="GQ.goGate('${g.fid}')" class="w-full text-left p-3.5 rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-950/70 to-slate-950 anim-pop cursor-pointer" style="display:block;">
+              <div class="text-[11px] font-extrabold text-amber-300">🔑 次のステージ（${esc(g.stageId)}）を開ける鍵</div>
+              <div class="text-sm font-extrabold text-white leading-snug mt-0.5">公式「${esc(g.title)}」を3回連続正解！ 🔥${g.streak}/3</div>
+              <div class="text-xs font-extrabold text-amber-200 mt-1">🎯 いますぐテスト開始 →</div>
+            </button>` : ''; })()}
           <!-- Next Mission Hero Banner -->
           <div class="panel rounded-3xl p-4 sm:p-6 border-cyan-400/50 bg-gradient-to-r from-slate-950 via-blue-950/80 to-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
@@ -28253,6 +28324,7 @@
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     ${areaStages.map(st => {
                       const unlocked = isStageUnlocked(st);
+                      const tileGate = unlocked ? null : gateForStage(st);
                       const stars = save.cleared[st.id] || 0;
                       const totalClears = getStageTotalClears(st.id);
                       const tierBadge = st.tierGroup === 'must'
@@ -28261,9 +28333,11 @@
                         ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/50 text-[10px] font-extrabold">🟡合否分け</span>'
                         : '';
                       return `
-                        <button onclick="GQ.openStage('${st.id}')" ${unlocked ? '' : 'disabled'}
+                        <button onclick="${tileGate ? `GQ.goGate('${tileGate.fid}')` : `GQ.openStage('${st.id}')`}" ${(unlocked || tileGate) ? '' : 'disabled'}
                           class="card-hover text-left p-3.5 rounded-2xl border-2 transition flex flex-col justify-between space-y-2.5 ${
-                            !unlocked
+                            tileGate
+                              ? 'bg-amber-950/40 border-amber-400/80'
+                              : !unlocked
                               ? 'bg-slate-950/60 border-dashed border-slate-800 opacity-50 cursor-not-allowed'
                               : stars > 0
                               ? 'bg-emerald-950/35 border-emerald-400/60'
@@ -28280,7 +28354,7 @@
                           </div>
                           <div>
                             <div class="font-extrabold text-sm leading-snug text-white">${esc(st.title)}</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">${unlocked ? `敵：${st.enemyName}（全${st.questions.length}問）` : '前のステージをクリアで解放'}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${unlocked ? `敵：${st.enemyName}（全${st.questions.length}問）` : (tileGate ? `🔑 公式「${esc(tileGate.title)}」を3回連続正解で解放（🔥${tileGate.streak}/3）` : '前のステージをクリアで解放')}</div>
                           </div>
                           <div class="flex items-center justify-between gap-1 pt-2 border-t border-slate-800/80 text-xs">
                             <div class="flex flex-wrap items-center gap-1.5">
@@ -28290,7 +28364,7 @@
                               ${totalClears > 0 ? `<span class="px-1.5 py-0.5 rounded bg-purple-500/20 border border-purple-400/50 text-purple-200 font-mono text-[10px] font-bold">🏆通算${totalClears}回</span>` : ''}
                             </div>
                             <span class="font-extrabold shrink-0 ${unlocked ? (stars > 0 ? 'text-emerald-300' : 'text-cyan-300') : 'text-slate-500'}">
-                              ${!unlocked ? 'LOCKED' : (stars > 0 ? '再挑戦 →' : '出撃 →')}
+                              ${tileGate ? '🎯 公式テストへ →' : (!unlocked ? 'LOCKED' : (stars > 0 ? '再挑戦 →' : '出撃 →'))}
                             </span>
                           </div>
                         </button>
@@ -28625,7 +28699,10 @@
           ` : ''}
 
           <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-            ${r.passed && nextSt ? `
+            ${r.passed && nextSt && gateForStage(nextSt) ? `
+              <button onclick="GQ.goGate('${gateForStage(nextSt).fid}')" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 font-extrabold text-sm shadow-lg btn-pulse">
+                🎯 公式「${esc(gateForStage(nextSt).title)}」をテスト<br/><span class="text-[11px]">3回連続正解でStage ${nextSt.id}が開く！</span>
+              </button>` : r.passed && nextSt ? `
               <button onclick="GQ.openStage('${nextSt.id}')" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg">
                 ▶ 次のステージ（${nextSt.id}）へ進む！
               </button>
@@ -28847,7 +28924,7 @@
       toggleSavePanel, copySaveCode, importSaveCode, restoreUpToStage, getSaveCode,
       // Expose getters for testing & inspection
       getAttackBonusPercent, getAttackMultiplier, getBaseDamage, getNextHitPreview,
-      isStageUnlocked,
+      isStageUnlocked, gateForStage, getPendingGate, goGate,
       _getSave: () => save,
       _getUi: () => ui,
       _getStages: () => STAGES,
