@@ -1301,6 +1301,21 @@
       opacity: 0.12;
       transition: filter 0.35s ease, opacity 0.25s ease;
     }
+    .d3-eq-lv1 {
+      filter: grayscale(1) sepia(1) hue-rotate(175deg) saturate(2.6) brightness(0.8) contrast(1.1);
+      opacity: 0.66;
+      transition: filter 0.35s ease, opacity 0.25s ease;
+    }
+    .d3-eq-lv2 {
+      filter: saturate(0.9) brightness(0.95) drop-shadow(0 0 4px rgba(251, 191, 36, 0.65));
+      transition: filter 0.35s ease;
+    }
+    .d3-star-node.is-unlearned:not(.is-selected) .d3-star-ico-wrap { position: relative; background: #020617; }
+    .d3-star-node.is-unlearned:not(.is-selected) .d3-star-ico-wrap > * { filter: brightness(0.12) contrast(1.3); opacity: 0.5; }
+    .d3-star-node.is-unlearned:not(.is-selected) .d3-star-ico-wrap::after {
+      content: '?'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; color: #64748b;
+    }
     .d3-eq-built {
       filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.65));
       transition: filter 0.35s ease;
@@ -3085,7 +3100,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/23 06:52 JST';
+    const APP_UPDATED_AT = '2026/12/23 09:15 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -10578,6 +10593,20 @@
           reasons.push('全18設備コンプ (+3🎟️)');
         }
 
+        // Level-up tracking (Lv0 → Lv1 🚧 → Lv2 ⚡ → Lv3 🌟)
+        const LV_LABEL = ['未着工', '🚧 設計・着工', '⚡ 仮設通電', '🌟 本運転MAX'];
+        const firstRun = !mr.lvSeen || typeof mr.lvSeen !== 'object';
+        if (firstRun) mr.lvSeen = {};
+        const lvUps = [];
+        let lvDirty = firstRun;
+        towns.forEach(t => {
+          const lvNow = (pm[t.id] && pm[t.id].lv) || 0;
+          const prev = mr.lvSeen[t.id];
+          if (prev === undefined) { mr.lvSeen[t.id] = lvNow; lvDirty = true; }
+          else if (lvNow > prev) { mr.lvSeen[t.id] = lvNow; lvDirty = true; lvUps.push(`${t.name}：${LV_LABEL[lvNow]}`); }
+          else if (lvNow < prev) { mr.lvSeen[t.id] = lvNow; lvDirty = true; }
+        });
+
         if (earned > 0) {
           mr.tickets += earned;
           mr.recentGrant = { count: earned, labels: reasons, ts: Date.now() };
@@ -10586,7 +10615,13 @@
             triggerPraiseToast(`🎟️ 地図完成ボーナス！ガチャチケット +${earned}枚 GET！`, reasons[0] || '見た目ガチャへ！');
           }
         }
-        return { earned, reasons, tickets: mr.tickets };
+        if (earned === 0 && lvDirty) {
+          if (typeof saveStore === 'function') saveStore();
+          if (!silent && lvUps.length && typeof triggerPraiseToast === 'function') {
+            triggerPraiseToast(`🏗️ 設備がレベルアップ！ ${lvUps[0]}`, lvUps.length > 1 ? `ほか${lvUps.length - 1}件` : '地図が成長中！');
+          }
+        }
+        return { earned, reasons, tickets: mr.tickets, lvUps };
       }
 
       function rollSkinGacha(payMode = 'ticket') {
@@ -32156,6 +32191,24 @@
       function getTown(id) { return TOWN_BY_ID[id] || null; }
       function getRoad(id) { return ROAD_BY_ID[id] || null; }
 
+      let _pastTotalCache = null;
+      function getPastNeedMap() {
+        const qs = (typeof store !== 'undefined' && store && Array.isArray(store.questions)) ? store.questions : [];
+        if (_pastTotalCache && _pastTotalCache.len === qs.length) return _pastTotalCache.need;
+        const byCat = {};
+        qs.forEach(q => { (byCat[q.category] || (byCat[q.category] = [])).push(window.D3NAV.getSearchText(q)); });
+        const need = {};
+        TOWNS.forEach(town => {
+          let total = 0;
+          const arr = byCat[town.quizCategory] || [];
+          if (town._re) arr.forEach(tx => { if (town._re.test(tx)) total++; });
+          need[town.id] = Math.min(3, total);
+        });
+        _pastTotalCache = { len: qs.length, need };
+        return need;
+      }
+
+      // 🏗️ 3-level slow growth:  Lv0 未着工 → Lv1 🚧設計・着工 → Lv2 ⚡仮設通電(クエスト全制覇) → Lv3 🌟本運転MAX(+公式全習得+過去問)
       function buildProgressMap() {
         const gqSave = (window.GQ && typeof window.GQ._getSave === 'function') ? window.GQ._getSave() : null;
         const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
@@ -32167,25 +32220,41 @@
             }
           });
         }
+        const needMap = getPastNeedMap();
         const map = {};
         TOWNS.forEach(town => {
           const reasons = [];
-          if (gqSave && Array.isArray(town.stageIds)) {
-            const clearedAny = town.stageIds.some(sid => (gqSave.cleared && gqSave.cleared[sid]) || (gqSave.totalClearsByStage && gqSave.totalClearsByStage[sid] > 0));
-            if (clearedAny) reasons.push('⚔️クエスト制覇');
-          }
-          if (Array.isArray(town.fmIds) && town.fmIds.some(fid => !!f20[fid])) {
-            reasons.push('⭐公式習得');
-          }
+          // FINAL(最終ボス)は最終決戦なので成長条件から除外（序盤の設備が最終戦待ちにならないように）
+          const stageIds = (Array.isArray(town.stageIds) ? town.stageIds : []).filter(sid => sid !== 'FINAL');
+          const stDone = gqSave ? stageIds.filter(sid => (gqSave.cleared && gqSave.cleared[sid]) || (gqSave.totalClearsByStage && gqSave.totalClearsByStage[sid] > 0)).length : 0;
+          const fmIds = Array.isArray(town.fmIds) ? town.fmIds : [];
+          const fmDone = fmIds.filter(fid => !!f20[fid]).length;
+          if (stDone > 0) reasons.push(`⚔️クエスト${stDone}/${stageIds.length}`);
+          if (fmDone > 0) reasons.push(`⭐公式${fmDone}/${fmIds.length}`);
+          let pastCnt = 0;
           const catSolved = solvedByCat[town.quizCategory];
           if (catSolved && catSolved.length && town._re) {
-            let cnt = 0;
-            for (let i = 0; i < catSolved.length; i++) {
-              if (town._re.test(catSolved[i])) cnt++;
-            }
-            if (cnt > 0) reasons.push(`✍️過去問${cnt}問`);
+            for (let i = 0; i < catSolved.length; i++) if (town._re.test(catSolved[i])) pastCnt++;
+            if (pastCnt > 0) reasons.push(`✍️過去問${pastCnt}問`);
           }
-          map[town.id] = { lit: reasons.length > 0, reasons };
+          const pastNeed = needMap[town.id] || 0;
+          const pastOk = pastCnt >= pastNeed;
+          let lv = 0;
+          if (stDone > 0 || fmDone > 0 || pastCnt > 0) lv = 1;
+          if (stageIds.length > 0 && stDone >= stageIds.length) lv = 2;
+          if (lv >= 2 && fmDone >= fmIds.length && pastOk) lv = 3;
+          const stR = stageIds.length ? stDone / stageIds.length : 1;
+          const fmR = fmIds.length ? fmDone / fmIds.length : 1;
+          const paR = pastNeed ? Math.min(1, pastCnt / pastNeed) : 1;
+          let pct = Math.round(100 * (0.5 * stR + 0.35 * fmR + 0.15 * paR));
+          if (lv < 3 && pct >= 100) pct = 99;
+          if (lv >= 3) pct = 100;
+          map[town.id] = {
+            lit: lv >= 3, lv, pct, reasons,
+            q: { done: stDone, total: stageIds.length },
+            f: { done: fmDone, total: fmIds.length },
+            p: { done: pastCnt, need: pastNeed }
+          };
         });
         return map;
       }
@@ -32193,14 +32262,19 @@
       let _renderProgMap = null;
       function getTownProgress(town) {
         if (_renderProgMap && _renderProgMap[town.id]) return _renderProgMap[town.id];
-        return buildProgressMap()[town.id] || { lit: false, reasons: [] };
+        return buildProgressMap()[town.id] || { lit: false, lv: 0, pct: 0, reasons: [], q: { done: 0, total: 0 }, f: { done: 0, total: 0 }, p: { done: 0, need: 0 } };
       }
 
       function getAllLitStats() {
         const pm = _renderProgMap || buildProgressMap();
-        let lit = 0;
-        TOWNS.forEach(t => { if (pm[t.id] && pm[t.id].lit) lit++; });
-        return { lit, total: TOWNS.length };
+        let lit = 0, started = 0, sum = 0;
+        TOWNS.forEach(t => {
+          const p = pm[t.id];
+          if (p && p.lit) lit++;
+          if (p && p.lv >= 1) started++;
+          sum += p ? (p.pct || 0) : 0;
+        });
+        return { lit, total: TOWNS.length, started, avgPct: Math.round(sum / Math.max(1, TOWNS.length)) };
       }
 
       function getActiveSets() {
@@ -32426,14 +32500,15 @@
         const mg = getActiveMonthGoal();
         const showFull = !!treeUi.previewFull;
         const rowLitCnt = (s) => TOWNS.filter(t => t.subj === s && getTownProgress(t).lit).length;
+        const rowStartCnt = (s) => TOWNS.filter(t => t.subj === s && getTownProgress(t).lv >= 1).length;
         const pLit = rowLitCnt('電力');
         const mLit = rowLitCnt('機械');
         const lLit = rowLitCnt('法規');
         const tLit = rowLitCnt('理論');
-        const pOn = showFull || pLit > 0;
-        const mOn = showFull || mLit > 0;
-        const lOn = showFull || lLit > 0;
-        const tOn = showFull || tLit > 0;
+        const pOn = showFull || rowStartCnt('電力') > 0;
+        const mOn = showFull || rowStartCnt('機械') > 0;
+        const lOn = showFull || rowStartCnt('法規') > 0;
+        const tOn = showFull || rowStartCnt('理論') > 0;
 
         const targetStripe = (mg.rowY >= 0) ? `
           <rect x="1.5" y="${mg.rowY + 1.5}" width="357" height="88" rx="4" fill="none" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.6" stroke-dasharray="5 3"/>
@@ -32556,45 +32631,60 @@
           const stepIdx = (!isZoom && rel) ? rel.towns.indexOf(t.id) : -1;
           const rm = REGION[t.subj];
           const prog = getTownProgress(t);
-          const isLitOrPreview = showFull || prog.lit;
+          const lv = showFull ? 3 : (prog.lv || 0);
+          const isLitOrPreview = lv >= 3;
           const isMonthTarget = mg.subj === 'ALL' || mg.subj === t.subj;
-          const baseOp = isLitOrPreview ? 1 : (isSel ? 0.92 : (isMonthTarget ? 0.78 : 0.42));
+          const baseOp = lv >= 1 ? 1 : (isSel ? 0.92 : (isMonthTarget ? 0.78 : 0.42));
           const op = isZoom ? (isZoomTarget ? 0 : 0.2) : ((!isAll && !active) ? 0.18 : baseOp);
           const clickAttr = isZoom ? '' : ` onclick="D3TREE.onTownTap('${t.id}')"`;
           const pw = t.pw || 64;
           const hw = pw / 2;
-          const eqCls = isLitOrPreview ? 'd3-eq-built' : (isMonthTarget || isSel ? 'd3-eq-unbuilt' : 'd3-eq-unbuilt-far');
+          const eqCls = lv >= 3 ? 'd3-eq-built' : (lv === 2 ? 'd3-eq-lv2' : (lv === 1 ? 'd3-eq-lv1' : ((isMonthTarget || isSel) ? 'd3-eq-unbuilt' : 'd3-eq-unbuilt-far')));
+          const gaugeW = pw - 8;
           return `
-            <g class="d3-map-town-pin" data-town="${t.id}" data-built="${prog.lit ? '1' : '0'}" opacity="${op}"${clickAttr}>
+            <g class="d3-map-town-pin" data-town="${t.id}" data-built="${lv >= 3 ? '1' : '0'}" data-lv="${lv}" opacity="${op}"${clickAttr}>
               <rect x="${t.x - hw}" y="${t.y - 22}" width="${pw}" height="58" rx="8" fill="transparent"/>
               ${isSel ? `<rect class="d3-eq-sel-box" x="${t.x - hw + 2}" y="${t.y - 20}" width="${pw - 4}" height="40" rx="8" fill="#fbbf24" fill-opacity="0.18" stroke="#fde047" stroke-width="2.2"/>` : ''}
-              ${!isLitOrPreview ? `
+              ${lv === 0 ? `
                 <rect x="${t.x - 21}" y="${t.y - 16}" width="42" height="31" rx="8"
                   fill="#040a14" fill-opacity="0.78"
                   stroke="${isMonthTarget ? '#475569' : '#1e293b'}" stroke-width="1" stroke-dasharray="2.5 2.5"/>
-              ` : ''}
+              ` : (lv === 1 ? `
+                <rect x="${t.x - 21}" y="${t.y - 16}" width="42" height="31" rx="6"
+                  fill="rgba(14,165,233,0.07)" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="3 2"/>
+              ` : '')}
               <g class="${eqCls}" transform="translate(${t.x},${t.y})">${equipSvg(t.id)}</g>
-              ${!isLitOrPreview ? `
+              ${lv === 0 ? `
                 <text x="${t.x}" y="${t.y + 4.5}" text-anchor="middle" font-size="13" font-weight="900"
                   fill="${isMonthTarget ? '#64748b' : '#334155'}">?</text>
               ` : ''}
               ${stepIdx >= 0 ? `
                 <circle cx="${t.x + 21}" cy="${t.y - 13}" r="7" fill="#fbbf24" stroke="#061529" stroke-width="1.3"/>
                 <text x="${t.x + 21}" y="${t.y - 9.5}" text-anchor="middle" font-size="9" font-weight="900" fill="#0f172a">${stepIdx + 1}</text>
-              ` : (prog.lit ? `
+              ` : (lv >= 3 ? `
                 <circle cx="${t.x + 20}" cy="${t.y - 13}" r="6.5" fill="#10b981" stroke="#061529" stroke-width="1.3"/>
                 <text x="${t.x + 20}" y="${t.y - 9.3}" text-anchor="middle" font-size="8.2" font-weight="900" fill="#ffffff">✓</text>
+              ` : (lv === 2 ? `
+                <circle cx="${t.x + 20}" cy="${t.y - 13}" r="6.5" fill="#f59e0b" stroke="#061529" stroke-width="1.3"/>
+                <text x="${t.x + 20}" y="${t.y - 9.6}" text-anchor="middle" font-size="8.2" font-weight="900" fill="#0f172a">⚡</text>
+              ` : (lv === 1 ? `
+                <circle cx="${t.x + 20}" cy="${t.y - 13}" r="6.5" fill="#0ea5e9" stroke="#061529" stroke-width="1.3"/>
+                <text x="${t.x + 20}" y="${t.y - 9.6}" text-anchor="middle" font-size="7.6" font-weight="900" fill="#ffffff">🚧</text>
               ` : (!showFull && isMonthTarget ? `
                 <circle cx="${t.x + 20}" cy="${t.y - 13}" r="5.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2 1.5"/>
                 <text x="${t.x + 20}" y="${t.y - 10}" text-anchor="middle" font-size="6.8" font-weight="900" fill="#fde047">🎟</text>
-              ` : ''))}
+              ` : ''))))}
               <rect x="${t.x - hw}" y="${t.y + 19}" width="${pw}" height="15" rx="7.5"
-                fill="${isSel ? '#fbbf24' : (isLitOrPreview ? rm.pillBg : '#070e1c')}"
-                stroke="${isSel ? '#fef08a' : (isLitOrPreview ? rm.stroke : (isMonthTarget ? '#64748b' : '#1e293b'))}"
-                stroke-dasharray="${(!isSel && !isLitOrPreview) ? '2 2.5' : 'none'}"
+                fill="${isSel ? '#fbbf24' : (lv >= 1 ? rm.pillBg : '#070e1c')}"
+                stroke="${isSel ? '#fef08a' : (lv >= 1 ? rm.stroke : (isMonthTarget ? '#64748b' : '#1e293b'))}"
+                stroke-dasharray="${(!isSel && lv < 3) ? '2 2.5' : 'none'}"
                 stroke-width="${isSel ? 1.4 : 1}"/>
               <text x="${t.x}" y="${t.y + 30}" text-anchor="middle" font-size="9.5" font-weight="900"
-                fill="${isSel ? '#0f172a' : (isLitOrPreview ? '#f8fafc' : (isMonthTarget ? '#94a3b8' : '#475569'))}">${esc(isLitOrPreview || isMonthTarget || isSel ? t.name : '？？？')}</text>
+                fill="${isSel ? '#0f172a' : (lv >= 1 ? '#f8fafc' : (isMonthTarget ? '#94a3b8' : '#475569'))}">${esc(lv >= 1 || isMonthTarget || isSel ? t.name : '？？？')}</text>
+              ${(lv >= 1 && lv < 3) ? `
+                <rect x="${t.x - hw + 4}" y="${t.y + 36}" width="${gaugeW}" height="3.4" rx="1.7" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
+                <rect x="${t.x - hw + 4}" y="${t.y + 36}" width="${(gaugeW * Math.max(4, prog.pct) / 100).toFixed(1)}" height="3.4" rx="1.7" fill="${lv === 2 ? '#fbbf24' : '#38bdf8'}"/>
+              ` : ''}
             </g>
           `;
         }).join('');
@@ -32817,7 +32907,7 @@
                   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;">
                     <span class="d3-map-subj-pill d3-solid-btn" style="background:${rm.pillBg}">${t.subj}</span>
                     <span style="font-size:14px;font-weight:900;">${esc(t.name)}</span>${t.stage ? `<span class="d3-stage-pill">${esc(t.stage)}</span>` : ''}
-                    ${prog.lit ? `<span class="d3-map-pill-stat" style="padding:1px 6px;font-size:10px;">💡済</span>` : ''}
+                    ${lvPill(prog)}
                     ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label.split(' ')[0]} ${fb.subj}${fb.rank}位・毎回${fb.avg}問</span>` : ''; })() : ''}
                   </div>
                   <div style="font-size:11.5px;color:var(--muted-foreground);margin-top:2px;line-height:1.4;">${esc(t.oneLine)}</div>
@@ -32826,10 +32916,12 @@
               <button type="button" onclick="D3TREE.openTownZoom('${t.id}')" class="d3-map-launch-btn">✨ ${(t.fmIds || []).length}公式に広げる ▶</button>
             </div>
 
+            ${renderTownProgressCard(t)}
+
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
               <button type="button" onclick="D3TREE.launchQuest('${t.id}')" class="d3-sheet-quest-btn" style="flex:1;min-width:150px;padding:7px 10px;font-size:11.5px;">
                 <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⚔️ ${esc(t.name)}のクエストへ</span>
-                <span style="flex-shrink:0;margin-left:4px;">${prog.lit ? '再戦→' : '+1🎟️→'}</span>
+                <span style="flex-shrink:0;margin-left:4px;">${prog.lv >= 3 ? '再戦→' : '成長→'}</span>
               </button>
               <button type="button" onclick="D3TREE.launchFormula('${t.id}')" class="d3-map-mini-btn" style="padding:7px 10px;border-color:rgba(251,191,36,0.6);">
                 📐 公式暗記
@@ -32870,6 +32962,54 @@
         `;
       }
 
+      const LV_META = [
+        { icon: '🌫️', label: 'Lv0 未着工', color: '#94a3b8' },
+        { icon: '🚧', label: 'Lv1 設計・着工', color: '#38bdf8' },
+        { icon: '⚡', label: 'Lv2 仮設通電', color: '#fbbf24' },
+        { icon: '🌟', label: 'Lv3 本運転MAX', color: '#34d399' }
+      ];
+      function lvPill(p) {
+        const m = LV_META[(p && p.lv) || 0];
+        return `<span class="d3-map-pill-stat" style="padding:1px 6px;font-size:10px;border-color:${m.color};color:${m.color};">${m.icon}${m.label}${p && p.lv < 3 && p.lv > 0 ? ` ${p.pct}%` : ''}</span>`;
+      }
+      function renderTownProgressCard(t) {
+        const p = getTownProgress(t);
+        const m = LV_META[p.lv || 0];
+        const row = (ico, label, done, total, ok) => `
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;">
+            <span style="width:96px;flex-shrink:0;">${ico}${label}</span>
+            <div style="flex:1;height:6px;border-radius:99px;background:rgba(148,163,184,0.28);overflow:hidden;"><div style="height:100%;width:${total ? Math.round(Math.min(1, done / total) * 100) : 100}%;background:${ok ? '#34d399' : '#38bdf8'};"></div></div>
+            <span style="width:46px;text-align:right;font-family:ui-monospace,monospace;">${done}/${total}${ok ? '✓' : ''}</span>
+          </div>`;
+        const hints = [
+          `🚧 クエスト1勝 か 公式を1つ「覚えた」にすると、設計図が出現します！`,
+          `⚡ この町のクエスト${p.q.total}本を全部クリアで「仮設通電」！`,
+          `🌟 公式${p.f.total}本を全部「覚えた」＋過去問${p.p.need}問正解で「本運転MAX」(+1🎟️)！`,
+          `🏆 本運転MAX！いつでも復習で腕を維持しよう`
+        ];
+        return `
+          <div style="display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:10px;background:var(--background);border:1.5px solid ${m.color};">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:900;">
+              <span style="color:${m.color};">${m.icon} ${m.label}</span><span style="font-family:ui-monospace,monospace;">成長 ${p.pct}%</span>
+            </div>
+            ${row('⚔️', 'クエスト', p.q.done, p.q.total, p.q.done >= p.q.total && p.q.total > 0)}
+            ${row('⭐', '公式を覚えた', p.f.done, p.f.total, p.f.done >= p.f.total)}
+            ${row('✍️', '過去問(正解)', Math.min(p.p.done, p.p.need), p.p.need, p.p.done >= p.p.need)}
+            <div style="font-size:11px;line-height:1.45;color:var(--muted-foreground);font-weight:700;">${hints[p.lv || 0]}</div>
+          </div>`;
+      }
+
+      function toggleFormulaMastered(fid) {
+        if (!fid || typeof store === 'undefined' || !store) return;
+        if (window.D3HAPTIC) window.D3HAPTIC.tap();
+        if (!store.formulaTop20Mastered || typeof store.formulaTop20Mastered !== 'object') store.formulaTop20Mastered = {};
+        if (store.formulaTop20Mastered[fid]) delete store.formulaTop20Mastered[fid];
+        else store.formulaTop20Mastered[fid] = true;
+        if (typeof saveStore === 'function') saveStore();
+        if (window.D3PROG) window.D3PROG.syncMapTickets(false);
+        renderKeepingScroll();
+      }
+
       function renderTownAllFormulasSection(t) {
         const fms = (t.fmIds || []).map(getFormulaObj).filter(Boolean);
         if (!fms.length) return '';
@@ -32901,6 +33041,7 @@
                         <div style="min-width:0;flex:1;font-size:12px;font-weight:900;line-height:1.35;display:flex;align-items:center;">
                           <span class="d3-fm-ico-pill">${fmIconSvg(fm.id)}</span><span style="min-width:0;"><span style="opacity:0.75;margin-right:4px;">${idx + 1}/${fms.length}</span>${esc(fm.title)}${done ? ' <span style="color:#10b981;">⭐済</span>' : ''}</span>
                         </div>
+                        <button type="button" onclick="D3TREE.toggleFormulaMastered('${fm.id}')" class="d3-map-mini-btn" style="${done ? 'border-color:#10b981;' : ''}">${done ? '↩️' : '⭐覚えた'}</button>
                         <button type="button" onclick="D3TREE.launchFormulaById('${fm.id}')" class="d3-map-mini-btn">📐 ラボ ▶</button>
                       </div>
                       ${nb}
@@ -32937,7 +33078,7 @@
                       prog.lit
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60'
                         : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]'
-                    }">${prog.lit ? `💡 攻略済（${prog.reasons.join('・')}）` : '🔌 未攻略（挑戦しよう！）'}</span>
+                    }">${prog.lit ? `💡 本運転MAX（${prog.reasons.join('・')}）` : `🔌 ${LV_META[prog.lv || 0].label}（成長${prog.pct}%）`}</span>
                   </div>
                   <h2 style="margin:6px 0 0;font-size:18px;font-weight:900;line-height:1.25;">${t.icon} ${esc(t.name)}</h2>
                   ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<div style="margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--muted-foreground);"><span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label}</span><span>📊 Drive実測 9回中<strong>${fb.count}問</strong>（平均<strong>${fb.avg}問/回</strong>）</span><button type="button" onclick="D3TREE.closeDetail(); D3FREQ.openBoard('${t.subj}')" class="d3-map-mini-btn">ランキング ▶</button></div>` : ''; })() : ''}
@@ -33033,7 +33174,7 @@
           return `
             <button type="button" onclick="D3TREE.selectZoomFormula(${i})"
               data-fm-idx="${i}" data-fm-id="${fm.id}"
-              class="d3-star-node d3-solid-btn${lay.compact ? ' is-compact' : ''}${isSel ? ' is-selected' : ''}${done ? ' is-mastered' : ''}${playBurst ? ' is-burst' : ''}"
+              class="d3-star-node d3-solid-btn${lay.compact ? ' is-compact' : ''}${isSel ? ' is-selected' : ''}${done ? ' is-mastered' : ' is-unlearned'}${playBurst ? ' is-burst' : ''}"
               style="left:${leftPct}%;top:${topPct}%;width:${widthPct}%;--bx:${bx}px;--by:${by}px;${playBurst ? `animation-delay:${i * 38}ms;` : ''}">
               <span class="d3-star-ico-wrap">${fmIconSvg(fm.id)}</span>
               <span class="d3-star-node-txt">
@@ -33107,6 +33248,10 @@
 
               ${nbHtml}
 
+              <button type="button" onclick="D3TREE.toggleFormulaMastered('${selFm.id}')" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;${f20[selFm.id] ? 'opacity:0.85;' : ''}">
+                ${f20[selFm.id] ? '↩️ 「覚えた」を取り消す' : '⭐ この公式を覚えた！（アイコン点灯＆成長＋）'}
+              </button>
+
               ${fms.length > 1 ? `
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
                   <button type="button" onclick="D3TREE.selectZoomFormula(${prevIdx})" class="d3-map-mini-btn">◀ 前の公式</button>
@@ -33121,9 +33266,10 @@
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
               <span class="d3-map-subj-pill d3-solid-btn" style="background:${rm.pillBg}">${t.subj}</span>
               <span style="font-size:13.5px;font-weight:900;">${t.icon} ${esc(t.name)}</span>
-              ${prog.lit ? `<span class="d3-map-pill-stat" style="padding:1px 6px;font-size:10px;">💡済</span>` : ''}
+              ${lvPill(prog)}
               ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label.split(' ')[0]} ${fb.subj}${fb.rank}位・毎回${fb.avg}問</span><button type="button" onclick="D3FREQ.openBoard('${t.subj}')" class="d3-map-mini-btn">ランキング ▶</button>` : ''; })() : ''}
             </div>
+            ${renderTownProgressCard(t)}
             <div style="padding:8px 10px;border-radius:10px;background:var(--background);border:1px solid var(--border);font-size:12px;line-height:1.5;">
               <span style="font-weight:900;color:#f59e0b;">💡 イメージ：</span>${escRuby(t.oneLine)}
             </div>
@@ -33157,7 +33303,7 @@
         const ul = window.D3PROG ? window.D3PROG.getUnlockState() : { phase: 4, tickets: 0 };
         const monthTowns = mg.subj === 'ALL' ? TOWNS : TOWNS.filter(t => t.subj === mg.subj);
         const monthLit = monthTowns.filter(t => getTownProgress(t).lit).length;
-        const monthPct = monthTowns.length ? Math.round((monthLit / monthTowns.length) * 100) : 0;
+        const monthPct = monthTowns.length ? Math.round(monthTowns.reduce((acc, t) => acc + (getTownProgress(t).pct || 0), 0) / monthTowns.length) : 0;
         const zoomTown = (treeUi.mode === 'townZoom' && treeUi.zoomTownId) ? getTown(treeUi.zoomTownId) : null;
         const selTown = (treeUi.mode === 'town' && treeUi.selectedTownId) ? getTown(treeUi.selectedTownId) : null;
         const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
@@ -33176,6 +33322,13 @@
           `
           : `
             <div class="d3-map-legend-bar is-stacked">
+              <div class="d3-map-legend-row">
+                <span class="d3-legend-tag">成長</span>
+                <span class="d3-map-legend-dot">🌫️？未着工</span>
+                <span class="d3-map-legend-dot">🚧設計図</span>
+                <span class="d3-map-legend-dot">⚡通電</span>
+                <span class="d3-map-legend-dot">🌟✓本運転</span>
+              </div>
               <div class="d3-map-legend-row">
                 <span class="d3-legend-tag">系統線</span>
                 <span class="d3-map-legend-dot"><span class="d3-line-swatch" style="border-color:#5eead4;"></span>電気の流れ(送配電)</span>
@@ -33206,9 +33359,9 @@
                 <div style="min-width:0;">
                   <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                     <h1 class="d3-map-title text-cyan-300">🗺️ 電気系統マップ</h1>
-                    <span class="d3-map-pill-stat">🏗️ ${stats.lit}/${stats.total}完成</span>
+                    <span class="d3-map-pill-stat">🏗️ ${stats.lit}/${stats.total}本運転${stats.started > stats.lit ? `・🚧${stats.started - stats.lit}建設中` : ''}</span>
                   </div>
-                  <p class="d3-map-sub">クエストや公式暗記で設備が点灯！完成ごとに🎟️チケットGET！</p>
+                  <p class="d3-map-sub">設備は 🚧設計 → ⚡通電 → 🌟本運転 の3段階でじっくり成長！本運転MAXごとに🎟️GET！</p>
                 </div>
                 <button type="button" onclick="setTab('skins')" class="d3-ticket-pill ${ul.tickets > 0 ? 'd3-ticket-pulse' : 'is-empty'}">
                   <span>🎟️ ${ul.tickets}枚</span>
@@ -33279,7 +33432,7 @@
       return {
         renderView, onTownTap, openTownZoom, exitTownZoom, selectZoomFormula,
         selectTown, selectRelay, selectRoad, resetSelection, openDetail, closeDetail,
-        toggleTownFormulas, launchFormula, launchFormulaById, launchQuest, launchQuiz,
+        toggleTownFormulas, toggleFormulaMastered, launchFormula, launchFormulaById, launchQuest, launchQuiz,
         selectMonthGoal, togglePreviewFull, getActiveMonthGoal, buildProgressMap,
         getAllLitStats,
         _getTowns: () => TOWNS,
