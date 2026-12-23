@@ -3108,7 +3108,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/23 16:50 JST';
+    const APP_UPDATED_AT = '2026/12/23 17:10 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -33116,13 +33116,30 @@
           </div>`;
       }
 
-      function isFmLocked(t, idx) {
+      // 🔒 公式の開放は「クエストクリア（枠）」×「前の公式を習得（順番）」の両方が必要
+      function fmQuestInfo(t) {
+        const gs = (window.GQ && GQ._getSave) ? GQ._getSave() : null;
+        const sids = (t.stageIds || []).filter(x => x !== 'FINAL');
+        const isDone = sid => !!(gs && ((gs.cleared && gs.cleared[sid]) || (gs.totalClearsByStage && gs.totalClearsByStage[sid] > 0)));
+        const done = sids.filter(isDone).length;
+        const nextStage = sids.find(x => !isDone(x)) || null;
+        return { total: sids.length, done, nextStage };
+      }
+      function fmLockReason(t, idx) {
         const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
         const ids = (t.fmIds || []).filter(id => getFormulaObj(id));
+        if (f20[ids[idx]]) return null;
+        const qi = fmQuestInfo(t);
+        if (qi.total > 0) {
+          const quota = qi.done >= qi.total ? ids.length : Math.ceil(qi.done * ids.length / qi.total);
+          if (idx >= quota) return { kind: 'quest', quota, qi };
+        }
         let first = ids.findIndex(id => !f20[id]);
         if (first < 0) first = ids.length;
-        return !(idx <= first || !!f20[ids[idx]]);
+        if (idx > first) return { kind: 'seq' };
+        return null;
       }
+      function isFmLocked(t, idx) { return !!fmLockReason(t, idx); }
       function fmLockedByFid(fid) {
         const t = TOWNS.find(x => (x.fmIds || []).includes(fid));
         if (!t) return false;
@@ -33162,7 +33179,7 @@
                 ${fms.map((fm, idx) => {
                   const done = !!f20[fm.id];
                   if (isFmLocked(t, idx)) {
-                    return `<div class="d3-town-fm-item" style="opacity:0.55;"><div class="d3-town-fm-item-head"><div style="flex:1;font-size:12px;font-weight:900;">🔒 <span style="opacity:0.75;margin-right:4px;">${idx + 1}/${fms.length}</span>？？？（前の公式を覚えると開放）</div></div></div>`;
+                    return `<div class="d3-town-fm-item" style="opacity:0.55;"><div class="d3-town-fm-item-head"><div style="flex:1;font-size:12px;font-weight:900;">🔒 <span style="opacity:0.75;margin-right:4px;">${idx + 1}/${fms.length}</span>？？？（${fmLockReason(t, idx).kind === 'quest' ? '⚔️クエストクリアで開放' : '前の公式を習得すると開放'}）</div></div></div>`;
                   }
                   const nb = (typeof window.renderNotebookFormula === 'function')
                     ? window.renderNotebookFormula(fm.fullExpr, {
@@ -33374,8 +33391,11 @@
           ${selFm && isFmLocked(t, selIdx) ? `
             <div class="d3-map-glance-card" data-zoom-formula-locked="${selFm.id}">
               <div style="font-size:14px;font-weight:900;">🔒 ${selIdx + 1}/${fms.length} 本目：まだ開放されていません</div>
-              <div style="font-size:12px;line-height:1.55;color:var(--muted-foreground);font-weight:700;">前の公式「${esc((fms[selIdx - 1] || {}).title || '')}」を覚えると、次の公式が開放されます。順番に進めましょう！</div>
-              <button type="button" onclick="D3TREE.selectZoomFormula(${Math.max(0, selIdx - 1)})" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">◀ 前の公式へ</button>
+              ${(() => { const rs = fmLockReason(t, selIdx); return rs && rs.kind === 'quest' ? `
+              <div style="font-size:12px;line-height:1.55;color:var(--muted-foreground);font-weight:700;">⚔️ この町のクエスト（${rs.qi.done}/${rs.qi.total}クリア）を進めると公式が開放されます。${rs.qi.nextStage ? `次は Stage ${esc(rs.qi.nextStage)}！` : ''}</div>
+              <button type="button" onclick="D3TREE.launchQuest('${t.id}')" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">⚔️ クエストへ出撃 ▶</button>` : `
+              <div style="font-size:12px;line-height:1.55;color:var(--muted-foreground);font-weight:700;">前の公式「${esc((fms[selIdx - 1] || {}).title || '')}」を3回連続正解で習得すると、次の公式が開放されます。順番に進めましょう！</div>
+              <button type="button" onclick="D3TREE.selectZoomFormula(${Math.max(0, selIdx - 1)})" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">◀ 前の公式へ</button>`; })()}
             </div>
           ` : selFm ? `
             <div class="d3-map-glance-card" data-zoom-formula="${selFm.id}">
