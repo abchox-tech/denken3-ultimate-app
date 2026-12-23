@@ -3108,7 +3108,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/23 10:00 JST';
+    const APP_UPDATED_AT = '2026/12/23 10:30 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -10296,6 +10296,7 @@
           rd: window.CR && window.CR._getCompactSave ? window.CR._getCompactSave() : null,
           dj: store.dojoStats || null,
           f20: store.formulaTop20Mastered || {},
+          fst: store.fmStreak || {},
           frv: store.formulaReverseStats || null,
           mr: store.mapRewards || null,
           mk: (store.mistakeLog || []).slice(0, 60),
@@ -10328,6 +10329,7 @@
           store.stats = obj.st ? { ...fresh.stats, ...obj.st } : fresh.stats;
           store.dojoStats = (obj.dj && typeof obj.dj === 'object') ? obj.dj : { totalSolved: 0, totalCorrect: 0, sprintsCompleted: 0, examPasses: 0, bestCombo: 0, luckyBoxes: 0, highWrongCount: 0, guessRightCount: 0, dailySolved: {}, guessIds: [], passedIds: [], previewedIds: [] };
           store.formulaTop20Mastered = (obj.f20 && typeof obj.f20 === 'object') ? obj.f20 : {};
+          store.fmStreak = (obj.fst && typeof obj.fst === 'object') ? obj.fst : {};
           store.formulaReverseStats = (obj.frv && typeof obj.frv === 'object') ? obj.frv : { solved: 0, correct: 0, bestStreak: 0 };
           store.mapRewards = (obj.mr && typeof obj.mr === 'object') ? obj.mr : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
           store.mistakeLog = Array.isArray(obj.mk) ? obj.mk : [];
@@ -10777,6 +10779,7 @@
         store.roadmap = c.roadmap ? structuredClone(c.roadmap) : { step3Checks: { theory: false, power: false, machine: false, law: false }, memo: '', collapsed: false };
         store.dojoStats = c.dojoStats ? structuredClone(c.dojoStats) : { totalSolved: 0, totalCorrect: 0, sprintsCompleted: 0, examPasses: 0, bestCombo: 0, luckyBoxes: 0, highWrongCount: 0, guessRightCount: 0, dailySolved: {}, guessIds: [], passedIds: [], previewedIds: [] };
         store.formulaTop20Mastered = c.formulaTop20Mastered ? structuredClone(c.formulaTop20Mastered) : {};
+        store.fmStreak = c.fmStreak ? structuredClone(c.fmStreak) : {};
         store.formulaReverseStats = c.formulaReverseStats ? structuredClone(c.formulaReverseStats) : { solved: 0, correct: 0, bestStreak: 0 };
         store.mapRewards = c.mapRewards ? structuredClone(c.mapRewards) : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
         store.gqSave = c.gqSave ? structuredClone(c.gqSave) : null;
@@ -10792,6 +10795,7 @@
         store.roadmap = parsed.store.roadmap ? structuredClone(parsed.store.roadmap) : { step3Checks: { theory: false, power: false, machine: false, law: false }, memo: '', collapsed: false };
         store.dojoStats = (parsed.store.dojoStats && typeof parsed.store.dojoStats === 'object') ? structuredClone(parsed.store.dojoStats) : { totalSolved: 0, totalCorrect: 0, sprintsCompleted: 0, examPasses: 0, bestCombo: 0, luckyBoxes: 0, highWrongCount: 0, guessRightCount: 0, dailySolved: {}, guessIds: [], passedIds: [], previewedIds: [] };
         store.formulaTop20Mastered = (parsed.store.formulaTop20Mastered && typeof parsed.store.formulaTop20Mastered === 'object') ? structuredClone(parsed.store.formulaTop20Mastered) : {};
+        store.fmStreak = (parsed.store.fmStreak && typeof parsed.store.fmStreak === 'object') ? structuredClone(parsed.store.fmStreak) : {};
         store.formulaReverseStats = (parsed.store.formulaReverseStats && typeof parsed.store.formulaReverseStats === 'object') ? structuredClone(parsed.store.formulaReverseStats) : { solved: 0, correct: 0, bestStreak: 0 };
         store.mapRewards = (parsed.store.mapRewards && typeof parsed.store.mapRewards === 'object') ? structuredClone(parsed.store.mapRewards) : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
         store.radioSave = (parsed.store.radioSave && typeof parsed.store.radioSave === 'object') ? structuredClone(parsed.store.radioSave) : null;
@@ -10983,6 +10987,7 @@
             stats: structuredClone(store.stats || {}),
             dojoStats: structuredClone(store.dojoStats || {}),
             formulaTop20Mastered: structuredClone(store.formulaTop20Mastered || {}),
+            fmStreak: structuredClone(store.fmStreak || {}),
             formulaReverseStats: structuredClone(store.formulaReverseStats || {}),
             mapRewards: structuredClone(store.mapRewards || {}),
             mistakeLog: structuredClone((store.mistakeLog || []).slice(0, 120)),
@@ -11100,6 +11105,7 @@
           dailySolved: {}, guessIds: [], passedIds: [], previewedIds: []
         };
         fresh.formulaTop20Mastered = {};
+        fresh.fmStreak = {};
         fresh.formulaReverseStats = { solved: 0, correct: 0, bestStreak: 0 };
         fresh.mapRewards = {
           tickets: 0,
@@ -21228,6 +21234,41 @@
       render();
     }
 
+    // ===== 🔥 公式の習得：テストで3回連続正解 → ⭐習得（次の公式が開放） =====
+    const FM_STREAK_GOAL = 3;
+    window.D3FMSTREAK = {
+      goal: FM_STREAK_GOAL,
+      get(fid) { return (store.fmStreak && store.fmStreak[fid]) || 0; },
+      record(fid, ok) {
+        if (!fid || typeof store === 'undefined' || !store) return;
+        if (window.D3TREE && D3TREE.isFormulaLockedById && D3TREE.isFormulaLockedById(fid)) return;
+        if (!store.fmStreak || typeof store.fmStreak !== 'object') store.fmStreak = {};
+        if (!store.formulaTop20Mastered || typeof store.formulaTop20Mastered !== 'object') store.formulaTop20Mastered = {};
+        if (!ok) { store.fmStreak[fid] = 0; return; }
+        if (store.formulaTop20Mastered[fid]) return;
+        const n = (store.fmStreak[fid] || 0) + 1;
+        store.fmStreak[fid] = n;
+        if (n >= FM_STREAK_GOAL) {
+          store.formulaTop20Mastered[fid] = true;
+          if (typeof triggerPraiseToast === 'function') triggerPraiseToast('⭐ 公式を習得！（' + FM_STREAK_GOAL + '回連続正解）町の次の公式が開放されるかも！', '⭐ 習得');
+          if (window.D3PROG) window.D3PROG.syncMapTickets(false);
+        }
+      }
+    };
+
+    function startFormulaDrillFor(fid) {
+      const f = getFormulaCatalog().find(x => x.id === fid);
+      if (!f) return;
+      ui.tab = 'study'; ui.studyMode = 'formulas';
+      ui.fmCategory = 'すべて';
+      ui.fmSubTab = 'drill';
+      ui.fmDrillOrder = [fid, fid, fid, fid, fid];
+      ui.fmDrillIndex = 0; ui.fmDrillSelected = null; ui.fmDrillScore = 0; ui.fmDrillAnswered = 0;
+      ui.fmDrillChoiceMap = {}; ui.fmDrillChoiceMap[fid] = shuffleArray([0, 1, 2, 3]);
+      render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+    }
+
     function startFormulaDrill(category = ui.fmCategory || 'すべて') {
       ui.fmCategory = category;
       ui.fmSubTab = 'drill';
@@ -21249,6 +21290,7 @@
       if (ui.fmDrillSelected !== null) return;
       ui.fmDrillSelected = origIdx;
       ui.fmDrillAnswered = (ui.fmDrillAnswered || 0) + 1;
+      try { const _o = ui.fmDrillOrder || []; window.D3FMSTREAK.record(_o[(ui.fmDrillIndex || 0) % (_o.length || 1)], origIdx === 0); } catch (_) {}
       if (origIdx === 0) {
         ui.fmDrillScore = (ui.fmDrillScore || 0) + 1;
         ui.comboCount = (ui.comboCount || 0) + 1;
@@ -21264,6 +21306,7 @@
 
     function nextFormulaDrill() {
       ui.fmDrillIndex = (ui.fmDrillIndex || 0) + 1;
+      try { const _o = ui.fmDrillOrder || []; const _id = _o[ui.fmDrillIndex % (_o.length || 1)]; if (_id && ui.fmDrillChoiceMap) ui.fmDrillChoiceMap[_id] = shuffleArray([0, 1, 2, 3]); } catch (_) {}
       ui.fmDrillSelected = null;
       render();
     }
@@ -21427,6 +21470,7 @@
         st.wrongPiece = null;
         if (st.filled.length >= st.required.length) {
           st.status = 'complete';
+          try { window.D3FMSTREAK.record(st.formulaId, true); } catch (_) {}
           ui.fmDrillScore = (ui.fmDrillScore || 0) + 1;
           ui.fmDrillAnswered = (ui.fmDrillAnswered || 0) + 1;
           ui.comboCount = (ui.comboCount || 0) + 1;
@@ -21440,6 +21484,7 @@
       } else {
         st.status = 'wrong';
         st.wrongPiece = pieceText;
+        try { window.D3FMSTREAK.record(st.formulaId, false); } catch (_) {}
         ui.comboCount = 0;
       }
       render();
@@ -23508,6 +23553,7 @@
     function finishCalcDrillAnswer(ok) {
       const cd = ensureCalcDrillState();
       cd.result = ok ? 'correct' : 'wrong';
+      try { if (cd.problem && cd.problem.fmId) window.D3FMSTREAK.record(cd.problem.fmId, !!ok); } catch (_) {}
       recordStudyHabit('calc', cd.problem ? cd.problem.category : '', ok);
       cd.solved += 1;
       if (ok) {
@@ -24279,11 +24325,12 @@
         const mastered = ensureMastered();
         st.flashSessionDone += 1;
         if (remembered) {
-          mastered[fmId] = true;
+          window.D3FMSTREAK.record(fmId, true);
           if (window.GQ && typeof window.GQ.earnStudyCoin === 'function') window.GQ.earnStudyCoin(5);
           triggerPraiseToast('✅ 3秒思い出し成功！長期記憶に刻まれました！', '+5 🪙');
         } else {
           delete mastered[fmId];
+          window.D3FMSTREAK.record(fmId, false);
           // Re-insert 3 cards later in this session for active recall
           const insertAt = Math.min(st.flashQueue.length, st.flashIdx + 3);
           st.flashQueue.splice(insertAt, 0, fmId);
@@ -24301,8 +24348,8 @@
 
       function toggleMastered(fmId) {
         const mastered = ensureMastered();
-        if (mastered[fmId]) delete mastered[fmId];
-        else mastered[fmId] = true;
+        if (mastered[fmId]) { delete mastered[fmId]; if (store.fmStreak) delete store.fmStreak[fmId]; }
+        else { triggerPraiseToast('🔥 テストで' + window.D3FMSTREAK.goal + '回連続正解すると習得できます', '公式ラボ・4択・パズルで挑戦'); render(); return; }
         saveStore();
         if (window.D3PROG) window.D3PROG.syncMapTickets(false);
         render();
@@ -33009,6 +33056,8 @@
       function toggleFormulaMastered(fid) {
         if (!fid || typeof store === 'undefined' || !store) return;
         if (fmLockedByFid(fid)) return;
+        if (!(store.formulaTop20Mastered && store.formulaTop20Mastered[fid])) return; // 習得はテスト(3回連続正解)のみ。ここでは取り消しだけ
+        if (store.fmStreak) delete store.fmStreak[fid];
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
         if (!store.formulaTop20Mastered || typeof store.formulaTop20Mastered !== 'object') store.formulaTop20Mastered = {};
         if (store.formulaTop20Mastered[fid]) delete store.formulaTop20Mastered[fid];
@@ -33052,7 +33101,7 @@
                         <div style="min-width:0;flex:1;font-size:12px;font-weight:900;line-height:1.35;display:flex;align-items:center;">
                           <span class="d3-fm-ico-pill">${fmIconSvg(fm.id)}</span><span style="min-width:0;"><span style="opacity:0.75;margin-right:4px;">${idx + 1}/${fms.length}</span>${esc(fm.title)}${done ? ' <span style="color:#10b981;">⭐済</span>' : ''}</span>
                         </div>
-                        <button type="button" onclick="D3TREE.toggleFormulaMastered('${fm.id}')" class="d3-map-mini-btn" style="${done ? 'border-color:#10b981;' : ''}">${done ? '↩️' : '⭐覚えた'}</button>
+                        <span style="font-size:11px;font-weight:900;white-space:nowrap;">${done ? '' : '🔥' + (store.fmStreak && store.fmStreak[fm.id] || 0) + '/3'}</span><button type="button" onclick="D3TREE.startDrillFor('${fm.id}')" class="d3-map-mini-btn">🎯 テスト</button>
                         <button type="button" onclick="D3TREE.launchFormulaById('${fm.id}')" class="d3-map-mini-btn">📐 ラボ ▶</button>
                       </div>
                       ${nb}
@@ -33266,9 +33315,12 @@
 
               ${nbHtml}
 
-              <button type="button" onclick="D3TREE.toggleFormulaMastered('${selFm.id}')" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;${f20[selFm.id] ? 'opacity:0.85;' : ''}">
-                ${f20[selFm.id] ? '↩️ 「覚えた」を取り消す' : '⭐ この公式を覚えた！（アイコン点灯＆成長＋）'}
-              </button>
+              ${f20[selFm.id]
+                ? `<div style="display:flex;gap:6px;align-items:center;"><span style="flex:1;font-size:12px;font-weight:900;color:#10b981;">⭐ 習得済み（3回連続正解）</span><button type="button" onclick="D3TREE.toggleFormulaMastered('${selFm.id}')" class="d3-map-mini-btn">↩️ やり直す</button></div>`
+                : `<div style="display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:12px;font-weight:900;">🔥 習得ゲージ：${'●'.repeat(Math.min(3, (store.fmStreak && store.fmStreak[selFm.id]) || 0))}${'○'.repeat(3 - Math.min(3, (store.fmStreak && store.fmStreak[selFm.id]) || 0))}（3回連続正解で⭐習得→次の公式が開放。間違えると0に戻る）</div>
+                    <button type="button" onclick="D3TREE.startDrillFor('${selFm.id}')" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">🎯 この公式をテストする（形スピード4択）</button>
+                  </div>`}
 
               ${fms.length > 1 ? `
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
@@ -33450,7 +33502,7 @@
       return {
         renderView, onTownTap, openTownZoom, exitTownZoom, selectZoomFormula,
         selectTown, selectRelay, selectRoad, resetSelection, openDetail, closeDetail,
-        toggleTownFormulas, toggleFormulaMastered, launchFormula, launchFormulaById, launchQuest, launchQuiz,
+        toggleTownFormulas, toggleFormulaMastered, isFormulaLockedById: fmLockedByFid, startDrillFor: (fid) => startFormulaDrillFor(fid), launchFormula, launchFormulaById, launchQuest, launchQuiz,
         selectMonthGoal, togglePreviewFull, getActiveMonthGoal, buildProgressMap,
         getAllLitStats,
         _getTowns: () => TOWNS,
