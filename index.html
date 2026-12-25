@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070d1f" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -3582,7 +3582,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/26 02:00 JST';
+    const APP_UPDATED_AT = '2026/12/26 02:20 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -35346,10 +35346,15 @@
       let tool = 'pen'; // 'pen' | 'eraser'
       let color = '#f8fafc';
       let showGrid = true;
-      let strokes = []; // [{ tool, color, width, pts: [{x,y},...] }]
+      let strokes = []; // [{ tool, color, width, pts: [{x,y},...] }] (world CSS px coords)
       let drawing = false;
       let curStroke = null;
       let canvasEl = null;
+      let viewScale = 1;
+      let panX = 0;
+      let panY = 0;
+      const MIN_ZOOM = 0.5;
+      const MAX_ZOOM = 4.0;
 
       const COLORS = [
         { val: '#f8fafc', label: '白' },
@@ -35365,6 +35370,39 @@
           document.body.appendChild(host);
         }
         return host;
+      }
+
+      function updateZoomBadge() {
+        const btn = document.getElementById('d3-memo-zoom-btn');
+        if (!btn) return;
+        const pct = Math.round(viewScale * 100);
+        btn.textContent = `🔍${pct}%`;
+        btn.style.borderColor = Math.abs(viewScale - 1) > 0.02 || Math.abs(panX) > 2 || Math.abs(panY) > 2
+          ? '#fde047'
+          : 'rgba(148,163,184,0.35)';
+      }
+
+      function setView(nextScale, nextPanX, nextPanY) {
+        viewScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextScale));
+        panX = nextPanX;
+        panY = nextPanY;
+        redraw();
+        updateZoomBadge();
+      }
+
+      function resetView() {
+        setView(1, 0, 0);
+      }
+
+      function zoomBy(factor) {
+        const cw = canvasEl ? canvasEl.getBoundingClientRect().width : 300;
+        const ch = canvasEl ? canvasEl.getBoundingClientRect().height : 220;
+        const midX = cw / 2;
+        const midY = ch / 2;
+        const nextScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, viewScale * factor));
+        const wx = (midX - panX) / viewScale;
+        const wy = (midY - panY) / viewScale;
+        setView(nextScale, midX - wx * nextScale, midY - wy * nextScale);
       }
 
       function toggle(forceVal) {
@@ -35419,6 +35457,8 @@
         const w = canvasEl.width;
         const h = canvasEl.height;
         const dpr = Math.max(1, window.devicePixelRatio || 1);
+        const cw = w / dpr;
+        const ch = h / dpr;
 
         ctx.save();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -35428,23 +35468,29 @@
         ctx.fillStyle = '#071020';
         ctx.fillRect(0, 0, w, h);
 
+        // Apply canvas zoom & pan transform
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.translate(panX, panY);
+        ctx.scale(viewScale, viewScale);
+
         if (showGrid) {
-          const step = Math.round(20 * dpr);
+          const step = 20;
+          const x0 = Math.floor((-panX / viewScale) / step) * step;
+          const x1 = Math.ceil(((cw - panX) / viewScale) / step) * step;
+          const y0 = Math.floor((-panY / viewScale) / step) * step;
+          const y1 = Math.ceil(((ch - panY) / viewScale) / step) * step;
           ctx.strokeStyle = 'rgba(56,189,248,0.14)';
-          ctx.lineWidth = Math.max(1, dpr * 0.6);
+          ctx.lineWidth = Math.max(0.5, 0.7 / viewScale);
           ctx.beginPath();
-          for (let x = step; x < w; x += step) {
-            ctx.moveTo(x, 0); ctx.lineTo(x, h);
+          for (let x = x0; x <= x1; x += step) {
+            ctx.moveTo(x, y0); ctx.lineTo(x, y1);
           }
-          for (let y = step; y < h; y += step) {
-            ctx.moveTo(0, y); ctx.lineTo(w, y);
+          for (let y = y0; y <= y1; y += step) {
+            ctx.moveTo(x0, y); ctx.lineTo(x1, y);
           }
           ctx.stroke();
         }
 
-        const cw = w / dpr;
-        const ch = h / dpr;
-        ctx.scale(dpr, dpr);
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
@@ -35455,12 +35501,12 @@
           ctx.strokeStyle = st.tool === 'eraser' ? '#071020' : st.color;
           ctx.lineWidth = st.width;
           const p0 = st.pts[0];
-          ctx.moveTo(p0.x * cw, p0.y * ch);
+          ctx.moveTo(p0.x, p0.y);
           if (st.pts.length === 1) {
-            ctx.lineTo(p0.x * cw + 0.1, p0.y * ch + 0.1);
+            ctx.lineTo(p0.x + 0.1, p0.y + 0.1);
           } else {
             for (let j = 1; j < st.pts.length; j++) {
-              ctx.lineTo(st.pts[j].x * cw, st.pts[j].y * ch);
+              ctx.lineTo(st.pts[j].x, st.pts[j].y);
             }
           }
           ctx.stroke();
@@ -35476,45 +35522,101 @@
         canvasEl.width = Math.max(1, Math.round(rect.width * dpr));
         canvasEl.height = Math.max(1, Math.round(rect.height * dpr));
         redraw();
+        updateZoomBadge();
 
-        const getNormPt = (e) => {
+        const ptrs = new Map();
+        let pinchStart = null;
+
+        const getLocalPt = (e) => {
           const r = canvasEl.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        };
+        const toWorldPt = (lp) => ({
+          x: (lp.x - panX) / viewScale,
+          y: (lp.y - panY) / viewScale
+        });
+        const getTwoPtrMetrics = () => {
+          const arr = Array.from(ptrs.values());
+          const a = arr[0], b = arr[1];
           return {
-            x: Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))),
-            y: Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
+            dist: Math.max(8, Math.hypot(b.x - a.x, b.y - a.y)),
+            midX: (a.x + b.x) / 2,
+            midY: (a.y + b.y) / 2
           };
         };
 
         canvasEl.onpointerdown = (e) => {
           e.preventDefault();
           try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
-          drawing = true;
-          curStroke = {
-            tool,
-            color,
-            width: tool === 'eraser' ? 18 : 2.5,
-            pts: [getNormPt(e)]
-          };
-          strokes.push(curStroke);
-          if (strokes.length > 80) strokes.shift();
-          redraw();
+          const lp = getLocalPt(e);
+          ptrs.set(e.pointerId, lp);
+
+          if (ptrs.size === 1) {
+            drawing = true;
+            curStroke = {
+              tool,
+              color,
+              width: (tool === 'eraser' ? 18 : 2.5) / viewScale,
+              pts: [toWorldPt(lp)]
+            };
+            strokes.push(curStroke);
+            if (strokes.length > 80) strokes.shift();
+            redraw();
+          } else if (ptrs.size === 2) {
+            // Cancel accidental 1-finger stroke when starting pinch
+            if (drawing && curStroke && curStroke.pts.length <= 2) {
+              strokes.pop();
+            }
+            drawing = false;
+            curStroke = null;
+            const m = getTwoPtrMetrics();
+            pinchStart = { dist: m.dist, midX: m.midX, midY: m.midY, scale: viewScale, panX, panY };
+            redraw();
+          }
         };
+
         canvasEl.onpointermove = (e) => {
-          if (!drawing || !curStroke) return;
+          if (!ptrs.has(e.pointerId)) return;
           e.preventDefault();
-          curStroke.pts.push(getNormPt(e));
-          redraw();
+          const lp = getLocalPt(e);
+          ptrs.set(e.pointerId, lp);
+
+          if (ptrs.size === 2 && pinchStart) {
+            const m = getTwoPtrMetrics();
+            const nextScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pinchStart.scale * (m.dist / pinchStart.dist)));
+            const wx = (pinchStart.midX - pinchStart.panX) / pinchStart.scale;
+            const wy = (pinchStart.midY - pinchStart.panY) / pinchStart.scale;
+            setView(nextScale, m.midX - wx * nextScale, m.midY - wy * nextScale);
+          } else if (drawing && curStroke && ptrs.size === 1) {
+            curStroke.pts.push(toWorldPt(lp));
+            redraw();
+          }
         };
-        const endStroke = () => {
-          if (!drawing) return;
-          drawing = false;
-          curStroke = null;
-          const badge = document.getElementById('d3-memo-cnt');
-          if (badge) badge.textContent = strokes.length ? `${strokes.length}画` : '';
+
+        const endPtr = (e) => {
+          ptrs.delete(e.pointerId);
+          if (ptrs.size < 2) pinchStart = null;
+          if (ptrs.size === 0 && drawing) {
+            drawing = false;
+            curStroke = null;
+            const badge = document.getElementById('d3-memo-cnt');
+            if (badge) badge.textContent = strokes.length ? `${strokes.length}画` : '';
+          }
         };
-        canvasEl.onpointerup = endStroke;
-        canvasEl.onpointercancel = endStroke;
-        canvasEl.onpointerleave = endStroke;
+        canvasEl.onpointerup = endPtr;
+        canvasEl.onpointercancel = endPtr;
+        canvasEl.onpointerleave = endPtr;
+
+        // Desktop wheel zoom support
+        canvasEl.onwheel = (e) => {
+          e.preventDefault();
+          const lp = getLocalPt(e);
+          const factor = e.deltaY < 0 ? 1.12 : 0.89;
+          const nextScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, viewScale * factor));
+          const wx = (lp.x - panX) / viewScale;
+          const wy = (lp.y - panY) / viewScale;
+          setView(nextScale, lp.x - wx * nextScale, lp.y - wy * nextScale);
+        };
       }
 
       function renderMemo() {
@@ -35551,6 +35653,10 @@
                   <span id="d3-memo-cnt" style="font-size:10px;color:#94a3b8;font-family:ui-monospace,monospace;">${strokes.length ? `${strokes.length}画` : ''}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:4px;">
+                  <button type="button" id="d3-memo-zoom-btn" onclick="D3MEMO.resetView()" title="タップで100%に戻す"
+                    style="padding:3px 6px;border-radius:8px;background:#1e293b;border:1px solid rgba(148,163,184,0.35);color:#bae6fd;font-size:10.5px;font-weight:800;cursor:pointer;font-family:ui-monospace,monospace;">
+                    🔍${Math.round(viewScale * 100)}%
+                  </button>
                   <button type="button" onclick="D3MEMO.toggleExpand()"
                     style="padding:3px 8px;border-radius:8px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;font-size:11px;font-weight:800;cursor:pointer;">
                     ${expanded ? '⤡ 縮小' : '⤢ 広げる'}
@@ -35582,7 +35688,7 @@
 
               <canvas id="d3-memo-canvas"
                 style="width:100%;height:${sheetH};min-height:190px;max-height:520px;border-radius:12px;border:1.5px solid rgba(56,189,248,0.4);background:#071020;touch-action:none;display:block;cursor:crosshair;"></canvas>
-              <div style="font-size:10px;color:#94a3b8;text-align:center;">上の問題を見ながら指で計算OK・閉じても内容は残ります</div>
+              <div style="font-size:10px;color:#94a3b8;text-align:center;">1本指で記入・2本指ピンチでキャンバス拡大縮小＆移動（🔍%タップで100%）</div>
             </div>
           </div>
         `;
@@ -35592,7 +35698,10 @@
 
       setTimeout(renderMemo, 0);
 
-      return { toggle, setTool, setColor, toggleGrid, toggleExpand, undo, clearAll };
+      return {
+        toggle, setTool, setColor, toggleGrid, toggleExpand, undo, clearAll,
+        zoomBy, resetView, getView: () => ({ scale: viewScale, panX, panY })
+      };
     })();
 
     // ===== ⠿ 浮動ウィンドウのドラッグ移動ヘルパー (window.D3DRAG) =====
@@ -35673,91 +35782,8 @@
       return { bind, reset, getPos };
     })();
 
-    // ===== 🔍 ピンチ操作で文字の拡大・縮小 (window.D3ZOOM) =====
-    window.D3ZOOM = (function() {
-      const PREF_KEY = 'denken3_text_scale_v1';
-      const MIN = 0.75;
-      const MAX = 1.85;
-      let scale = 1;
-      let hideTimer = null;
-
-      try {
-        const saved = parseFloat(localStorage.getItem(PREF_KEY));
-        if (Number.isFinite(saved) && saved >= MIN && saved <= MAX) scale = saved;
-      } catch (_) {}
-
-      function apply(nextScale, showBadge) {
-        scale = Math.max(MIN, Math.min(MAX, Math.round(nextScale * 100) / 100));
-        const app = document.getElementById('app');
-        if (app) {
-          if (Math.abs(scale - 1) < 0.01) {
-            app.style.zoom = '';
-          } else {
-            app.style.zoom = String(scale);
-          }
-        }
-        try { localStorage.setItem(PREF_KEY, String(scale)); } catch (_) {}
-        if (showBadge) showPill();
-      }
-
-      function showPill() {
-        let pill = document.getElementById('d3-zoom-pill');
-        if (!pill) {
-          pill = document.createElement('button');
-          pill.id = 'd3-zoom-pill';
-          pill.type = 'button';
-          pill.onclick = () => reset();
-          pill.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9900;padding:6px 14px;border-radius:999px;background:rgba(2,6,23,0.92);border:1.5px solid #38bdf8;color:#e0f2fe;font-size:12px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,0.45);cursor:pointer;transition:opacity 0.2s;';
-          document.body.appendChild(pill);
-        }
-        pill.textContent = `🔍 文字 ${Math.round(scale * 100)}%（タップで100%）`;
-        pill.style.opacity = '1';
-        pill.style.pointerEvents = 'auto';
-        if (hideTimer) clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-          if (pill) {
-            pill.style.opacity = '0';
-            pill.style.pointerEvents = 'none';
-          }
-        }, 1800);
-      }
-
-      function reset() {
-        apply(1, true);
-      }
-
-      function getScale() { return scale; }
-
-      let pinching = false;
-      let startDist = 0;
-      let startScale = 1;
-      const touchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-
-      document.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches.length === 2) {
-          if (e.target && e.target.closest && e.target.closest('#d3-memo-canvas')) return;
-          pinching = true;
-          startDist = Math.max(10, touchDist(e.touches[0], e.touches[1]));
-          startScale = scale;
-        }
-      }, { passive: true });
-
-      document.addEventListener('touchmove', (e) => {
-        if (!pinching || !e.touches || e.touches.length !== 2) return;
-        const d = touchDist(e.touches[0], e.touches[1]);
-        apply(startScale * (d / startDist), true);
-      }, { passive: true });
-
-      document.addEventListener('touchend', (e) => {
-        if (!e.touches || e.touches.length < 2) pinching = false;
-      }, { passive: true });
-
-      document.addEventListener('touchcancel', () => { pinching = false; }, { passive: true });
-
-      setTimeout(() => apply(scale, false), 0);
-
-      return { setScale: (s) => apply(s, true), reset, getScale };
-    })();
+    // Clean up any leftover global text zoom preference from earlier build
+    try { localStorage.removeItem('denken3_text_scale_v1'); } catch (_) {}
 
     render();
     hydrateMainStoreFromIdb();
