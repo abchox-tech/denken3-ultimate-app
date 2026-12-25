@@ -1770,6 +1770,238 @@
       font-weight: 900;
       white-space: nowrap;
     }
+
+    /* ===== 🗺️ マップデザイン6種（tower / pcb / city / elevator / orbital）＆地図ガチャCSS ===== */
+    @keyframes d3MsFogDrift {
+      from { transform: translateX(-4px); }
+      to { transform: translateX(4px); }
+    }
+    .d3-ms-riser {
+      stroke-dasharray: 6 6;
+      animation: d3TreeFlow 1.2s linear infinite;
+    }
+    .d3-ms-fog {
+      animation: d3MsFogDrift 7s ease-in-out infinite alternate;
+    }
+    .d3-ms-btn {
+      padding: 4px 8px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-ms-btn.is-gold {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      color: #020617;
+      border-color: transparent;
+    }
+    /* Elevator vertical single-path HTML/CSS view */
+    .d3-ms-elev {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 8px 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #0b1228 0%, #071925 35%, #06211c 70%, #0c1328 100%);
+    }
+    .d3-ms-elev-tier {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #334155;
+      background: rgba(2, 6, 23, 0.65);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .d3-ms-elev-volt {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      font-family: ui-monospace, monospace;
+      flex-shrink: 0;
+    }
+    .d3-ms-elev-list {
+      position: relative;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .d3-ms-elev-spine {
+      position: absolute;
+      left: 6px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 999px;
+    }
+    .d3-ms-elev-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      min-height: 60px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      box-sizing: border-box;
+    }
+    .d3-ms-elev-row.is-next {
+      border: 2px dashed #fde047;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.22);
+    }
+    .d3-ms-elev-row.is-lv3 {
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+    .d3-ms-elev-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fde047;
+      color: #020617;
+      font-size: 9.5px;
+      font-weight: 900;
+    }
+    .d3-ms-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--ring-col, #38bdf8) calc(var(--pct, 0) * 1%), rgba(148, 163, 184, 0.2) 0);
+    }
+    .d3-ms-ring-in {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .d3-ms-elev-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .d3-ms-elev-zoombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .d3-ms-elev-fms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+    }
+    .d3-ms-elev-fmpill {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .d3-ms-elev-fmpill.is-sel { border-color: #fde047; background: rgba(251, 191, 36, 0.2); }
+    .d3-ms-elev-fmpill.is-done { border-color: #34d399; }
+    .d3-ms-elev-fmpill.is-locked { opacity: 0.55; border-style: dashed; }
+    /* Map Design Gacha shelf inside renderSkinsView */
+    .d3-ms-shelf {
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+    }
+    .d3-ms-reveal {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .d3-ms-roll-btn {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, #22d3ee, #818cf8);
+      color: #020617;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34, 211, 238, 0.28);
+    }
+    .d3-ms-roll-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .d3-ms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .d3-ms-card {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+    .d3-ms-card.is-active {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.35);
+    }
+    .d3-ms-card.is-locked { opacity: 0.72; }
+    .d3-ms-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .d3-ms-card-title {
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .d3-ms-card-desc {
+      font-size: 10px;
+      color: var(--muted-foreground);
+      line-height: 1.35;
+    }
     .d3-unlock-card {
       max-width: 512px;
       margin: 10px auto 0;
@@ -3322,7 +3554,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/25 17:00 JST';
+    const APP_UPDATED_AT = '2026/12/25 19:30 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -10017,7 +10249,7 @@
           parsed.formulaTop20Mastered = {};
         }
         if (!parsed.mapRewards || typeof parsed.mapRewards !== 'object') {
-          parsed.mapRewards = { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
+          parsed.mapRewards = { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null, unlockedMapStyles: ['classic'], activeMapStyle: 'classic', lastGachaMapStyle: null };
         }
         if (!parsed.formulaReverseStats || typeof parsed.formulaReverseStats !== 'object') {
           parsed.formulaReverseStats = { solved: 0, correct: 0, bestStreak: 0 };
@@ -10545,7 +10777,7 @@
           store.formulaTop20Mastered = (obj.f20 && typeof obj.f20 === 'object') ? obj.f20 : {};
           store.fmStreak = (obj.fst && typeof obj.fst === 'object') ? obj.fst : {};
           store.formulaReverseStats = (obj.frv && typeof obj.frv === 'object') ? obj.frv : { solved: 0, correct: 0, bestStreak: 0 };
-          store.mapRewards = (obj.mr && typeof obj.mr === 'object') ? obj.mr : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
+          store.mapRewards = (obj.mr && typeof obj.mr === 'object') ? obj.mr : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null, unlockedMapStyles: ['classic'], activeMapStyle: 'classic', lastGachaMapStyle: null };
           store.mistakeLog = Array.isArray(obj.mk) ? obj.mk : [];
           store.studyMemory = obj.sm || { modeCounts: { quest: 0, calc: 0, formulas: 0, flashcards: 0, quiz: 0, radio: 0, mistakes: 0 }, timeBuckets: { morning: 0, afternoon: 0, evening: 0, night: 0 }, preferredStyle: 'auto', recentLog: [] };
           store.roadmap = obj.rm || { step3Checks: { theory: false, power: false, machine: false, law: false }, memo: '', collapsed: false };
@@ -10684,6 +10916,16 @@
       const STARTER_THEME_IDS = ['pop', 'paper', 'dark'];
       const RARITY_WEIGHTS = { R: 55, SR: 33, SSR: 12 };
 
+      // 🗺️ マップデザイン全6種（既存ticketsで解放・ダブりなし・セーブキー追加ゼロ）
+      const MAP_STYLES = [
+        { id: 'classic', starter: true, rarity: 'R', icon: '🗺️', short: '系統図', name: '系統図（クラシック）', desc: '4段の標準エンジニア系統図' },
+        { id: 'tower', rarity: 'R', icon: '🏢', short: 'タワー', name: '断面タワー', desc: '高層ビル＆地下変電所の4フロア構造' },
+        { id: 'pcb', rarity: 'SR', icon: '💻', short: '回路基板', name: 'ネオン回路基板', desc: '直角パターン＆ICチップのマザーボード' },
+        { id: 'city', rarity: 'SSR', icon: '🌃', short: '夜景島', name: '夜の停電復旧アイランド', desc: '川と橋の島が少しずつ光る復旧マップ' },
+        { id: 'elevator', rarity: 'R', icon: '⚡', short: '一本道', name: '電圧エレベーター', desc: '100V→500kVへ縦に登る見やすいリスト' },
+        { id: 'orbital', rarity: 'SSR', icon: '🌌', short: '星座', name: '太陽系・星座オービタル', desc: 'オームの法則を中心に惑星が並ぶ宇宙図' }
+      ];
+
       const PHASES = [
         { phase: 0, reqClears: 0, icon: '🌱', title: 'スタート（超シンプル）', short: '地図＋クエスト＋公式', desc: 'まずは電気系統マップから最初の1戦へ！', tab: 'quest' },
         { phase: 1, reqClears: 1, icon: '🎨', title: '見た目ガチャ解放！', short: '見た目ガチャ', desc: '地図が完成するたびに🎟️チケット獲得！全16種のデザインを集めよう', tab: 'skins' },
@@ -10694,7 +10936,7 @@
 
       function ensureRewards() {
         if (typeof store === 'undefined' || !store) {
-          return { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: [...STARTER_THEME_IDS], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
+          return { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: [...STARTER_THEME_IDS], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null, unlockedMapStyles: ['classic'], activeMapStyle: 'classic', lastGachaMapStyle: null };
         }
         if (!store.mapRewards || typeof store.mapRewards !== 'object') {
           store.mapRewards = {};
@@ -10706,6 +10948,11 @@
         mr.claimedFull = !!mr.claimedFull;
         if (!Array.isArray(mr.unlockedThemes)) mr.unlockedThemes = [];
         STARTER_THEME_IDS.forEach(id => { if (!mr.unlockedThemes.includes(id)) mr.unlockedThemes.push(id); });
+        // Backfill map design state for legacy saves
+        if (!Array.isArray(mr.unlockedMapStyles)) mr.unlockedMapStyles = [];
+        if (!mr.unlockedMapStyles.includes('classic')) mr.unlockedMapStyles.unshift('classic');
+        if (!mr.activeMapStyle || !MAP_STYLES.some(s => s.id === mr.activeMapStyle)) mr.activeMapStyle = 'classic';
+        if (mr.lastGachaMapStyle === undefined) mr.lastGachaMapStyle = null;
         // Preserve any previously selected skin so existing users never lose their active theme
         try {
           const prevSkin = localStorage.getItem('denken3_skin_v2');
@@ -10926,6 +11173,94 @@
         if (typeof saveStore === 'function') saveStore();
       }
 
+      // ===== 🗺️ マップデザインガチャ＆切替 API（全6種・既存tickets共有・ダブりなし） =====
+      function getMapStyles() {
+        return MAP_STYLES;
+      }
+
+      function isMapStyleUnlocked(id) {
+        if (id === 'classic') return true;
+        const mr = ensureRewards();
+        return !!(mr.unlockAllMode || mr.unlockedMapStyles.includes(id));
+      }
+
+      function getActiveMapStyle() {
+        const mr = ensureRewards();
+        const cur = mr.activeMapStyle || 'classic';
+        if (MAP_STYLES.some(s => s.id === cur) && isMapStyleUnlocked(cur)) return cur;
+        return 'classic';
+      }
+
+      function setMapStyle(id) {
+        if (!MAP_STYLES.some(s => s.id === id)) return false;
+        if (!isMapStyleUnlocked(id)) {
+          if (typeof triggerPraiseToast === 'function') triggerPraiseToast('このマップデザインはまだ未解放です', '🎟️ ガチャで解放');
+          return false;
+        }
+        const mr = ensureRewards();
+        mr.activeMapStyle = id;
+        const meta = MAP_STYLES.find(s => s.id === id);
+        if (window.D3HAPTIC && D3HAPTIC.tap) D3HAPTIC.tap();
+        if (typeof saveStore === 'function') saveStore();
+        if (typeof triggerPraiseToast === 'function' && meta) triggerPraiseToast(`${meta.icon} ${meta.name}`, 'マップ切替');
+        if (typeof render === 'function') render();
+        return true;
+      }
+
+      function cycleMapStyle() {
+        const unlocked = MAP_STYLES.filter(s => isMapStyleUnlocked(s.id));
+        if (unlocked.length < 2) {
+          if (typeof setTab === 'function') setTab('skins');
+          return getActiveMapStyle();
+        }
+        const cur = getActiveMapStyle();
+        const idx = unlocked.findIndex(s => s.id === cur);
+        const next = unlocked[(idx + 1) % unlocked.length];
+        setMapStyle(next.id);
+        return next.id;
+      }
+
+      function rollMapStyleGacha() {
+        const mr = ensureRewards();
+        if (mr.tickets < 1) {
+          if (typeof triggerPraiseToast === 'function') triggerPraiseToast('チケットが足りません（設備完成で+1枚GET！）', '🎟️ 0枚');
+          return { ok: false, style: null, tickets: mr.tickets };
+        }
+        // Filter by real ownership (not unlockAllMode preview) so collection stays accurate
+        const pool = MAP_STYLES.filter(s => !s.starter && !mr.unlockedMapStyles.includes(s.id));
+        if (!pool.length) {
+          mr.tickets -= 1;
+          const bonusCoins = 150;
+          if (window.GQ && typeof window.GQ.earnStudyCoin === 'function') {
+            window.GQ.earnStudyCoin(bonusCoins);
+          } else if (window.GQ && typeof window.GQ._getSave === 'function') {
+            const gs = window.GQ._getSave();
+            if (gs) { gs.coins = (gs.coins || 0) + bonusCoins; if (typeof window.GQ._save === 'function') window.GQ._save(); }
+          }
+          mr.lastGachaMapStyle = { id: null, allComplete: true, bonusCoins, ts: Date.now() };
+          if (typeof saveStore === 'function') saveStore();
+          if (typeof render === 'function') render();
+          return { ok: true, style: null, allComplete: true, bonusCoins, tickets: mr.tickets };
+        }
+        const totalW = pool.reduce((sum, s) => sum + (RARITY_WEIGHTS[s.rarity] || 30), 0);
+        let r = Math.random() * totalW;
+        let picked = pool[pool.length - 1];
+        for (const s of pool) {
+          r -= (RARITY_WEIGHTS[s.rarity] || 30);
+          if (r <= 0) { picked = s; break; }
+        }
+        mr.tickets -= 1;
+        mr.unlockedMapStyles.push(picked.id);
+        mr.activeMapStyle = picked.id;
+        mr.lastGachaMapStyle = { id: picked.id, ts: Date.now() };
+        if (window.D3HAPTIC && D3HAPTIC.success) D3HAPTIC.success();
+        if (typeof triggerPraiseToast === 'function') triggerPraiseToast(`${picked.icon} ${picked.name} を解放＆適用！`, `✨ ${picked.rarity}`);
+        if (typeof spawnCelebration === 'function') spawnCelebration(`🗺️ ${picked.short} 解放！`, true);
+        if (typeof saveStore === 'function') saveStore();
+        if (typeof render === 'function') render();
+        return { ok: true, style: picked, tickets: mr.tickets };
+      }
+
       return {
         ensureRewards,
         getUnlockState,
@@ -10937,6 +11272,12 @@
         rollSkinGacha,
         toggleUnlockAllMode,
         clearRecentGrant,
+        getMapStyles,
+        isMapStyleUnlocked,
+        getActiveMapStyle,
+        setMapStyle,
+        cycleMapStyle,
+        rollMapStyleGacha,
         PHASES
       };
     })();
@@ -10995,7 +11336,7 @@
         store.formulaTop20Mastered = c.formulaTop20Mastered ? structuredClone(c.formulaTop20Mastered) : {};
         store.fmStreak = c.fmStreak ? structuredClone(c.fmStreak) : {};
         store.formulaReverseStats = c.formulaReverseStats ? structuredClone(c.formulaReverseStats) : { solved: 0, correct: 0, bestStreak: 0 };
-        store.mapRewards = c.mapRewards ? structuredClone(c.mapRewards) : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
+        store.mapRewards = c.mapRewards ? structuredClone(c.mapRewards) : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null, unlockedMapStyles: ['classic'], activeMapStyle: 'classic', lastGachaMapStyle: null };
         store.gqSave = c.gqSave ? structuredClone(c.gqSave) : null;
         store.radioSave = c.radioState ? structuredClone(c.radioState) : null;
         restoredAny = true;
@@ -11011,7 +11352,7 @@
         store.formulaTop20Mastered = (parsed.store.formulaTop20Mastered && typeof parsed.store.formulaTop20Mastered === 'object') ? structuredClone(parsed.store.formulaTop20Mastered) : {};
         store.fmStreak = (parsed.store.fmStreak && typeof parsed.store.fmStreak === 'object') ? structuredClone(parsed.store.fmStreak) : {};
         store.formulaReverseStats = (parsed.store.formulaReverseStats && typeof parsed.store.formulaReverseStats === 'object') ? structuredClone(parsed.store.formulaReverseStats) : { solved: 0, correct: 0, bestStreak: 0 };
-        store.mapRewards = (parsed.store.mapRewards && typeof parsed.store.mapRewards === 'object') ? structuredClone(parsed.store.mapRewards) : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null };
+        store.mapRewards = (parsed.store.mapRewards && typeof parsed.store.mapRewards === 'object') ? structuredClone(parsed.store.mapRewards) : { tickets: 0, claimedNodes: {}, claimedRows: {}, claimedFull: false, unlockedThemes: ['pop', 'paper', 'dark'], unlockAllMode: false, seenPhase: 0, lastGachaSkin: null, recentGrant: null, unlockedMapStyles: ['classic'], activeMapStyle: 'classic', lastGachaMapStyle: null };
         store.radioSave = (parsed.store.radioSave && typeof parsed.store.radioSave === 'object') ? structuredClone(parsed.store.radioSave) : null;
         restoredAny = true;
       }
@@ -11156,13 +11497,14 @@
         const gq = (window.GQ && window.GQ.getSummary) ? window.GQ.getSummary() : { clearedCount: 0, coins: 120, lap: 1, totalClearsAllLaps: 0 };
         const mapSt = (window.D3TREE && window.D3TREE.getAllLitStats) ? window.D3TREE.getAllLitStats() : { lit: 0, total: 18 };
         const ul = (window.D3PROG && window.D3PROG.getUnlockState) ? window.D3PROG.getUnlockState() : { questClears: 0, tickets: 0, phase: 0 };
-        const mr = (window.D3PROG && window.D3PROG.ensureRewards) ? window.D3PROG.ensureRewards() : { tickets: 0, unlockedThemes: ['pop', 'paper', 'dark'] };
+        const mr = (window.D3PROG && window.D3PROG.ensureRewards) ? window.D3PROG.ensureRewards() : { tickets: 0, unlockedThemes: ['pop', 'paper', 'dark'], unlockedMapStyles: ['classic'] };
         const formulasDone = Object.values((store && store.formulaTop20Mastered) || {}).filter(Boolean).length;
         const pastCorrect = (store && Array.isArray(store.questions)) ? store.questions.filter(q => (q.correctCount || 0) > 0).length : 0;
         const radioPlays = (window.CR && window.CR.getSummary) ? window.CR.getSummary().totalPlays : 0;
         const skinsUnlocked = (typeof APP_THEMES !== 'undefined')
           ? APP_THEMES.filter(t => t.starter || (mr.unlockedThemes || []).includes(t.id)).length
           : 3;
+        const mapsUnlocked = Array.isArray(mr.unlockedMapStyles) ? mr.unlockedMapStyles.length : 1;
         return {
           questClears: ul.questClears,
           mapLit: mapSt.lit,
@@ -11170,6 +11512,7 @@
           tickets: mr.tickets || 0,
           skinsUnlocked,
           skinsTotal: (typeof APP_THEMES !== 'undefined') ? APP_THEMES.length : 16,
+          mapsUnlocked,
           formulasDone,
           pastCorrect,
           coins: gq.coins || 120,
@@ -11181,7 +11524,7 @@
 
       function hasAnyProgress() {
         const s = getCurrentSummary();
-        return s.questClears > 0 || s.mapLit > 0 || s.formulasDone > 0 || s.pastCorrect > 0 || s.radioPlays > 0 || s.totalReviews > 0 || s.skinsUnlocked > 3 || s.tickets > 0;
+        return s.questClears > 0 || s.mapLit > 0 || s.formulasDone > 0 || s.pastCorrect > 0 || s.radioPlays > 0 || s.totalReviews > 0 || s.skinsUnlocked > 3 || s.mapsUnlocked > 1 || s.tickets > 0;
       }
 
       function buildCompactSnapshot() {
@@ -11330,7 +11673,10 @@
           unlockAllMode: false,
           seenPhase: 0,
           lastGachaSkin: null,
-          recentGrant: null
+          recentGrant: null,
+          unlockedMapStyles: ['classic'],
+          activeMapStyle: 'classic',
+          lastGachaMapStyle: null
         };
         fresh.gqSave = null;
         fresh.radioSave = null;
@@ -14995,7 +15341,7 @@
 
     function renderSkinsView() {
       if (window.D3PROG) window.D3PROG.syncMapTickets(true);
-      const mr = window.D3PROG ? window.D3PROG.ensureRewards() : { tickets: 0, unlockedThemes: ['pop', 'paper', 'dark'], lastGachaSkin: null };
+      const mr = window.D3PROG ? window.D3PROG.ensureRewards() : { tickets: 0, unlockedThemes: ['pop', 'paper', 'dark'], lastGachaSkin: null, unlockedMapStyles: ['classic'], activeMapStyle: 'classic', lastGachaMapStyle: null };
       const ul = window.D3PROG ? window.D3PROG.getUnlockState() : { phase: 4, tickets: 0, litCount: 0 };
       const gq = window.GQ ? window.GQ.getSummary() : { coins: 0 };
       const mapStats = (window.D3TREE && window.D3TREE.getAllLitStats) ? window.D3TREE.getAllLitStats() : { lit: 0, total: 18 };
@@ -15005,6 +15351,13 @@
       const remainingLocked = APP_THEMES.length - unlockedCount;
       const lastRoll = mr.lastGachaSkin;
       const lastTheme = lastRoll && lastRoll.id ? APP_THEMES.find(t => t.id === lastRoll.id) : null;
+      const mapStyles = (window.D3PROG && D3PROG.getMapStyles) ? D3PROG.getMapStyles() : [];
+      const curMapStyle = (window.D3PROG && D3PROG.getActiveMapStyle) ? D3PROG.getActiveMapStyle() : 'classic';
+      const ownedMapSet = new Set(mr.unlockedMapStyles || ['classic']);
+      const ownedMapCount = mapStyles.filter(s => s.starter || ownedMapSet.has(s.id)).length;
+      const lockedMapCount = Math.max(0, mapStyles.length - ownedMapCount);
+      const lastMapRoll = mr.lastGachaMapStyle;
+      const lastMapStyle = lastMapRoll && lastMapRoll.id ? mapStyles.find(s => s.id === lastMapRoll.id) : null;
 
       return `
         <section class="d3-skins-wrap">
@@ -15090,6 +15443,52 @@
               地図の設備1つ完成で <strong class="text-amber-300">+1枚</strong>（最大18枚）／ 月間エリア完成で <strong class="text-amber-300">+2枚</strong> ／ 全18設備コンプで <strong class="text-amber-300">+3枚</strong>！
             </div>
           </div>
+
+          <!-- 🗺️ Map Design Gacha & Switcher (6 Styles) -->
+          ${mapStyles.length ? `
+            <div class="holo-panel d3-ms-shelf" id="d3-map-style-shelf">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <h2 style="margin:0;font-size:14px;font-weight:900;">🗺️ マップデザインガチャ＆切替（全${mapStyles.length}種）</h2>
+                <span style="font-size:11.5px;font-family:ui-monospace,monospace;font-weight:900;white-space:nowrap;flex-shrink:0;" class="text-cyan-300">${ownedMapCount}/${mapStyles.length} 解放済</span>
+              </div>
+              <p style="margin:0;font-size:11px;color:var(--muted-foreground);line-height:1.4;">
+                同じ <strong>🎟️ガチャチケット</strong> でマップ全体のデザインを解放！ダブりなし・引いた瞬間に即適用されます。
+              </p>
+              ${lastMapStyle ? `
+                <div class="d3-ms-reveal anim-pop">
+                  <span class="d3-rarity-tag d3-rarity-${lastMapStyle.rarity}">${lastMapStyle.rarity}</span>
+                  <span>${lastMapStyle.icon} <strong>${esc(lastMapStyle.name)}</strong> を解放＆適用中！</span>
+                </div>
+              ` : (lastMapRoll && lastMapRoll.allComplete ? `
+                <div class="d3-ms-reveal anim-pop">👑 マップ全${mapStyles.length}種コンプ済！チケットを +${lastMapRoll.bonusCoins}🪙 に変換しました</div>
+              ` : '')}
+              <button type="button" onclick="D3PROG.rollMapStyleGacha()" ${mr.tickets < 1 ? 'disabled' : ''} class="d3-ms-roll-btn">
+                ${mr.tickets >= 1
+                  ? (lockedMapCount > 0
+                      ? `🗺️ チケット1枚で地図デザインガチャを引く！（NEW確定・残り${lockedMapCount}種）`
+                      : `🗺️ チケット1枚でボーナス変換（+150🪙）`)
+                  : `🎟️ チケットが0枚（設備完成でGET！）`}
+              </button>
+              <div class="d3-ms-grid">
+                ${mapStyles.map(s => {
+                  const unlocked = window.D3PROG && D3PROG.isMapStyleUnlocked ? D3PROG.isMapStyleUnlocked(s.id) : (s.starter || ownedMapSet.has(s.id));
+                  const active = curMapStyle === s.id;
+                  return `
+                    <button type="button"
+                      onclick="${unlocked ? `D3PROG.setMapStyle('${s.id}'); setTab('dashboard');` : `D3PROG.rollMapStyleGacha()`}"
+                      class="d3-ms-card${active ? ' is-active' : ''}${unlocked ? '' : ' is-locked'}">
+                      <div class="d3-ms-card-top">
+                        <span class="d3-rarity-tag d3-rarity-${s.rarity || 'R'}">${s.starter ? '初期' : s.rarity}</span>
+                        <span style="font-size:10px;font-weight:800;">${active ? '✅ 適用中' : (unlocked ? 'タップで切替' : '🔒 ガチャ')}</span>
+                      </div>
+                      <div class="d3-ms-card-title">${unlocked ? s.icon : '🔒'} ${esc(s.name)}</div>
+                      <div class="d3-ms-card-desc">${esc(s.desc)}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
 
           <!-- 16 Skins Shelf -->
           <div class="holo-panel" style="border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;">
@@ -33010,7 +33409,247 @@
         });
       }
 
-      function renderWorldSvg() {
+      // ===== 🗺️ 6種のマップデザイン座標＆描画エンジン（classic / tower / pcb / city / elevator / orbital） =====
+      const STYLE_COORDS = {
+        tower: {
+          'p-gen':[62,49,64], 'p-line':[140,49,64], 'p-pctz':[218,49,64], 'p-cab':[296,49,64],
+          'm-tr':[52,140,60], 'm-dc':[116,140,60], 'm-ind':[180,140,60], 'm-sync':[244,140,60], 'm-pe':[308,140,60],
+          'l-gnd':[62,231,64], 'l-pf':[140,231,64], 'l-ins':[218,231,64], 'l-pas':[296,231,64],
+          't-ohm':[52,320,60], 't-cap':[116,320,60], 't-mag':[180,320,60], 't-3ph':[244,320,60], 't-pf':[308,320,60]
+        },
+        pcb: {
+          'p-gen':[50,46,62], 'p-line':[136,46,62], 'p-pctz':[224,46,62], 'p-cab':[310,46,62],
+          'm-tr':[42,136,58], 'm-dc':[111,136,58], 'm-ind':[180,136,58], 'm-sync':[249,136,58], 'm-pe':[318,136,58],
+          'l-gnd':[52,228,62], 'l-pf':[138,228,62], 'l-ins':[222,228,62], 'l-pas':[308,228,62],
+          't-ohm':[42,318,58], 't-cap':[111,318,58], 't-mag':[180,318,58], 't-3ph':[249,318,58], 't-pf':[318,318,58]
+        },
+        city: {
+          'p-gen':[58,44,62], 'p-line':[146,36,62], 'p-pctz':[234,44,62], 'p-cab':[312,74,62],
+          'm-tr':[48,122,58], 'm-dc':[118,114,58], 'm-ind':[192,118,58], 'm-sync':[262,134,58], 'm-pe':[318,178,58],
+          'l-gnd':[56,204,62], 'l-pf':[138,198,62], 'l-ins':[220,206,62], 'l-pas':[296,250,62],
+          't-ohm':[44,302,58], 't-cap':[112,318,58], 't-mag':[180,294,58], 't-3ph':[248,320,58], 't-pf':[316,314,58]
+        },
+        orbital: {
+          't-ohm':[180,182,52],
+          't-mag':[129.5,140.5,52], 't-cap':[230.5,140.5,52], 't-3ph':[230.5,223.5,52], 't-pf':[129.5,223.5,52],
+          'm-dc':[180.0,76.0,52], 'm-ind':[299.3,160.0,52], 'm-sync':[248.2,269.9,52], 'm-pe':[111.8,269.9,52], 'm-tr':[60.7,160.0,52],
+          'p-gen':[55.6,97.0,52], 'p-line':[123.8,41.1,52], 'p-pctz':[236.2,41.1,52], 'p-cab':[304.4,97.0,52],
+          'l-pas':[309.9,258.0,52], 'l-ins':[236.2,322.9,52], 'l-pf':[123.8,322.9,52], 'l-gnd':[50.1,258.0,52]
+        }
+      };
+
+      function getTownPos(t, styleId) {
+        const tbl = STYLE_COORDS[styleId];
+        const c = tbl && tbl[t.id];
+        if (c) return { x: c[0], y: c[1], pw: c[2] };
+        return { x: t.x, y: t.y, pw: t.pw || 64 };
+      }
+
+      // Deterministic starfield for orbital design (no Math.random flicker)
+      const ORBITAL_STARS = (() => {
+        const pts = [];
+        let seed = 4219;
+        for (let i = 0; i < 46; i++) {
+          seed = (seed * 16807) % 2147483647;
+          const x = ((seed % 348) + 6).toFixed(1);
+          seed = (seed * 16807) % 2147483647;
+          const y = ((seed % 352) + 6).toFixed(1);
+          const r = (i % 7 === 0 ? 1.5 : (i % 3 === 0 ? 1.0 : 0.7)).toFixed(1);
+          const col = i % 9 === 0 ? '#fde68a' : (i % 4 === 0 ? '#93c5fd' : '#e2e8f0');
+          pts.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity="${(0.35 + (i % 5) * 0.14).toFixed(2)}"/>`);
+        }
+        return pts.join('');
+      })();
+
+      function renderTowerBg(flags) {
+        const { pOn, mOn, lOn, tOn, pLit, mLit, lLit, tLit } = flags;
+        return `
+          ${EQ_DEFS_SVG}
+          <rect x="0" y="0" width="360" height="364" fill="#070d1d"/>
+          <rect x="14" y="4" width="332" height="356" rx="8" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <!-- RF 電力発電所 -->
+          <rect x="15" y="5" width="330" height="86" fill="${pOn ? '#0c2a44' : '#0a1220'}"/>
+          <rect x="15" y="88" width="330" height="3" fill="${pLit >= 4 ? '#34d399' : (pOn ? '#38bdf8' : '#1e293b')}"/>
+          <text x="28" y="18" font-size="9.5" font-weight="900" fill="#7dd3fc">RF 電力発電所 (${pLit}/4)</text>
+          <!-- 3F 機械変圧室 -->
+          <rect x="15" y="91" width="330" height="91" fill="${mOn ? '#0d2629' : '#0a121b'}"/>
+          <rect x="15" y="179" width="330" height="3" fill="${mLit >= 5 ? '#34d399' : (mOn ? '#2dd4bf' : '#1e293b')}"/>
+          <text x="28" y="105" font-size="9.5" font-weight="900" fill="#5eead4">3F 機械変圧室 (${mLit}/5)</text>
+          <!-- 1F 法規街区 -->
+          <rect x="15" y="182" width="330" height="91" fill="${lOn ? '#0c2419' : '#08110e'}"/>
+          <line x1="14" y1="273" x2="346" y2="273" stroke="#64748b" stroke-width="3"/>
+          <text x="28" y="196" font-size="9.5" font-weight="900" fill="#6ee7b7">1F 法規・保安街区 (${lLit}/4)</text>
+          <!-- B1 理論機関室 -->
+          <rect x="15" y="274" width="330" height="85" fill="${tOn ? '#181838' : '#0c0c1f'}"/>
+          <text x="28" y="288" font-size="9.5" font-weight="900" fill="#c4b5fd">B1 理論機関室 (${tLit}/5)</text>
+          <!-- 左右ライザーダクト（幹線シャフト） -->
+          <rect x="18" y="14" width="6" height="340" rx="2" fill="#060d19" stroke="#334155" stroke-width="0.8"/>
+          <rect x="336" y="14" width="6" height="340" rx="2" fill="#060d19" stroke="#334155" stroke-width="0.8"/>
+          <line x1="21" y1="18" x2="21" y2="350" stroke="${(pOn || mOn || lOn || tOn) ? '#fde047' : '#334155'}" stroke-width="1.8" class="${(pOn || mOn) ? 'd3-ms-riser' : ''}"/>
+          <line x1="339" y1="18" x2="339" y2="350" stroke="${(lOn || tOn) ? '#34d399' : '#334155'}" stroke-width="1.6" class="${(lOn || tOn) ? 'd3-ms-riser' : ''}"/>
+          <!-- 屋上アンテナ -->
+          <line x1="180" y1="4" x2="180" y2="12" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="180" cy="4" r="2.2" fill="#fbbf24"/>
+        `;
+      }
+
+      function renderPcbBg(flags) {
+        const { pLit, mLit, lLit, tLit } = flags;
+        const busRows = [46, 136, 228, 318].map((y, i) =>
+          `<line x1="22" y1="${y}" x2="338" y2="${y}" stroke="${['#38bdf8','#2dd4bf','#4ade80','#818cf8'][i]}" stroke-opacity="0.28" stroke-width="1.5"/>`
+        ).join('');
+        return `
+          ${EQ_DEFS_SVG}
+          <defs>
+            <pattern id="d3MsPcbGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+              <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#0d3b3e" stroke-width="0.7"/>
+              <circle cx="0" cy="0" r="0.9" fill="#115e59" opacity="0.5"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="360" height="364" fill="#041315"/>
+          <rect x="0" y="0" width="360" height="364" fill="url(#d3MsPcbGrid)"/>
+          <rect x="6" y="6" width="348" height="352" rx="10" fill="none" stroke="#134e4a" stroke-width="1.4"/>
+          ${busRows}
+          <line x1="180" y1="46" x2="180" y2="318" stroke="#d97706" stroke-opacity="0.25" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <text x="14" y="18" font-size="9" font-weight="900" font-family="ui-monospace,monospace" fill="#5eead4">PWR_BUS (${pLit}/4)</text>
+          <text x="14" y="108" font-size="9" font-weight="900" font-family="ui-monospace,monospace" fill="#2dd4bf">MCH_MCU (${mLit}/5)</text>
+          <text x="14" y="200" font-size="9" font-weight="900" font-family="ui-monospace,monospace" fill="#4ade80">LAW_IO (${lLit}/4)</text>
+          <text x="14" y="290" font-size="9" font-weight="900" font-family="ui-monospace,monospace" fill="#818cf8">THY_CORE (${tLit}/5)</text>
+        `;
+      }
+
+      function renderCityBg(flags) {
+        const { pLit, mLit, lLit, tLit } = flags;
+        return `
+          ${EQ_DEFS_SVG}
+          <defs>
+            <linearGradient id="d3MsIslandOcean" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#030916"/>
+              <stop offset="100%" stop-color="#082038"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="360" height="364" fill="url(#d3MsIslandOcean)"/>
+          <!-- Stylized aerial island landmass -->
+          <path d="M 28 32 Q 110 10 198 16 Q 290 12 338 56 Q 354 128 344 218 Q 348 312 318 342 Q 220 356 122 348 Q 36 350 18 296 Q 10 212 22 128 Z"
+            fill="#0f1f2e" stroke="#1e3a5f" stroke-width="1.6"/>
+          <!-- North mountain ridge / dam -->
+          <path d="M 26 78 L 62 34 L 106 66 L 154 24 L 210 62 L 266 36 L 318 76 Z" fill="#132a3e" opacity="0.72"/>
+          <!-- Winding river + bridges -->
+          <path d="M 16 164 Q 100 148 180 168 T 346 160" fill="none" stroke="#0b3b5e" stroke-width="11" stroke-linecap="round"/>
+          <path d="M 16 164 Q 100 148 180 168 T 346 160" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="6 8"/>
+          <line x1="94" y1="150" x2="94" y2="164" stroke="#64748b" stroke-width="3"/>
+          <line x1="184" y1="160" x2="184" y2="174" stroke="#64748b" stroke-width="3"/>
+          <line x1="276" y1="161" x2="276" y2="175" stroke="#64748b" stroke-width="3"/>
+          <text x="16" y="18" font-size="9.5" font-weight="900" fill="#fde68a">🌃 停電復旧アイランド</text>
+          <text x="344" y="18" text-anchor="end" font-size="8.5" font-weight="900" fill="#93c5fd">電${pLit} 機${mLit} 法${lLit} 理${tLit}</text>
+        `;
+      }
+
+      function renderOrbitalBg(flags) {
+        const { pLit, mLit, lLit, tLit } = flags;
+        return `
+          ${EQ_DEFS_SVG}
+          <defs>
+            <radialGradient id="d3MsSunGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.88"/>
+              <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="360" height="364" fill="#050819"/>
+          ${ORBITAL_STARS}
+          <!-- 3 concentric dashed orbits -->
+          <ellipse cx="180" cy="182" rx="68" ry="62" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/>
+          <ellipse cx="180" cy="182" rx="122" ry="106" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/>
+          <ellipse cx="180" cy="182" rx="150" ry="152" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="180" cy="182" r="32" fill="url(#d3MsSunGlow)"/>
+          <text x="14" y="16" font-size="9.5" font-weight="900" fill="#fde68a">🌌 星座オービタル</text>
+          <text x="346" y="16" text-anchor="end" font-size="8.5" font-weight="900" fill="#93c5fd">電${pLit} 機${mLit} 法${lLit} 理${tLit}</text>
+        `;
+      }
+
+      // 垂直一本道「電圧エレベーター」HTML/CSSリスト（スクロール快適・360px最適）
+      function renderElevatorList() {
+        const _nt = getNextTarget();
+        const _nextTownId = _nt ? _nt.t.id : null;
+        const showFull = !!treeUi.previewFull;
+        const tiers = [
+          { subj: '理論', volt: '100V', label: '基礎理論・回路の土台', color: '#818cf8' },
+          { subj: '機械', volt: '6.6kV', label: '変圧器・回転機・制御', color: '#2dd4bf' },
+          { subj: '電力', volt: '66kV', label: '発電・送配電ネットワーク', color: '#38bdf8' },
+          { subj: '法規', volt: '500kV', label: '保安規定・接地・試験', color: '#4ade80' }
+        ];
+        const lvLabels = ['未着工', '🚧 設計', '⚡ 通電', '🌟 本運転'];
+        return `
+          <div class="d3-ms-elev">
+            ${tiers.map(tr => {
+              const list = TOWNS.filter(t => t.subj === tr.subj);
+              const litCnt = list.filter(t => getTownProgress(t).lit).length;
+              return `
+                <div class="d3-ms-elev-tier" style="border-color:${tr.color};">
+                  <span class="d3-ms-elev-volt" style="background:${tr.color};color:#020617;">${tr.volt}</span>
+                  <span style="flex:1;min-width:0;">${tr.subj}｜${tr.label}</span>
+                  <span style="font-family:ui-monospace,monospace;">${litCnt}/${list.length}</span>
+                </div>
+                <div class="d3-ms-elev-list">
+                  <div class="d3-ms-elev-spine" style="background:linear-gradient(180deg, ${tr.color}, rgba(148,163,184,0.28));"></div>
+                  ${list.map(t => {
+                    const p = getTownProgress(t);
+                    const lv = showFull ? 3 : (p.lv || 0);
+                    const pct = showFull ? 100 : (p.pct || 0);
+                    const isNext = _nextTownId === t.id;
+                    const ringCol = lv >= 3 ? '#34d399' : (lv === 2 ? '#fbbf24' : (lv === 1 ? '#38bdf8' : '#475569'));
+                    return `
+                      <div class="d3-ms-elev-row${isNext ? ' is-next' : ''}${lv >= 3 ? ' is-lv3' : ''}" data-elev-town="${t.id}">
+                        <div class="d3-ms-ring" style="--ring-col:${ringCol};--pct:${pct};">
+                          <div class="d3-ms-ring-in">${t.icon}</div>
+                        </div>
+                        <div style="flex:1;min-width:0;">
+                          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                            <span style="font-size:13px;font-weight:900;color:#f8fafc;">${esc(t.name)}</span>
+                            ${isNext ? `<span class="d3-ms-elev-badge">次のおすすめ</span>` : ''}
+                          </div>
+                          <div style="font-size:10.5px;color:#cbd5e1;font-weight:700;margin-top:2px;">
+                            ${lvLabels[lv]} ・ 成長 ${pct}% ・ 全${(t.fmIds || []).length}公式
+                          </div>
+                        </div>
+                        <div class="d3-ms-elev-actions">
+                          <button type="button" onclick="D3TREE.onTownTap('${t.id}')" class="d3-ms-btn">開く</button>
+                          <button type="button" onclick="D3TREE.openTownZoom('${t.id}')" class="d3-ms-btn is-gold">展開</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderElevatorFormulaStrip(t) {
+        const fms = (t.fmIds || []).map(getFormulaObj).filter(Boolean);
+        const f20 = getMasteredMap();
+        const selIdx = Math.max(0, Math.min(treeUi.zoomFmIdx || 0, Math.max(0, fms.length - 1)));
+        return `
+          <div class="d3-ms-elev-fms">
+            ${fms.map((fm, i) => {
+              const locked = isFmLocked(t, i);
+              const done = !!f20[fm.id];
+              const isSel = i === selIdx;
+              return `
+                <button type="button" onclick="D3TREE.selectZoomFormula(${i})"
+                  class="d3-ms-elev-fmpill${isSel ? ' is-sel' : ''}${done ? ' is-done' : ''}${locked ? ' is-locked' : ''}">
+                  ${locked ? '🔒' : (done ? '⭐' : `${i + 1}.`)} ${locked ? '？？？' : esc(fm.title)}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderWorldSvg(styleId) {
+        const style = styleId || ((window.D3PROG && D3PROG.getActiveMapStyle) ? D3PROG.getActiveMapStyle() : 'classic');
         const _nt = getNextTarget(); const _nextTownId = _nt ? _nt.t.id : null;
         const { directRoads, secondRoads, activeTowns } = getActiveSets();
         const isAll = treeUi.mode === 'all';
@@ -33029,13 +33668,19 @@
         const mOn = showFull || rowStartCnt('機械') > 0;
         const lOn = showFull || rowStartCnt('法規') > 0;
         const tOn = showFull || rowStartCnt('理論') > 0;
+        const flags = { pOn, mOn, lOn, tOn, pLit, mLit, lLit, tLit };
 
         const targetStripe = (mg.rowY >= 0) ? `
           <rect x="1.5" y="${mg.rowY + 1.5}" width="357" height="88" rx="4" fill="none" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.6" stroke-dasharray="5 3"/>
           <rect x="0" y="${mg.rowY}" width="4" height="91" fill="#fbbf24"/>
         ` : '';
 
-        const bg = `
+        let bg = '';
+        if (style === 'tower') bg = renderTowerBg(flags);
+        else if (style === 'pcb') bg = renderPcbBg(flags);
+        else if (style === 'city') bg = renderCityBg(flags);
+        else if (style === 'orbital') bg = renderOrbitalBg(flags);
+        else bg = `
           ${EQ_DEFS_SVG}
           <!-- Sleek dark engineering 4-row system diagram (360x364) with dramatic Fog-of-War build-up! -->
           <rect x="0" y="0" width="360" height="364" fill="#050b16"/>
@@ -33110,13 +33755,38 @@
           ${pOn ? `<rect x="76" y="41" width="30" height="12" rx="6" fill="#042f2e" stroke="#2dd4bf" stroke-width="0.9"/><text x="91" y="49.8" text-anchor="middle" font-size="7.5" font-weight="900" fill="#99f6e4">特高▶</text>` : ''}
         `;
 
-        // Clean default view: cross-subject roads only appear when a story/town/road is selected!
-        const roadsSvg = (!isAll && !isZoom) ? ROADS.map(r => {
+        // Helper for style-aware path geometry (Manhattan traces for PCB, curves otherwise)
+        const roadGeom = (aRaw, bRaw) => {
+          const ap = getTownPos(aRaw, style);
+          const bp = getTownPos(bRaw, style);
+          if (style === 'pcb') {
+            const midY = (ap.y + bp.y) / 2;
+            return {
+              d: `M ${ap.x} ${ap.y} L ${ap.x} ${midY} L ${bp.x} ${midY} L ${bp.x} ${bp.y}`,
+              x: (ap.x + bp.x) / 2,
+              y: midY,
+              angle: bp.x >= ap.x ? 0 : 180
+            };
+          }
+          const q = quadPoint(ap, bp, 0.5);
+          return { d: q.d, x: q.x, y: q.y, angle: q.angle };
+        };
+
+        // Orbital constellation lines visible faintly even in default view
+        const ambientConstellation = (style === 'orbital' && isAll && !isZoom)
+          ? ROADS.map(r => {
+              const a = getTown(r.from), b = getTown(r.to);
+              if (!a || !b) return '';
+              const ap = getTownPos(a, style), bp = getTownPos(b, style);
+              return `<line x1="${ap.x}" y1="${ap.y}" x2="${bp.x}" y2="${bp.y}" stroke="#60a5fa" stroke-opacity="0.22" stroke-width="0.9"/>`;
+            }).join('')
+          : '';
+
+        const roadsSvg = ambientConstellation + ((!isAll && !isZoom) ? ROADS.map(r => {
           const a = getTown(r.from);
           const b = getTown(r.to);
           if (!a || !b) return '';
-          const q = quadPoint(a, b, 0.5);
-          const qArr = quadPoint(a, b, 0.63);
+          const g = roadGeom(a, b);
           const lt = LINK_TYPE[r.type] || LINK_TYPE.morph;
           const isDir = directRoads.has(r.id);
           const isSec = secondRoads.has(r.id);
@@ -33126,25 +33796,26 @@
           if (isSec) {
             return `
               <g class="d3-map-road-hit" onclick="D3TREE.selectRoad('${r.id}')">
-                <path d="${q.d}" fill="none" stroke="transparent" stroke-width="14"/>
-                <path d="${q.d}" fill="none" stroke="${lt.color}" stroke-opacity="0.52" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+                <path d="${g.d}" fill="none" stroke="transparent" stroke-width="14"/>
+                <path d="${g.d}" fill="none" stroke="${lt.color}" stroke-opacity="0.52" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
                 <polygon points="-4,-2.6 4.5,0 -4,2.6" fill="${lt.color}" opacity="0.7"
-                  transform="translate(${qArr.x.toFixed(1)},${qArr.y.toFixed(1)}) rotate(${qArr.angle.toFixed(1)})"/>
+                  transform="translate(${g.x.toFixed(1)},${g.y.toFixed(1)}) rotate(${g.angle.toFixed(1)})"/>
               </g>
             `;
           }
           return `
             <g class="d3-map-road-hit" onclick="D3TREE.selectRoad('${r.id}')">
-              <path d="${q.d}" fill="none" stroke="transparent" stroke-width="18"/>
-              <path d="${q.d}" fill="none" stroke="${lt.color}" stroke-opacity="${isFocusRoad ? 0.45 : 0.3}" stroke-width="${isFocusRoad ? 8.5 : 6.5}" stroke-linecap="round"/>
-              <path d="${q.d}" fill="none" stroke="${lt.color}" stroke-opacity="0.98" stroke-width="${isFocusRoad ? 3.6 : 2.6}" stroke-linecap="round" class="d3-map-road-active" filter="url(#d3RoadGlow)"/>
+              <path d="${g.d}" fill="none" stroke="transparent" stroke-width="18"/>
+              <path d="${g.d}" fill="none" stroke="${lt.color}" stroke-opacity="${isFocusRoad ? 0.45 : 0.3}" stroke-width="${isFocusRoad ? 8.5 : 6.5}" stroke-linecap="round"/>
+              <path d="${g.d}" fill="none" stroke="${lt.color}" stroke-opacity="0.98" stroke-width="${isFocusRoad ? 3.6 : 2.6}" stroke-linecap="round" class="d3-map-road-active" filter="url(#d3RoadGlow)"/>
               <polygon points="-5.5,-4 6,0 -5.5,4" fill="#fef08a" stroke="#061529" stroke-width="0.9"
-                transform="translate(${qArr.x.toFixed(1)},${qArr.y.toFixed(1)}) rotate(${qArr.angle.toFixed(1)})"/>
+                transform="translate(${g.x.toFixed(1)},${g.y.toFixed(1)}) rotate(${g.angle.toFixed(1)})"/>
             </g>
           `;
-        }).join('') : '';
+        }).join('') : '');
 
         const townsSvg = TOWNS.map(t => {
+          const pos = getTownPos(t, style);
           const active = activeTowns.has(t.id);
           const isZoomTarget = isZoom && treeUi.zoomTownId === t.id;
           const isSel = (treeUi.mode === 'town' && treeUi.selectedTownId === t.id) || isZoomTarget;
@@ -33152,59 +33823,81 @@
           const rm = REGION[t.subj];
           const prog = getTownProgress(t);
           const lv = showFull ? 3 : (prog.lv || 0);
-          const isLitOrPreview = lv >= 3;
           const isMonthTarget = mg.subj === 'ALL' || mg.subj === t.subj;
-          const baseOp = lv >= 1 ? 1 : (isSel ? 0.92 : (isMonthTarget ? 0.78 : 0.42));
+          const baseOp = lv >= 1 ? 1 : (isSel ? 0.92 : (isMonthTarget ? 0.80 : 0.45));
           const op = isZoom ? (isZoomTarget ? 0 : 0.2) : ((!isAll && !active) ? 0.18 : baseOp);
           const clickAttr = isZoom ? '' : ` onclick="D3TREE.onTownTap('${t.id}')"`;
-          const pw = t.pw || 64;
+          const pw = pos.pw || 64;
           const hw = pw / 2;
           const eqCls = lv >= 3 ? 'd3-eq-built' : (lv === 2 ? 'd3-eq-lv2' : (lv === 1 ? 'd3-eq-lv1' : ((isMonthTarget || isSel) ? 'd3-eq-unbuilt' : 'd3-eq-unbuilt-far')));
           const gaugeW = pw - 8;
+          const ledCol = lv >= 3 ? '#34d399' : (lv === 2 ? '#f59e0b' : (lv === 1 ? '#38bdf8' : '#334155'));
+          const pillFs = style === 'orbital' ? '8.2' : '9.5';
+          const pillY = style === 'orbital' ? pos.y + 16 : pos.y + 19;
+          const pillH = style === 'orbital' ? 13 : 15;
+          const pillTxtY = style === 'orbital' ? pos.y + 25.5 : pos.y + 30;
+          const styleDecor =
+            style === 'pcb' ? `
+              <rect x="${pos.x - 22}" y="${pos.y - 15}" width="44" height="30" rx="4" fill="#071d20" stroke="${ledCol}" stroke-width="1.3"/>
+              <rect x="${pos.x - 25}" y="${pos.y - 9}" width="3" height="2" fill="#d97706"/>
+              <rect x="${pos.x - 25}" y="${pos.y - 1}" width="3" height="2" fill="#d97706"/>
+              <rect x="${pos.x - 25}" y="${pos.y + 7}" width="3" height="2" fill="#d97706"/>
+              <rect x="${pos.x + 22}" y="${pos.y - 9}" width="3" height="2" fill="#d97706"/>
+              <rect x="${pos.x + 22}" y="${pos.y - 1}" width="3" height="2" fill="#d97706"/>
+              <rect x="${pos.x + 22}" y="${pos.y + 7}" width="3" height="2" fill="#d97706"/>
+              <circle cx="${pos.x + 16}" cy="${pos.y - 10}" r="2.6" fill="${ledCol}"/>
+            ` : style === 'city' ? (
+              lv >= 1
+                ? `<circle cx="${pos.x}" cy="${pos.y}" r="${lv >= 3 ? 28 : 22}" fill="${lv >= 3 ? '#fde047' : '#38bdf8'}" opacity="${lv >= 3 ? 0.22 : 0.13}"/>`
+                : `<ellipse cx="${pos.x}" cy="${pos.y}" rx="28" ry="15" fill="#090d24" opacity="0.72" class="d3-ms-fog"/>`
+            ) : style === 'orbital' ? `
+              <circle cx="${pos.x}" cy="${pos.y}" r="${t.id === 't-ohm' ? 19 : 14}" fill="${lv >= 3 ? '#064e3b' : (lv === 2 ? '#451a03' : (lv === 1 ? '#0c4a6e' : '#0f172a'))}" stroke="${ledCol}" stroke-width="${lv >= 1 ? 1.8 : 1}" opacity="${lv >= 1 ? 0.95 : 0.72}"/>
+            ` : '';
           return `
             <g class="d3-map-town-pin" data-town="${t.id}" data-built="${lv >= 3 ? '1' : '0'}" data-lv="${lv}" opacity="${op}"${clickAttr}>
-              <rect x="${t.x - hw}" y="${t.y - 22}" width="${pw}" height="58" rx="8" fill="transparent"/>
-              ${isSel ? `<rect class="d3-eq-sel-box" x="${t.x - hw + 2}" y="${t.y - 20}" width="${pw - 4}" height="40" rx="8" fill="#fbbf24" fill-opacity="0.18" stroke="#fde047" stroke-width="2.2"/>` : ''}
-              ${lv === 0 ? `
-                <rect x="${t.x - 21}" y="${t.y - 16}" width="42" height="31" rx="8"
+              <rect x="${pos.x - hw}" y="${pos.y - 22}" width="${pw}" height="58" rx="8" fill="transparent"/>
+              ${isSel ? `<rect class="d3-eq-sel-box" x="${pos.x - hw + 2}" y="${pos.y - 20}" width="${pw - 4}" height="40" rx="8" fill="#fbbf24" fill-opacity="0.18" stroke="#fde047" stroke-width="2.2"/>` : ''}
+              ${styleDecor}
+              ${(style === 'classic' || style === 'tower') && lv === 0 ? `
+                <rect x="${pos.x - 21}" y="${pos.y - 16}" width="42" height="31" rx="8"
                   fill="#040a14" fill-opacity="0.78"
                   stroke="${isMonthTarget ? '#475569' : '#1e293b'}" stroke-width="1" stroke-dasharray="2.5 2.5"/>
-              ` : (lv === 1 ? `
-                <rect x="${t.x - 21}" y="${t.y - 16}" width="42" height="31" rx="6"
+              ` : ((style === 'classic' || style === 'tower') && lv === 1 ? `
+                <rect x="${pos.x - 21}" y="${pos.y - 16}" width="42" height="31" rx="6"
                   fill="rgba(14,165,233,0.07)" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="3 2"/>
               ` : '')}
-              <g class="${eqCls}" transform="translate(${t.x},${t.y})">${equipSvg(t.id)}</g>
-              ${(!isZoom && _nextTownId === t.id) ? `<g class="d3-next-mark"><rect x="${t.x - 22}" y="${t.y - 18}" width="44" height="35" rx="8" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/><path d="M ${t.x - 6} ${t.y - 30} L ${t.x + 6} ${t.y - 30} L ${t.x} ${t.y - 20} Z" fill="#fde047" stroke="#0f172a" stroke-width="0.8"/></g>` : ''}
+              <g class="${eqCls}" transform="translate(${pos.x},${pos.y})${style === 'orbital' ? ' scale(0.72)' : (style === 'pcb' ? ' scale(0.86)' : '')}">${equipSvg(t.id)}</g>
+              ${(!isZoom && _nextTownId === t.id) ? `<g class="d3-next-mark"><rect x="${pos.x - 22}" y="${pos.y - 18}" width="44" height="35" rx="8" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/><path d="M ${pos.x - 6} ${pos.y - 30} L ${pos.x + 6} ${pos.y - 30} L ${pos.x} ${pos.y - 20} Z" fill="#fde047" stroke="#0f172a" stroke-width="0.8"/></g>` : ''}
               ${lv === 0 ? `
-                <text x="${t.x}" y="${t.y + 4.5}" text-anchor="middle" font-size="13" font-weight="900"
-                  fill="${isMonthTarget ? '#64748b' : '#334155'}">?</text>
+                <text x="${pos.x}" y="${pos.y + 4.5}" text-anchor="middle" font-size="${style === 'orbital' ? '10' : '13'}" font-weight="900"
+                  fill="${isMonthTarget ? '#94a3b8' : '#475569'}">${style === 'orbital' ? '🔒' : '?'}</text>
               ` : ''}
               ${stepIdx >= 0 ? `
-                <circle cx="${t.x + 21}" cy="${t.y - 13}" r="7" fill="#fbbf24" stroke="#061529" stroke-width="1.3"/>
-                <text x="${t.x + 21}" y="${t.y - 9.5}" text-anchor="middle" font-size="9" font-weight="900" fill="#0f172a">${stepIdx + 1}</text>
+                <circle cx="${pos.x + 21}" cy="${pos.y - 13}" r="7" fill="#fbbf24" stroke="#061529" stroke-width="1.3"/>
+                <text x="${pos.x + 21}" y="${pos.y - 9.5}" text-anchor="middle" font-size="9" font-weight="900" fill="#0f172a">${stepIdx + 1}</text>
               ` : (lv >= 3 ? `
-                <circle cx="${t.x + 20}" cy="${t.y - 13}" r="6.5" fill="#10b981" stroke="#061529" stroke-width="1.3"/>
-                <text x="${t.x + 20}" y="${t.y - 9.3}" text-anchor="middle" font-size="8.2" font-weight="900" fill="#ffffff">✓</text>
+                <circle cx="${pos.x + 20}" cy="${pos.y - 13}" r="6.5" fill="#10b981" stroke="#061529" stroke-width="1.3"/>
+                <text x="${pos.x + 20}" y="${pos.y - 9.3}" text-anchor="middle" font-size="8.2" font-weight="900" fill="#ffffff">✓</text>
               ` : (lv === 2 ? `
-                <circle cx="${t.x + 20}" cy="${t.y - 13}" r="6.5" fill="#f59e0b" stroke="#061529" stroke-width="1.3"/>
-                <text x="${t.x + 20}" y="${t.y - 9.6}" text-anchor="middle" font-size="8.2" font-weight="900" fill="#0f172a">⚡</text>
+                <circle cx="${pos.x + 20}" cy="${pos.y - 13}" r="6.5" fill="#f59e0b" stroke="#061529" stroke-width="1.3"/>
+                <text x="${pos.x + 20}" y="${pos.y - 9.6}" text-anchor="middle" font-size="8.2" font-weight="900" fill="#0f172a">⚡</text>
               ` : (lv === 1 ? `
-                <circle cx="${t.x + 20}" cy="${t.y - 13}" r="6.5" fill="#0ea5e9" stroke="#061529" stroke-width="1.3"/>
-                <text x="${t.x + 20}" y="${t.y - 9.6}" text-anchor="middle" font-size="7.6" font-weight="900" fill="#ffffff">🚧</text>
+                <circle cx="${pos.x + 20}" cy="${pos.y - 13}" r="6.5" fill="#0ea5e9" stroke="#061529" stroke-width="1.3"/>
+                <text x="${pos.x + 20}" y="${pos.y - 9.6}" text-anchor="middle" font-size="7.6" font-weight="900" fill="#ffffff">🚧</text>
               ` : (!showFull && isMonthTarget ? `
-                <circle cx="${t.x + 20}" cy="${t.y - 13}" r="5.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2 1.5"/>
-                <text x="${t.x + 20}" y="${t.y - 10}" text-anchor="middle" font-size="6.8" font-weight="900" fill="#fde047">🎟</text>
+                <circle cx="${pos.x + 20}" cy="${pos.y - 13}" r="5.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2 1.5"/>
+                <text x="${pos.x + 20}" y="${pos.y - 10}" text-anchor="middle" font-size="6.8" font-weight="900" fill="#fde047">🎟</text>
               ` : ''))))}
-              <rect x="${t.x - hw}" y="${t.y + 19}" width="${pw}" height="15" rx="7.5"
-                fill="${isSel ? '#fbbf24' : (lv >= 1 ? rm.pillBg : '#070e1c')}"
+              <rect x="${pos.x - hw}" y="${pillY}" width="${pw}" height="${pillH}" rx="${style === 'pcb' ? 3 : 7.5}"
+                fill="${isSel ? '#fbbf24' : (style === 'city' ? 'rgba(4,10,24,0.88)' : (lv >= 1 ? rm.pillBg : '#070e1c'))}"
                 stroke="${isSel ? '#fef08a' : (lv >= 1 ? rm.stroke : (isMonthTarget ? '#64748b' : '#1e293b'))}"
                 stroke-dasharray="${(!isSel && lv < 3) ? '2 2.5' : 'none'}"
                 stroke-width="${isSel ? 1.4 : 1}"/>
-              <text x="${t.x}" y="${t.y + 30}" text-anchor="middle" font-size="9.5" font-weight="900"
-                fill="${isSel ? '#0f172a' : (lv >= 1 ? '#f8fafc' : (isMonthTarget ? '#94a3b8' : '#475569'))}">${esc(lv >= 1 || isMonthTarget || isSel ? t.name : '？？？')}</text>
+              <text x="${pos.x}" y="${pillTxtY}" text-anchor="middle" font-size="${pillFs}" font-weight="900"
+                fill="${isSel ? '#0f172a' : (lv >= 1 || style === 'city' ? '#f8fafc' : (isMonthTarget ? '#94a3b8' : '#475569'))}">${esc(lv >= 1 || isMonthTarget || isSel ? t.name : '？？？')}</text>
               ${(lv >= 1 && lv < 3) ? `
-                <rect x="${t.x - hw + 4}" y="${t.y + 36}" width="${gaugeW}" height="3.4" rx="1.7" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
-                <rect x="${t.x - hw + 4}" y="${t.y + 36}" width="${(gaugeW * Math.max(4, prog.pct) / 100).toFixed(1)}" height="3.4" rx="1.7" fill="${lv === 2 ? '#fbbf24' : '#38bdf8'}"/>
+                <rect x="${pos.x - hw + 4}" y="${pillY + pillH + 2}" width="${gaugeW}" height="3.2" rx="1.6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
+                <rect x="${pos.x - hw + 4}" y="${pillY + pillH + 2}" width="${(gaugeW * Math.max(4, prog.pct) / 100).toFixed(1)}" height="3.2" rx="1.6" fill="${lv === 2 ? '#fbbf24' : '#38bdf8'}"/>
               ` : ''}
             </g>
           `;
@@ -33213,15 +33906,18 @@
         let badgesSvg = '';
         if (!isAll && !isZoom) {
           const placedBoxes = [];
-          const activePinBoxes = TOWNS.filter(t => activeTowns.has(t.id)).map(t => ({
-            x1: t.x - (t.pw || 64) / 2, y1: t.y - 20, x2: t.x + (t.pw || 64) / 2, y2: t.y + 34
-          }));
+          const activePinBoxes = TOWNS.filter(t => activeTowns.has(t.id)).map(t => {
+            const p = getTownPos(t, style);
+            return { x1: p.x - (p.pw || 64) / 2, y1: p.y - 20, x2: p.x + (p.pw || 64) / 2, y2: p.y + 34 };
+          });
           const overlaps = (a, b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
 
           badgesSvg = ROADS.filter(r => directRoads.has(r.id)).map(r => {
             const a = getTown(r.from);
             const b = getTown(r.to);
             if (!a || !b) return '';
+            const ap = getTownPos(a, style);
+            const bp = getTownPos(b, style);
             const lt = LINK_TYPE[r.type] || LINK_TYPE.morph;
             const w = Math.max(66, Math.min(116, r.shortTag.length * 8.2 + 14));
             const h = 19;
@@ -33229,7 +33925,7 @@
             let best = null;
             let bestScore = Infinity;
             for (const tc of tCands) {
-              const q = quadPoint(a, b, tc);
+              const q = quadPoint(ap, bp, tc);
               const bx = Math.max(w / 2 + 4, Math.min(356 - w / 2, q.x));
               const by = Math.max(24, Math.min(342, q.y));
               const box = { x1: bx - w / 2 - 2, y1: by - h / 2 - 2, x2: bx + w / 2 + 2, y2: by + h / 2 + 2, bx, by };
@@ -33259,7 +33955,7 @@
         }
 
         return `
-          <svg id="d3-world-svg" viewBox="0 0 360 364" class="w-full h-auto block select-none" role="img" aria-label="電験三種 電気設備 全体系統図マップ">
+          <svg id="d3-world-svg" data-map-style="${style}" viewBox="0 0 360 364" class="w-full h-auto block select-none" role="img" aria-label="電験三種 電気設備 全体系統図マップ">
             ${bg}
             ${roadsSvg}
             ${townsSvg}
@@ -33827,29 +34523,31 @@
         `;
       }
 
-      function renderTownStarOverlay(t) {
+      function renderTownStarOverlay(t, styleId) {
+        const pos = getTownPos(t, styleId || 'classic');
+        const tPos = Object.assign({}, t, pos);
         const fms = (t.fmIds || []).map(getFormulaObj).filter(Boolean);
         const rm = REGION[t.subj];
-        const lay = getOverlayStarLayout(t, fms.length);
+        const lay = getOverlayStarLayout(tPos, fms.length);
         const selIdx = Math.max(0, Math.min(treeUi.zoomFmIdx || 0, Math.max(0, fms.length - 1)));
         const f20 = getMasteredMap();
         const playBurst = !!treeUi.zoomBurstPlay;
-        const txPct = (t.x / 360 * 100).toFixed(2);
-        const tyPct = (t.y / 364 * 100).toFixed(2);
-        const barPos = t.y < 91 ? 'top:auto;bottom:6px;' : 'top:6px;bottom:auto;';
+        const txPct = (pos.x / 360 * 100).toFixed(2);
+        const tyPct = (pos.y / 364 * 100).toFixed(2);
+        const barPos = pos.y < 91 ? 'top:auto;bottom:6px;' : 'top:6px;bottom:auto;';
 
         const spokesSvg = fms.map((fm, i) => {
           const pt = lay.nodes[i];
           if (!pt) return '';
           const isSel = i === selIdx;
-          const mx = (t.x + pt.x) / 2;
-          const my = (t.y + pt.y) / 2;
-          const dx = pt.x - t.x;
-          const dy = pt.y - t.y;
+          const mx = (pos.x + pt.x) / 2;
+          const my = (pos.y + pt.y) / 2;
+          const dx = pt.x - pos.x;
+          const dy = pt.y - pos.y;
           const bend = 0.06;
           const cx = mx - dy * bend;
           const cy = my + dx * bend;
-          const d = `M ${t.x} ${t.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${pt.x} ${pt.y}`;
+          const d = `M ${pos.x} ${pos.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${pt.x} ${pt.y}`;
           return `
             <path d="${d}" fill="none" stroke="${isSel ? '#fbbf24' : rm.stroke}" stroke-opacity="${isSel ? 0.45 : 0.25}" stroke-width="${isSel ? 7 : 4}" stroke-linecap="round"/>
             <path d="${d}" fill="none" stroke="${isSel ? '#fde047' : rm.stroke}" stroke-opacity="${isSel ? 1 : 0.8}" stroke-width="${isSel ? 2.6 : 1.7}" stroke-linecap="round" class="${isSel ? 'd3-map-road-active' : ''}"/>
@@ -33865,8 +34563,8 @@
           const leftPct = (pt.x / 360 * 100).toFixed(2);
           const topPct = (pt.y / 364 * 100).toFixed(2);
           const widthPct = (pt.w / 360 * 100).toFixed(2);
-          const bx = ((t.x - pt.x) * 0.85).toFixed(1);
-          const by = ((t.y - pt.y) * 0.85).toFixed(1);
+          const bx = ((pos.x - pt.x) * 0.85).toFixed(1);
+          const by = ((pos.y - pt.y) * 0.85).toFixed(1);
           const locked = isFmLocked(t, i);
           const prefix = locked ? '🔒' : (done ? (isSel ? '✓' : '⭐') : `${i + 1}.`);
           return `
@@ -34028,6 +34726,15 @@
         const f20 = getMasteredMap();
         const zoomFms = zoomTown ? (zoomTown.fmIds || []).map(getFormulaObj).filter(Boolean) : [];
         const zoomMasteredCnt = zoomTown ? zoomFms.filter(f => !!f20[f.id]).length : 0;
+        const activeStyle = (window.D3PROG && D3PROG.getActiveMapStyle) ? D3PROG.getActiveMapStyle() : 'classic';
+        const isElevator = activeStyle === 'elevator';
+        const mapStyleMeta = (window.D3PROG && D3PROG.getMapStyles)
+          ? (D3PROG.getMapStyles().find(s => s.id === activeStyle) || { id: 'classic', icon: '🗺️', short: '系統図' })
+          : { id: 'classic', icon: '🗺️', short: '系統図' };
+        const unlockedMapCount = (window.D3PROG && D3PROG.getMapStyles && D3PROG.isMapStyleUnlocked)
+          ? D3PROG.getMapStyles().filter(s => D3PROG.isMapStyleUnlocked(s.id)).length
+          : 1;
+        const styleBtnAct = unlockedMapCount >= 2 ? 'D3PROG.cycleMapStyle()' : "setTab('skins')";
 
         const mapFooterHtml = zoomTown
           ? `
@@ -34111,8 +34818,11 @@
                   </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+                  <button type="button" onclick="${styleBtnAct}" class="d3-ms-btn" title="マップデザインを切替（現在：${esc(mapStyleMeta.short)}）">
+                    ${mapStyleMeta.icon} デザイン
+                  </button>
                   <button type="button" onclick="D3TREE.togglePreviewFull()" class="d3-map-reset-btn" style="padding:4px 7px;font-size:10.5px;">
-                    ${treeUi.previewFull ? '🏗️ 進捗表示' : '👀 完成図'}
+                    ${treeUi.previewFull ? '🏗️ 進捗' : '👀 完成図'}
                   </button>
                   ${treeUi.mode !== 'all' ? `<button type="button" onclick="D3TREE.resetSelection()" class="d3-map-reset-btn" style="padding:4px 7px;font-size:10.5px;">🌐 全体</button>` : ''}
                 </div>
@@ -34121,11 +34831,15 @@
 
             ${zoomTown ? '' : renderNextGuide()}
 
-            <!-- 4-Row Real-Equipment Building Electrical System Map (Starburst expands directly on top!) -->
-            <div class="d3-map-frame d3-keep-dark">
+            <!-- 4-Row Real-Equipment Building Electrical System Map (or Vertical Elevator List) -->
+            <div class="d3-map-frame d3-keep-dark" data-map-style="${activeStyle}">
               <div class="d3-map-canvas">
-                ${renderWorldSvg()}
-                ${zoomTown ? renderTownStarOverlay(zoomTown) : ''}
+                ${isElevator
+                  ? (zoomTown
+                      ? `<div class="d3-ms-elev-zoombar"><span>${zoomTown.icon} ${esc(zoomTown.name)}（全${zoomFms.length}公式）</span><button type="button" onclick="D3TREE.exitTownZoom()" class="d3-ms-btn">✕ 一覧へ戻る</button></div>${renderElevatorFormulaStrip(zoomTown)}`
+                      : renderElevatorList())
+                  : `${renderWorldSvg(activeStyle)}${zoomTown ? renderTownStarOverlay(zoomTown, activeStyle) : ''}`
+                }
               </div>
               ${mapFooterHtml}
             </div>
