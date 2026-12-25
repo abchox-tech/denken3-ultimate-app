@@ -1695,6 +1695,81 @@
     }
     .d3-home-act-title { font-size: 13.5px; font-weight: 900; line-height: 1.25; color: #020617 !important; }
     .d3-home-act-sub { font-size: 10.5px; font-weight: 700; line-height: 1.3; opacity: 0.88; color: #0f172a !important; }
+    /* ===== マイクロ目標チップ & ワンタップ「おまかせ60秒ミックス」（オフライン対応） ===== */
+    .d3-micro-goal {
+      width: 100%;
+      max-width: 512px;
+      margin: 8px auto 0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+    }
+    .d3-micro-goal.is-info {
+      justify-content: center;
+      text-align: center;
+    }
+    .d3-micro-goal.is-ticket {
+      border-color: rgba(251, 191, 36, 0.7);
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--foreground);
+      cursor: pointer;
+    }
+    .d3-micro-goal.is-coin {
+      border-color: rgba(56, 189, 248, 0.7);
+      background: rgba(14, 165, 233, 0.16);
+      color: var(--foreground);
+      cursor: pointer;
+    }
+    .d3-micro-goal-cta {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.25);
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .d3-surprise-btn {
+      width: 100%;
+      max-width: 512px;
+      margin: 8px auto 0;
+      padding: 11px 14px;
+      border-radius: 16px;
+      border: none;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+      color: #020617 !important;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.25;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+    .d3-surprise-btn:active { transform: scale(0.98); }
+    .d3-surprise-cta {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.18);
+      color: #020617 !important;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
     .d3-unlock-card {
       max-width: 512px;
       margin: 10px auto 0;
@@ -3247,7 +3322,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/25 16:30 JST';
+    const APP_UPDATED_AT = '2026/12/25 17:00 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -15101,11 +15176,12 @@
             if (!window.GQ) return '';
             const g = GQ.getPendingGate && GQ.getPendingGate();
             if (g) {
+              const goal = (window.D3FMSTREAK && D3FMSTREAK.goal) || 2;
               return `
                 <button type="button" onclick="GQ.goGate('${g.fid}')" class="d3-ticket-banner anim-pop" style="border-color:#f59e0b;">
                   <span style="text-align:left;line-height:1.35;">
-                    🔑 次の一手：公式「${esc(g.title)}」をテスト（🔥${g.streak}/3）<br>
-                    <span style="font-size:11px;opacity:.85;">3回連続正解で Stage ${esc(g.stageId)} が開く</span>
+                    🔑 次の一手：公式「${esc(g.title)}」をテスト（🔥${g.streak}/${goal}）<br>
+                    <span style="font-size:11px;opacity:.85;">${goal}回連続正解で Stage ${esc(g.stageId)} が開く</span>
                   </span>
                   <span class="d3-ticket-banner-cta d3-keep-dark">🎯 開始 →</span>
                 </button>`;
@@ -15128,9 +15204,9 @@
 
           <!-- 2.5 マイクロ目標＆日替わりボーナス / ワンタップ「おまかせ60秒ミックス」 -->
           ${typeof renderMicroGoalChip === 'function' ? renderMicroGoalChip() : ''}
-          <button type="button" onclick="launchSurpriseMix()" class="w-full py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center justify-between cursor-pointer border-0" style="background:linear-gradient(90deg,#f59e0b,#ec4899);color:#020617;box-shadow:0 4px 12px rgba(245,158,11,0.28);">
+          <button type="button" onclick="launchSurpriseMix()" class="d3-surprise-btn">
             <span>🎲 おまかせ60秒（今日は${typeof getDailyBonusCategory === 'function' ? getDailyBonusCategory() : '理論'}2倍!）</span>
-            <span class="px-2 py-0.5 rounded-lg text-[11px]" style="background:rgba(2,6,23,0.18);">▶ すぐ遊ぶ</span>
+            <span class="d3-surprise-cta">▶ すぐ遊ぶ</span>
           </button>
 
           <!-- 3. Ultra-Simple Primary Action Dock (Always clear, extra-focused on Day 1!) -->
@@ -21406,8 +21482,8 @@
       render();
     }
 
-    // ===== 🔥 公式の習得：テストで3回連続正解 → ⭐習得（次の公式が開放） =====
-    const FM_STREAK_GOAL = 3;
+    // ===== 🔥 公式の習得：テストで2回連続正解 → ⭐習得（次の公式が開放） =====
+    const FM_STREAK_GOAL = 2;
     window.D3FMSTREAK = {
       goal: FM_STREAK_GOAL,
       get(fid) { return (store.fmStreak && store.fmStreak[fid]) || 0; },
@@ -21511,16 +21587,16 @@
         const coins = (gs && gs.coins) || 0;
         const bonusCat = getDailyBonusCategory();
         if (ul.tickets > 0) {
-          return `<button type="button" onclick="setTab('skins')" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold border border-amber-400/60 bg-amber-500/15 text-amber-200 flex items-center justify-between cursor-pointer"><span>🎟️ チケット${ul.tickets}枚で見た目ガチャが引ける！</span><span>引く →</span></button>`;
+          return `<button type="button" onclick="setTab('skins')" class="d3-micro-goal is-ticket"><span>🎟️ チケット${ul.tickets}枚で見た目ガチャが引ける！</span><span class="d3-micro-goal-cta">引く →</span></button>`;
         }
         if (coins >= 100) {
-          return `<button type="button" onclick="setTab('quest')" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold border border-cyan-400/60 bg-cyan-500/15 text-cyan-200 flex items-center justify-between cursor-pointer"><span>🪙 コイン${coins}枚！設備ガチャが引ける！</span><span>引く →</span></button>`;
+          return `<button type="button" onclick="setTab('quest')" class="d3-micro-goal is-coin"><span>🪙 コイン${coins}枚！設備ガチャが引ける！</span><span class="d3-micro-goal-cta">引く →</span></button>`;
         }
         const c = ui.comboCount || 0;
         if (c > 0 && c < 3) {
-          return `<div class="w-full py-1.5 px-3 rounded-xl text-[11.5px] font-extrabold border border-[var(--border)] bg-[var(--card)] text-center">🔥 あと <strong>${3 - c}</strong> 問連続正解で FEVER ×1.5（+15コイン）！ ｜ 🎁 今日2倍：<strong>${bonusCat}</strong></div>`;
+          return `<div class="d3-micro-goal is-info">🔥 あと <strong>${3 - c}</strong> 問連続正解で FEVER ×1.5（+15コイン）！ ｜ 🎁 今日2倍：<strong>${bonusCat}</strong></div>`;
         }
-        return `<div class="w-full py-1.5 px-3 rounded-xl text-[11.5px] font-extrabold border border-[var(--border)] bg-[var(--card)] text-center">🎁 今日のボーナス科目：<strong>${bonusCat}</strong>（XP/コイン2倍） ｜ コインあと ${Math.max(0, 100 - coins)}枚でガチャ</div>`;
+        return `<div class="d3-micro-goal is-info">🎁 今日のボーナス科目：<strong>${bonusCat}</strong>（XP/コイン2倍） ｜ コインあと ${Math.max(0, 100 - coins)}枚でガチャ</div>`;
       } catch (_) { return ''; }
     }
 
@@ -21531,7 +21607,7 @@
         const dots = window.D3FMSTREAK.dots(fid);
         if (!mastered) {
           const left = Math.max(0, FM_STREAK_GOAL - n);
-          const micro = left === 1 ? '（あと1連続で⭐習得！）' : '（3回連続正解で⭐習得）';
+          const micro = left === 1 ? '（あと1連続で⭐習得！）' : `（${FM_STREAK_GOAL}回連続正解で⭐習得）`;
           return `<div class="text-xs font-extrabold text-center py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">🔥 習得ゲージ ${dots}${micro}</div>`;
         }
         const g = window.GQ && GQ.getPendingGate ? GQ.getPendingGate() : null;
@@ -21550,7 +21626,7 @@
       ui.fmCategory = 'すべて';
       ui.fmSubTab = 'drill';
       ui.fmDrillOrder = [fid, fid, fid, fid, fid];
-      // Auto-Mix queue: Q1 drill → Q2 builder (if maskable) → Q3 calc_drill (if supported)
+      // Auto-Mix queue (2-streak): Q1 drill → Q2 builder (or calc_drill) → fallback drill
       const hasMask = Array.isArray(f.maskParts) && f.maskParts.some(p => p.mask);
       const labCfg = (typeof getFormulaLabConfigs === 'function')
         ? getFormulaLabConfigs().find(c => c.id === fid)
@@ -21559,8 +21635,7 @@
       ui.fmMixFid = fid;
       ui.fmMixQueue = [
         'drill',
-        hasMask ? 'builder' : 'drill',
-        canCalc ? 'calc_drill' : 'drill'
+        hasMask ? 'builder' : (canCalc ? 'calc_drill' : 'drill')
       ];
       ui.fmDrillIndex = 0; ui.fmDrillSelected = null; ui.fmDrillScore = 0; ui.fmDrillAnswered = 0;
       ui.fmDrillChoiceMap = {}; ui.fmDrillChoiceMap[fid] = shuffleArray([0, 1, 2, 3]);
@@ -27011,7 +27086,7 @@
       return prev ? (!!save.cleared[prev.id] && !getGateAfter(prev.id)) : true;
     }
 
-    // 🔑 公式ゲート：ステージ攻略後、その町の「最初の公式」を3回連続正解するまで次のステージは開かない
+    // 🔑 公式ゲート：ステージ攻略後、その町の「最初の公式」を2回連続正解するまで次のステージは開かない
     function getGateAfter(prevId) {
       try {
         if (!window.D3TREE || !window.D3TREE._getTowns) return null;
@@ -27765,7 +27840,7 @@
           ui.lastReward = { passed: true, stars, coins: rewardCoins, xp: rewardXp, lapMult: lapMeta.coinMult, totalStageClears: save.totalClearsByStage[st.id] };
           const nextSt = findNextStage(st);
           const _gate = nextSt ? getGateAfter(st.id) : null;
-          ui.lastUnlockedTitle = (!wasCleared && nextSt) ? (_gate ? `次のStage ${nextSt.id}は、公式「${_gate.title}」を3回連続正解で解放！` : `Stage ${nextSt.id}「${nextSt.title}」が解放された！`) : '';
+          ui.lastUnlockedTitle = (!wasCleared && nextSt) ? (_gate ? `次のStage ${nextSt.id}は、公式「${_gate.title}」を${(window.D3FMSTREAK && D3FMSTREAK.goal) || 2}回連続正解で解放！` : `Stage ${nextSt.id}「${nextSt.title}」が解放された！`) : '';
           persist();
           const ticketRes = window.D3PROG ? window.D3PROG.syncMapTickets(false) : { earned: 0, reasons: [] };
           const newUnlockPhase = window.D3PROG ? window.D3PROG.getUnlockState().phase : 4;
@@ -28504,7 +28579,7 @@
           ${pendingGate ? `
             <button type="button" onclick="GQ.goGate('${pendingGate.fid}')" class="w-full text-left p-3.5 rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-950/70 to-slate-950 anim-pop cursor-pointer" style="display:block;">
               <div class="text-[11px] font-extrabold text-amber-300">🔑 次のステージ（${esc(pendingGate.stageId)}）を開ける鍵</div>
-              <div class="text-sm font-extrabold text-white leading-snug mt-0.5">公式「${esc(pendingGate.title)}」を3回連続正解！ 🔥${pendingGate.streak}/3</div>
+              <div class="text-sm font-extrabold text-white leading-snug mt-0.5">公式「${esc(pendingGate.title)}」を${(window.D3FMSTREAK && D3FMSTREAK.goal) || 2}回連続正解！ 🔥${pendingGate.streak}/${(window.D3FMSTREAK && D3FMSTREAK.goal) || 2}</div>
               <div class="text-xs font-extrabold text-amber-200 mt-1">🎯 いますぐテスト開始 →</div>
             </button>` : ''}
           <!-- Next Mission Hero Banner -->
@@ -28678,7 +28753,7 @@
                           </div>
                           <div>
                             <div class="font-extrabold text-sm leading-snug text-white">${esc(st.title)}</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">${unlocked ? `敵：${st.enemyName}（全${st.questions.length}問）` : (tileGate ? `🔑 公式「${esc(tileGate.title)}」を3回連続正解で解放（🔥${tileGate.streak}/3）` : '前のステージをクリアで解放')}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${unlocked ? `敵：${st.enemyName}（全${st.questions.length}問）` : (tileGate ? `🔑 公式「${esc(tileGate.title)}」を${(window.D3FMSTREAK && D3FMSTREAK.goal) || 2}回連続正解で解放（🔥${tileGate.streak}/${(window.D3FMSTREAK && D3FMSTREAK.goal) || 2}）` : '前のステージをクリアで解放')}</div>
                           </div>
                           <div class="flex items-center justify-between gap-1 pt-2 border-t border-slate-800/80 text-xs">
                             <div class="flex flex-wrap items-center gap-1.5">
@@ -29026,7 +29101,7 @@
           <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
             ${nextGate ? `
               <button onclick="GQ.goGate('${nextGate.fid}')" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 font-extrabold text-sm shadow-lg btn-pulse">
-                🎯 公式「${esc(nextGate.title)}」をテスト<br/><span class="text-[11px]">3回連続正解でStage ${nextSt.id}が開く！</span>
+                🎯 公式「${esc(nextGate.title)}」をテスト<br/><span class="text-[11px]">${(window.D3FMSTREAK && D3FMSTREAK.goal) || 2}回連続正解でStage ${nextSt.id}が開く！</span>
               </button>` : r.passed && nextSt ? `
               <button onclick="GQ.openStage('${nextSt.id}')" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg">
                 ▶ 次のステージ（${nextSt.id}）へ進む！
@@ -32644,13 +32719,13 @@
           let total = 0;
           const arr = byCat[town.quizCategory] || [];
           if (town._re) arr.forEach(tx => { if (town._re.test(tx)) total++; });
-          need[town.id] = Math.min(3, total);
+          need[town.id] = Math.min(1, total);
         });
         _pastTotalCache = { len: qs.length, need };
         return need;
       }
 
-      // 🏗️ 3-level slow growth:  Lv0 未着工 → Lv1 🚧設計・着工 → Lv2 ⚡仮設通電(クエスト全制覇) → Lv3 🌟本運転MAX(+公式全習得+過去問)
+      // 🏗️ 3-level fast growth: Lv0 未着工 → Lv1 🚧設計・着工 → Lv2 ⚡仮設通電(クエスト1勝＋公式1本習得) → Lv3 🌟本運転MAX(公式半分以上・最低2本＋過去問1問)
       function buildProgressMap() {
         const gqSave = (window.GQ && typeof window.GQ._getSave === 'function') ? window.GQ._getSave() : null;
         const f20 = getMasteredMap();
@@ -32669,8 +32744,10 @@
           // FINAL(最終ボス)は最終決戦なので成長条件から除外（序盤の設備が最終戦待ちにならないように）
           const stageIds = (Array.isArray(town.stageIds) ? town.stageIds : []).filter(sid => sid !== 'FINAL');
           const stDone = gqSave ? stageIds.filter(sid => (gqSave.cleared && gqSave.cleared[sid]) || (gqSave.totalClearsByStage && gqSave.totalClearsByStage[sid] > 0)).length : 0;
+          const qNeed = Math.min(1, stageIds.length);
           const fmIds = Array.isArray(town.fmIds) ? town.fmIds : [];
           const fmDone = fmIds.filter(fid => !!f20[fid]).length;
+          const fmNeed = fmIds.length ? Math.min(fmIds.length, Math.max(2, Math.ceil(fmIds.length / 2))) : 0;
           if (stDone > 0) reasons.push(`⚔️クエスト${stDone}/${stageIds.length}`);
           if (fmDone > 0) reasons.push(`⭐公式${fmDone}/${fmIds.length}`);
           let pastCnt = 0;
@@ -32683,18 +32760,18 @@
           const pastOk = pastCnt >= pastNeed;
           let lv = 0;
           if (stDone > 0 || fmDone > 0 || pastCnt > 0) lv = 1;
-          if (stageIds.length > 0 && stDone >= stageIds.length) lv = 2;
-          if (lv >= 2 && fmDone >= fmIds.length && pastOk) lv = 3;
-          const stR = stageIds.length ? stDone / stageIds.length : 1;
-          const fmR = fmIds.length ? fmDone / fmIds.length : 1;
+          if ((qNeed === 0 || stDone >= qNeed) && (fmDone >= 1 || fmNeed === 0)) lv = 2;
+          if (lv >= 2 && fmDone >= fmNeed && pastOk) lv = 3;
+          const stR = qNeed ? Math.min(1, stDone / qNeed) : 1;
+          const fmR = fmNeed ? Math.min(1, fmDone / fmNeed) : 1;
           const paR = pastNeed ? Math.min(1, pastCnt / pastNeed) : 1;
           let pct = Math.round(100 * (0.5 * stR + 0.35 * fmR + 0.15 * paR));
           if (lv < 3 && pct >= 100) pct = 99;
           if (lv >= 3) pct = 100;
           map[town.id] = {
             lit: lv >= 3, lv, pct, reasons,
-            q: { done: stDone, total: stageIds.length },
-            f: { done: fmDone, total: fmIds.length },
+            q: { done: stDone, total: stageIds.length, need: qNeed },
+            f: { done: fmDone, total: fmIds.length, need: fmNeed },
             p: { done: pastCnt, need: pastNeed }
           };
         });
@@ -32704,7 +32781,7 @@
       let _renderProgMap = null;
       function getTownProgress(town) {
         if (_renderProgMap && _renderProgMap[town.id]) return _renderProgMap[town.id];
-        return buildProgressMap()[town.id] || { lit: false, lv: 0, pct: 0, reasons: [], q: { done: 0, total: 0 }, f: { done: 0, total: 0 }, p: { done: 0, need: 0 } };
+        return buildProgressMap()[town.id] || { lit: false, lv: 0, pct: 0, reasons: [], q: { done: 0, total: 0, need: 0 }, f: { done: 0, total: 0, need: 0 }, p: { done: 0, need: 0 } };
       }
 
       function getAllLitStats() {
@@ -33445,6 +33522,7 @@
           const pg = (window.GQ && GQ.getPendingGate) ? GQ.getPendingGate() : null;
           const gateHere = (pg && sids.includes(pg.stageId)) ? pg : null;
           const pastOk = p.p.done >= p.p.need;
+          const streakGoal = (window.D3FMSTREAK && D3FMSTREAK.goal) || 2;
           let primary = null;
           if (stageOpen) {
             primary = {
@@ -33457,14 +33535,14 @@
             primary = {
               kind: 'fm',
               label: `🎯 公式「${gateHere.title}」をテスト`,
-              sub: `3回連続正解で Stage ${gateHere.stageId} が開く（🔥${gateHere.streak}/3）`,
+              sub: `${streakGoal}回連続正解で Stage ${gateHere.stageId} が開く（🔥${gateHere.streak}/${streakGoal}）`,
               fn: `D3TREE.startDrillFor('${gateHere.fid}')`
             };
           } else if (fOpen) {
             primary = {
               kind: 'fm',
               label: `🎯 公式「${fObj.title}」をテスト`,
-              sub: `3回連続正解で⭐習得→次が開く（🔥${getStreakCount(fObj.id)}/3）`,
+              sub: `${streakGoal}回連続正解で⭐習得→次が開く（🔥${getStreakCount(fObj.id)}/${streakGoal}）`,
               fn: `D3TREE.startDrillFor('${fObj.id}')`
             };
           } else if (!pastOk) {
@@ -33491,26 +33569,29 @@
         if (!g) return `<div class="holo-panel d3-map-header-card" style="text-align:center;font-weight:900;font-size:13px;">🏆 全18設備が本運転MAX！おめでとう！</div>`;
         const { t, p, primary } = g;
         const m = LV_META[p.lv || 0];
+        const streakGoal = (window.D3FMSTREAK && D3FMSTREAK.goal) || 2;
         const st = (state, ico, label, detail, btn) => `
           <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:5px 7px;border-radius:9px;background:${state === 'go' ? 'rgba(251,191,36,0.16)' : 'rgba(148,163,184,0.10)'};border:1px solid ${state === 'go' ? '#fbbf24' : 'transparent'};opacity:${state === 'done' ? 0.6 : 1};">
             <span style="width:18px;text-align:center;">${state === 'done' ? '✅' : state === 'wait' ? '🔒' : '👉'}</span>
             <span style="flex:1;min-width:0;">${ico} ${label}<span style="display:block;font-size:10.5px;font-weight:700;opacity:0.8;">${detail}</span></span>
             ${btn || ''}
           </div>`;
-        const qDone = p.q.total > 0 && p.q.done >= p.q.total;
-        const fDone = p.f.done >= p.f.total;
+        const qNeed = p.q.need !== undefined ? p.q.need : p.q.total;
+        const fNeed = p.f.need !== undefined ? p.f.need : p.f.total;
+        const qDone = qNeed === 0 || p.q.done >= qNeed;
+        const fDone = p.f.done >= fNeed;
         const qState = qDone ? 'done' : (g.stageOpen && primary.kind === 'quest' ? 'go' : 'wait');
         const fState = fDone ? 'done' : ((g.fOpen || g.gateHere) && primary.kind === 'fm' ? 'go' : 'wait');
         const pState = g.pastOk ? 'done' : (primary.kind === 'past' ? 'go' : 'wait');
         const qDetail = g.stageOpen
           ? `次：Stage ${g.nextSid}`
-          : qDone ? '全クリア'
+          : qDone ? '条件達成'
           : g.gateHere ? `公式テスト合格で Stage ${g.nextSid} が開く`
           : '前のステージ待ち';
         const fDetail = fDone
-          ? 'すべて習得'
-          : g.fOpen ? `次：${esc(g.fObj.title)}（3回連続正解）`
-          : `🔒 クエストを進めると開放（${g.qi.done}/${g.qi.total}）`;
+          ? '条件達成'
+          : g.fOpen ? `次：${esc(g.fObj.title)}（${streakGoal}回連続正解）`
+          : `🔒 クエスト1勝で開放（${g.qi.done}/${g.qi.total}）`;
         return `
           <div class="holo-panel d3-next-guide d3-keep-dark" style="padding:10px 11px;border-radius:16px;display:flex;flex-direction:column;gap:7px;border:2px solid #fbbf24;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
@@ -33522,27 +33603,29 @@
               ${primary.sub ? `<span style="display:block;font-size:10.5px;font-weight:800;opacity:0.85;">${esc(primary.sub)}</span>` : ''}
             </button>
             <div style="display:flex;flex-direction:column;gap:4px;">
-              ${st(qState, '⚔️', `クエスト ${p.q.done}/${p.q.total}`, qDetail)}
-              ${st(fState, '⭐', `公式 ${p.f.done}/${p.f.total}`, fDetail)}
-              ${st(pState, '✍️', `過去問 ${Math.min(p.p.done, p.p.need)}/${p.p.need}`, g.pastOk ? '達成' : 'クエスト＋公式の後に本運転MAXへ', '')}
+              ${st(qState, '⚔️', `クエスト ${Math.min(p.q.done, qNeed)}/${qNeed}`, qDetail)}
+              ${st(fState, '⭐', `公式 ${Math.min(p.f.done, fNeed)}/${fNeed}`, fDetail)}
+              ${st(pState, '✍️', `過去問 ${Math.min(p.p.done, p.p.need)}/${p.p.need}`, g.pastOk ? '達成' : '1問正解で本運転MAXへ', '')}
             </div>
-            <div style="font-size:10.5px;font-weight:700;opacity:0.85;line-height:1.45;">🔁 流れ：⚔️クエストを倒す → 🎯公式テスト → ⚔️次のクエスト … で 🚧→⚡→🌟 と地図が育ちます（光る ▼ の設備が次の対象）</div>
+            <div style="font-size:10.5px;font-weight:700;opacity:0.85;line-height:1.45;">🔁 流れ：⚔️クエスト1勝 → 🎯公式${streakGoal}連続正解 → ✍️過去問1問 … で 🚧→⚡→🌟 とサクサク育ちます！</div>
           </div>`;
       }
 
       function renderTownProgressCard(t) {
         const p = getTownProgress(t);
         const m = LV_META[p.lv || 0];
+        const qNeed = p.q.need !== undefined ? p.q.need : p.q.total;
+        const fNeed = p.f.need !== undefined ? p.f.need : p.f.total;
         const row = (ico, label, done, total, ok) => `
           <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;">
             <span style="width:96px;flex-shrink:0;">${ico}${label}</span>
             <div style="flex:1;height:6px;border-radius:99px;background:rgba(148,163,184,0.28);overflow:hidden;"><div style="height:100%;width:${total ? Math.round(Math.min(1, done / total) * 100) : 100}%;background:${ok ? '#34d399' : '#38bdf8'};"></div></div>
-            <span style="width:46px;text-align:right;font-family:ui-monospace,monospace;">${done}/${total}${ok ? '✓' : ''}</span>
+            <span style="width:46px;text-align:right;font-family:ui-monospace,monospace;">${Math.min(done, total)}/${total}${ok ? '✓' : ''}</span>
           </div>`;
         const hints = [
           `🚧 クエスト1勝 か 公式を1つ「覚えた」にすると、設計図が出現します！`,
-          `⚡ この町のクエスト${p.q.total}本を全部クリアで「仮設通電」！`,
-          `🌟 公式${p.f.total}本を全部「覚えた」＋過去問${p.p.need}問正解で「本運転MAX」(+1🎟️)！`,
+          `⚡ クエスト${qNeed}勝 ＋ 公式1本習得で「仮設通電」！`,
+          `🌟 公式${fNeed}本習得 ＋ 過去問${p.p.need}問正解で「本運転MAX」(+1🎟️)！`,
           `🏆 本運転MAX！いつでも復習で腕を維持しよう`
         ];
         return `
@@ -33550,9 +33633,9 @@
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:900;">
               <span style="color:${m.color};">${m.icon} ${m.label}</span><span style="font-family:ui-monospace,monospace;">成長 ${p.pct}%</span>
             </div>
-            ${row('⚔️', 'クエスト', p.q.done, p.q.total, p.q.done >= p.q.total && p.q.total > 0)}
-            ${row('⭐', '公式を覚えた', p.f.done, p.f.total, p.f.done >= p.f.total)}
-            ${row('✍️', '過去問(正解)', Math.min(p.p.done, p.p.need), p.p.need, p.p.done >= p.p.need)}
+            ${row('⚔️', 'クエスト', p.q.done, qNeed, qNeed === 0 || p.q.done >= qNeed)}
+            ${row('⭐', '公式を覚えた', p.f.done, fNeed, p.f.done >= fNeed)}
+            ${row('✍️', '過去問(正解)', p.p.done, p.p.need, p.p.done >= p.p.need)}
             <div style="font-size:11px;line-height:1.45;color:var(--muted-foreground);font-weight:700;">${hints[p.lv || 0]}</div>
           </div>`;
       }
@@ -33580,7 +33663,10 @@
         if (f20[ids[idx]]) return null;
         const qi = fmQuestInfo(t);
         if (qi.total > 0) {
-          const quota = qi.done >= qi.total ? ids.length : Math.ceil(qi.done * ids.length / qi.total);
+          // 1勝で60%（最低3本）開放しLv3到達を保証、2勝または全勝で全公式開放
+          const quota = (qi.done >= 2 || qi.done >= qi.total)
+            ? ids.length
+            : (qi.done >= 1 ? Math.min(ids.length, Math.max(3, Math.ceil(ids.length * 0.6))) : 0);
           if (idx >= quota) return { kind: 'quest', quota, qi };
         }
         let first = ids.findIndex(id => !f20[id]);
@@ -33599,7 +33685,7 @@
       function toggleFormulaMastered(fid) {
         if (!fid || typeof store === 'undefined' || !store) return;
         if (fmLockedByFid(fid)) return;
-        if (!(store.formulaTop20Mastered && store.formulaTop20Mastered[fid])) return; // 習得はテスト(3回連続正解)のみ。ここでは取り消しだけ
+        if (!(store.formulaTop20Mastered && store.formulaTop20Mastered[fid])) return; // 習得はテスト(2回連続正解)のみ。ここでは取り消しだけ
         if (store.fmStreak) delete store.fmStreak[fid];
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
         delete store.formulaTop20Mastered[fid];
@@ -33615,6 +33701,7 @@
         const rm = REGION[t.subj];
         const f20 = getMasteredMap();
         const masteredCnt = fms.filter(f => !!f20[f.id]).length;
+        const streakGoal = (window.D3FMSTREAK && D3FMSTREAK.goal) || 2;
         return `
           <div style="display:flex;flex-direction:column;gap:6px;">
             <button type="button" onclick="D3TREE.toggleTownFormulas('${t.id}')" class="d3-town-fm-toggle">
@@ -33644,7 +33731,7 @@
                         <div style="min-width:0;flex:1;font-size:12px;font-weight:900;line-height:1.35;display:flex;align-items:center;">
                           <span class="d3-fm-ico-pill">${fmIconSvg(fm.id)}</span><span style="min-width:0;"><span style="opacity:0.75;margin-right:4px;">${idx + 1}/${fms.length}</span>${esc(fm.title)}${done ? ' <span style="color:#10b981;">⭐済</span>' : ''}</span>
                         </div>
-                        <span style="font-size:11px;font-weight:900;white-space:nowrap;">${done ? '' : '🔥' + getStreakCount(fm.id) + '/3'}</span><button type="button" onclick="D3TREE.startDrillFor('${fm.id}')" class="d3-map-mini-btn">🎯 テスト</button>
+                        <span style="font-size:11px;font-weight:900;white-space:nowrap;">${done ? '' : '🔥' + getStreakCount(fm.id) + '/' + streakGoal}</span><button type="button" onclick="D3TREE.startDrillFor('${fm.id}')" class="d3-map-mini-btn">🎯 テスト</button>
                         <button type="button" onclick="D3TREE.launchFormulaById('${fm.id}')" class="d3-map-mini-btn">📐 ラボ ▶</button>
                       </div>
                       ${nb}
@@ -33844,11 +33931,12 @@
 
         const prevIdx = fms.length > 1 ? (selIdx - 1 + fms.length) % fms.length : 0;
         const nextIdx = fms.length > 1 ? (selIdx + 1) % fms.length : 0;
+        const streakGoal = (window.D3FMSTREAK && D3FMSTREAK.goal) || 2;
         const selStreakDots = (selFm && window.D3FMSTREAK && D3FMSTREAK.dots)
           ? D3FMSTREAK.dots(selFm.id)
           : (() => {
-              const n = Math.min(3, selFm ? getStreakCount(selFm.id) : 0);
-              return '●'.repeat(n) + '○'.repeat(3 - n);
+              const n = Math.min(streakGoal, selFm ? getStreakCount(selFm.id) : 0);
+              return '●'.repeat(n) + '○'.repeat(streakGoal - n);
             })();
 
         return `
@@ -33858,7 +33946,7 @@
               ${selLockReason.kind === 'quest' ? `
               <div style="font-size:12px;line-height:1.55;color:var(--muted-foreground);font-weight:700;">⚔️ この町のクエスト（${selLockReason.qi.done}/${selLockReason.qi.total}クリア）を進めると公式が開放されます。${selLockReason.qi.nextStage ? `次は Stage ${esc(selLockReason.qi.nextStage)}！` : ''}</div>
               <button type="button" onclick="D3TREE.launchQuest('${t.id}')" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">⚔️ クエストへ出撃 ▶</button>` : `
-              <div style="font-size:12px;line-height:1.55;color:var(--muted-foreground);font-weight:700;">前の公式「${esc((fms[selIdx - 1] || {}).title || '')}」を3回連続正解で習得すると、次の公式が開放されます。順番に進めましょう！</div>
+              <div style="font-size:12px;line-height:1.55;color:var(--muted-foreground);font-weight:700;">前の公式「${esc((fms[selIdx - 1] || {}).title || '')}」を${streakGoal}回連続正解で習得すると、次の公式が開放されます。順番に進めましょう！</div>
               <button type="button" onclick="D3TREE.selectZoomFormula(${Math.max(0, selIdx - 1)})" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">◀ 前の公式へ</button>`}
             </div>
           ` : selFm ? `
@@ -33877,9 +33965,9 @@
               ${nbHtml}
 
               ${f20[selFm.id]
-                ? `<div style="display:flex;gap:6px;align-items:center;"><span style="flex:1;font-size:12px;font-weight:900;color:#10b981;">⭐ 習得済み（3回連続正解）</span><button type="button" onclick="D3TREE.toggleFormulaMastered('${selFm.id}')" class="d3-map-mini-btn">↩️ やり直す</button></div>`
+                ? `<div style="display:flex;gap:6px;align-items:center;"><span style="flex:1;font-size:12px;font-weight:900;color:#10b981;">⭐ 習得済み（${streakGoal}回連続正解）</span><button type="button" onclick="D3TREE.toggleFormulaMastered('${selFm.id}')" class="d3-map-mini-btn">↩️ やり直す</button></div>`
                 : `<div style="display:flex;flex-direction:column;gap:6px;">
-                    <div style="font-size:12px;font-weight:900;">🔥 習得ゲージ：${selStreakDots}（3回連続正解で⭐習得→次の公式が開放。間違えると0に戻る）</div>
+                    <div style="font-size:12px;font-weight:900;">🔥 習得ゲージ：${selStreakDots}（${streakGoal}回連続正解で⭐習得→次の公式が開放。間違えると0に戻る）</div>
                     <button type="button" onclick="D3TREE.startDrillFor('${selFm.id}')" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">🎯 この公式をテストする（形スピード4択）</button>
                   </div>`}
 
