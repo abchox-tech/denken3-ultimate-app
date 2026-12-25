@@ -2324,13 +2324,15 @@
        ========================================================================= */
     #app button,
     #d3-bottom-nav button,
-    #d3-calc-fab {
+    #d3-calc-fab,
+    #d3-memo-fab {
       transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
       -webkit-tap-highlight-color: transparent;
     }
     #app button:active:not(:disabled),
     #d3-bottom-nav button:active,
-    #d3-calc-fab:active {
+    #d3-calc-fab:active,
+    #d3-memo-fab:active {
       transform: translateY(2.5px) scale(0.985) !important;
     }
     html[data-theme]:not([data-theme="dark"]) #app button:is(.bg-gradient-to-r, .bg-amber-400, .bg-cyan-400, .bg-emerald-400, .bg-indigo-400, .bg-rose-400, .bg-sky-500, .bg-rose-500, .bg-emerald-500) {
@@ -3433,7 +3435,8 @@
         padding: 16px;
       }
     }
-    body:has(#d3-tree-sheet-backdrop) #d3-calc-fab {
+    body:has(#d3-tree-sheet-backdrop) #d3-calc-fab,
+    body:has(#d3-tree-sheet-backdrop) #d3-memo-fab {
       display: none !important;
     }
     .d3-sheet-head {
@@ -3579,7 +3582,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/25 21:55 JST';
+    const APP_UPDATED_AT = '2026/12/26 01:35 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -35204,6 +35207,9 @@
 
       function toggle(forceState) {
         open = typeof forceState === 'boolean' ? forceState : !open;
+        if (open && window.D3MEMO && typeof window.D3MEMO.toggle === 'function') {
+          try { window.D3MEMO.toggle(false); } catch (_) {}
+        }
         renderCalc();
       }
 
@@ -35328,6 +35334,259 @@
         toggle, pressDigit, pressOp, pressEq, pressUnary,
         insertConst, pressBack, pressC, pressAC, pressMem
       };
+    })();
+
+    // ===== ✍️ いつでも出せる「手書き計算用シート」フローティングウィジェット (window.D3MEMO) =====
+    window.D3MEMO = (function() {
+      let open = false;
+      let expanded = false;
+      let tool = 'pen'; // 'pen' | 'eraser'
+      let color = '#f8fafc';
+      let showGrid = true;
+      let strokes = []; // [{ tool, color, width, pts: [{x,y},...] }]
+      let drawing = false;
+      let curStroke = null;
+      let canvasEl = null;
+
+      const COLORS = [
+        { val: '#f8fafc', label: '白' },
+        { val: '#fde047', label: '黄' },
+        { val: '#67e8f9', label: '水色' }
+      ];
+
+      function ensureHost() {
+        let host = document.getElementById('d3-memo-host');
+        if (!host) {
+          host = document.createElement('div');
+          host.id = 'd3-memo-host';
+          document.body.appendChild(host);
+        }
+        return host;
+      }
+
+      function toggle(forceVal) {
+        open = typeof forceVal === 'boolean' ? forceVal : !open;
+        if (open && window.D3CALC && typeof window.D3CALC.toggle === 'function') {
+          try { window.D3CALC.toggle(false); } catch (_) {}
+        }
+        renderMemo();
+      }
+
+      function setTool(nextTool) {
+        tool = nextTool;
+        renderMemo();
+      }
+
+      function setColor(c) {
+        color = c;
+        tool = 'pen';
+        renderMemo();
+      }
+
+      function toggleGrid() {
+        showGrid = !showGrid;
+        redraw();
+        const btn = document.getElementById('d3-memo-grid-btn');
+        if (btn) btn.textContent = showGrid ? '方眼' : '無地';
+      }
+
+      function toggleExpand() {
+        expanded = !expanded;
+        renderMemo();
+      }
+
+      function undo() {
+        if (!strokes.length) return;
+        strokes.pop();
+        redraw();
+        const badge = document.getElementById('d3-memo-cnt');
+        if (badge) badge.textContent = strokes.length ? `${strokes.length}画` : '';
+      }
+
+      function clearAll() {
+        strokes = [];
+        redraw();
+        const badge = document.getElementById('d3-memo-cnt');
+        if (badge) badge.textContent = '';
+      }
+
+      function redraw() {
+        if (!canvasEl) return;
+        const ctx = canvasEl.getContext('2d');
+        const w = canvasEl.width;
+        const h = canvasEl.height;
+        const dpr = Math.max(1, window.devicePixelRatio || 1);
+
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        // Dark engineering notebook background
+        ctx.fillStyle = '#071020';
+        ctx.fillRect(0, 0, w, h);
+
+        if (showGrid) {
+          const step = Math.round(20 * dpr);
+          ctx.strokeStyle = 'rgba(56,189,248,0.14)';
+          ctx.lineWidth = Math.max(1, dpr * 0.6);
+          ctx.beginPath();
+          for (let x = step; x < w; x += step) {
+            ctx.moveTo(x, 0); ctx.lineTo(x, h);
+          }
+          for (let y = step; y < h; y += step) {
+            ctx.moveTo(0, y); ctx.lineTo(w, y);
+          }
+          ctx.stroke();
+        }
+
+        const cw = w / dpr;
+        const ch = h / dpr;
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (let i = 0; i < strokes.length; i++) {
+          const st = strokes[i];
+          if (!st || !st.pts || !st.pts.length) continue;
+          ctx.beginPath();
+          ctx.strokeStyle = st.tool === 'eraser' ? '#071020' : st.color;
+          ctx.lineWidth = st.width;
+          const p0 = st.pts[0];
+          ctx.moveTo(p0.x * cw, p0.y * ch);
+          if (st.pts.length === 1) {
+            ctx.lineTo(p0.x * cw + 0.1, p0.y * ch + 0.1);
+          } else {
+            for (let j = 1; j < st.pts.length; j++) {
+              ctx.lineTo(st.pts[j].x * cw, st.pts[j].y * ch);
+            }
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function bindCanvas() {
+        canvasEl = document.getElementById('d3-memo-canvas');
+        if (!canvasEl) return;
+        const rect = canvasEl.getBoundingClientRect();
+        const dpr = Math.max(1, window.devicePixelRatio || 1);
+        canvasEl.width = Math.max(1, Math.round(rect.width * dpr));
+        canvasEl.height = Math.max(1, Math.round(rect.height * dpr));
+        redraw();
+
+        const getNormPt = (e) => {
+          const r = canvasEl.getBoundingClientRect();
+          return {
+            x: Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))),
+            y: Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
+          };
+        };
+
+        canvasEl.onpointerdown = (e) => {
+          e.preventDefault();
+          try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
+          drawing = true;
+          curStroke = {
+            tool,
+            color,
+            width: tool === 'eraser' ? 18 : 2.5,
+            pts: [getNormPt(e)]
+          };
+          strokes.push(curStroke);
+          if (strokes.length > 80) strokes.shift();
+          redraw();
+        };
+        canvasEl.onpointermove = (e) => {
+          if (!drawing || !curStroke) return;
+          e.preventDefault();
+          curStroke.pts.push(getNormPt(e));
+          redraw();
+        };
+        const endStroke = () => {
+          if (!drawing) return;
+          drawing = false;
+          curStroke = null;
+          const badge = document.getElementById('d3-memo-cnt');
+          if (badge) badge.textContent = strokes.length ? `${strokes.length}画` : '';
+        };
+        canvasEl.onpointerup = endStroke;
+        canvasEl.onpointercancel = endStroke;
+        canvasEl.onpointerleave = endStroke;
+      }
+
+      function renderMemo() {
+        const host = ensureHost();
+        if (!open) {
+          canvasEl = null;
+          host.innerHTML = `
+            <button id="d3-memo-fab" type="button" onclick="D3MEMO.toggle(true)"
+              aria-label="手書き計算用シートを開く"
+              style="position:fixed;right:12px;bottom:76px;z-index:9400;display:flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#10b981);color:#020617;border:2px solid rgba(254,240,138,0.9);font-weight:900;font-size:12px;box-shadow:0 4px 0 rgba(6,78,59,0.85),0 8px 20px rgba(2,6,23,0.5);cursor:pointer;">
+              <span>✍️</span><span>メモ</span>${strokes.length ? `<span style="background:#020617;color:#fde047;padding:0 5px;border-radius:999px;font-size:10px;">●</span>` : ''}
+            </button>
+          `;
+          return;
+        }
+
+        const sheetH = expanded ? '62vh' : '38vh';
+        const tbBtn = (label, onclick, active) => `
+          <button type="button" onclick="${onclick}"
+            style="padding:4px 8px;border-radius:8px;border:1.5px solid ${active ? '#fde047' : 'rgba(148,163,184,0.35)'};background:${active ? '#fde047' : '#1e293b'};color:${active ? '#020617' : '#e2e8f0'};font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">
+            ${label}
+          </button>
+        `;
+
+        host.innerHTML = `
+          <div id="d3-memo-sheet"
+            style="position:fixed;left:0;right:0;bottom:0;z-index:9500;display:flex;justify-content:center;padding:0 8px 10px;pointer-events:none;box-sizing:border-box;">
+            <div style="pointer-events:auto;width:100%;max-width:440px;background:rgba(15,23,42,0.97);border:2px solid rgba(251,191,36,0.8);border-radius:20px;padding:8px 10px 10px;box-shadow:0 -8px 36px rgba(2,6,23,0.85);color:#f8fafc;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <div style="font-size:11.5px;font-weight:900;color:#fde047;display:flex;align-items:center;gap:5px;min-width:0;">
+                  <span>✍️ 手書き計算シート</span>
+                  <span id="d3-memo-cnt" style="font-size:10px;color:#94a3b8;font-family:ui-monospace,monospace;">${strokes.length ? `${strokes.length}画` : ''}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <button type="button" onclick="D3MEMO.toggleExpand()"
+                    style="padding:3px 8px;border-radius:8px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;font-size:11px;font-weight:800;cursor:pointer;">
+                    ${expanded ? '⤡ 縮小' : '⤢ 広げる'}
+                  </button>
+                  <button type="button" onclick="D3MEMO.toggle(false)"
+                    style="padding:3px 9px;border-radius:8px;background:#1e293b;border:1px solid #475569;color:#e2e8f0;font-size:11px;font-weight:800;cursor:pointer;">
+                    ✕ 閉じる
+                  </button>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:4px;">
+                  ${COLORS.map(c => `
+                    <button type="button" onclick="D3MEMO.setColor('${c.val}')" aria-label="${c.label}ペン"
+                      style="width:24px;height:24px;border-radius:999px;background:${c.val};border:2.5px solid ${tool === 'pen' && color === c.val ? '#f59e0b' : 'rgba(148,163,184,0.45)'};cursor:pointer;box-sizing:border-box;"></button>
+                  `).join('')}
+                  ${tbBtn('🧹 消す', "D3MEMO.setTool('eraser')", tool === 'eraser')}
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <button type="button" id="d3-memo-grid-btn" onclick="D3MEMO.toggleGrid()"
+                    style="padding:4px 8px;border-radius:8px;border:1px solid rgba(56,189,248,0.45);background:rgba(14,165,233,0.16);color:#bae6fd;font-size:11px;font-weight:800;cursor:pointer;">
+                    ${showGrid ? '方眼' : '無地'}
+                  </button>
+                  ${tbBtn('↩ 戻す', 'D3MEMO.undo()', false)}
+                  ${tbBtn('🗑️ 全消', 'D3MEMO.clearAll()', false)}
+                </div>
+              </div>
+
+              <canvas id="d3-memo-canvas"
+                style="width:100%;height:${sheetH};min-height:190px;max-height:520px;border-radius:12px;border:1.5px solid rgba(56,189,248,0.4);background:#071020;touch-action:none;display:block;cursor:crosshair;"></canvas>
+              <div style="font-size:10px;color:#94a3b8;text-align:center;">上の問題を見ながら指で計算OK・閉じても内容は残ります</div>
+            </div>
+          </div>
+        `;
+        requestAnimationFrame(bindCanvas);
+      }
+
+      setTimeout(renderMemo, 0);
+
+      return { toggle, setTool, setColor, toggleGrid, toggleExpand, undo, clearAll };
     })();
 
     render();
