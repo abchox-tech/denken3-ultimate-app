@@ -45,19 +45,6 @@
       --error: #ff2a6d;
       --glow: rgba(0, 210, 255, 0.45);
     }
-    html[data-theme="sunset"] {
-      --background: #140705;
-      --foreground: #fff3e0;
-      --card: rgba(34, 14, 10, 0.85);
-      --border: rgba(251, 146, 60, 0.38);
-      --primary: #ff6d00;
-      --primary-foreground: #ffffff;
-      --muted-foreground: #fdba74;
-      --success: #00e676;
-      --warning: #ffd600;
-      --error: #ff1744;
-      --glow: rgba(255, 109, 0, 0.45);
-    }
 
     body {
       background-color: var(--background);
@@ -207,10 +194,6 @@
       animation: floatUpXp 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes confettiFall {
-      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(340px) rotate(540deg); opacity: 0; }
-    }
     .confetti-piece {
       position: fixed;
       top: 60px;
@@ -333,12 +316,6 @@
       80% { transform: translateX(6px); }
     }
     .anim-shake { animation: gqShake 0.35s ease; }
-    @keyframes gqPop {
-      0% { transform: scale(0.88); opacity: 0; }
-      70% { transform: scale(1.03); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .anim-pop { animation: gqPop 0.25s ease forwards; }
     @keyframes floatDmg {
       0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
       40% { transform: translate(-50%, -26px) scale(1.2); opacity: 1; }
@@ -1310,13 +1287,60 @@
       filter: saturate(0.9) brightness(0.95) drop-shadow(0 0 4px rgba(251, 191, 36, 0.65));
       transition: filter 0.35s ease;
     }
-    .d3-fmgrp-wrap { display:flex; flex-direction:column; gap:6px; background:var(--card); padding:6px; border-radius:16px; border:1px solid var(--border); width:100%; }
-    .d3-fmgrp-row { display:flex; gap:6px; }
-    .d3-fmgrp-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:5px; padding:9px 4px; border-radius:12px; font-size:13px; font-weight:900; background:var(--background); color:var(--muted-foreground); border:1.5px solid var(--border); cursor:pointer; }
-    .d3-fmgrp-btn.is-on { background:linear-gradient(90deg,#22d3ee,#3b82f6); color:#020617; border-color:transparent; }
-    .d3-fmgrp-sub { flex-wrap:wrap; }
-    .d3-fmsub-btn { padding:6px 10px; border-radius:999px; font-size:11.5px; font-weight:800; background:var(--background); color:var(--foreground); border:1px solid var(--border); cursor:pointer; }
-    .d3-fmsub-btn.is-on { background:var(--primary); color:var(--primary-foreground); border-color:transparent; }
+    /* ===== 公式タブ グループ切替フィルタ（Formula Group Filter） ===== */
+    .d3-fmgrp-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+    .d3-fmgrp-row {
+      display: flex;
+      gap: 6px;
+    }
+    .d3-fmgrp-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 4px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 900;
+      background: var(--background);
+      color: var(--muted-foreground);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+    }
+    .d3-fmgrp-btn.is-on {
+      background: linear-gradient(90deg, #22d3ee, #3b82f6);
+      color: #020617;
+      border-color: transparent;
+    }
+    .d3-fmgrp-sub {
+      flex-wrap: wrap;
+    }
+    .d3-fmsub-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .d3-fmsub-btn.is-on {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: transparent;
+    }
+    /* 未開放・未習得ノード状態（本体 .d3-star-node 定義は下部の系統図セクション） */
     .d3-star-node.is-locked { opacity: 0.55; filter: grayscale(1); }
     .d3-star-node.is-unlearned:not(.is-selected) .d3-star-ico-wrap { position: relative; background: #020617; }
     .d3-star-node.is-unlearned:not(.is-selected) .d3-star-ico-wrap > * { filter: brightness(0.12) contrast(1.3); opacity: 0.5; }
@@ -2054,6 +2078,8 @@
       font-size: 16px;
       line-height: 1.1;
     }
+
+    /* ===== 4科目 系統図マップ（町・道・橋・凡例 / System Map & Legend） ===== */
     @keyframes d3TreeFlow {
       from { stroke-dashoffset: 28; }
       to { stroke-dashoffset: 0; }
@@ -2592,24 +2618,24 @@
       transform: translate(-50%, -50%);
       z-index: 7;
       border-radius: 13px;
-      padding: 5px 7px;
+      padding: 4px 6px !important;
       background: rgba(15, 23, 42, 0.94);
       border: 1.8px solid rgba(56, 189, 248, 0.72);
       color: #f8fafc;
-      text-align: center;
+      text-align: left !important;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5px;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 5px !important;
       box-shadow: 0 5px 16px rgba(0, 0, 0, 0.52);
       transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
     }
     .d3-star-node.is-compact {
-      padding: 3.5px 6px;
-      gap: 1px;
-      border-radius: 11px;
+      padding: 3px 5px !important;
+      gap: 4px !important;
+      border-radius: 10px !important;
     }
     .d3-star-node.is-burst {
       animation: d3StarBurst 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -2692,19 +2718,6 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
-    }
-    .d3-star-node {
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
-      text-align: left !important;
-      gap: 5px !important;
-      padding: 4px 6px !important;
-    }
-    .d3-star-node.is-compact {
-      padding: 3px 5px !important;
-      gap: 4px !important;
-      border-radius: 10px !important;
     }
     .d3-star-ico-wrap {
       flex-shrink: 0;
@@ -2830,33 +2843,71 @@
       overflow-wrap: anywhere;
     }
     /* ===== 🔥 Drive実測593問 出題数ランキング優先学習 (D3FREQ) ===== */
-    .d3-freq-wrap { display: flex; flex-direction: column; gap: 10px; max-width: 680px; margin: 0 auto; }
+    .d3-freq-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
     .d3-freq-hero {
       border-radius: 18px;
       background: linear-gradient(135deg, rgba(249,115,22,0.18), rgba(56,189,248,0.14));
       border: 1.5px solid rgba(251,146,60,0.5);
       padding: 12px 14px;
-      display: flex; flex-direction: column; gap: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .d3-freq-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .d3-freq-title { margin: 0; font-size: 15px; font-weight: 900; color: var(--foreground); }
+    .d3-freq-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .d3-freq-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--foreground);
+    }
     .d3-freq-badge {
-      padding: 2.5px 8px; border-radius: 999px;
-      background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.55);
-      color: #34d399; font-size: 10.5px; font-weight: 900; white-space: nowrap;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: rgba(16,185,129,0.2);
+      border: 1px solid rgba(52,211,153,0.55);
+      color: #34d399;
+      font-size: 10.5px;
+      font-weight: 900;
+      white-space: nowrap;
     }
     :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-freq-badge { color: #047857; }
-    .d3-freq-sub { margin: 0; font-size: 11.5px; color: var(--muted-foreground); line-height: 1.45; }
-    .d3-freq-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .d3-freq-sub {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--muted-foreground);
+      line-height: 1.45;
+    }
+    .d3-freq-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
     .d3-freq-tab {
-      padding: 8px 4px; border-radius: 12px;
-      background: var(--card); color: var(--foreground);
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--foreground);
       border: 1.5px solid var(--border);
-      font-size: 12px; font-weight: 900; cursor: pointer;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
     }
     .d3-freq-tab.active {
       background: linear-gradient(135deg, #0ea5e9, #3b82f6);
-      color: #ffffff; border-color: #38bdf8;
+      color: #ffffff;
+      border-color: #38bdf8;
       box-shadow: 0 3px 10px rgba(14,165,233,0.32);
     }
     .d3-freq-rec {
@@ -2864,30 +2915,60 @@
       background: var(--card);
       border: 2px solid #f59e0b;
       padding: 11px 12px;
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       box-shadow: 0 6px 16px rgba(245,158,11,0.14);
     }
     .d3-freq-rec-kicker {
-      font-size: 11px; font-weight: 900; color: #f59e0b;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 900;
+      color: #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-freq-rec-kicker { color: #b45309; }
-    .d3-freq-rec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .d3-freq-rec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .d3-freq-go {
-      flex-shrink: 0; padding: 8px 11px; border-radius: 12px; border: none;
+      flex-shrink: 0;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: none;
       background: linear-gradient(135deg, #fbbf24, #f97316);
-      color: #020617; font-size: 12px; font-weight: 900; cursor: pointer;
+      color: #020617;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
     }
     .d3-freq-go:active { transform: scale(0.96); }
     .d3-freq-modebar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      padding: 8px 11px; border-radius: 14px;
-      background: var(--card); border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
     }
     .d3-freq-allbtn {
-      padding: 7px 11px; border-radius: 10px; border: none;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: none;
       background: linear-gradient(135deg, #ef4444, #f97316);
-      color: #ffffff; font-size: 11.5px; font-weight: 900; cursor: pointer;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
       white-space: nowrap;
     }
     .d3-freq-card {
@@ -2895,44 +2976,97 @@
       background: var(--card);
       border: 1.5px solid var(--border);
       padding: 10px 12px;
-      display: flex; flex-direction: column; gap: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
     .d3-freq-card.tier-s { border-color: rgba(249,115,22,0.75); }
     .d3-freq-card.tier-a { border-color: rgba(56,189,248,0.6); }
     .d3-freq-card.tier-skip { opacity: 0.85; border-style: dashed; }
-    .d3-freq-head { display: flex; align-items: flex-start; gap: 8px; }
-    .d3-freq-rank {
-      width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 12px; font-weight: 900;
-      background: var(--background); border: 1px solid var(--border); color: var(--foreground);
+    .d3-freq-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
     }
-    .d3-freq-rank.r1 { background: #f59e0b; color: #020617; border-color: #fde047; }
-    .d3-freq-rank.r2 { background: #94a3b8; color: #020617; border-color: #e2e8f0; }
-    .d3-freq-rank.r3 { background: #c2410c; color: #ffffff; border-color: #fb923c; }
+    .d3-freq-rank {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--background);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+    .d3-freq-rank.r1 {
+      background: #f59e0b;
+      color: #020617;
+      border-color: #fde047;
+    }
+    .d3-freq-rank.r2 {
+      background: #94a3b8;
+      color: #020617;
+      border-color: #e2e8f0;
+    }
+    .d3-freq-rank.r3 {
+      background: #c2410c;
+      color: #ffffff;
+      border-color: #fb923c;
+    }
     .d3-freq-pill {
-      display: inline-block; padding: 1.5px 6px; border-radius: 6px;
-      font-size: 10px; font-weight: 900; white-space: nowrap;
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
     }
     .d3-freq-pill-s { background: #ef4444; color: #ffffff; }
     .d3-freq-pill-a { background: #0284c7; color: #ffffff; }
     .d3-freq-pill-b { background: #475569; color: #ffffff; }
     .d3-freq-pill-skip { background: #334155; color: #e2e8f0; }
-    .d3-freq-pill-bprob { background: rgba(245,158,11,0.18); color: #f59e0b; border: 1px solid rgba(245,158,11,0.5); }
+    .d3-freq-pill-bprob {
+      background: rgba(245,158,11,0.18);
+      color: #f59e0b;
+      border: 1px solid rgba(245,158,11,0.5);
+    }
     :is(html[data-theme="paper"], html[data-theme="modern"], html[data-theme="sakura"], html[data-theme="matcha"]) .d3-freq-pill-bprob { color: #b45309; }
-    .d3-freq-bar-track { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; }
+    .d3-freq-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.2);
+      overflow: hidden;
+    }
     .d3-freq-bar-fill { height: 100%; border-radius: 999px; }
     .d3-freq-tip {
-      font-size: 11px; color: var(--muted-foreground); line-height: 1.45;
-      background: var(--background); padding: 6px 9px; border-radius: 10px;
+      font-size: 11px;
+      color: var(--muted-foreground);
+      line-height: 1.45;
+      background: var(--background);
+      padding: 6px 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
     }
-    .d3-freq-btns { display: grid; grid-template-columns: 1.25fr 0.95fr 0.9fr; gap: 5px; }
+    .d3-freq-btns {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr 0.9fr;
+      gap: 5px;
+    }
     .d3-freq-btn {
-      padding: 7px 6px; border-radius: 10px;
-      background: var(--background); color: var(--foreground);
+      padding: 7px 6px;
+      border-radius: 10px;
+      background: var(--background);
+      color: var(--foreground);
       border: 1px solid var(--border);
-      font-size: 11px; font-weight: 800; cursor: pointer;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .d3-freq-btn.primary {
       background: linear-gradient(135deg, #22d3ee, #3b82f6);
@@ -2960,6 +3094,7 @@
       justify-content: center;
       padding: 0;
     }
+    /* ===== 系統図 詳細シートモーダル（レスポンシブ調整 / Tree Sheet Modal） ===== */
     @media (min-width: 640px) {
       #d3-tree-sheet-backdrop {
         align-items: center;
@@ -3059,6 +3194,8 @@
         padding: 20px;
       }
     }
+
+    /* ===== 下部ナビ アクティブ状態 / バッジ上書き & ポップアニメーション ===== */
     #d3-bottom-nav .d3-bnav-btn.active {
       background: var(--nav-active-bg);
       color: var(--nav-active-fg);
@@ -3110,7 +3247,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/24 01:00 JST';
+    const APP_UPDATED_AT = '2026/12/25 16:30 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -5229,7 +5366,7 @@
           "correctChoiceIndex": 1,
           "formula": "",
           "unitLine": "",
-          "explanation": "高圧受電設備規程では、「定期点検」は一定期間（一定期間（6ヶ月〜1年程度、年1回など）ごと）ごとに主として停電させて点検・測定・試験を行うものです。選択肢(2)の「短期間（1週間から1ヶ月）の周期で主として運転中の電気設備を目視により点検する」のは「普通点検（月次点検）」の説明であるため、(2)が不適切です。",
+          "explanation": "高圧受電設備規程では、「定期点検」は一定期間（6ヶ月〜1年程度、年1回など）ごとに主として停電させて点検・測定・試験を行うものです。選択肢(2)の「短期間（1週間から1ヶ月）の周期で主として運転中の電気設備を目視により点検する」のは「普通点検（月次点検）」の説明であるため、(2)が不適切です。",
           "attempts": 0,
           "correctCount": 0,
           "lastResult": null
@@ -13288,8 +13425,12 @@
       store.flashcards = store.flashcards.map((c) => c.id === card.id ? calcNextReview(c, rating) : c);
       recordStudyHabit('flashcards', card.category, rating >= 3);
       if (rating >= 3) {
-        ui.comboCount = (ui.comboCount || 0) + 1;
-        triggerPraiseToast('カード記憶バッチリ！知識が定着しています！', '+15 XP'); spawnCelebration('⚡ +15 XP! 記憶定着!', true);
+        const cr = applyComboReward(true, card.category);
+        if (!cr.dropMsg) {
+          const xpTag = cr.bonusXp ? '+30 XP(🎁2倍!)' : '+15 XP';
+          triggerPraiseToast('カード記憶バッチリ！知識が定着しています！', xpTag);
+          spawnCelebration(`⚡ ${xpTag}! 記憶定着!`, true);
+        }
       } else {
         if (rating === 1) {
           logMistake({
@@ -14959,9 +15100,22 @@
           ${(() => {
             if (!window.GQ) return '';
             const g = GQ.getPendingGate && GQ.getPendingGate();
-            if (g) return `<button type="button" onclick="GQ.goGate('${g.fid}')" class="d3-ticket-banner anim-pop" style="border-color:#f59e0b;"><span style="text-align:left;line-height:1.35;">🔑 次の一手：公式「${esc(g.title)}」をテスト（🔥${g.streak}/3）<br><span style="font-size:11px;opacity:.85;">3回連続正解で Stage ${esc(g.stageId)} が開く</span></span><span class="d3-ticket-banner-cta d3-keep-dark">🎯 開始 →</span></button>`;
+            if (g) {
+              return `
+                <button type="button" onclick="GQ.goGate('${g.fid}')" class="d3-ticket-banner anim-pop" style="border-color:#f59e0b;">
+                  <span style="text-align:left;line-height:1.35;">
+                    🔑 次の一手：公式「${esc(g.title)}」をテスト（🔥${g.streak}/3）<br>
+                    <span style="font-size:11px;opacity:.85;">3回連続正解で Stage ${esc(g.stageId)} が開く</span>
+                  </span>
+                  <span class="d3-ticket-banner-cta d3-keep-dark">🎯 開始 →</span>
+                </button>`;
+            }
             const sm = GQ.getSummary();
-            return `<button type="button" onclick="setTab('quest'); GQ.openStage('${sm.nextStageId}')" class="d3-ticket-banner anim-pop"><span style="text-align:left;line-height:1.35;">⚔️ 次の一手：Stage ${esc(sm.nextStageId)} に出撃</span><span class="d3-ticket-banner-cta d3-keep-dark">▶ 出撃</span></button>`;
+            return `
+              <button type="button" onclick="setTab('quest'); GQ.openStage('${sm.nextStageId}')" class="d3-ticket-banner anim-pop">
+                <span style="text-align:left;line-height:1.35;">⚔️ 次の一手：Stage ${esc(sm.nextStageId)} に出撃</span>
+                <span class="d3-ticket-banner-cta d3-keep-dark">▶ 出撃</span>
+              </button>`;
           })()}
 
           <!-- 2. Ticket Ready Banner (when Gacha Tickets > 0) -->
@@ -14971,6 +15125,13 @@
               <span class="d3-ticket-banner-cta d3-keep-dark">🎰 引く →</span>
             </button>
           ` : ''}
+
+          <!-- 2.5 マイクロ目標＆日替わりボーナス / ワンタップ「おまかせ60秒ミックス」 -->
+          ${typeof renderMicroGoalChip === 'function' ? renderMicroGoalChip() : ''}
+          <button type="button" onclick="launchSurpriseMix()" class="w-full py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center justify-between cursor-pointer border-0" style="background:linear-gradient(90deg,#f59e0b,#ec4899);color:#020617;box-shadow:0 4px 12px rgba(245,158,11,0.28);">
+            <span>🎲 おまかせ60秒（今日は${typeof getDailyBonusCategory === 'function' ? getDailyBonusCategory() : '理論'}2倍!）</span>
+            <span class="px-2 py-0.5 rounded-lg text-[11px]" style="background:rgba(2,6,23,0.18);">▶ すぐ遊ぶ</span>
+          </button>
 
           <!-- 3. Ultra-Simple Primary Action Dock (Always clear, extra-focused on Day 1!) -->
           ${ul.phase < 4 ? `
@@ -17924,7 +18085,7 @@
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">実戦過去問演習シミュレータ（本試験5択＆道場）</h1>
-                  ${ui.comboCount >= 2 ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-mono text-xs font-extrabold animate-bounce">🔥 ${ui.comboCount} COMBO!</span>` : ''}
+                  ${ui.comboCount >= 2 ? `<span class="px-2.5 py-0.5 rounded-full ${ui.comboCount >= 3 ? 'bg-amber-500 text-slate-950' : 'bg-rose-500 text-white'} font-mono text-xs font-extrabold animate-bounce">🔥 ${ui.comboCount} COMBO!${ui.comboCount >= 3 ? ' FEVER×1.5' : ''}</span>` : ''}
                 </div>
                 <p class="text-xs text-[var(--muted-foreground)] mt-0.5 font-mono">
                   電気技術者試験センター公表の電験三種公式過去問（全${store.questions.length}問・出典明記）を手書き公式＆心理ブースト道場で攻略します。
@@ -19826,16 +19987,16 @@
           denominator: '計算結果の小数点以下は「切り上げ」（＋1または＋2）',
           fullExpr: '架空電線：Ig = 1 + 切上げ(((V/3)×L − 100) ÷ 150) [A] ／ ケーブル：Ig = 1 + 切上げ(((V/3)×L\' − 1) ÷ 2) [A]（端数切上げ・最小2A）',
           maskParts: [
-            { label: 'ケーブルのみの式', text: 'Ig = 1 + 切り上げ( (' },
+            { label: '架空電線（ケーブル以外）の式', text: 'Ig = 1 + 切り上げ( (' },
             { label: '電圧項', mask: '(V ÷ 3) × L' },
             { label: ' − 100) ÷ ', text: ' − 100 ) ÷ ' },
             { label: '分母', mask: '150' },
             { label: ' )', text: ' )' }
           ],
-          symbols: 'V：公称電圧[kV]（6.6kVなら V/3 = 2.2） ／ L：架空電線（ケーブル以外）の電線延長[km] ／ L\'：ケーブルの電線延長[km]',
-          whyShape: 'B種接地抵抗 Rb ≦ 150 / Ig に使う地絡電流 Ig を求める法定式です。6.6kV高圧では「V ÷ 3 ＝ 6.6 ÷ 3 ＝ 2.2」というきれいな数字になり、分母もB種接地の原則と同じ「150」が出てきます。さらに安全側（Ig を大きく、Rb を小さく）にするため、カッコ内の計算結果の小数点以下は必ず「切り上げ」ます！',
+          symbols: 'V：公称電圧を1.1で除した電圧[kV]（6.6kVなら V = 6.0 kV、V/3 = 2.0） ／ L：架空電線（ケーブル以外）の電線延長[km] ／ L\'：ケーブルの電線延長[km]',
+          whyShape: 'B種接地抵抗 Rb ≦ 150 / Ig に使う地絡電流 Ig を求める法定式です。6.6kV高圧では「V = 6.6 ÷ 1.1 = 6.0 kV、V ÷ 3 ＝ 6.0 ÷ 3 ＝ 2.0」というきれいな数字になり、分母もB種接地の原則と同じ「150」が出てきます。さらに安全側（Ig を大きく、Rb を小さく）にするため、カッコ内の計算結果の小数点以下は必ず「切り上げ」ます！',
           trap: '⚠️ ①Vは[kV]、L・L\'は[km]で代入。小数点以下は「切り上げ」、②結果が 2 未満なら「2 A」！ ③混在時は架空項とケーブル項を足しますが、負になった項は「0」として加算します！',
-          mnemonic: '語呂：「6.6kVなら V/3 ＝ 2.2！ カッコの中は150で割って、安全のために小数点以下は必ず『切り上げ』！」',
+          mnemonic: '語呂：「6.6kVなら V = 6.0 kV なので V/3 ＝ 2.0！ カッコの中は150で割って、安全のために小数点以下は必ず『切り上げ』！」',
           drillQ: '電技解釈の1線地絡電流 Ig の計算式において、カッコ内の割り算で出た小数点以下の端数はどう処理する？',
           drillChoices: [
             'すべて「切り上げる」（例：2.1 → 3 に切り上げ）',
@@ -20587,7 +20748,7 @@
             { label: ' ／ 同軸ケーブル', text: '  ／  同軸 C = 2π ε ÷ ' },
             { label: '対数分母', mask: 'ln(b ÷ a)' }
           ],
-          symbols: 'a：導体球または内部導体の半径[m] ／ b：外部導体の内半径[m] ／ ε：誘電率[F/m]',
+          symbols: 'a：導体球または内部導体の半径[m] ／ b：外部導体の内半径[m] ／ ε：誘電率[F/m] ／ Q：単位長さ当たり電荷[C/m]（導体球は全電荷[C]）',
           whyShape: '半径 a の導体球に電荷 Q を与えると表面電位 V = Q / (4πεa) になります。静電容量 C = Q ÷ V に代入すると Q が約分されて「C = 4πεa」が一発で出てきます！',
           trap: '⚠️ 同軸ケーブルの電界 E = Q / (2πεr) は内部導体表面（r = a）で最大になります！',
           mnemonic: '語呂：「導体球の静電容量は『4πεa（よんパイ・イプシロン・エー）』！ 半径 a に比例！」',
@@ -20789,11 +20950,11 @@
           callName: '単相3線式配電方式の電圧降下・電力損失の優位性（単相2線式との比較）',
           readAloud: '平衡負荷の単相3線式は、中性線電流が 0 アンペア！ 同じ電力を送る電力損失は単相2線式の 4ぶんの1（または電線総量同じで 8ぶんの3）',
           category: '電力', cardId: 'fc-109',
-          title: '単相3線式の平衡負荷特性（中性線電流=0・損失 1/4・電圧降下 1/4）',
+          title: '単相3線式の平衡負荷特性（中性線電流=0・損失 1/4・100V端電圧降下 1/4）',
           tag: '平衡時は中性線電流 0A！',
           lhs: 'In, PL', unit: 'A, W',
           numerator: '平衡負荷の単相3線式：中性線電流 In = 0 A（行き1本＋帰り1本の200V送電と同じ！）',
-          denominator: '同じ電線太さで同じ電力を送ると：電力損失は単相2線式の「1/4」、電圧降下は「1/2」',
+          denominator: '同じ電線太さで同じ電力を送ると：電力損失は単相2線式の「1/4」、100V負荷端の電圧降下（および電圧降下率）は「1/4」（200V線間電圧降下[V]は「1/2」）',
           fullExpr: '平衡単相3線式：In = 0 A [A] ／ 1線電圧降下 ΔV = I r [V] ／ 電力損失は単相2線式の 1/4 倍！',
           maskParts: [
             { label: '平衡時の中性線', text: '平衡時：中性線電流 In = ' },
@@ -21250,6 +21411,10 @@
     window.D3FMSTREAK = {
       goal: FM_STREAK_GOAL,
       get(fid) { return (store.fmStreak && store.fmStreak[fid]) || 0; },
+      dots(fid) {
+        const n = Math.min(FM_STREAK_GOAL, this.get(fid));
+        return '●'.repeat(n) + '○'.repeat(FM_STREAK_GOAL - n);
+      },
       record(fid, ok) {
         if (!fid || typeof store === 'undefined' || !store) return;
         if (window.D3TREE && D3TREE.isFormulaLockedById && D3TREE.isFormulaLockedById(fid)) return;
@@ -21267,13 +21432,107 @@
       }
     };
 
+    // ===== 🎁 飽き防止＆毎日ちょっと嬉しいヘルパー（日替わりボーナス / コンボFEVER / おまかせ60秒 / マイクロ目標） =====
+    const D3_SUBJECTS = ['理論', '電力', '機械', '法規'];
+    function getDailyBonusCategory() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((now - start) / MS_PER_DAY);
+      return D3_SUBJECTS[Math.abs(dayOfYear) % D3_SUBJECTS.length];
+    }
+    function isDailyBonusCat(cat) {
+      return !!cat && cat === getDailyBonusCategory();
+    }
+    function grantBonusCoins(amount) {
+      try {
+        if (!window.GQ || typeof GQ._getSave !== 'function') return false;
+        const gs = GQ._getSave();
+        if (!gs) return false;
+        gs.coins = (gs.coins || 0) + amount;
+        if (typeof GQ._save === 'function') GQ._save();
+        return true;
+      } catch (_) { return false; }
+    }
+    function grantBonusTicket(amount = 1) {
+      try {
+        if (!store.mapRewards || typeof store.mapRewards !== 'object') store.mapRewards = {};
+        store.mapRewards.tickets = (store.mapRewards.tickets || 0) + amount;
+        return true;
+      } catch (_) { return false; }
+    }
+    function applyComboReward(isCorrect, category) {
+      if (!isCorrect) {
+        ui.comboCount = 0;
+        return { bonusXp: 0, fever: false, dropMsg: '' };
+      }
+      ui.comboCount = (ui.comboCount || 0) + 1;
+      const c = ui.comboCount;
+      const fever = c >= 3;
+      const catDouble = isDailyBonusCat(category);
+      let dropMsg = '';
+      if (c % 5 === 0) {
+        if (Math.random() < 0.10 && grantBonusTicket(1)) {
+          dropMsg = '🎁 ラッキードロップ！🎟️チケット+1';
+        } else {
+          const coins = 30 + Math.floor(Math.random() * 51);
+          grantBonusCoins(coins);
+          dropMsg = `🎁 ラッキードロップ！+${coins}コイン`;
+        }
+        triggerPraiseToast(`${c}連続コンボ！`, dropMsg);
+        if (typeof spawnCelebration === 'function') spawnCelebration(dropMsg, true);
+        if (window.D3HAPTIC && D3HAPTIC.success) D3HAPTIC.success();
+      } else if (c % 3 === 0) {
+        grantBonusCoins(15);
+        dropMsg = '⚡ FEVER ×1.5！+15コイン';
+        triggerPraiseToast(`${c}連続コンボ達成！`, dropMsg);
+        if (typeof spawnCelebration === 'function') spawnCelebration('⚡ FEVER ×1.5! +15🪙', true);
+        if (window.D3HAPTIC && D3HAPTIC.success) D3HAPTIC.success();
+      }
+      return { bonusXp: catDouble ? 15 : 0, fever, dropMsg };
+    }
+    function launchSurpriseMix() {
+      const bonusCat = getDailyBonusCategory();
+      const pick = Math.floor(Math.random() * 4);
+      if (pick === 0 && window.GQ && GQ.openTimeAttack) { setTab('quest'); GQ.openTimeAttack(); return; }
+      if (pick === 1 && window.GQ && GQ.openDungeon) { setTab('quest'); GQ.openDungeon(bonusCat); return; }
+      if (pick === 2 && typeof launchPastExamDojo === 'function') { launchPastExamDojo(5, bonusCat, 'lv1', 'test'); return; }
+      if (typeof startFormulaCalcDrill === 'function') {
+        ui.tab = 'study';
+        ui.studyMode = 'formulas';
+        startFormulaCalcDrill(bonusCat);
+        return;
+      }
+      setTab('quest');
+    }
+    function renderMicroGoalChip() {
+      try {
+        const ul = window.D3PROG ? window.D3PROG.getUnlockState() : { tickets: 0 };
+        const gs = window.GQ && GQ._getSave ? GQ._getSave() : null;
+        const coins = (gs && gs.coins) || 0;
+        const bonusCat = getDailyBonusCategory();
+        if (ul.tickets > 0) {
+          return `<button type="button" onclick="setTab('skins')" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold border border-amber-400/60 bg-amber-500/15 text-amber-200 flex items-center justify-between cursor-pointer"><span>🎟️ チケット${ul.tickets}枚で見た目ガチャが引ける！</span><span>引く →</span></button>`;
+        }
+        if (coins >= 100) {
+          return `<button type="button" onclick="setTab('quest')" class="w-full py-2 px-3 rounded-xl text-xs font-extrabold border border-cyan-400/60 bg-cyan-500/15 text-cyan-200 flex items-center justify-between cursor-pointer"><span>🪙 コイン${coins}枚！設備ガチャが引ける！</span><span>引く →</span></button>`;
+        }
+        const c = ui.comboCount || 0;
+        if (c > 0 && c < 3) {
+          return `<div class="w-full py-1.5 px-3 rounded-xl text-[11.5px] font-extrabold border border-[var(--border)] bg-[var(--card)] text-center">🔥 あと <strong>${3 - c}</strong> 問連続正解で FEVER ×1.5（+15コイン）！ ｜ 🎁 今日2倍：<strong>${bonusCat}</strong></div>`;
+        }
+        return `<div class="w-full py-1.5 px-3 rounded-xl text-[11.5px] font-extrabold border border-[var(--border)] bg-[var(--card)] text-center">🎁 今日のボーナス科目：<strong>${bonusCat}</strong>（XP/コイン2倍） ｜ コインあと ${Math.max(0, 100 - coins)}枚でガチャ</div>`;
+      } catch (_) { return ''; }
+    }
+
     window.D3FMSTREAK.nextActionHtml = function (fid) {
       try {
         const n = window.D3FMSTREAK.get(fid);
         const mastered = !!(store.formulaTop20Mastered && store.formulaTop20Mastered[fid]);
-        const dots = '●'.repeat(Math.min(3, n)) + '○'.repeat(3 - Math.min(3, n));
+        const dots = window.D3FMSTREAK.dots(fid);
         if (!mastered) {
-          return `<div class="text-xs font-extrabold text-center py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">🔥 習得ゲージ ${mastered ? '' : dots}（3回連続正解で⭐習得）</div>`;
+          const left = Math.max(0, FM_STREAK_GOAL - n);
+          const micro = left === 1 ? '（あと1連続で⭐習得！）' : '（3回連続正解で⭐習得）';
+          return `<div class="text-xs font-extrabold text-center py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">🔥 習得ゲージ ${dots}${micro}</div>`;
         }
         const g = window.GQ && GQ.getPendingGate ? GQ.getPendingGate() : null;
         const opened = window.GQ ? GQ.getSummary() : null;
@@ -21291,6 +21550,18 @@
       ui.fmCategory = 'すべて';
       ui.fmSubTab = 'drill';
       ui.fmDrillOrder = [fid, fid, fid, fid, fid];
+      // Auto-Mix queue: Q1 drill → Q2 builder (if maskable) → Q3 calc_drill (if supported)
+      const hasMask = Array.isArray(f.maskParts) && f.maskParts.some(p => p.mask);
+      const labCfg = (typeof getFormulaLabConfigs === 'function')
+        ? getFormulaLabConfigs().find(c => c.id === fid)
+        : null;
+      const canCalc = labCfg && typeof isCalcDrillSupported === 'function' && isCalcDrillSupported(labCfg);
+      ui.fmMixFid = fid;
+      ui.fmMixQueue = [
+        'drill',
+        hasMask ? 'builder' : 'drill',
+        canCalc ? 'calc_drill' : 'drill'
+      ];
       ui.fmDrillIndex = 0; ui.fmDrillSelected = null; ui.fmDrillScore = 0; ui.fmDrillAnswered = 0;
       ui.fmDrillChoiceMap = {}; ui.fmDrillChoiceMap[fid] = shuffleArray([0, 1, 2, 3]);
       render();
@@ -21300,6 +21571,8 @@
     function startFormulaDrill(category = ui.fmCategory || 'すべて') {
       ui.fmCategory = category;
       ui.fmSubTab = 'drill';
+      ui.fmMixFid = null;
+      ui.fmMixQueue = null;
       const list = getFormulaCatalog().filter((f) => category === 'すべて' || f.category === category);
       ui.fmDrillOrder = shuffleArray(list.map((f) => f.id));
       ui.fmDrillIndex = 0;
@@ -21318,13 +21591,23 @@
       if (ui.fmDrillSelected !== null) return;
       ui.fmDrillSelected = origIdx;
       ui.fmDrillAnswered = (ui.fmDrillAnswered || 0) + 1;
-      try { const _o = ui.fmDrillOrder || []; window.D3FMSTREAK.record(_o[(ui.fmDrillIndex || 0) % (_o.length || 1)], origIdx === 0); } catch (_) {}
+      let curCat = '';
+      try {
+        const order = ui.fmDrillOrder || [];
+        const curFid = order[(ui.fmDrillIndex || 0) % (order.length || 1)];
+        const fObj = getFormulaCatalog().find(x => x.id === curFid);
+        curCat = (fObj && fObj.category) || '';
+        window.D3FMSTREAK.record(curFid, origIdx === 0);
+      } catch (_) {}
+      const cr = applyComboReward(origIdx === 0, curCat);
       if (origIdx === 0) {
         ui.fmDrillScore = (ui.fmDrillScore || 0) + 1;
-        ui.comboCount = (ui.comboCount || 0) + 1;
-        triggerPraiseToast('公式の形ピタリ正解！本番でも迷いません！', '+35 XP'); spawnCelebration('🎯 公式マスター! +35 XP!', true);
+        if (!cr.dropMsg) {
+          const xpTag = cr.bonusXp ? '+70 XP(🎁2倍!)' : '+35 XP';
+          triggerPraiseToast('公式の形ピタリ正解！本番でも迷いません！', xpTag);
+          spawnCelebration(`🎯 公式マスター! ${xpTag}!`, true);
+        }
       } else {
-        ui.comboCount = 0;
         triggerPraiseToast('ここで分母・分子を整理できたのが大きな収穫！', '+10 XP');
       }
       recordActivity();
@@ -21333,8 +21616,28 @@
     }
 
     function nextFormulaDrill() {
-      ui.fmDrillIndex = (ui.fmDrillIndex || 0) + 1;
-      try { const _o = ui.fmDrillOrder || []; const _id = _o[ui.fmDrillIndex % (_o.length || 1)]; if (_id && ui.fmDrillChoiceMap) ui.fmDrillChoiceMap[_id] = shuffleArray([0, 1, 2, 3]); } catch (_) {}
+      const nextIdx = (ui.fmDrillIndex || 0) + 1;
+      if (ui.fmMixFid && Array.isArray(ui.fmMixQueue)) {
+        const nextMode = ui.fmMixQueue[nextIdx % ui.fmMixQueue.length];
+        if (nextMode === 'builder' && typeof startFormulaBuilder === 'function') {
+          ui.fmDrillIndex = nextIdx;
+          ui.fmDrillSelected = null;
+          startFormulaBuilder('すべて');
+          return;
+        }
+        if (nextMode === 'calc_drill' && typeof startFormulaCalcDrill === 'function') {
+          ui.fmDrillIndex = nextIdx;
+          ui.fmDrillSelected = null;
+          startFormulaCalcDrill('すべて', ui.fmMixFid);
+          return;
+        }
+      }
+      ui.fmDrillIndex = nextIdx;
+      try {
+        const order = ui.fmDrillOrder || [];
+        const curId = order[ui.fmDrillIndex % (order.length || 1)];
+        if (curId && ui.fmDrillChoiceMap) ui.fmDrillChoiceMap[curId] = shuffleArray([0, 1, 2, 3]);
+      } catch (_) {}
       ui.fmDrillSelected = null;
       render();
     }
@@ -22431,17 +22734,17 @@
         {
           id: 'fm-36', category: '法規', icon: '⚖️', title: '高圧電路の1線地絡電流 Ig（端数切り上げ）',
           formula: '架空電線：Ig = 1 + 切上げ(((V/3)L−100)÷150) [A]（最小2A） ／ ケーブル：Ig = 1 + 切上げ(((V/3)L\'−1)÷2) [A]',
-          tip: '6.6kVなら V/3 = 2.2！カッコ内の割り算で出た小数点以下は四捨五入ではなく必ず「切り上げ」て安全側にします。',
+          tip: '6.6kVなら V = 6.6 ÷ 1.1 = 6.0 kV（V/3 = 2.0）！カッコ内の割り算で出た小数点以下は四捨五入ではなく必ず「切り上げ」て安全側にします。',
           controls: [
-            { key: 'l', label: '高圧架空電線（ケーブル以外）の電線延長 L (V=6.6kV)', min: 20, max: 400, step: 10, unit: 'km', def: 120 }
+            { key: 'l', label: '高圧架空電線（ケーブル以外）の電線延長 L (公称6.6kV→V=6.0kV)', min: 20, max: 400, step: 10, unit: 'km', def: 120 }
           ],
           compute: (v) => {
-            const raw = ((6.6 / 3) * v.l - 100) / 150;
+            const raw = (((6.6 / 1.1) / 3) * v.l - 100) / 150;
             const ceilVal = Math.ceil(raw);
             const Ig = Math.max(2, 1 + ceilVal);
             return {
               mainLabel: '法定 1線地絡電流 Ig（切り上げ後）', mainVal: Ig, mainUnit: 'A',
-              subLabel: `カッコ内の生計算値 (2.2L−100)÷150`, subVal: `${raw.toFixed(2)} → 切り上げ ${ceilVal}`,
+              subLabel: `カッコ内の生計算値 (2.0L−100)÷150`, subVal: `${raw.toFixed(2)} → 切り上げ ${ceilVal}`,
               barPct: Math.min(100, Math.round((Ig / 8) * 100)),
               status: `この Ig=${Ig}A なら B種接地抵抗(原則)は ${(150 / Ig).toFixed(1)} Ω 以下！`,
               highlight: true
@@ -23407,6 +23710,8 @@
 
     function isCalcDrillSupported(cfg) {
       if (!cfg || !Array.isArray(cfg.controls) || !cfg.controls.length || typeof cfg.compute !== 'function') return false;
+      // 2進数文字列出力(fm-72)および入力値をそのまま返す判定系(fm-75, fm-76)は計算4択から除外
+      if (['fm-72', 'fm-75', 'fm-76'].includes(cfg.id)) return false;
       try {
         const vals = {};
         cfg.controls.forEach(c => { vals[c.key] = c.def; });
@@ -25764,10 +26069,21 @@
             </div>
             <div class="d3-fmgrp-wrap">
               <div class="d3-fmgrp-row">
-                ${fmGroups.map(g => `<button type="button" onclick="ui.fmSubTab='${g.items[0].id}'; ${g.items[0].act ? g.items[0].act : 'render();'}" class="d3-fmgrp-btn ${g.id === curGrp.id ? 'is-on' : ''}"><span style="font-size:17px;">${g.ico}</span><span>${g.label}</span></button>`).join('')}
+                ${fmGroups.map(g => `
+                  <button type="button"
+                    onclick="ui.fmSubTab='${g.items[0].id}'; ${g.items[0].act ? g.items[0].act : 'render();'}"
+                    class="d3-fmgrp-btn ${g.id === curGrp.id ? 'is-on' : ''}">
+                    <span style="font-size:17px;">${g.ico}</span>
+                    <span>${g.label}</span>
+                  </button>`).join('')}
               </div>
               <div class="d3-fmgrp-row d3-fmgrp-sub">
-                ${curGrp.items.map(it => `<button type="button" onclick="${it.act || `ui.fmSubTab='${it.id}'; render();`}" class="d3-fmsub-btn ${subTab === it.id ? 'is-on' : ''}">${it.label}</button>`).join('')}
+                ${curGrp.items.map(it => `
+                  <button type="button"
+                    onclick="${it.act || `ui.fmSubTab='${it.id}'; render();`}"
+                    class="d3-fmsub-btn ${subTab === it.id ? 'is-on' : ''}">
+                    ${it.label}
+                  </button>`).join('')}
               </div>
             </div>
           </div>
@@ -26026,7 +26342,7 @@
         questions: [
           { q: '50 Hz・4極の三相誘導電動機が滑り 5% で運転中の回転速度 N は何 min⁻¹ か？', choices: ['1,425 min⁻¹', '1,500 min⁻¹', '1,710 min⁻¹', '1,450 min⁻¹'], ans: 0, exp: 'Ns = 120×50÷4 = 1500 min⁻¹。N = 1500×(1−0.05) = 1,425 min⁻¹！' },
           { q: '滑り s = 0.04、二次入力 P₂ = 20 kW の誘導電動機の二次銅損 Pc₂ と機械的出力 Pm は？', choices: ['Pc₂ = 0.8 kW、Pm = 19.2 kW', 'Pc₂ = 19.2 kW、Pm = 0.8 kW', 'Pc₂ = 0.4 kW、Pm = 19.6 kW', 'Pc₂ = 1.0 kW、Pm = 19.0 kW'], ans: 0, exp: '黄金比 1 : s : (1−s) より、Pc₂ = 0.04×20 = 0.8 kW、Pm = 19.2 kW！' },
-          { q: 'かご形誘導電動機の「Y-Δ始動法」では、直入れ始動に比べ始動電流・始動トルクは何倍？', choices: ['ともに 1/3 倍', 'ともに 1/√3 倍', '電流 1/3 倍、トルク 1/√3 倍', 'ともに 3 倍'], ans: 0, exp: '相電圧 1/√3 倍の2乗で、始動電流・始動トルクともに 1/3 倍！' },
+          { q: 'かご形誘導電動機の「Y-Δ始動法」では、直入れ始動に比べ始動電流・始動トルクは何倍？', choices: ['ともに 1/3 倍', 'ともに 1/√3 倍', '電流 1/3 倍、トルク 1/√3 倍', 'ともに 3 倍'], ans: 0, exp: '相電圧が 1/√3 倍になるため、始動トルクは (1/√3)² = 1/3 倍、始動線電流は相電流 1/√3 倍と Y/Δ の比 1/√3 倍で 1/3 倍！' },
           { q: '同期電動機の界磁電流を「過励磁」にしたときの力率と、%Zs = 80% の短絡比 K は？', choices: ['進み力率 ／ K = 1.25', '遅れ力率 ／ K = 0.80', '進み力率 ／ K = 0.80', '遅れ力率 ／ K = 1.25'], ans: 0, exp: '電動機は「カ・ス（過励磁＝進み）」！ K = 100 ÷ 80 = 1.25！' }
         ]
       },
@@ -26079,7 +26395,7 @@
         id: '4-2', area: 4, num: 14, title: '絶縁・離隔・風圧・支線', enemyName: 'ストーム・インシュレータ', enemyIcon: '🌪️', isBoss: false,
         briefing: [
           { f: '低圧絶縁抵抗：対地150[V]以下 0.1[MΩ] ／ 300[V]以下 0.2[MΩ] ／ 300[V]超 0.4[MΩ]', u: '絶縁抵抗[MΩ] ／ 対地・使用電圧[V] ／ 試験電圧[V] ／ 試験時間[分]', note: '6,600V高圧の絶縁耐力試験：最大使用 6,900V × 1.5 ＝ 10,350V（10分間）！' },
-          { f: '低圧・高圧架空電線の地上高：道路 6[m]・一般 5[m]（鉄道 5.5[m]）', u: '地上高さ[m]（低圧引込線は道路5m・一般4m）', note: '低圧も高圧も道路6m・一般5m！（道路5m・一般4mは低圧架空「引込線」の基準）' },
+          { f: '低圧・高圧架空電線の地上高：道路 6[m]・一般 5[m]（鉄道 6.5[m]）', u: '地上高さ[m]（低圧引込線は道路5m・一般4m）', note: '低圧も高圧も道路6m・一般5m！（道路5m・一般4mは低圧架空「引込線」の基準）' },
           { f: '支線安全率 1.5以上(4.31[kN]) ／ 乙種風圧[N/m]=((外径[mm]+12[mm])÷1000)×490[Pa] ／ T[kN]=Th[kN]÷sinθ', u: '安全率[無次元] ／ 張力・許容荷重[kN] ／ 外径・氷厚[mm] ／ 風圧[Pa] ／ 角度 θ[°]', note: '支線張力 T = Th ÷ sinθ！' }
         ],
         questions: [
@@ -26130,7 +26446,7 @@
           { q: '【電力】%Z = 5% の変圧器二次側で三相短絡が起きたとき、短絡電流 Is は定格電流 In の何倍か？', choices: ['20 倍', '5 倍', '50 倍', '10 倍'], ans: 0, exp: 'Is = (100 ÷ %Z) × In = (100 ÷ 5) × In = 20 倍！' },
           { q: '【機械】60 Hz・4極の三相誘導電動機の同期速度 Ns は何 min⁻¹ か？', choices: ['1,800 min⁻¹', '1,500 min⁻¹', '3,600 min⁻¹', '1,200 min⁻¹'], ans: 0, exp: 'Ns = 120 × 60 ÷ 4 = 1,800 min⁻¹！' },
           { q: '【機械】ステファン・ボルツマンの法則で、絶対温度 T が 2倍 になると熱放射は何倍になる？', choices: ['16 倍', '8 倍', '4 倍', '2 倍'], ans: 0, exp: '絶対温度 T の 4乗（T⁴）に比例するため 2⁴ = 16 倍！' },
-          { q: '【法規】定格出力100kW、鉄損1kW、銅損2kWの変圧器を1日10時間だけ定格運転するときの1日の全鉄損は？', choices: ['24 kW·h', '10 kW·h', '14 kW·h', '48 kW·h'], ans: 0, exp: '全日効率の鉄損は無負荷時間も含め必ず 24時間分（1×24 = 24 kWh）！' },
+          { q: '【機械】定格出力100kW、鉄損1kW、銅損2kWの変圧器を1日10時間だけ定格運転するときの1日の全鉄損は？', choices: ['24 kW·h', '10 kW·h', '14 kW·h', '48 kW·h'], ans: 0, exp: '全日効率の鉄損は無負荷時間も含め必ず 24時間分（1×24 = 24 kWh）！' },
           { q: '【法規】第三種電気主任技術者（電験三種）が保安監督できる事業用電気工作物の電圧範囲は？', choices: ['50,000 V 未満', '170,000 V 未満', '7,000 V 以下', '制限なし'], ans: 0, exp: '5万V未満・発電所は5,000kW未満！ 完全制覇おめでとうございます！！' }
         ]
       }
@@ -26138,7 +26454,7 @@
 
     // ===== 🏛️ 第2章「過去問ライト編」40ステージ（本試験226問・難問除外＆全問4択ライト対応） =====
     const PAST_FB_CHOICES_MAP = {"q-146":["0","1","10","∞"],"q-80":["ナトリウム・硫黄（NAS）","レドックスフロー","ニッケル・カドミウム","ニッケル・水素"],"q-93":["61","59","63","45"],"q-120":["ネガワット","デマンドレスポンス","ベースロード","インバランス"],"q-127":["ゼーベック","ペルチェ","トムソン","ホール"],"q-78":["クロスボンド","両端","片端","直接"],"q-94":["ステップ","負荷","位相","進み"],"q-43":["大地に通ずる","遮断器へ流れる","電源へ戻る","中性点に集まる"],"q-63":["T（テスラ）","H（ヘンリー）","Wb（ウェーバ）","G（ガウス）"],"q-82":["ネットワークプロテクタ","自動電圧調整器（SVR）","限流リアクトル","柱上気中開閉器（PAS）"],"q-158":["2乗","1乗","平方根","逆数"],"q-44":["1.2","0.6","0.8","1.5"],"q-62":["1/480","1/240","1/360","1/120"],"q-36":["不平衡","低減","協調","段"],"q-11":["残留磁束","漏れ磁束","主磁束","交差磁束"],"q-116":["供給予備力","設備利用率","需給調整力","瞬動負荷率"],"q-30":["アクセプタ","ドナー","キャリア","ホッピング"],"q-81":["ねん架","多導体化","相回転","ループ化"],"q-38":["ユニバーサル","ヒステリシス","リラクタンス","ブラシレスDC"],"q-12":["10","20","5","30"],"q-74":["地絡方向","地絡過電圧","過電流","比率差動"],"q-40":["円筒","突極","かご","巻線"],"q-115":["混触","誘導","短絡","地絡"],"q-10":["アーチ","重力","ロックフィル","中空重力"],"q-98":["希土類","フェライト","アルニコ","電磁"],"q-118":["600","300","750","7000"],"q-32":["1/6","1/2","1/3","1/4"],"q-152":["調整池式","貯水池式","流込式","揚水式"],"q-95":["1.5","5.0","0.5","3.0"],"q-164":["500","100","1000","2000"],"q-31":["等価内部抵抗","開放端電圧","短絡電流","合成コンダクタンス"],"q-97":["逆","順","ゲート","保持"],"q-119":["2000","1000","500","5000"],"q-58":["3","0.6","1.5","6"],"q-35":["真空度","過熱度","乾き度","給水温度"],"q-101":["単独","並行","逆潮流","無負荷"],"q-163":["24","12","48","72"],"q-16":["8","4","2","16"],"q-76":["質量欠損","核分裂連鎖","減速比","中性子捕獲"],"q-37":["出力","電流","電荷","体積"],"q-42":["3000","600","6600","7000"],"q-77":["非同期","同期","並列","直列"],"q-24":["V/f","I/f","V×f","P/f"],"q-117":["非接地式電路","直接接地式電路","抵抗接地式電路","消弧リアクトル接地式電路"],"q-61":["7.08","3.54","1.77","14.2"],"q-113":["電子計算機","保護継電器","遮断装置","計量装置"],"q-75":["SVR","LRT","SVC","PAS"],"q-29":["9","3","6","27"],"q-59":["逆方向","順方向","交流","高周波"],"q-33":["86.6","57.7","70.7","50.0"],"q-100":["1/3","1/√3","1/2","√3"],"q-41":["需要率","負荷率","不等率","設備利用率"],"q-79":["1.3","1.21","1.69","0.77"],"q-96":["スリップリング（滑動環）","整流子（コンミュテータ）","かご形短絡環","界磁鉄心"],"q-112":["不等率","需要率","負荷率","力率"],"q-60":["140","150","125","120"],"q-99":["16/9（約 1.78）","9/16（約 0.56）","4/3（約 1.33）","3/4（約 0.75）"],"q-28":["1.25","1.5","1.1","0.92"],"q-9":["400","450","330","300"],"q-34":["100","10","√3","1000"],"q-114":["500","100","300","150"],"q-137":["s","1/s","s²","1 + s"],"q-39":["173.2","200.0","141.4","115.5"],"q-20":["8","4","2","16"],"q-151":["分路リアクトル（ShR）","進相コンデンサ（SC）","限流リアクトル（CLR）","直列コンデンサ"]};
-    const PAST_LIGHT_STAGE_SPECS = [{"id":"P1-1","area":11,"num":18,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"静電気・単位と直流基礎","enemyName":"クーロン・スライム","enemyIcon":"⚡","isBoss":false,"qids":["q-63","q-177","q-31","q-166","q-146","q-61"],"briefing":[{"f":"V[V] = W[J] ÷ Q[C] ／ 1[W] = 1[J/s] ／ B[T] = Φ[Wb] ÷ S[m²]","u":"基本SI組立単位と物理量の定義","note":"記号と単位の1対1対応を整理！"},{"f":"並列 R[Ω] = (R₁×R₂)÷(R₁+R₂) ／ テブナン I[A] = V₀ ÷ (R₀+RL)","u":"R：抵抗[Ω] ／ I：電流[A] ／ V₀：開放電圧[V]","note":"最大電力条件は RL = R₀（等価内部抵抗）！"},{"f":"F[N] = (Q₁Q₂)÷(4πεr²) ／ E[V/m] = V÷d ／ 導体内部 E = 0","u":"E：電界[V/m] ／ V：電位[V] ／ ε：誘電率[F/m]","note":"静電界中の導体内部は電界0・等電位！"}]},{"id":"P1-2","area":11,"num":19,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"電界・導体と磁気基礎","enemyName":"ガウス・ナイト","enemyIcon":"🧲","isBoss":false,"qids":["q-13","q-169","q-170","q-171","q-174","q-239"],"briefing":[{"f":"F[N] = (Q₁Q₂)÷(4πεr²) ／ E[V/m] = V÷d ／ 導体内部 E = 0","u":"E：電界[V/m] ／ V：電位[V] ／ ε：誘電率[F/m]","note":"静電界中の導体内部は電界0・等電位！"},{"f":"H[A/m] = I÷(2πr) ／ B[T] = μH ／ F[N] = B I ℓ","u":"H：磁界[A/m] ／ B：磁束密度[T] ／ F：電磁力[N]","note":"同方向電流は引力、反対方向は斥力！"}]},{"id":"P1-3","area":11,"num":20,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"磁気・電磁誘導コア","enemyName":"ファラデー・ドローン","enemyIcon":"🌀","isBoss":false,"qids":["q-51","q-54","q-29","q-58","q-173","q-176"],"briefing":[{"f":"H[A/m] = I÷(2πr) ／ B[T] = μH ／ F[N] = B I ℓ","u":"H：磁界[A/m] ／ B：磁束密度[T] ／ F：電磁力[N]","note":"同方向電流は引力、反対方向は斥力！"},{"f":"e[V] = N×(ΔΦ÷Δt) ／ L[H] = NΦ÷I ／ W[J] = ½ L I²","u":"e：誘導起電力[V] ／ L：インダクタンス[H] ／ W：磁気エネルギー[J]","note":"磁気エネルギーは電流 I の2乗に比例！"},{"f":"XL = 2πfL ／ XC = 1÷(2πfC) ／ Z = √(R² + (XL−XC)²)","u":"XL, XC, Z：リアクタンス・インピーダンス[Ω]","note":"直列共振 f₀ = 1÷(2π√LC) で Z最小・力率1！"}]},{"id":"P1-4","area":11,"num":21,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"交流・半導体・オペアンプ","enemyName":"ダイオード・ウィザード","enemyIcon":"💎","isBoss":false,"qids":["q-240","q-175","q-30","q-59","q-178","q-45"],"briefing":[{"f":"P[W] = √3 V[V] I[A] cosθ ／ Δ→Y変換：RY = RΔ ÷ 3","u":"V：線間電圧[V] ／ I：線電流[A] ／ cosθ：力率","note":"Y結線は電圧√3倍、Δ結線は電流√3倍！"},{"f":"RL時定数 τ[s] = L÷R ／ RC時定数 τ[s] = C×R","u":"τ：時定数[s] ／ 定常直流：C開放・L短絡","note":"直流定常ではコンデンサ開放・コイル短絡！"},{"f":"p形半導体(正孔多)＝アクセプタ(3価) ／ n形(電子多)＝ドナー(5価)","u":"ツェナーダイオード：逆方向降伏電圧で定電圧","note":"p=Positive(3価B), n=Negative(5価P)！"}]},{"id":"P1-5","area":11,"num":22,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"【中ボス】電子・熱電・計測総決算","enemyName":"オーム・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-180","q-46","q-127","q-121","q-233"],"briefing":[{"f":"運動エネルギー ½ m v² = e V ／ 電界の力 F = e E","u":"e：素電荷[C] ／ V：加速電圧[V]","note":"電子のエネルギーは eV で加速される！"},{"f":"温度差→起電力：ゼーベック効果 ／ 電流→吸発熱：ペルチェ効果","u":"熱電対・電子冷却素子の原理","note":"「ゼーベックで発電、ペルチェで冷却」！"},{"f":"分流器 Rs = ra÷(m−1) ／ 倍率器 Rm = (m−1)×rv","u":"直列接続は許容電流の小側、並列接続は許容電圧の小側が上限","note":"可動コイル形は直流平均値、可動鉄片形は実効値！"}]},{"id":"P1-6","area":11,"num":23,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"コンデンサ・静電エネルギー","enemyName":"キャパシタ・ゴーレム","enemyIcon":"🔋","isBoss":false,"qids":["q-125","q-172","q-16","q-32","q-142"],"briefing":[{"f":"並列 R[Ω] = (R₁×R₂)÷(R₁+R₂) ／ テブナン I[A] = V₀ ÷ (R₀+RL)","u":"R：抵抗[Ω] ／ I：電流[A] ／ V₀：開放電圧[V]","note":"最大電力条件は RL = R₀（等価内部抵抗）！"},{"f":"F[N] = (Q₁Q₂)÷(4πεr²) ／ E[V/m] = V÷d ／ 導体内部 E = 0","u":"E：電界[V/m] ／ V：電位[V] ／ ε：誘電率[F/m]","note":"静電界中の導体内部は電界0・等電位！"},{"f":"C[F] = εS÷d ／ Q[C] = C×V ／ W[J] = ½ C V² = Q²÷(2C)","u":"C：静電容量[F] ／ Q：電荷[C] ／ W：静電エネルギー[J]","note":"電源接続ならV一定、切離しならQ一定！"}]},{"id":"P1-7","area":11,"num":24,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"コンデンサ応用と磁気","enemyName":"磁束・ワイバーン","enemyIcon":"🌊","isBoss":false,"qids":["q-144","q-50","q-57","q-124","q-52"],"briefing":[{"f":"C[F] = εS÷d ／ Q[C] = C×V ／ W[J] = ½ C V² = Q²÷(2C)","u":"C：静電容量[F] ／ Q：電荷[C] ／ W：静電エネルギー[J]","note":"電源接続ならV一定、切離しならQ一定！"},{"f":"H[A/m] = I÷(2πr) ／ B[T] = μH ／ F[N] = B I ℓ","u":"H：磁界[A/m] ／ B：磁束密度[T] ／ F：電磁力[N]","note":"同方向電流は引力、反対方向は斥力！"}]},{"id":"P1-8","area":11,"num":25,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"交流波形とRLC回路","enemyName":"リアクタンス・メイジ","enemyIcon":"🔮","isBoss":false,"qids":["q-62","q-55","q-122","q-145","q-15"],"briefing":[{"f":"i = √2 I sin(2πf t) ／ 平均値 = (2/π)Im ／ 実効値 = Im÷√2","u":"f：周波数[Hz] ／ T = 1/f：周期[s] ／ ω = 2πf[rad/s]","note":"ω = 2πf から周波数 f と周期 T を即計算！"},{"f":"XL = 2πfL ／ XC = 1÷(2πfC) ／ Z = √(R² + (XL−XC)²)","u":"XL, XC, Z：リアクタンス・インピーダンス[Ω]","note":"直列共振 f₀ = 1÷(2π√LC) で Z最小・力率1！"}]},{"id":"P1-9","area":11,"num":26,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"半導体・オペアンプ・電子応用","enemyName":"トランジスタ・センチネル","enemyIcon":"🎛️","isBoss":false,"qids":["q-53","q-123","q-179","q-143","q-49"],"briefing":[{"f":"XL = 2πfL ／ XC = 1÷(2πfC) ／ Z = √(R² + (XL−XC)²)","u":"XL, XC, Z：リアクタンス・インピーダンス[Ω]","note":"直列共振 f₀ = 1÷(2π√LC) で Z最小・力率1！"},{"f":"p形半導体(正孔多)＝アクセプタ(3価) ／ n形(電子多)＝ドナー(5価)","u":"ツェナーダイオード：逆方向降伏電圧で定電圧","note":"p=Positive(3価B), n=Negative(5価P)！"},{"f":"反転増幅 Av = −(R₂÷R₁) ／ 非反転 Av = 1 + (R₂÷R₁)","u":"Av：電圧増幅率[倍] ／ FETは電圧制御・高入力抵抗","note":"オペアンプのバーチャルショート V+ = V−！"}]},{"id":"P1-10","area":11,"num":27,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"【BOSS】電気計測・理論過去問ロード","enemyName":"マックスウェル・ドラゴン","enemyIcon":"👑","isBoss":true,"qids":["q-60","q-9","q-165","q-47","q-48"],"briefing":[{"f":"分流器 Rs = ra÷(m−1) ／ 倍率器 Rm = (m−1)×rv","u":"直列接続は許容電流の小側、並列接続は許容電圧の小側が上限","note":"可動コイル形は直流平均値、可動鉄片形は実効値！"}]},{"id":"P2-1","area":12,"num":28,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"水力・火力・原子力発電","enemyName":"タービン・ゴーレム","enemyIcon":"🌋","isBoss":false,"qids":["q-10","q-152","q-35","q-64","q-76","q-19","q-80"],"briefing":[{"f":"水力 P[kW] = 9.8×Q[m³/s]×H[m]×η ／ 揚水 Pm = 9.8QH÷η","u":"Q：流量[m³/s] ／ H：有効落差[m] ／ η：総合効率","note":"ペルトン(高落差)・フランシス(中)・カプラン(低)！"},{"f":"熱効率 η = (3600×P[kW]) ÷ (B[kg/h]×H[kJ/kg])","u":"復水器で真空度を高め、コンバインドサイクルで効率50〜60%！","note":"節炭器(給水)・過熱器(蒸気)・空気予熱器の順！"},{"f":"質量欠損エネルギー E[J] = Δm[kg] × c[m/s]²","u":"軽水炉(BWR/PWR)の減速材・冷却材は軽水","note":"PWRは蒸気発生器あり、BWRは原子炉内で直接沸騰！"}]},{"id":"P2-2","area":12,"num":29,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"再エネ・蓄電池と変電所","enemyName":"GIS・ガーディアン","enemyIcon":"🏭","isBoss":false,"qids":["q-183","q-66","q-148","q-150","q-241","q-74"],"briefing":[{"f":"NAS電池(高密度・高温作動) ／ 風力出力 P ∝ 風速 v³","u":"太陽光・風力・蓄電池の系統特性","note":"風力発電の出力は風速の3乗に比例！"},{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"},{"f":"非接地配電線の地絡選択遮断：地絡方向継電器（DGR）＋ZCT","u":"変圧器主保護：比率差動継電器","note":"DGRは零相電圧と零相電流の位相から事故回線を特定！"}]},{"id":"P2-3","area":12,"num":30,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"雷保護・中性点接地と架空送電","enemyName":"アレスター・ナイト","enemyIcon":"⚡","isBoss":false,"qids":["q-131","q-190","q-36","q-81","q-128","q-68"],"briefing":[{"f":"酸化亜鉛(ZnO)避雷器：雷サージ時のみ低抵抗→大地へ放電","u":"架空地線・埋設地線・不平衡絶縁で雷害防止","note":"続流を瞬時に遮断できるのがZnO避雷器の強み！"},{"f":"直接接地(1線地絡電圧上昇小・地絡電流大) ⇔ 非接地(地絡電流小)","u":"消弧リアクトル接地は並列共振で地絡電流を極小化","note":"電圧階級ごとの中性点接地方式の特徴を整理！"},{"f":"コロナ対策：太線・多導体化 ／ ねん架：各相L・Cの平衡","u":"送電電力 P = (Vs Vr ÷ X) sinδ","note":"電圧を上げると送電損失 PL ∝ 1/V² で激減！"}]},{"id":"P2-4","area":12,"num":31,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"たるみ・ケーブル・直流送電","enemyName":"コロナ・ワイバーン","enemyIcon":"🗼","isBoss":false,"qids":["q-20","q-187","q-188","q-78","q-77","q-151"],"briefing":[{"f":"たるみ D[m] = W S²÷(8T) ／ 実長 L[m] = S + 8D²÷(3S)","u":"S：径間[m] ／ W：単位荷重[N/m] ／ T：水平張力[N]","note":"たるみは径間 S の2乗に比例、張力 T に反比例！"},{"f":"フェランチ効果抑制：分路リアクトル(ShR) ／ シース損低減：クロスボンド","u":"誘電体損 Wd = ω C V² tanδ","note":"CVケーブルは低誘電損・保守容易で主力！"},{"f":"直流送電：表皮効果・充電電流なし ／ 異周波数間の非同期連系OK","u":"同実効値なら最大電圧 1/√2 で絶縁低減","note":"長距離海底ケーブルや50Hz/60Hz連系で大活躍！"}]},{"id":"P2-5","area":12,"num":32,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"【中ボス】配電SVR・%Z・変圧器","enemyName":"高圧送電・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-79","q-75","q-82","q-34","q-192","q-33"],"briefing":[{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"},{"f":"配電線電圧調整：自動電圧調整器(SVR) ／ スポットNW：ネットワークプロテクタ","u":"逆潮流による電圧上昇はSVRや進み力率制御で抑制","note":"単相3線式は中性線断線で軽負荷側の電圧が異常上昇！"},{"f":"短絡電流 Is[A] = (100÷%Z)×In ／ 短絡容量 Ps = (100÷%Z)×Pn","u":"%Zの換算：%Z₂ = %Z₁ × (P₂ ÷ P₁)","note":"%Zが小さいほど短絡電流は大きくなる！"}]},{"id":"P2-6","area":12,"num":33,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"水力・火力・原子力の応用","enemyName":"コンバインド・ドレイク","enemyIcon":"🔥","isBoss":false,"qids":["q-184","q-3","q-185","q-4","q-182"],"briefing":[{"f":"水力 P[kW] = 9.8×Q[m³/s]×H[m]×η ／ 揚水 Pm = 9.8QH÷η","u":"Q：流量[m³/s] ／ H：有効落差[m] ／ η：総合効率","note":"ペルトン(高落差)・フランシス(中)・カプラン(低)！"},{"f":"熱効率 η = (3600×P[kW]) ÷ (B[kg/h]×H[kJ/kg])","u":"復水器で真空度を高め、コンバインドサイクルで効率50〜60%！","note":"節炭器(給水)・過熱器(蒸気)・空気予熱器の順！"},{"f":"質量欠損エネルギー E[J] = Δm[kg] × c[m/s]²","u":"軽水炉(BWR/PWR)の減速材・冷却材は軽水","note":"PWRは蒸気発生器あり、BWRは原子炉内で直接沸騰！"}]},{"id":"P2-7","area":12,"num":34,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"変電・雷対策・送電線の応用","enemyName":"サージ・ファントム","enemyIcon":"🕸️","isBoss":false,"qids":["q-17","q-234","q-72","q-243","q-69"],"briefing":[{"f":"NAS電池(高密度・高温作動) ／ 風力出力 P ∝ 風速 v³","u":"太陽光・風力・蓄電池の系統特性","note":"風力発電の出力は風速の3乗に比例！"},{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"},{"f":"酸化亜鉛(ZnO)避雷器：雷サージ時のみ低抵抗→大地へ放電","u":"架空地線・埋設地線・不平衡絶縁で雷害防止","note":"続流を瞬時に遮断できるのがZnO避雷器の強み！"}]},{"id":"P2-8","area":12,"num":35,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"地中ケーブルと電線路応用","enemyName":"フェランチ・ゴーレム","enemyIcon":"📉","isBoss":false,"qids":["q-71","q-147","q-149","q-189","q-129"],"briefing":[{"f":"たるみ D[m] = W S²÷(8T) ／ 実長 L[m] = S + 8D²÷(3S)","u":"S：径間[m] ／ W：単位荷重[N/m] ／ T：水平張力[N]","note":"たるみは径間 S の2乗に比例、張力 T に反比例！"},{"f":"フェランチ効果抑制：分路リアクトル(ShR) ／ シース損低減：クロスボンド","u":"誘電体損 Wd = ω C V² tanδ","note":"CVケーブルは低誘電損・保守容易で主力！"},{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"}]},{"id":"P2-9","area":12,"num":36,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"電圧降下・力率改善・配電SVR","enemyName":"リアクトル・ビースト","enemyIcon":"💥","isBoss":false,"qids":["q-194","q-196","q-67","q-70","q-193"],"briefing":[{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"},{"f":"配電線電圧調整：自動電圧調整器(SVR) ／ スポットNW：ネットワークプロテクタ","u":"逆潮流による電圧上昇はSVRや進み力率制御で抑制","note":"単相3線式は中性線断線で軽負荷側の電圧が異常上昇！"}]},{"id":"P2-10","area":12,"num":37,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"【BOSS】%Z短絡・電力過去問ロード","enemyName":"50万V・オーバーロード","enemyIcon":"👑","isBoss":true,"qids":["q-198","q-247","q-130","q-191","q-242"],"briefing":[{"f":"短絡電流 Is[A] = (100÷%Z)×In ／ 短絡容量 Ps = (100÷%Z)×Pn","u":"%Zの換算：%Z₂ = %Z₁ × (P₂ ÷ P₁)","note":"%Zが小さいほど短絡電流は大きくなる！"},{"f":"絶縁油(鉱油・シリコーン油)とSF₆ガスの絶縁・冷却特性","u":"絶縁階級と耐熱温度区分","note":"劣化診断には油中ガス分析・誘電正接tanδ測定！"},{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"}]},{"id":"P3-1","area":13,"num":38,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"直流機・変圧器の基礎","enemyName":"トランス・スライム","enemyIcon":"🔌","isBoss":false,"qids":["q-158","q-38","q-11","q-6","q-99","q-84","q-39"],"briefing":[{"f":"直巻電動機：磁気未飽和で Φ ∝ I ⇒ トルク T ∝ I²（無負荷暴走！）","u":"大始動トルクだが無負荷運転は厳禁","note":"ユニバーサルモータは直巻構造＋積層鉄心でAC/DC両用！"},{"f":"逆起電力 E = V − IaRa ／ 回転数 N ∝ (V − IaRa) ÷ Φ","u":"分巻発電機の自己励磁確立には「残留磁束」が不可欠！","note":"界磁磁束 Φ を弱めると回転数 N は上昇！"},{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"}]},{"id":"P3-2","area":13,"num":39,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"変圧器結線と誘導機の基礎","enemyName":"ローター・ナイト","enemyIcon":"⚙️","isBoss":false,"qids":["q-95","q-83","q-137","q-206","q-100","q-24","q-96"],"briefing":[{"f":"V₁/V₂ = N₁/N₂ = I₂/I₁ ／ V結線出力 Pv = √3 P₁（利用率 86.6%）","u":"電圧変動率 ε = p cosθ + q sinθ","note":"V結線は出力比 57.7%(1/√3)、利用率 86.6%(√3/2)！"},{"f":"同期速度 Ns = 120f ÷ p ／ 回転速度 N = Ns(1 − s)","u":"Y-Δ始動：始動電流・始動トルクともに 1/3 倍！","note":"インバータ速度制御は磁束一定を保つ V/f 一定制御！"},{"f":"電力比 P₂ : Pc₂ : Pm = 1 : s : (1 − s) ／ 比例推移 r₂ ÷ s = 一定","u":"巻線形はスリップリング＆ブラシで外部抵抗を接続","note":"二次銅損は滑り s 倍、出力は (1−s) 倍！"}]},{"id":"P3-3","area":13,"num":40,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"同期機構造と特殊モータ","enemyName":"ステッピング・ウィザード","enemyIcon":"🎛️","isBoss":false,"qids":["q-132","q-40","q-204","q-90","q-94","q-98"],"briefing":[{"f":"電力比 P₂ : Pc₂ : Pm = 1 : s : (1 − s) ／ 比例推移 r₂ ÷ s = 一定","u":"巻線形はスリップリング＆ブラシで外部抵抗を接続","note":"二次銅損は滑り s 倍、出力は (1−s) 倍！"},{"f":"タービン発電機(高速・円筒形) ／ 水車発電機(低速・突極形)","u":"同期速度 Ns = 120f ÷ p（極数が多いほど低速）","note":"短絡比 K = 1 ÷ Xpu が大きいと電圧変動小・大型化！"},{"f":"SRM(希土類磁石なし・突極鉄心) ／ ステッピング(1パルス＝ステップ角)","u":"ブラシレスDC・サーボ・リニアモータの特性","note":"各特殊モータの構造キーワードを1対1で記憶！"}]},{"id":"P3-4","area":13,"num":41,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"パワエレ・蓄電・電動機応用","enemyName":"インバータ・ゴーレム","enemyIcon":"💡","isBoss":false,"qids":["q-97","q-101","q-37","q-212","q-257","q-157"],"briefing":[{"f":"SCR(逆阻止・自己消弧不可) ／ IGBT(高耐圧・テイル電流) ／ MOSFET(超高速)","u":"AC→DC(整流)・DC→AC(インバータ)・DC→DC(チョッパ)","note":"自己消弧できる素子とできない素子(SCR)を区別！"},{"f":"PCS：停電時の単独運転を検出し系統から自動解列！","u":"MPPT（最大電力点追従制御）で発電量を最大化","note":"系統連系保護（OVGR・単独運転検出）は超頻出！"},{"f":"電気二重層キャパシタ：エネルギー密度小・出力密度大・長寿命","u":"燃料電池：水素と酸素の化学反応で直流電力を発生","note":"二次電池とキャパシタ・燃料電池の違いを比較！"}]},{"id":"P3-5","area":13,"num":42,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"【中ボス】照明・制御・論理総決算","enemyName":"四機融合・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-251","q-208","q-153","q-154","q-156","q-93"],"briefing":[{"f":"照度 E[lx] = (I÷r²)cosθ ／ 水平面照度 Eh = (I÷h²)cos³θ","u":"光束 F[lm] = 4πI ／ 照度 E = F÷A","note":"高さ h 指定なら cos³θ！距離 r の2乗に反比例！"},{"f":"誘導加熱：高周波ほど表皮効果で表面加熱 ／ 誘電加熱：絶縁体を内部加熱","u":"浸透深さ δ ∝ 1 ÷ √f","note":"金属→誘導加熱、非導体(木・樹脂)→誘電加熱！"},{"f":"フィードバック伝達関数 W(s) = G(s) ÷ (1 + G(s)H(s))","u":"P(比例)・I(積分：定常偏差0)・D(微分：速応性改善)","note":"開ループと閉ループの違い、ブロック線図の簡約！"}]},{"id":"P3-6","area":13,"num":43,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"直流機・変圧器の特性計算","enemyName":"鉄損銅損・ドレイク","enemyIcon":"📐","isBoss":false,"qids":["q-200","q-202","q-22","q-23","q-5","q-199"],"briefing":[{"f":"逆起電力 E = V − IaRa ／ 回転数 N ∝ (V − IaRa) ÷ Φ","u":"分巻発電機の自己励磁確立には「残留磁束」が不可欠！","note":"界磁磁束 Φ を弱めると回転数 N は上昇！"},{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"}]},{"id":"P3-7","area":13,"num":44,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"変圧器・誘導機の応用特性","enemyName":"すべり・ワイバーン","enemyIcon":"🌀","isBoss":false,"qids":["q-211","q-213","q-21","q-85","q-205","q-88"],"briefing":[{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"},{"f":"V₁/V₂ = N₁/N₂ = I₂/I₁ ／ V結線出力 Pv = √3 P₁（利用率 86.6%）","u":"電圧変動率 ε = p cosθ + q sinθ","note":"V結線は出力比 57.7%(1/√3)、利用率 86.6%(√3/2)！"},{"f":"同期速度 Ns = 120f ÷ p ／ 回転速度 N = Ns(1 − s)","u":"Y-Δ始動：始動電流・始動トルクともに 1/3 倍！","note":"インバータ速度制御は磁束一定を保つ V/f 一定制御！"}]},{"id":"P3-8","area":13,"num":45,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"同期機の構造・並列特性","enemyName":"V曲線・センチネル","enemyIcon":"📊","isBoss":false,"qids":["q-214","q-215","q-86","q-133","q-203"],"briefing":[{"f":"タービン発電機(高速・円筒形) ／ 水車発電機(低速・突極形)","u":"同期速度 Ns = 120f ÷ p（極数が多いほど低速）","note":"短絡比 K = 1 ÷ Xpu が大きいと電圧変動小・大型化！"},{"f":"同期発電機：過励磁→遅れ電流 ／ 同期電動機(調相機)：過励磁→進み電流","u":"出力 P = (EV ÷ Xs) sinδ ／ V曲線（位相特性曲線）","note":"並列運転条件：電圧・周波数・位相・相回転の一致！"}]},{"id":"P3-9","area":13,"num":46,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"同期機応用・パワエレ・蓄電","enemyName":"サイリスタ・メイジ","enemyIcon":"💻","isBoss":false,"qids":["q-87","q-91","q-256","q-250","q-252"],"briefing":[{"f":"同期発電機：過励磁→遅れ電流 ／ 同期電動機(調相機)：過励磁→進み電流","u":"出力 P = (EV ÷ Xs) sinδ ／ V曲線（位相特性曲線）","note":"並列運転条件：電圧・周波数・位相・相回転の一致！"},{"f":"直流機・変圧器・誘導機・同期機の損失と効率・特性比較","u":"効率 η = 出力 ÷ (出力 + 損失)","note":"4大電気機器の原理と違いを横断チェック！"},{"f":"SCR(逆阻止・自己消弧不可) ／ IGBT(高耐圧・テイル電流) ／ MOSFET(超高速)","u":"AC→DC(整流)・DC→AC(インバータ)・DC→DC(チョッパ)","note":"自己消弧できる素子とできない素子(SCR)を区別！"}]},{"id":"P3-10","area":13,"num":47,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"【BOSS】照明・電熱・機械過去問ロード","enemyName":"完全同期・エンペラー","enemyIcon":"👑","isBoss":true,"qids":["q-136","q-135","q-155","q-209","q-207"],"briefing":[{"f":"照度 E[lx] = (I÷r²)cosθ ／ 水平面照度 Eh = (I÷h²)cos³θ","u":"光束 F[lm] = 4πI ／ 照度 E = F÷A","note":"高さ h 指定なら cos³θ！距離 r の2乗に反比例！"},{"f":"誘導加熱：高周波ほど表皮効果で表面加熱 ／ 誘電加熱：絶縁体を内部加熱","u":"浸透深さ δ ∝ 1 ÷ √f","note":"金属→誘導加熱、非導体(木・樹脂)→誘電加熱！"},{"f":"16進→10進：A=10, B=11, C=12, D=13, E=14, F=15 ／ ド・モルガン則","u":"論理ゲート AND・OR・NAND・NOR・XOR の真理値表","note":"2進4桁 ＝ 16進1桁 で一瞬変換！"}]},{"id":"P4-1","area":14,"num":48,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"電気工作物と事業法の基礎","enemyName":"工作物・スライム","enemyIcon":"📜","isBoss":false,"qids":["q-113","q-118","q-12","q-160","q-258","q-268","q-163"],"briefing":[{"f":"一般用：600V以下受電・同一構内 ／ 小規模事業用：太陽光10〜50kW未満","u":"電験三種は5万V未満（発電所5000kW未満）の保安監督","note":"一般用・小規模事業用・自家用・事業用の境界を整理！"},{"f":"感電死傷・波及事故(3000V以上)：24時間以内速報・30日以内詳報","u":"第一種電気工事士：最大電力500kW未満の自家用工事","note":"報告期限「24時間・30日」と第一種「500kW未満」は鉄板！"}]},{"id":"P4-2","area":14,"num":49,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"事故報告・工事士法と接地","enemyName":"報告規則・ナイト","enemyIcon":"📋","isBoss":false,"qids":["q-164","q-42","q-218","q-230","q-114","q-43","q-138"],"briefing":[{"f":"感電死傷・波及事故(3000V以上)：24時間以内速報・30日以内詳報","u":"第一種電気工事士：最大電力500kW未満の自家用工事","note":"報告期限「24時間・30日」と第一種「500kW未満」は鉄板！"},{"f":"A種10Ω以下 ／ B種150÷Ig ／ C種10Ω以下 ／ D種100Ω以下","u":"C・D種は0.5秒以内遮断の漏電遮断器で 500Ω以下 に緩和！","note":"接地は「安全かつ確実に大地に通ずる」ことが大原則！"}]},{"id":"P4-3","area":14,"num":50,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"絶縁抵抗・耐力試験と変電","enemyName":"アース・ガーディアン","enemyIcon":"🌍","isBoss":false,"qids":["q-119","q-28","q-105","q-161","q-111","q-228"],"briefing":[{"f":"絶縁抵抗：0.1／0.2／0.4 MΩ以上 ／ 漏えい電流≦最大供給電流の1/2000","u":"耐力試験(10分間)：7000V以下は1.5倍、7000V超〜6万V非接地は1.25倍","note":"単相3線100/200Vは対地150V以下なので0.1MΩ以上！"},{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"}]},{"id":"P4-4","area":14,"num":51,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"変電設備と配線・地中・風圧","enemyName":"PAS・センチネル","enemyIcon":"🚧","isBoss":false,"qids":["q-229","q-269","q-115","q-109","q-44","q-261"],"briefing":[{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"},{"f":"接近・交さ時は「混触」による感電・火災防止 ／ 電線太さ・離隔規定","u":"サイバーセキュリティは運転管理する「電子計算機」が対象","note":"低圧屋内配線・屋外配線の離隔距離と保護条件をチェック！"},{"f":"直接埋設深さ：重量物圧力あり 1.2m以上 ／ 圧力なし 0.6m以上","u":"高圧・特高地中線の離隔は原則0.3m以上（耐火隔壁等で0m可）","note":"「車両圧力あり1.2m、なし0.6m」は超頻出数値！"}]},{"id":"P4-5","area":14,"num":52,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"【中ボス】電圧・需給・負荷率総決算","enemyName":"電技解釈・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-236","q-260","q-116","q-120","q-112","q-41"],"briefing":[{"f":"架空電線の最低高さ・支線安全率・電磁誘導障害防止規定","u":"道路横断6m・鉄道横断6.5m・その他5m以上","note":"高圧・特高の離隔・高さ・誘導電圧上限を整理！"},{"f":"標準電圧：100Vは 101±6V（95〜107V）／ 200Vは 202±20V（182〜222V）","u":"直流流出防止変圧器省略条件：直流側が非接地式電路など","note":"「101±6V、202±20V」は絶対暗記数値！"},{"f":"不断の供給維持：適量の「供給予備力」保持 ／ 節電取引＝ネガワット取引","u":"電力広域的運営推進機関・需給バランス規定","note":"電気の同時同量と供給信頼度の用語を押さえよう！"}]},{"id":"P4-6","area":14,"num":53,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"接地・絶縁・配線安全の応用","enemyName":"メガオーム・ゴーレム","enemyIcon":"🔍","isBoss":false,"qids":["q-217","q-219","q-222","q-223","q-106"],"briefing":[{"f":"A種10Ω以下 ／ B種150÷Ig ／ C種10Ω以下 ／ D種100Ω以下","u":"C・D種は0.5秒以内遮断の漏電遮断器で 500Ω以下 に緩和！","note":"接地は「安全かつ確実に大地に通ずる」ことが大原則！"},{"f":"絶縁抵抗：0.1／0.2／0.4 MΩ以上 ／ 漏えい電流≦最大供給電流の1/2000","u":"耐力試験(10分間)：7000V以下は1.5倍、7000V超〜6万V非接地は1.25倍","note":"単相3線100/200Vは対地150V以下なので0.1MΩ以上！"},{"f":"接近・交さ時は「混触」による感電・火災防止 ／ 電線太さ・離隔規定","u":"サイバーセキュリティは運転管理する「電子計算機」が対象","note":"低圧屋内配線・屋外配線の離隔距離と保護条件をチェック！"}]},{"id":"P4-7","area":14,"num":54,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"地中線・風圧荷重・電線路安全","enemyName":"強風荷重・ワイバーン","enemyIcon":"🌪️","isBoss":false,"qids":["q-110","q-26","q-139","q-107","q-231"],"briefing":[{"f":"接近・交さ時は「混触」による感電・火災防止 ／ 電線太さ・離隔規定","u":"サイバーセキュリティは運転管理する「電子計算機」が対象","note":"低圧屋内配線・屋外配線の離隔距離と保護条件をチェック！"},{"f":"直接埋設深さ：重量物圧力あり 1.2m以上 ／ 圧力なし 0.6m以上","u":"高圧・特高地中線の離隔は原則0.3m以上（耐火隔壁等で0m可）","note":"「車両圧力あり1.2m、なし0.6m」は超頻出数値！"},{"f":"甲種980Pa ／ 乙種490Pa(氷雪6mm両側+12mm) ／ 丙種490Pa(人家多)","u":"支線張力 T = 水平荷重 ÷ sinθ","note":"電線に氷雪6mm付着で見かけ直径は +12mm！"}]},{"id":"P4-8","area":14,"num":55,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"標準電圧・需給規定と電線路","enemyName":"逆潮流・ファントム","enemyIcon":"☀️","isBoss":false,"qids":["q-232","q-103","q-259","q-104","q-25"],"briefing":[{"f":"架空電線の最低高さ・支線安全率・電磁誘導障害防止規定","u":"道路横断6m・鉄道横断6.5m・その他5m以上","note":"高圧・特高の離隔・高さ・誘導電圧上限を整理！"},{"f":"標準電圧：100Vは 101±6V（95〜107V）／ 200Vは 202±20V（182〜222V）","u":"直流流出防止変圧器省略条件：直流側が非接地式電路など","note":"「101±6V、202±20V」は絶対暗記数値！"},{"f":"不断の供給維持：適量の「供給予備力」保持 ／ 節電取引＝ネガワット取引","u":"電力広域的運営推進機関・需給バランス規定","note":"電気の同時同量と供給信頼度の用語を押さえよう！"}]},{"id":"P4-9","area":14,"num":56,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"需要率・不等率・電圧降下計算","enemyName":"デマンド・メイジ","enemyIcon":"📈","isBoss":false,"qids":["q-224","q-225","q-263","q-162","q-226"],"briefing":[{"f":"需要率 = 最大÷設備 ／ 負荷率 = 平均÷最大 ／ 不等率 = 各最大和÷合成最大(≧1)","u":"合成最大需要電力 = 個々の最大需要電力の和 ÷ 不等率","note":"不等率だけは必ず 1 以上！他2つは 100% 以下！"},{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"}]},{"id":"P4-10","area":14,"num":57,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"【BOSS】連系・幹線・法規過去問ロード","enemyName":"保安規程・レックス","enemyIcon":"👑","isBoss":true,"qids":["q-264","q-117","q-108","q-159","q-7"],"briefing":[{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"},{"f":"PCS：停電時の単独運転を検出し系統から自動解列！","u":"MPPT（最大電力点追従制御）で発電量を最大化","note":"系統連系保護（OVGR・単独運転検出）は超頻出！"},{"f":"電動機幹線の許容電流・過電流遮断器定格（3倍＋他負荷 or 2.5倍）","u":"IM > 50Aは1.1倍、IM ≦ 50Aは1.25倍を加算","note":"幹線太さと遮断器容量の2つの式を区別！"}]}];
+    const PAST_LIGHT_STAGE_SPECS = [{"id":"P1-1","area":11,"num":18,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"静電気・単位と直流基礎","enemyName":"クーロン・スライム","enemyIcon":"⚡","isBoss":false,"qids":["q-63","q-177","q-31","q-166","q-146","q-61"],"briefing":[{"f":"V[V] = W[J] ÷ Q[C] ／ 1[W] = 1[J/s] ／ B[T] = Φ[Wb] ÷ S[m²]","u":"基本SI組立単位と物理量の定義","note":"記号と単位の1対1対応を整理！"},{"f":"並列 R[Ω] = (R₁×R₂)÷(R₁+R₂) ／ テブナン I[A] = V₀ ÷ (R₀+RL)","u":"R：抵抗[Ω] ／ I：電流[A] ／ V₀：開放電圧[V]","note":"最大電力条件は RL = R₀（等価内部抵抗）！"},{"f":"F[N] = (Q₁Q₂)÷(4πεr²) ／ E[V/m] = V÷d ／ 導体内部 E = 0","u":"E：電界[V/m] ／ V：電位[V] ／ ε：誘電率[F/m]","note":"静電界中の導体内部は電界0・等電位！"}]},{"id":"P1-2","area":11,"num":19,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"電界・導体と磁気基礎","enemyName":"ガウス・ナイト","enemyIcon":"🧲","isBoss":false,"qids":["q-13","q-169","q-170","q-171","q-174","q-239"],"briefing":[{"f":"F[N] = (Q₁Q₂)÷(4πεr²) ／ E[V/m] = V÷d ／ 導体内部 E = 0","u":"E：電界[V/m] ／ V：電位[V] ／ ε：誘電率[F/m]","note":"静電界中の導体内部は電界0・等電位！"},{"f":"H[A/m] = I÷(2πr) ／ B[T] = μH ／ F[N] = B I ℓ","u":"H：磁界[A/m] ／ B：磁束密度[T] ／ F：電磁力[N]","note":"同方向電流は引力、反対方向は斥力！"}]},{"id":"P1-3","area":11,"num":20,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"磁気・電磁誘導コア","enemyName":"ファラデー・ドローン","enemyIcon":"🌀","isBoss":false,"qids":["q-51","q-54","q-29","q-58","q-173","q-176"],"briefing":[{"f":"H[A/m] = I÷(2πr) ／ B[T] = μH ／ F[N] = B I ℓ","u":"H：磁界[A/m] ／ B：磁束密度[T] ／ F：電磁力[N]","note":"同方向電流は引力、反対方向は斥力！"},{"f":"e[V] = N×(ΔΦ÷Δt) ／ L[H] = NΦ÷I ／ W[J] = ½ L I²","u":"e：誘導起電力[V] ／ L：インダクタンス[H] ／ W：磁気エネルギー[J]","note":"磁気エネルギーは電流 I の2乗に比例！"},{"f":"XL = 2πfL ／ XC = 1÷(2πfC) ／ Z = √(R² + (XL−XC)²)","u":"XL, XC, Z：リアクタンス・インピーダンス[Ω]","note":"直列共振 f₀ = 1÷(2π√LC) で Z最小・力率1！"}]},{"id":"P1-4","area":11,"num":21,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"交流・半導体・オペアンプ","enemyName":"ダイオード・ウィザード","enemyIcon":"💎","isBoss":false,"qids":["q-240","q-175","q-30","q-59","q-178","q-45"],"briefing":[{"f":"P[W] = √3 V[V] I[A] cosθ ／ Δ→Y変換：RY = RΔ ÷ 3","u":"V：線間電圧[V] ／ I：線電流[A] ／ cosθ：力率","note":"Y結線は電圧√3倍、Δ結線は電流√3倍！"},{"f":"RL時定数 τ[s] = L÷R ／ RC時定数 τ[s] = C×R","u":"τ：時定数[s] ／ 定常直流：C開放・L短絡","note":"直流定常ではコンデンサ開放・コイル短絡！"},{"f":"p形半導体(正孔多)＝アクセプタ(3価) ／ n形(電子多)＝ドナー(5価)","u":"ツェナーダイオード：逆方向降伏電圧で定電圧","note":"p=Positive(3価B), n=Negative(5価P)！"}]},{"id":"P1-5","area":11,"num":22,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"must","title":"【中ボス】電子・熱電・計測総決算","enemyName":"オーム・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-180","q-46","q-127","q-121","q-233"],"briefing":[{"f":"運動エネルギー ½ m v² = e V ／ 電界の力 F = e E","u":"e：素電荷[C] ／ V：加速電圧[V]","note":"電子のエネルギーは eV で加速される！"},{"f":"温度差→起電力：ゼーベック効果 ／ 電流→吸発熱：ペルチェ効果","u":"熱電対・電子冷却素子の原理","note":"「ゼーベックで発電、ペルチェで冷却」！"},{"f":"分流器 Rs = ra÷(m−1) ／ 倍率器 Rm = (m−1)×rv","u":"直列接続は許容電流の小側、並列接続は許容電圧の小側が上限","note":"可動コイル形は直流平均値、可動鉄片形は実効値！"}]},{"id":"P1-6","area":11,"num":23,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"コンデンサ・静電エネルギー","enemyName":"キャパシタ・ゴーレム","enemyIcon":"🔋","isBoss":false,"qids":["q-125","q-172","q-16","q-32","q-142"],"briefing":[{"f":"並列 R[Ω] = (R₁×R₂)÷(R₁+R₂) ／ テブナン I[A] = V₀ ÷ (R₀+RL)","u":"R：抵抗[Ω] ／ I：電流[A] ／ V₀：開放電圧[V]","note":"最大電力条件は RL = R₀（等価内部抵抗）！"},{"f":"F[N] = (Q₁Q₂)÷(4πεr²) ／ E[V/m] = V÷d ／ 導体内部 E = 0","u":"E：電界[V/m] ／ V：電位[V] ／ ε：誘電率[F/m]","note":"静電界中の導体内部は電界0・等電位！"},{"f":"C[F] = εS÷d ／ Q[C] = C×V ／ W[J] = ½ C V² = Q²÷(2C)","u":"C：静電容量[F] ／ Q：電荷[C] ／ W：静電エネルギー[J]","note":"電源接続ならV一定、切離しならQ一定！"}]},{"id":"P1-7","area":11,"num":24,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"コンデンサ応用と磁気","enemyName":"磁束・ワイバーン","enemyIcon":"🌊","isBoss":false,"qids":["q-144","q-50","q-57","q-124","q-52"],"briefing":[{"f":"C[F] = εS÷d ／ Q[C] = C×V ／ W[J] = ½ C V² = Q²÷(2C)","u":"C：静電容量[F] ／ Q：電荷[C] ／ W：静電エネルギー[J]","note":"電源接続ならV一定、切離しならQ一定！"},{"f":"H[A/m] = I÷(2πr) ／ B[T] = μH ／ F[N] = B I ℓ","u":"H：磁界[A/m] ／ B：磁束密度[T] ／ F：電磁力[N]","note":"同方向電流は引力、反対方向は斥力！"}]},{"id":"P1-8","area":11,"num":25,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"交流波形とRLC回路","enemyName":"リアクタンス・メイジ","enemyIcon":"🔮","isBoss":false,"qids":["q-62","q-55","q-122","q-145","q-15"],"briefing":[{"f":"i = √2 I sin(2πf t) ／ 平均値 = (2/π)Im ／ 実効値 = Im÷√2","u":"f：周波数[Hz] ／ T = 1/f：周期[s] ／ ω = 2πf[rad/s]","note":"ω = 2πf から周波数 f と周期 T を即計算！"},{"f":"XL = 2πfL ／ XC = 1÷(2πfC) ／ Z = √(R² + (XL−XC)²)","u":"XL, XC, Z：リアクタンス・インピーダンス[Ω]","note":"直列共振 f₀ = 1÷(2π√LC) で Z最小・力率1！"}]},{"id":"P1-9","area":11,"num":26,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"半導体・オペアンプ・電子応用","enemyName":"トランジスタ・センチネル","enemyIcon":"🎛️","isBoss":false,"qids":["q-53","q-123","q-179","q-143","q-49"],"briefing":[{"f":"XL = 2πfL ／ XC = 1÷(2πfC) ／ Z = √(R² + (XL−XC)²)","u":"XL, XC, Z：リアクタンス・インピーダンス[Ω]","note":"直列共振 f₀ = 1÷(2π√LC) で Z最小・力率1！"},{"f":"p形半導体(正孔多)＝アクセプタ(3価) ／ n形(電子多)＝ドナー(5価)","u":"ツェナーダイオード：逆方向降伏電圧で定電圧","note":"p=Positive(3価B), n=Negative(5価P)！"},{"f":"反転増幅 Av = −(R₂÷R₁) ／ 非反転 Av = 1 + (R₂÷R₁)","u":"Av：電圧増幅率[倍] ／ FETは電圧制御・高入力抵抗","note":"オペアンプのバーチャルショート V+ = V−！"}]},{"id":"P1-10","area":11,"num":27,"chapter":2,"sector":"理論","areaName":"理論","tierGroup":"border","title":"【BOSS】電気計測・理論過去問ロード","enemyName":"マックスウェル・ドラゴン","enemyIcon":"👑","isBoss":true,"qids":["q-60","q-9","q-165","q-47","q-48"],"briefing":[{"f":"分流器 Rs = ra÷(m−1) ／ 倍率器 Rm = (m−1)×rv","u":"直列接続は許容電流の小側、並列接続は許容電圧の小側が上限","note":"可動コイル形は直流平均値、可動鉄片形は実効値！"}]},{"id":"P2-1","area":12,"num":28,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"水力・火力・原子力発電","enemyName":"タービン・ゴーレム","enemyIcon":"🌋","isBoss":false,"qids":["q-10","q-152","q-35","q-64","q-76","q-19","q-80"],"briefing":[{"f":"水力 P[kW] = 9.8×Q[m³/s]×H[m]×η ／ 揚水 Pm = 9.8QH÷η","u":"Q：流量[m³/s] ／ H：有効落差[m] ／ η：総合効率","note":"ペルトン(高落差)・フランシス(中)・カプラン(低)！"},{"f":"熱効率 η = (3600×P[kW]) ÷ (B[kg/h]×H[kJ/kg])","u":"復水器で真空度を高め、コンバインドサイクルで効率50〜60%！","note":"節炭器(給水)・過熱器(蒸気)・空気予熱器の順！"},{"f":"質量欠損エネルギー E[J] = Δm[kg] × c[m/s]²","u":"軽水炉(BWR/PWR)の減速材・冷却材は軽水","note":"PWRは蒸気発生器あり、BWRは原子炉内で直接沸騰！"}]},{"id":"P2-2","area":12,"num":29,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"再エネ・蓄電池と変電所","enemyName":"GIS・ガーディアン","enemyIcon":"🏭","isBoss":false,"qids":["q-183","q-66","q-148","q-150","q-241","q-74"],"briefing":[{"f":"NAS電池(高密度・高温作動) ／ 風力出力 P ∝ 風速 v³","u":"太陽光・風力・蓄電池の系統特性","note":"風力発電の出力は風速の3乗に比例！"},{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"},{"f":"非接地配電線の地絡選択遮断：地絡方向継電器（DGR）＋ZCT","u":"変圧器主保護：比率差動継電器","note":"DGRは零相電圧と零相電流の位相から事故回線を特定！"}]},{"id":"P2-3","area":12,"num":30,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"雷保護・中性点接地と架空送電","enemyName":"アレスター・ナイト","enemyIcon":"⚡","isBoss":false,"qids":["q-131","q-190","q-36","q-81","q-128","q-68"],"briefing":[{"f":"酸化亜鉛(ZnO)避雷器：雷サージ時のみ低抵抗→大地へ放電","u":"架空地線・埋設地線・不平衡絶縁で雷害防止","note":"続流を瞬時に遮断できるのがZnO避雷器の強み！"},{"f":"直接接地(1線地絡電圧上昇小・地絡電流大) ⇔ 非接地(地絡電流小)","u":"消弧リアクトル接地は並列共振で地絡電流を極小化","note":"電圧階級ごとの中性点接地方式の特徴を整理！"},{"f":"コロナ対策：太線・多導体化 ／ ねん架：各相L・Cの平衡","u":"送電電力 P = (Vs Vr ÷ X) sinδ","note":"電圧を上げると送電損失 PL ∝ 1/V² で激減！"}]},{"id":"P2-4","area":12,"num":31,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"たるみ・ケーブル・直流送電","enemyName":"コロナ・ワイバーン","enemyIcon":"🗼","isBoss":false,"qids":["q-20","q-187","q-188","q-78","q-77","q-151"],"briefing":[{"f":"たるみ D[m] = W S²÷(8T) ／ 実長 L[m] = S + 8D²÷(3S)","u":"S：径間[m] ／ W：単位荷重[N/m] ／ T：水平張力[N]","note":"たるみは径間 S の2乗に比例、張力 T に反比例！"},{"f":"フェランチ効果抑制：分路リアクトル(ShR) ／ シース損低減：クロスボンド","u":"誘電体損 Wd = ω C V² tanδ","note":"CVケーブルは低誘電損・保守容易で主力！"},{"f":"直流送電：表皮効果・充電電流なし ／ 異周波数間の非同期連系OK","u":"同実効値なら最大電圧 1/√2 で絶縁低減","note":"長距離海底ケーブルや50Hz/60Hz連系で大活躍！"}]},{"id":"P2-5","area":12,"num":32,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"must","title":"【中ボス】配電SVR・%Z・変圧器","enemyName":"高圧送電・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-79","q-75","q-82","q-34","q-192","q-33"],"briefing":[{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"},{"f":"配電線電圧調整：自動電圧調整器(SVR) ／ スポットNW：ネットワークプロテクタ","u":"逆潮流による電圧上昇はSVRや進み力率制御で抑制","note":"単相3線式は中性線断線で軽負荷側の電圧が異常上昇！"},{"f":"短絡電流 Is[A] = (100÷%Z)×In ／ 短絡容量 Ps = (100÷%Z)×Pn","u":"%Zの換算：%Z₂ = %Z₁ × (P₂ ÷ P₁)","note":"%Zが小さいほど短絡電流は大きくなる！"}]},{"id":"P2-6","area":12,"num":33,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"水力・火力・原子力の応用","enemyName":"コンバインド・ドレイク","enemyIcon":"🔥","isBoss":false,"qids":["q-184","q-3","q-185","q-4","q-182"],"briefing":[{"f":"水力 P[kW] = 9.8×Q[m³/s]×H[m]×η ／ 揚水 Pm = 9.8QH÷η","u":"Q：流量[m³/s] ／ H：有効落差[m] ／ η：総合効率","note":"ペルトン(高落差)・フランシス(中)・カプラン(低)！"},{"f":"熱効率 η = (3600×P[kW]) ÷ (B[kg/h]×H[kJ/kg])","u":"復水器で真空度を高め、コンバインドサイクルで効率50〜60%！","note":"節炭器(給水)・過熱器(蒸気)・空気予熱器の順！"},{"f":"質量欠損エネルギー E[J] = Δm[kg] × c[m/s]²","u":"軽水炉(BWR/PWR)の減速材・冷却材は軽水","note":"PWRは蒸気発生器あり、BWRは原子炉内で直接沸騰！"}]},{"id":"P2-7","area":12,"num":34,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"変電・雷対策・送電線の応用","enemyName":"サージ・ファントム","enemyIcon":"🕸️","isBoss":false,"qids":["q-17","q-234","q-72","q-243","q-69"],"briefing":[{"f":"NAS電池(高密度・高温作動) ／ 風力出力 P ∝ 風速 v³","u":"太陽光・風力・蓄電池の系統特性","note":"風力発電の出力は風速の3乗に比例！"},{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"},{"f":"酸化亜鉛(ZnO)避雷器：雷サージ時のみ低抵抗→大地へ放電","u":"架空地線・埋設地線・不平衡絶縁で雷害防止","note":"続流を瞬時に遮断できるのがZnO避雷器の強み！"}]},{"id":"P2-8","area":12,"num":35,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"地中ケーブルと電線路応用","enemyName":"フェランチ・ゴーレム","enemyIcon":"📉","isBoss":false,"qids":["q-71","q-147","q-149","q-189","q-129"],"briefing":[{"f":"たるみ D[m] = W S²÷(8T) ／ 実長 L[m] = S + 8D²÷(3S)","u":"S：径間[m] ／ W：単位荷重[N/m] ／ T：水平張力[N]","note":"たるみは径間 S の2乗に比例、張力 T に反比例！"},{"f":"フェランチ効果抑制：分路リアクトル(ShR) ／ シース損低減：クロスボンド","u":"誘電体損 Wd = ω C V² tanδ","note":"CVケーブルは低誘電損・保守容易で主力！"},{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"}]},{"id":"P2-9","area":12,"num":36,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"電圧降下・力率改善・配電SVR","enemyName":"リアクトル・ビースト","enemyIcon":"💥","isBoss":false,"qids":["q-194","q-196","q-67","q-70","q-193"],"briefing":[{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"},{"f":"配電線電圧調整：自動電圧調整器(SVR) ／ スポットNW：ネットワークプロテクタ","u":"逆潮流による電圧上昇はSVRや進み力率制御で抑制","note":"単相3線式は中性線断線で軽負荷側の電圧が異常上昇！"}]},{"id":"P2-10","area":12,"num":37,"chapter":2,"sector":"電力","areaName":"電力","tierGroup":"border","title":"【BOSS】%Z短絡・電力過去問ロード","enemyName":"50万V・オーバーロード","enemyIcon":"👑","isBoss":true,"qids":["q-198","q-247","q-130","q-191","q-242"],"briefing":[{"f":"短絡電流 Is[A] = (100÷%Z)×In ／ 短絡容量 Ps = (100÷%Z)×Pn","u":"%Zの換算：%Z₂ = %Z₁ × (P₂ ÷ P₁)","note":"%Zが小さいほど短絡電流は大きくなる！"},{"f":"絶縁油(鉱油・シリコーン油)とSF₆ガスの絶縁・冷却特性","u":"絶縁階級と耐熱温度区分","note":"劣化診断には油中ガス分析・誘電正接tanδ測定！"},{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"}]},{"id":"P3-1","area":13,"num":38,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"直流機・変圧器の基礎","enemyName":"トランス・スライム","enemyIcon":"🔌","isBoss":false,"qids":["q-158","q-38","q-11","q-6","q-99","q-84","q-39"],"briefing":[{"f":"直巻電動機：磁気未飽和で Φ ∝ I ⇒ トルク T ∝ I²（無負荷暴走！）","u":"大始動トルクだが無負荷運転は厳禁","note":"ユニバーサルモータは直巻構造＋積層鉄心でAC/DC両用！"},{"f":"逆起電力 E = V − IaRa ／ 回転数 N ∝ (V − IaRa) ÷ Φ","u":"分巻発電機の自己励磁確立には「残留磁束」が不可欠！","note":"界磁磁束 Φ を弱めると回転数 N は上昇！"},{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"}]},{"id":"P3-2","area":13,"num":39,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"変圧器結線と誘導機の基礎","enemyName":"ローター・ナイト","enemyIcon":"⚙️","isBoss":false,"qids":["q-95","q-83","q-137","q-206","q-100","q-24","q-96"],"briefing":[{"f":"V₁/V₂ = N₁/N₂ = I₂/I₁ ／ V結線出力 Pv = √3 P₁（利用率 86.6%）","u":"電圧変動率 ε = p cosθ ± q sinθ（遅れ＋／進み−）","note":"V結線は出力比 57.7%(1/√3)、利用率 86.6%(√3/2)！"},{"f":"同期速度 Ns = 120f ÷ p ／ 回転速度 N = Ns(1 − s)","u":"Y-Δ始動：始動電流・始動トルクともに 1/3 倍！","note":"インバータ速度制御は磁束一定を保つ V/f 一定制御！"},{"f":"電力比 P₂ : Pc₂ : Pm = 1 : s : (1 − s) ／ 比例推移 r₂ ÷ s = 一定","u":"巻線形はスリップリング＆ブラシで外部抵抗を接続","note":"二次銅損は滑り s 倍、出力は (1−s) 倍！"}]},{"id":"P3-3","area":13,"num":40,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"同期機構造と特殊モータ","enemyName":"ステッピング・ウィザード","enemyIcon":"🎛️","isBoss":false,"qids":["q-132","q-40","q-204","q-90","q-94","q-98"],"briefing":[{"f":"電力比 P₂ : Pc₂ : Pm = 1 : s : (1 − s) ／ 比例推移 r₂ ÷ s = 一定","u":"巻線形はスリップリング＆ブラシで外部抵抗を接続","note":"二次銅損は滑り s 倍、出力は (1−s) 倍！"},{"f":"タービン発電機(高速・円筒形) ／ 水車発電機(低速・突極形)","u":"同期速度 Ns = 120f ÷ p（極数が多いほど低速）","note":"短絡比 K = 1 ÷ Xpu が大きいと電圧変動小・大型化！"},{"f":"SRM(希土類磁石なし・突極鉄心) ／ ステッピング(1パルス＝ステップ角)","u":"ブラシレスDC・サーボ・リニアモータの特性","note":"各特殊モータの構造キーワードを1対1で記憶！"}]},{"id":"P3-4","area":13,"num":41,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"パワエレ・蓄電・電動機応用","enemyName":"インバータ・ゴーレム","enemyIcon":"💡","isBoss":false,"qids":["q-97","q-101","q-37","q-212","q-257","q-157"],"briefing":[{"f":"SCR(逆阻止・自己消弧不可) ／ IGBT(高耐圧・テイル電流) ／ MOSFET(超高速)","u":"AC→DC(整流)・DC→AC(インバータ)・DC→DC(チョッパ)","note":"自己消弧できる素子とできない素子(SCR)を区別！"},{"f":"PCS：停電時の単独運転を検出し系統から自動解列！","u":"MPPT（最大電力点追従制御）で発電量を最大化","note":"系統連系保護（OVGR・単独運転検出）は超頻出！"},{"f":"電気二重層キャパシタ：エネルギー密度小・出力密度大・長寿命","u":"燃料電池：水素と酸素の化学反応で直流電力を発生","note":"二次電池とキャパシタ・燃料電池の違いを比較！"}]},{"id":"P3-5","area":13,"num":42,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"must","title":"【中ボス】照明・制御・論理総決算","enemyName":"四機融合・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-251","q-208","q-153","q-154","q-156","q-93"],"briefing":[{"f":"照度 E[lx] = (I÷r²)cosθ ／ 水平面照度 Eh = (I÷h²)cos³θ","u":"光束 F[lm] = 4πI ／ 照度 E = F÷A","note":"高さ h 指定なら cos³θ！距離 r の2乗に反比例！"},{"f":"誘導加熱：高周波ほど表皮効果で表面加熱 ／ 誘電加熱：絶縁体を内部加熱","u":"浸透深さ δ ∝ 1 ÷ √f","note":"金属→誘導加熱、非導体(木・樹脂)→誘電加熱！"},{"f":"フィードバック伝達関数 W(s) = G(s) ÷ (1 + G(s)H(s))","u":"P(比例：速応性)・I(積分：定常偏差0)・D(微分：振動・行き過ぎ抑制)","note":"開ループと閉ループの違い、ブロック線図の簡約！"}]},{"id":"P3-6","area":13,"num":43,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"直流機・変圧器の特性計算","enemyName":"鉄損銅損・ドレイク","enemyIcon":"📐","isBoss":false,"qids":["q-200","q-202","q-22","q-23","q-5","q-199"],"briefing":[{"f":"逆起電力 E = V − IaRa ／ 回転数 N ∝ (V − IaRa) ÷ Φ","u":"分巻発電機の自己励磁確立には「残留磁束」が不可欠！","note":"界磁磁束 Φ を弱めると回転数 N は上昇！"},{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"}]},{"id":"P3-7","area":13,"num":44,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"変圧器・誘導機の応用特性","enemyName":"すべり・ワイバーン","enemyIcon":"🌀","isBoss":false,"qids":["q-211","q-213","q-21","q-85","q-205","q-88"],"briefing":[{"f":"最大効率条件：鉄損 Pi = 銅損 m² Pcn ／ 鉄損は電圧一定で常時発生","u":"無負荷試験→鉄損 Pi、短絡試験→全負荷銅損 Pcn・巻線抵抗 R","note":"負荷率 m で銅損は m² 倍！鉄損は負荷によらず一定！"},{"f":"V₁/V₂ = N₁/N₂ = I₂/I₁ ／ V結線出力 Pv = √3 P₁（利用率 86.6%）","u":"電圧変動率 ε = p cosθ ± q sinθ（遅れ＋／進み−）","note":"V結線は出力比 57.7%(1/√3)、利用率 86.6%(√3/2)！"},{"f":"同期速度 Ns = 120f ÷ p ／ 回転速度 N = Ns(1 − s)","u":"Y-Δ始動：始動電流・始動トルクともに 1/3 倍！","note":"インバータ速度制御は磁束一定を保つ V/f 一定制御！"}]},{"id":"P3-8","area":13,"num":45,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"同期機の構造・並列特性","enemyName":"V曲線・センチネル","enemyIcon":"📊","isBoss":false,"qids":["q-214","q-215","q-86","q-133","q-203"],"briefing":[{"f":"タービン発電機(高速・円筒形) ／ 水車発電機(低速・突極形)","u":"同期速度 Ns = 120f ÷ p（極数が多いほど低速）","note":"短絡比 K = 1 ÷ Xpu が大きいと電圧変動小・大型化！"},{"f":"同期発電機：過励磁→遅れ電流 ／ 同期電動機(調相機)：過励磁→進み電流","u":"出力 P = (EV ÷ Xs) sinδ ／ V曲線（位相特性曲線）","note":"並列運転条件：電圧・周波数・位相・相回転の一致！"}]},{"id":"P3-9","area":13,"num":46,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"同期機応用・パワエレ・蓄電","enemyName":"サイリスタ・メイジ","enemyIcon":"💻","isBoss":false,"qids":["q-87","q-91","q-256","q-250","q-252"],"briefing":[{"f":"同期発電機：過励磁→遅れ電流 ／ 同期電動機(調相機)：過励磁→進み電流","u":"出力 P = (EV ÷ Xs) sinδ ／ V曲線（位相特性曲線）","note":"並列運転条件：電圧・周波数・位相・相回転の一致！"},{"f":"直流機・変圧器・誘導機・同期機の損失と効率・特性比較","u":"効率 η = 出力 ÷ (出力 + 損失)","note":"4大電気機器の原理と違いを横断チェック！"},{"f":"SCR(逆阻止・自己消弧不可) ／ IGBT(高耐圧・テイル電流) ／ MOSFET(超高速)","u":"AC→DC(整流)・DC→AC(インバータ)・DC→DC(チョッパ)","note":"自己消弧できる素子とできない素子(SCR)を区別！"}]},{"id":"P3-10","area":13,"num":47,"chapter":2,"sector":"機械","areaName":"機械","tierGroup":"border","title":"【BOSS】照明・電熱・機械過去問ロード","enemyName":"完全同期・エンペラー","enemyIcon":"👑","isBoss":true,"qids":["q-136","q-135","q-155","q-209","q-207"],"briefing":[{"f":"照度 E[lx] = (I÷r²)cosθ ／ 水平面照度 Eh = (I÷h²)cos³θ","u":"光束 F[lm] = 4πI ／ 照度 E = F÷A","note":"高さ h 指定なら cos³θ！距離 r の2乗に反比例！"},{"f":"誘導加熱：高周波ほど表皮効果で表面加熱 ／ 誘電加熱：絶縁体を内部加熱","u":"浸透深さ δ ∝ 1 ÷ √f","note":"金属→誘導加熱、非導体(木・樹脂)→誘電加熱！"},{"f":"16進→10進：A=10, B=11, C=12, D=13, E=14, F=15 ／ ド・モルガン則","u":"論理ゲート AND・OR・NAND・NOR・XOR の真理値表","note":"2進4桁 ＝ 16進1桁 で一瞬変換！"}]},{"id":"P4-1","area":14,"num":48,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"電気工作物と事業法の基礎","enemyName":"工作物・スライム","enemyIcon":"📜","isBoss":false,"qids":["q-113","q-118","q-12","q-160","q-258","q-268","q-163"],"briefing":[{"f":"一般用：600V以下受電・同一構内 ／ 小規模事業用：太陽光10〜50kW未満","u":"電験三種は5万V未満（発電所5000kW未満）の保安監督","note":"一般用・小規模事業用・自家用・事業用の境界を整理！"},{"f":"感電死傷・波及事故(3000V以上)：24時間以内速報・30日以内詳報","u":"第一種電気工事士：最大電力500kW未満の自家用工事","note":"報告期限「24時間・30日」と第一種「500kW未満」は鉄板！"}]},{"id":"P4-2","area":14,"num":49,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"事故報告・工事士法と接地","enemyName":"報告規則・ナイト","enemyIcon":"📋","isBoss":false,"qids":["q-164","q-42","q-218","q-230","q-114","q-43","q-138"],"briefing":[{"f":"感電死傷・波及事故(3000V以上)：24時間以内速報・30日以内詳報","u":"第一種電気工事士：最大電力500kW未満の自家用工事","note":"報告期限「24時間・30日」と第一種「500kW未満」は鉄板！"},{"f":"A種10Ω以下 ／ B種150÷Ig ／ C種10Ω以下 ／ D種100Ω以下","u":"C・D種は0.5秒以内遮断の漏電遮断器で 500Ω以下 に緩和！","note":"接地は「安全かつ確実に大地に通ずる」ことが大原則！"}]},{"id":"P4-3","area":14,"num":50,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"絶縁抵抗・耐力試験と変電","enemyName":"アース・ガーディアン","enemyIcon":"🌍","isBoss":false,"qids":["q-119","q-28","q-105","q-161","q-111","q-228"],"briefing":[{"f":"絶縁抵抗：0.1／0.2／0.4 MΩ以上 ／ 漏えい電流≦最大供給電流の1/2000","u":"耐力試験(10分間)：7000V以下は1.5倍、7000V超〜6万V非接地は1.25倍","note":"単相3線100/200Vは対地150V以下なので0.1MΩ以上！"},{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"}]},{"id":"P4-4","area":14,"num":51,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"変電設備と配線・地中・風圧","enemyName":"PAS・センチネル","enemyIcon":"🚧","isBoss":false,"qids":["q-229","q-269","q-115","q-109","q-44","q-261"],"briefing":[{"f":"遮断器 CB(事故遮断) ／ 断路器 DS(無負荷開閉) ／ SF₆ガスGIS","u":"切るときは CB→DS、入れるときは DS→CB！","note":"SF₆ガスは無色無臭・高絶縁耐力・消弧性能抜群！"},{"f":"接近・交さ時は「混触」による感電・火災防止 ／ 電線太さ・離隔規定","u":"サイバーセキュリティは運転管理する「電子計算機」が対象","note":"低圧屋内配線・屋外配線の離隔距離と保護条件をチェック！"},{"f":"直接埋設深さ：重量物圧力あり 1.2m以上 ／ 圧力なし 0.6m以上","u":"高圧・特高地中線の離隔は原則0.3m以上（耐火隔壁等で0m可）","note":"「車両圧力あり1.2m、なし0.6m」は超頻出数値！"}]},{"id":"P4-5","area":14,"num":52,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"must","title":"【中ボス】電圧・需給・負荷率総決算","enemyName":"電技解釈・タイタン","enemyIcon":"🛡️","isBoss":true,"qids":["q-236","q-260","q-116","q-120","q-112","q-41"],"briefing":[{"f":"架空電線の最低高さ・支線安全率・電磁誘導障害防止規定","u":"道路横断6m・鉄道横断6.5m・その他5m以上","note":"高圧・特高の離隔・高さ・誘導電圧上限を整理！"},{"f":"標準電圧：100Vは 101±6V（95〜107V）／ 200Vは 202±20V（182〜222V）","u":"直流流出防止変圧器省略条件：直流側が非接地式電路など","note":"「101±6V、202±20V」は絶対暗記数値！"},{"f":"不断の供給維持：適量の「供給予備力」保持 ／ 節電取引＝ネガワット取引","u":"電力広域的運営推進機関・需給バランス規定","note":"電気の同時同量と供給信頼度の用語を押さえよう！"}]},{"id":"P4-6","area":14,"num":53,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"接地・絶縁・配線安全の応用","enemyName":"メガオーム・ゴーレム","enemyIcon":"🔍","isBoss":false,"qids":["q-217","q-219","q-222","q-223","q-106"],"briefing":[{"f":"A種10Ω以下 ／ B種150÷Ig ／ C種10Ω以下 ／ D種100Ω以下","u":"C・D種は0.5秒以内遮断の漏電遮断器で 500Ω以下 に緩和！","note":"接地は「安全かつ確実に大地に通ずる」ことが大原則！"},{"f":"絶縁抵抗：0.1／0.2／0.4 MΩ以上 ／ 漏えい電流≦最大供給電流の1/2000","u":"耐力試験(10分間)：7000V以下は1.5倍、7000V超〜6万V非接地は1.25倍","note":"単相3線100/200Vは対地150V以下なので0.1MΩ以上！"},{"f":"接近・交さ時は「混触」による感電・火災防止 ／ 電線太さ・離隔規定","u":"サイバーセキュリティは運転管理する「電子計算機」が対象","note":"低圧屋内配線・屋外配線の離隔距離と保護条件をチェック！"}]},{"id":"P4-7","area":14,"num":54,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"地中線・風圧荷重・電線路安全","enemyName":"強風荷重・ワイバーン","enemyIcon":"🌪️","isBoss":false,"qids":["q-110","q-26","q-139","q-107","q-231"],"briefing":[{"f":"接近・交さ時は「混触」による感電・火災防止 ／ 電線太さ・離隔規定","u":"サイバーセキュリティは運転管理する「電子計算機」が対象","note":"低圧屋内配線・屋外配線の離隔距離と保護条件をチェック！"},{"f":"直接埋設深さ：重量物圧力あり 1.2m以上 ／ 圧力なし 0.6m以上","u":"高圧・特高地中線の離隔は原則0.3m以上（耐火隔壁等で0m可）","note":"「車両圧力あり1.2m、なし0.6m」は超頻出数値！"},{"f":"甲種980Pa ／ 乙種490Pa(氷雪6mm両側+12mm) ／ 丙種490Pa(人家多)","u":"支線張力 T = 水平荷重 ÷ sinθ","note":"電線に氷雪6mm付着で見かけ直径は +12mm！"}]},{"id":"P4-8","area":14,"num":55,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"標準電圧・需給規定と電線路","enemyName":"逆潮流・ファントム","enemyIcon":"☀️","isBoss":false,"qids":["q-232","q-103","q-259","q-104","q-25"],"briefing":[{"f":"架空電線の最低高さ・支線安全率・電磁誘導障害防止規定","u":"道路横断6m・鉄道横断6.5m・その他5m以上","note":"高圧・特高の離隔・高さ・誘導電圧上限を整理！"},{"f":"標準電圧：100Vは 101±6V（95〜107V）／ 200Vは 202±20V（182〜222V）","u":"直流流出防止変圧器省略条件：直流側が非接地式電路など","note":"「101±6V、202±20V」は絶対暗記数値！"},{"f":"不断の供給維持：適量の「供給予備力」保持 ／ 節電取引＝ネガワット取引","u":"電力広域的運営推進機関・需給バランス規定","note":"電気の同時同量と供給信頼度の用語を押さえよう！"}]},{"id":"P4-9","area":14,"num":56,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"需要率・不等率・電圧降下計算","enemyName":"デマンド・メイジ","enemyIcon":"📈","isBoss":false,"qids":["q-224","q-225","q-263","q-162","q-226"],"briefing":[{"f":"需要率 = 最大÷設備 ／ 負荷率 = 平均÷最大 ／ 不等率 = 各最大和÷合成最大(≧1)","u":"合成最大需要電力 = 個々の最大需要電力の和 ÷ 不等率","note":"不等率だけは必ず 1 以上！他2つは 100% 以下！"},{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"}]},{"id":"P4-10","area":14,"num":57,"chapter":2,"sector":"法規","areaName":"法規","tierGroup":"border","title":"【BOSS】連系・幹線・法規過去問ロード","enemyName":"保安規程・レックス","enemyIcon":"👑","isBoss":true,"qids":["q-264","q-117","q-108","q-159","q-7"],"briefing":[{"f":"電圧降下 ΔV = √3 I (R cosθ + X sinθ) ／ PL = P²R ÷ (V²cos²θ)","u":"力率改善で電流減・損失2乗減・供給可能電力アップ！","note":"単相2線式は係数2、三相3線式は係数√3！"},{"f":"PCS：停電時の単独運転を検出し系統から自動解列！","u":"MPPT（最大電力点追従制御）で発電量を最大化","note":"系統連系保護（OVGR・単独運転検出）は超頻出！"},{"f":"電動機幹線の許容電流・過電流遮断器定格（3倍＋他負荷 or 2.5倍）","u":"IM > 50Aは1.1倍、IM ≦ 50Aは1.25倍を加算","note":"幹線太さと遮断器容量の2つの式を区別！"}]}];
 
     function sanitizePastLightFbQuestion(qText, qid) {
       let s = String(qText || '');
@@ -26703,10 +27019,15 @@
         const m = (store && store.formulaTop20Mastered) || {};
         for (const t of window.D3TREE._getTowns()) {
           if (t.primaryStage !== prevId) continue;
-          const fid = (t.fmIds || []).find(id => cat.some(f => f.id === id));
-          if (fid && !m[fid]) {
-            const f = cat.find(x => x.id === fid);
-            return { fid, title: f.title, streak: (store.fmStreak && store.fmStreak[fid]) || 0, town: t.name, fromStage: prevId };
+          const f = (t.fmIds || []).map(id => cat.find(x => x.id === id)).find(Boolean);
+          if (f && !m[f.id]) {
+            return {
+              fid: f.id,
+              title: f.title,
+              streak: (store.fmStreak && store.fmStreak[f.id]) || 0,
+              town: t.name,
+              fromStage: prevId
+            };
           }
         }
       } catch (_) {}
@@ -28177,14 +28498,15 @@
       });
       const lapBonusPreview = Math.min(500, 150 + lv.clearedCount * 10);
       const curChoiceLabel = save.choiceMode === '4' ? '🟢 ずっと4択ライト' : save.choiceMode === '5' ? '🔥 5択本番' : (lv.lap < 3 ? '✨ 周回自動（現在4択ライト）' : '✨ 周回自動（現在5択本番）');
+      const pendingGate = getPendingGate();
       return `
         <section class="space-y-4">
-          ${(() => { const g = getPendingGate(); return g ? `
-            <button type="button" onclick="GQ.goGate('${g.fid}')" class="w-full text-left p-3.5 rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-950/70 to-slate-950 anim-pop cursor-pointer" style="display:block;">
-              <div class="text-[11px] font-extrabold text-amber-300">🔑 次のステージ（${esc(g.stageId)}）を開ける鍵</div>
-              <div class="text-sm font-extrabold text-white leading-snug mt-0.5">公式「${esc(g.title)}」を3回連続正解！ 🔥${g.streak}/3</div>
+          ${pendingGate ? `
+            <button type="button" onclick="GQ.goGate('${pendingGate.fid}')" class="w-full text-left p-3.5 rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-950/70 to-slate-950 anim-pop cursor-pointer" style="display:block;">
+              <div class="text-[11px] font-extrabold text-amber-300">🔑 次のステージ（${esc(pendingGate.stageId)}）を開ける鍵</div>
+              <div class="text-sm font-extrabold text-white leading-snug mt-0.5">公式「${esc(pendingGate.title)}」を3回連続正解！ 🔥${pendingGate.streak}/3</div>
               <div class="text-xs font-extrabold text-amber-200 mt-1">🎯 いますぐテスト開始 →</div>
-            </button>` : ''; })()}
+            </button>` : ''}
           <!-- Next Mission Hero Banner -->
           <div class="panel rounded-3xl p-4 sm:p-6 border-cyan-400/50 bg-gradient-to-r from-slate-950 via-blue-950/80 to-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
@@ -28632,6 +28954,7 @@
       const st = STAGES.find(s => s.id === ui.stageId);
       const r = ui.lastReward || { passed: false, stars: 0, coins: 0, xp: 0 };
       const nextSt = findNextStage(st);
+      const nextGate = r.passed && nextSt ? gateForStage(nextSt) : null;
       const lv = getLevelInfo();
       const chapterAllCleared = (lv.clearedCount >= STAGES.length) || (st.id === 'FINAL') || (st.id === 'P4-10');
       return `
@@ -28701,9 +29024,9 @@
           ` : ''}
 
           <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-            ${r.passed && nextSt && gateForStage(nextSt) ? `
-              <button onclick="GQ.goGate('${gateForStage(nextSt).fid}')" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 font-extrabold text-sm shadow-lg btn-pulse">
-                🎯 公式「${esc(gateForStage(nextSt).title)}」をテスト<br/><span class="text-[11px]">3回連続正解でStage ${nextSt.id}が開く！</span>
+            ${nextGate ? `
+              <button onclick="GQ.goGate('${nextGate.fid}')" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 text-slate-950 font-extrabold text-sm shadow-lg btn-pulse">
+                🎯 公式「${esc(nextGate.title)}」をテスト<br/><span class="text-[11px]">3回連続正解でStage ${nextSt.id}が開く！</span>
               </button>` : r.passed && nextSt ? `
               <button onclick="GQ.openStage('${nextSt.id}')" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg">
                 ▶ 次のステージ（${nextSt.id}）へ進む！
@@ -32330,7 +32653,7 @@
       // 🏗️ 3-level slow growth:  Lv0 未着工 → Lv1 🚧設計・着工 → Lv2 ⚡仮設通電(クエスト全制覇) → Lv3 🌟本運転MAX(+公式全習得+過去問)
       function buildProgressMap() {
         const gqSave = (window.GQ && typeof window.GQ._getSave === 'function') ? window.GQ._getSave() : null;
-        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const f20 = getMasteredMap();
         const solvedByCat = {};
         if (typeof store !== 'undefined' && store && Array.isArray(store.questions)) {
           store.questions.forEach(q => {
@@ -33108,14 +33431,13 @@
           const t = pick(inMonth) || pick(TOWNS);
           if (!t) return null;
           const p = pm[t.id] || getTownProgress(t);
-          const gs = (window.GQ && GQ._getSave) ? GQ._getSave() : null;
+          const qi = fmQuestInfo(t);
           const stages = (window.GQ && GQ._getStages) ? GQ._getStages() : [];
           const sids = (t.stageIds || []).filter(x => x !== 'FINAL');
-          const isDone = sid => !!(gs && ((gs.cleared && gs.cleared[sid]) || (gs.totalClearsByStage && gs.totalClearsByStage[sid] > 0)));
-          const nextSid = sids.find(x => !isDone(x)) || null;
+          const nextSid = qi.nextStage;
           const nextStage = nextSid ? stages.find(x => x.id === nextSid) : null;
           const stageOpen = !!(nextStage && GQ.isStageUnlocked(nextStage));
-          const f20 = (store && store.formulaTop20Mastered) || {};
+          const f20 = getMasteredMap();
           const ids = (t.fmIds || []).filter(id => getFormulaObj(id));
           const fIdx = ids.findIndex(id => !f20[id]);
           const fOpen = fIdx >= 0 && !isFmLocked(t, fIdx);
@@ -33124,12 +33446,43 @@
           const gateHere = (pg && sids.includes(pg.stageId)) ? pg : null;
           const pastOk = p.p.done >= p.p.need;
           let primary = null;
-          if (stageOpen) primary = { kind: 'quest', label: `⚔️ Stage ${nextSid} に出撃`, sub: '倒すと🚧設計図が出現！', fn: `D3TREE.launchQuest('${t.id}')` };
-          else if (gateHere) primary = { kind: 'fm', label: `🎯 公式「${gateHere.title}」をテスト`, sub: `3回連続正解で Stage ${gateHere.stageId} が開く（🔥${gateHere.streak}/3）`, fn: `D3TREE.startDrillFor('${gateHere.fid}')` };
-          else if (fOpen) primary = { kind: 'fm', label: `🎯 公式「${fObj.title}」をテスト`, sub: `3回連続正解で⭐習得→次が開く（🔥${(store.fmStreak && store.fmStreak[fObj.id]) || 0}/3）`, fn: `D3TREE.startDrillFor('${fObj.id}')` };
-          else if (!pastOk) primary = { kind: 'past', label: '✍️ この町の過去問を解く', sub: `あと${Math.max(0, p.p.need - p.p.done)}問正解で本運転へ`, fn: `D3TREE.launchQuiz('${t.id}')` };
-          else primary = { kind: 'quest', label: '⚔️ 町のクエストへ', sub: '', fn: `D3TREE.launchQuest('${t.id}')` };
-          return { t, p, nextSid, stageOpen, fObj, fOpen, gateHere, pastOk, primary, qi: fmQuestInfo(t) };
+          if (stageOpen) {
+            primary = {
+              kind: 'quest',
+              label: `⚔️ Stage ${nextSid} に出撃`,
+              sub: '倒すと🚧設計図が出現！',
+              fn: `D3TREE.launchQuest('${t.id}')`
+            };
+          } else if (gateHere) {
+            primary = {
+              kind: 'fm',
+              label: `🎯 公式「${gateHere.title}」をテスト`,
+              sub: `3回連続正解で Stage ${gateHere.stageId} が開く（🔥${gateHere.streak}/3）`,
+              fn: `D3TREE.startDrillFor('${gateHere.fid}')`
+            };
+          } else if (fOpen) {
+            primary = {
+              kind: 'fm',
+              label: `🎯 公式「${fObj.title}」をテスト`,
+              sub: `3回連続正解で⭐習得→次が開く（🔥${getStreakCount(fObj.id)}/3）`,
+              fn: `D3TREE.startDrillFor('${fObj.id}')`
+            };
+          } else if (!pastOk) {
+            primary = {
+              kind: 'past',
+              label: '✍️ この町の過去問を解く',
+              sub: `あと${Math.max(0, p.p.need - p.p.done)}問正解で本運転へ`,
+              fn: `D3TREE.launchQuiz('${t.id}')`
+            };
+          } else {
+            primary = {
+              kind: 'quest',
+              label: '⚔️ 町のクエストへ',
+              sub: '',
+              fn: `D3TREE.launchQuest('${t.id}')`
+            };
+          }
+          return { t, p, nextSid, stageOpen, fObj, fOpen, gateHere, pastOk, primary, qi };
         } catch (e) { return null; }
       }
 
@@ -33146,9 +33499,18 @@
           </div>`;
         const qDone = p.q.total > 0 && p.q.done >= p.q.total;
         const fDone = p.f.done >= p.f.total;
-        const qState = qDone ? 'done' : (g.stageOpen ? (primary.kind === 'quest' ? 'go' : 'wait') : 'wait');
-        const fState = fDone ? 'done' : (g.fOpen || g.gateHere ? (primary.kind === 'fm' ? 'go' : 'wait') : 'wait');
+        const qState = qDone ? 'done' : (g.stageOpen && primary.kind === 'quest' ? 'go' : 'wait');
+        const fState = fDone ? 'done' : ((g.fOpen || g.gateHere) && primary.kind === 'fm' ? 'go' : 'wait');
         const pState = g.pastOk ? 'done' : (primary.kind === 'past' ? 'go' : 'wait');
+        const qDetail = g.stageOpen
+          ? `次：Stage ${g.nextSid}`
+          : qDone ? '全クリア'
+          : g.gateHere ? `公式テスト合格で Stage ${g.nextSid} が開く`
+          : '前のステージ待ち';
+        const fDetail = fDone
+          ? 'すべて習得'
+          : g.fOpen ? `次：${esc(g.fObj.title)}（3回連続正解）`
+          : `🔒 クエストを進めると開放（${g.qi.done}/${g.qi.total}）`;
         return `
           <div class="holo-panel d3-next-guide d3-keep-dark" style="padding:10px 11px;border-radius:16px;display:flex;flex-direction:column;gap:7px;border:2px solid #fbbf24;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
@@ -33160,8 +33522,8 @@
               ${primary.sub ? `<span style="display:block;font-size:10.5px;font-weight:800;opacity:0.85;">${esc(primary.sub)}</span>` : ''}
             </button>
             <div style="display:flex;flex-direction:column;gap:4px;">
-              ${st(qState, '⚔️', `クエスト ${p.q.done}/${p.q.total}`, g.stageOpen ? `次：Stage ${g.nextSid}` : (qDone ? '全クリア' : (g.gateHere ? `公式テスト合格で Stage ${g.nextSid} が開く` : '前のステージ待ち')))}
-              ${st(fState, '⭐', `公式 ${p.f.done}/${p.f.total}`, fDone ? 'すべて習得' : (g.fOpen ? `次：${esc(g.fObj.title)}（3回連続正解）` : `🔒 クエストを進めると開放（${g.qi.done}/${g.qi.total}）`))}
+              ${st(qState, '⚔️', `クエスト ${p.q.done}/${p.q.total}`, qDetail)}
+              ${st(fState, '⭐', `公式 ${p.f.done}/${p.f.total}`, fDetail)}
               ${st(pState, '✍️', `過去問 ${Math.min(p.p.done, p.p.need)}/${p.p.need}`, g.pastOk ? '達成' : 'クエスト＋公式の後に本運転MAXへ', '')}
             </div>
             <div style="font-size:10.5px;font-weight:700;opacity:0.85;line-height:1.45;">🔁 流れ：⚔️クエストを倒す → 🎯公式テスト → ⚔️次のクエスト … で 🚧→⚡→🌟 と地図が育ちます（光る ▼ の設備が次の対象）</div>
@@ -33195,6 +33557,14 @@
           </div>`;
       }
 
+      // 共通セーフアクセスヘルパー（store未初期化時でも安全に参照）
+      function getMasteredMap() {
+        return (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+      }
+      function getStreakCount(fid) {
+        return (typeof store !== 'undefined' && store && store.fmStreak && store.fmStreak[fid]) || 0;
+      }
+
       // 🔒 公式の開放は「クエストクリア（枠）」×「前の公式を習得（順番）」の両方が必要
       function fmQuestInfo(t) {
         const gs = (window.GQ && GQ._getSave) ? GQ._getSave() : null;
@@ -33205,7 +33575,7 @@
         return { total: sids.length, done, nextStage };
       }
       function fmLockReason(t, idx) {
-        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const f20 = getMasteredMap();
         const ids = (t.fmIds || []).filter(id => getFormulaObj(id));
         if (f20[ids[idx]]) return null;
         const qi = fmQuestInfo(t);
@@ -33232,9 +33602,7 @@
         if (!(store.formulaTop20Mastered && store.formulaTop20Mastered[fid])) return; // 習得はテスト(3回連続正解)のみ。ここでは取り消しだけ
         if (store.fmStreak) delete store.fmStreak[fid];
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
-        if (!store.formulaTop20Mastered || typeof store.formulaTop20Mastered !== 'object') store.formulaTop20Mastered = {};
-        if (store.formulaTop20Mastered[fid]) delete store.formulaTop20Mastered[fid];
-        else store.formulaTop20Mastered[fid] = true;
+        delete store.formulaTop20Mastered[fid];
         if (typeof saveStore === 'function') saveStore();
         if (window.D3PROG) window.D3PROG.syncMapTickets(false);
         renderKeepingScroll();
@@ -33245,7 +33613,7 @@
         if (!fms.length) return '';
         const isOpen = treeUi.expandedTownFmId === t.id;
         const rm = REGION[t.subj];
-        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const f20 = getMasteredMap();
         const masteredCnt = fms.filter(f => !!f20[f.id]).length;
         return `
           <div style="display:flex;flex-direction:column;gap:6px;">
@@ -33257,8 +33625,10 @@
               <div class="d3-town-fm-list">
                 ${fms.map((fm, idx) => {
                   const done = !!f20[fm.id];
-                  if (isFmLocked(t, idx)) {
-                    return `<div class="d3-town-fm-item" style="opacity:0.55;"><div class="d3-town-fm-item-head"><div style="flex:1;font-size:12px;font-weight:900;">🔒 <span style="opacity:0.75;margin-right:4px;">${idx + 1}/${fms.length}</span>？？？（${fmLockReason(t, idx).kind === 'quest' ? '⚔️クエストクリアで開放' : '前の公式を習得すると開放'}）</div></div></div>`;
+                  const lockReason = fmLockReason(t, idx);
+                  if (lockReason) {
+                    const msg = lockReason.kind === 'quest' ? '⚔️クエストクリアで開放' : '前の公式を習得すると開放';
+                    return `<div class="d3-town-fm-item" style="opacity:0.55;"><div class="d3-town-fm-item-head"><div style="flex:1;font-size:12px;font-weight:900;">🔒 <span style="opacity:0.75;margin-right:4px;">${idx + 1}/${fms.length}</span>？？？（${msg}）</div></div></div>`;
                   }
                   const nb = (typeof window.renderNotebookFormula === 'function')
                     ? window.renderNotebookFormula(fm.fullExpr, {
@@ -33274,7 +33644,7 @@
                         <div style="min-width:0;flex:1;font-size:12px;font-weight:900;line-height:1.35;display:flex;align-items:center;">
                           <span class="d3-fm-ico-pill">${fmIconSvg(fm.id)}</span><span style="min-width:0;"><span style="opacity:0.75;margin-right:4px;">${idx + 1}/${fms.length}</span>${esc(fm.title)}${done ? ' <span style="color:#10b981;">⭐済</span>' : ''}</span>
                         </div>
-                        <span style="font-size:11px;font-weight:900;white-space:nowrap;">${done ? '' : '🔥' + (store.fmStreak && store.fmStreak[fm.id] || 0) + '/3'}</span><button type="button" onclick="D3TREE.startDrillFor('${fm.id}')" class="d3-map-mini-btn">🎯 テスト</button>
+                        <span style="font-size:11px;font-weight:900;white-space:nowrap;">${done ? '' : '🔥' + getStreakCount(fm.id) + '/3'}</span><button type="button" onclick="D3TREE.startDrillFor('${fm.id}')" class="d3-map-mini-btn">🎯 テスト</button>
                         <button type="button" onclick="D3TREE.launchFormulaById('${fm.id}')" class="d3-map-mini-btn">📐 ラボ ▶</button>
                       </div>
                       ${nb}
@@ -33294,6 +33664,7 @@
         const rm = REGION[t.subj];
         const prog = getTownProgress(t);
         const directRoads = ROADS.filter(r => r.from === t.id || r.to === t.id);
+        const fb = window.D3FREQ ? D3FREQ.getTownFreqBadge(t.id) : null;
 
         const nbHtml = (typeof window.renderNotebookFormula === 'function')
           ? window.renderNotebookFormula(t.formula, { title: 'この町の代表公式（手書きノート）', unitLine: t.unitLine || '', note: `🔄 ${t.morph}`, compact: true, accent: rm.accent })
@@ -33314,7 +33685,13 @@
                     }">${prog.lit ? `💡 本運転MAX（${prog.reasons.join('・')}）` : `🔌 ${LV_META[prog.lv || 0].label}（成長${prog.pct}%）`}</span>
                   </div>
                   <h2 style="margin:6px 0 0;font-size:18px;font-weight:900;line-height:1.25;">${t.icon} ${esc(t.name)}</h2>
-                  ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<div style="margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--muted-foreground);"><span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label}</span><span>📊 Drive実測 9回中<strong>${fb.count}問</strong>（平均<strong>${fb.avg}問/回</strong>）</span><button type="button" onclick="D3TREE.closeDetail(); D3FREQ.openBoard('${t.subj}')" class="d3-map-mini-btn">ランキング ▶</button></div>` : ''; })() : ''}
+                  ${fb ? `
+                    <div style="margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--muted-foreground);">
+                      <span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label}</span>
+                      <span>📊 Drive実測 9回中<strong>${fb.count}問</strong>（平均<strong>${fb.avg}問/回</strong>）</span>
+                      <button type="button" onclick="D3TREE.closeDetail(); D3FREQ.openBoard('${t.subj}')" class="d3-map-mini-btn">ランキング ▶</button>
+                    </div>
+                  ` : ''}
                 </div>
                 <button type="button" onclick="D3TREE.closeDetail()" class="d3-sheet-close">✕</button>
               </div>
@@ -33368,7 +33745,7 @@
         const rm = REGION[t.subj];
         const lay = getOverlayStarLayout(t, fms.length);
         const selIdx = Math.max(0, Math.min(treeUi.zoomFmIdx || 0, Math.max(0, fms.length - 1)));
-        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const f20 = getMasteredMap();
         const playBurst = !!treeUi.zoomBurstPlay;
         const txPct = (t.x / 360 * 100).toFixed(2);
         const tyPct = (t.y / 364 * 100).toFixed(2);
@@ -33447,9 +33824,11 @@
         const fms = (t.fmIds || []).map(getFormulaObj).filter(Boolean);
         const rm = REGION[t.subj];
         const prog = getTownProgress(t);
-        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const f20 = getMasteredMap();
         const selIdx = Math.max(0, Math.min(treeUi.zoomFmIdx || 0, Math.max(0, fms.length - 1)));
         const selFm = fms[selIdx] || null;
+        const selLockReason = selFm ? fmLockReason(t, selIdx) : null;
+        const fb = window.D3FREQ ? D3FREQ.getTownFreqBadge(t.id) : null;
         const directRoads = ROADS.filter(r => r.from === t.id || r.to === t.id);
 
         const nbHtml = selFm
@@ -33465,16 +33844,22 @@
 
         const prevIdx = fms.length > 1 ? (selIdx - 1 + fms.length) % fms.length : 0;
         const nextIdx = fms.length > 1 ? (selIdx + 1) % fms.length : 0;
+        const selStreakDots = (selFm && window.D3FMSTREAK && D3FMSTREAK.dots)
+          ? D3FMSTREAK.dots(selFm.id)
+          : (() => {
+              const n = Math.min(3, selFm ? getStreakCount(selFm.id) : 0);
+              return '●'.repeat(n) + '○'.repeat(3 - n);
+            })();
 
         return `
-          ${selFm && isFmLocked(t, selIdx) ? `
+          ${selFm && selLockReason ? `
             <div class="d3-map-glance-card" data-zoom-formula-locked="${selFm.id}">
               <div style="font-size:14px;font-weight:900;">🔒 ${selIdx + 1}/${fms.length} 本目：まだ開放されていません</div>
-              ${(() => { const rs = fmLockReason(t, selIdx); return rs && rs.kind === 'quest' ? `
-              <div style="font-size:12px;line-height:1.55;color:var(--muted-foreground);font-weight:700;">⚔️ この町のクエスト（${rs.qi.done}/${rs.qi.total}クリア）を進めると公式が開放されます。${rs.qi.nextStage ? `次は Stage ${esc(rs.qi.nextStage)}！` : ''}</div>
+              ${selLockReason.kind === 'quest' ? `
+              <div style="font-size:12px;line-height:1.55;color:var(--muted-foreground);font-weight:700;">⚔️ この町のクエスト（${selLockReason.qi.done}/${selLockReason.qi.total}クリア）を進めると公式が開放されます。${selLockReason.qi.nextStage ? `次は Stage ${esc(selLockReason.qi.nextStage)}！` : ''}</div>
               <button type="button" onclick="D3TREE.launchQuest('${t.id}')" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">⚔️ クエストへ出撃 ▶</button>` : `
               <div style="font-size:12px;line-height:1.55;color:var(--muted-foreground);font-weight:700;">前の公式「${esc((fms[selIdx - 1] || {}).title || '')}」を3回連続正解で習得すると、次の公式が開放されます。順番に進めましょう！</div>
-              <button type="button" onclick="D3TREE.selectZoomFormula(${Math.max(0, selIdx - 1)})" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">◀ 前の公式へ</button>`; })()}
+              <button type="button" onclick="D3TREE.selectZoomFormula(${Math.max(0, selIdx - 1)})" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">◀ 前の公式へ</button>`}
             </div>
           ` : selFm ? `
             <div class="d3-map-glance-card" data-zoom-formula="${selFm.id}">
@@ -33494,7 +33879,7 @@
               ${f20[selFm.id]
                 ? `<div style="display:flex;gap:6px;align-items:center;"><span style="flex:1;font-size:12px;font-weight:900;color:#10b981;">⭐ 習得済み（3回連続正解）</span><button type="button" onclick="D3TREE.toggleFormulaMastered('${selFm.id}')" class="d3-map-mini-btn">↩️ やり直す</button></div>`
                 : `<div style="display:flex;flex-direction:column;gap:6px;">
-                    <div style="font-size:12px;font-weight:900;">🔥 習得ゲージ：${'●'.repeat(Math.min(3, (store.fmStreak && store.fmStreak[selFm.id]) || 0))}${'○'.repeat(3 - Math.min(3, (store.fmStreak && store.fmStreak[selFm.id]) || 0))}（3回連続正解で⭐習得→次の公式が開放。間違えると0に戻る）</div>
+                    <div style="font-size:12px;font-weight:900;">🔥 習得ゲージ：${selStreakDots}（3回連続正解で⭐習得→次の公式が開放。間違えると0に戻る）</div>
                     <button type="button" onclick="D3TREE.startDrillFor('${selFm.id}')" class="d3-map-launch-btn" style="width:100%;justify-content:center;padding:9px 10px;font-size:12px;">🎯 この公式をテストする（形スピード4択）</button>
                   </div>`}
 
@@ -33513,7 +33898,7 @@
               <span class="d3-map-subj-pill d3-solid-btn" style="background:${rm.pillBg}">${t.subj}</span>
               <span style="font-size:13.5px;font-weight:900;">${t.icon} ${esc(t.name)}</span>
               ${lvPill(prog)}
-              ${window.D3FREQ ? (() => { const fb = D3FREQ.getTownFreqBadge(t.id); return fb ? `<span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label.split(' ')[0]} ${fb.subj}${fb.rank}位・毎回${fb.avg}問</span><button type="button" onclick="D3FREQ.openBoard('${t.subj}')" class="d3-map-mini-btn">ランキング ▶</button>` : ''; })() : ''}
+              ${fb ? `<span class="d3-freq-pill ${fb.tier.pillCls} d3-solid-btn">${fb.tier.label.split(' ')[0]} ${fb.subj}${fb.rank}位・毎回${fb.avg}問</span><button type="button" onclick="D3FREQ.openBoard('${t.subj}')" class="d3-map-mini-btn">ランキング ▶</button>` : ''}
             </div>
             ${renderTownProgressCard(t)}
             <div style="padding:8px 10px;border-radius:10px;background:var(--background);border:1px solid var(--border);font-size:12px;line-height:1.5;">
@@ -33552,7 +33937,7 @@
         const monthPct = monthTowns.length ? Math.round(monthTowns.reduce((acc, t) => acc + (getTownProgress(t).pct || 0), 0) / monthTowns.length) : 0;
         const zoomTown = (treeUi.mode === 'townZoom' && treeUi.zoomTownId) ? getTown(treeUi.zoomTownId) : null;
         const selTown = (treeUi.mode === 'town' && treeUi.selectedTownId) ? getTown(treeUi.selectedTownId) : null;
-        const f20 = (typeof store !== 'undefined' && store && store.formulaTop20Mastered) ? store.formulaTop20Mastered : {};
+        const f20 = getMasteredMap();
         const zoomFms = zoomTown ? (zoomTown.fmIds || []).map(getFormulaObj).filter(Boolean) : [];
         const zoomMasteredCnt = zoomTown ? zoomFms.filter(f => !!f20[f.id]).length : 0;
 
@@ -33680,7 +34065,9 @@
       return {
         renderView, onTownTap, openTownZoom, exitTownZoom, selectZoomFormula,
         selectTown, selectRelay, selectRoad, resetSelection, openDetail, closeDetail,
-        toggleTownFormulas, toggleFormulaMastered, isFormulaLockedById: fmLockedByFid, startDrillFor: (fid) => startFormulaDrillFor(fid), launchFormula, launchFormulaById, launchQuest, launchQuiz,
+        toggleTownFormulas, toggleFormulaMastered,
+        isFormulaLockedById: fmLockedByFid, startDrillFor: startFormulaDrillFor,
+        launchFormula, launchFormulaById, launchQuest, launchQuiz,
         selectMonthGoal, togglePreviewFull, getActiveMonthGoal, buildProgressMap,
         getAllLitStats,
         _getTowns: () => TOWNS,
