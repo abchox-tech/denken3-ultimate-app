@@ -3579,7 +3579,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/25 21:20 JST';
+    const APP_UPDATED_AT = '2026/12/25 21:55 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -33424,6 +33424,11 @@
         renderKeepingScroll();
       }
 
+      function resetIfFiltered() {
+        if (treeUi.zoomTownId || treeUi.mode === 'all') return;
+        resetSelection();
+      }
+
       function openDetail(id) {
         if (window.D3HAPTIC) window.D3HAPTIC.tap();
         treeUi.mode = 'town';
@@ -33661,9 +33666,9 @@
         ];
         const lvLabels = ['未着工', '🚧 設計', '⚡ 通電', '🌟 本運転'];
         const isTownFocus = treeUi.mode === 'town' && !!treeUi.selectedTownId;
-        const elevActive = isTownFocus ? getRelations().activeTowns : null;
+        const elevActive = isTownFocus ? getActiveSets().activeTowns : null;
         return `
-          <div class="d3-ms-elev" style="background-image:linear-gradient(180deg, rgba(6,12,28,0.45), rgba(6,12,28,0.58)), url('${MAP_PLATES.elevator}');">
+          <div class="d3-ms-elev" onclick="if(!event.target.closest('.d3-ms-elev-row,button')){D3TREE.resetIfFiltered();}" style="background-image:linear-gradient(180deg, rgba(6,12,28,0.45), rgba(6,12,28,0.58)), url('${MAP_PLATES.elevator}');">
             ${tiers.map(tr => {
               const list = TOWNS.filter(t => t.subj === tr.subj);
               const litCnt = list.filter(t => getTownProgress(t).lit).length;
@@ -34079,7 +34084,7 @@
         }
 
         return `
-          <svg id="d3-world-svg" data-map-style="${style}" viewBox="0 0 ${sz.w} ${sz.h}" class="w-full h-auto block select-none" role="img" aria-label="電験三種 電気設備 全体系統図マップ">
+          <svg id="d3-world-svg" data-map-style="${style}" onclick="if(!event.target.closest('.d3-map-town-pin,.d3-map-road-hit,.d3-map-road-badge')){D3TREE.resetIfFiltered();}" viewBox="0 0 ${sz.w} ${sz.h}" class="w-full h-auto block select-none" role="img" aria-label="電験三種 電気設備 全体系統図マップ">
             ${bg}
             ${roadsSvg}
             ${townsSvg}
@@ -34996,7 +35001,7 @@
 
       return {
         renderView, onTownTap, openTownZoom, exitTownZoom, selectZoomFormula,
-        selectTown, selectRelay, selectRoad, resetSelection, openDetail, closeDetail,
+        selectTown, selectRelay, selectRoad, resetSelection, resetIfFiltered, openDetail, closeDetail,
         toggleTownFormulas, toggleFormulaMastered,
         isFormulaLockedById: fmLockedByFid, startDrillFor: startFormulaDrillFor,
         launchFormula, launchFormulaById, launchQuest, launchQuiz,
