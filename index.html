@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes" />
   <meta name="theme-color" content="#070d1f" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -3582,7 +3582,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/26 01:35 JST';
+    const APP_UPDATED_AT = '2026/12/26 02:00 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -35258,10 +35258,12 @@
         host.innerHTML = `
           <div id="d3-calc-sheet"
             style="position:fixed;left:0;right:0;bottom:0;z-index:9500;display:flex;justify-content:center;padding:0 8px 10px;pointer-events:none;box-sizing:border-box;">
-            <div style="pointer-events:auto;width:100%;max-width:344px;background:rgba(15,23,42,0.97);border:2px solid rgba(56,189,248,0.75);border-radius:20px;padding:10px 10px 12px;box-shadow:0 -8px 36px rgba(2,6,23,0.85);color:#f8fafc;box-sizing:border-box;">
-              <!-- Header -->
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+            <div id="d3-calc-card" style="pointer-events:auto;width:100%;max-width:344px;background:rgba(15,23,42,0.97);border:2px solid rgba(56,189,248,0.75);border-radius:20px;padding:10px 10px 12px;box-shadow:0 -8px 36px rgba(2,6,23,0.85);color:#f8fafc;box-sizing:border-box;will-change:transform;">
+              <!-- Header (draggable) -->
+              <div id="d3-calc-drag" title="ドラッグで位置を移動（ダブルタップで戻す）"
+                style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;cursor:grab;touch-action:none;user-select:none;">
                 <div style="font-size:11px;font-weight:800;color:#7dd3fc;display:flex;align-items:center;gap:5px;">
+                  <span style="opacity:0.75;font-size:13px;letter-spacing:-1px;">⠿</span>
                   <span>🧮 電験三種ルート電卓</span>
                   ${memory !== 0 ? `<span style="background:#facc15;color:#020617;padding:1px 6px;border-radius:999px;font-size:10px;">M=${fmtNum(memory)}</span>` : ''}
                 </div>
@@ -35325,6 +35327,7 @@
             </div>
           </div>
         `;
+        if (window.D3DRAG) window.D3DRAG.bind('d3-calc-drag', 'd3-calc-card', 'calc');
       }
 
       // Initialize FAB on load
@@ -35539,9 +35542,11 @@
         host.innerHTML = `
           <div id="d3-memo-sheet"
             style="position:fixed;left:0;right:0;bottom:0;z-index:9500;display:flex;justify-content:center;padding:0 8px 10px;pointer-events:none;box-sizing:border-box;">
-            <div style="pointer-events:auto;width:100%;max-width:440px;background:rgba(15,23,42,0.97);border:2px solid rgba(251,191,36,0.8);border-radius:20px;padding:8px 10px 10px;box-shadow:0 -8px 36px rgba(2,6,23,0.85);color:#f8fafc;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <div id="d3-memo-card" style="pointer-events:auto;width:100%;max-width:440px;background:rgba(15,23,42,0.97);border:2px solid rgba(251,191,36,0.8);border-radius:20px;padding:8px 10px 10px;box-shadow:0 -8px 36px rgba(2,6,23,0.85);color:#f8fafc;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;will-change:transform;">
+              <div id="d3-memo-drag" title="ドラッグで位置を移動（ダブルタップで戻す）"
+                style="display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:grab;touch-action:none;user-select:none;">
                 <div style="font-size:11.5px;font-weight:900;color:#fde047;display:flex;align-items:center;gap:5px;min-width:0;">
+                  <span style="opacity:0.75;font-size:13px;letter-spacing:-1px;">⠿</span>
                   <span>✍️ 手書き計算シート</span>
                   <span id="d3-memo-cnt" style="font-size:10px;color:#94a3b8;font-family:ui-monospace,monospace;">${strokes.length ? `${strokes.length}画` : ''}</span>
                 </div>
@@ -35581,12 +35586,177 @@
             </div>
           </div>
         `;
+        if (window.D3DRAG) window.D3DRAG.bind('d3-memo-drag', 'd3-memo-card', 'memo');
         requestAnimationFrame(bindCanvas);
       }
 
       setTimeout(renderMemo, 0);
 
       return { toggle, setTool, setColor, toggleGrid, toggleExpand, undo, clearAll };
+    })();
+
+    // ===== ⠿ 浮動ウィンドウのドラッグ移動ヘルパー (window.D3DRAG) =====
+    window.D3DRAG = (function() {
+      const pos = { calc: { x: 0, y: 0 }, memo: { x: 0, y: 0 } };
+
+      function apply(card, p) {
+        if (!card) return;
+        card.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y)}px, 0)`;
+      }
+
+      function clamp(card, nx, ny) {
+        const vw = window.innerWidth || 360;
+        const vh = window.innerHeight || 800;
+        const cw = card.offsetWidth || 320;
+        const ch = card.offsetHeight || 280;
+        const maxX = Math.max(0, (vw - cw) / 2 + cw * 0.45);
+        const minY = -Math.max(40, vh - ch - 12);
+        const maxY = Math.max(0, ch - 52);
+        return {
+          x: Math.max(-maxX, Math.min(maxX, nx)),
+          y: Math.max(minY, Math.min(maxY, ny))
+        };
+      }
+
+      function bind(handleId, cardId, key) {
+        const handle = document.getElementById(handleId);
+        const card = document.getElementById(cardId);
+        if (!handle || !card) return;
+        const p = pos[key] || (pos[key] = { x: 0, y: 0 });
+        const clamped0 = clamp(card, p.x, p.y);
+        p.x = clamped0.x;
+        p.y = clamped0.y;
+        apply(card, p);
+
+        let dragging = false;
+        let sx = 0, sy = 0, bx = 0, by = 0;
+
+        handle.onpointerdown = (e) => {
+          if (e.target.closest('button')) return;
+          dragging = true;
+          sx = e.clientX;
+          sy = e.clientY;
+          bx = p.x;
+          by = p.y;
+          handle.style.cursor = 'grabbing';
+          try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+        };
+        handle.onpointermove = (e) => {
+          if (!dragging) return;
+          const next = clamp(card, bx + (e.clientX - sx), by + (e.clientY - sy));
+          p.x = next.x;
+          p.y = next.y;
+          apply(card, p);
+        };
+        const end = () => {
+          dragging = false;
+          handle.style.cursor = 'grab';
+        };
+        handle.onpointerup = end;
+        handle.onpointercancel = end;
+        handle.ondblclick = (e) => {
+          if (e.target.closest('button')) return;
+          p.x = 0;
+          p.y = 0;
+          apply(card, p);
+        };
+      }
+
+      function reset(key) {
+        if (key && pos[key]) { pos[key].x = 0; pos[key].y = 0; }
+      }
+
+      function getPos(key) {
+        return pos[key] ? { x: pos[key].x, y: pos[key].y } : { x: 0, y: 0 };
+      }
+
+      return { bind, reset, getPos };
+    })();
+
+    // ===== 🔍 ピンチ操作で文字の拡大・縮小 (window.D3ZOOM) =====
+    window.D3ZOOM = (function() {
+      const PREF_KEY = 'denken3_text_scale_v1';
+      const MIN = 0.75;
+      const MAX = 1.85;
+      let scale = 1;
+      let hideTimer = null;
+
+      try {
+        const saved = parseFloat(localStorage.getItem(PREF_KEY));
+        if (Number.isFinite(saved) && saved >= MIN && saved <= MAX) scale = saved;
+      } catch (_) {}
+
+      function apply(nextScale, showBadge) {
+        scale = Math.max(MIN, Math.min(MAX, Math.round(nextScale * 100) / 100));
+        const app = document.getElementById('app');
+        if (app) {
+          if (Math.abs(scale - 1) < 0.01) {
+            app.style.zoom = '';
+          } else {
+            app.style.zoom = String(scale);
+          }
+        }
+        try { localStorage.setItem(PREF_KEY, String(scale)); } catch (_) {}
+        if (showBadge) showPill();
+      }
+
+      function showPill() {
+        let pill = document.getElementById('d3-zoom-pill');
+        if (!pill) {
+          pill = document.createElement('button');
+          pill.id = 'd3-zoom-pill';
+          pill.type = 'button';
+          pill.onclick = () => reset();
+          pill.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9900;padding:6px 14px;border-radius:999px;background:rgba(2,6,23,0.92);border:1.5px solid #38bdf8;color:#e0f2fe;font-size:12px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,0.45);cursor:pointer;transition:opacity 0.2s;';
+          document.body.appendChild(pill);
+        }
+        pill.textContent = `🔍 文字 ${Math.round(scale * 100)}%（タップで100%）`;
+        pill.style.opacity = '1';
+        pill.style.pointerEvents = 'auto';
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (pill) {
+            pill.style.opacity = '0';
+            pill.style.pointerEvents = 'none';
+          }
+        }, 1800);
+      }
+
+      function reset() {
+        apply(1, true);
+      }
+
+      function getScale() { return scale; }
+
+      let pinching = false;
+      let startDist = 0;
+      let startScale = 1;
+      const touchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 2) {
+          if (e.target && e.target.closest && e.target.closest('#d3-memo-canvas')) return;
+          pinching = true;
+          startDist = Math.max(10, touchDist(e.touches[0], e.touches[1]));
+          startScale = scale;
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!pinching || !e.touches || e.touches.length !== 2) return;
+        const d = touchDist(e.touches[0], e.touches[1]);
+        apply(startScale * (d / startDist), true);
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (!e.touches || e.touches.length < 2) pinching = false;
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', () => { pinching = false; }, { passive: true });
+
+      setTimeout(() => apply(scale, false), 0);
+
+      return { setScale: (s) => apply(s, true), reset, getScale };
     })();
 
     render();
