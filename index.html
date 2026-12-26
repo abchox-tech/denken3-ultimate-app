@@ -3558,6 +3558,109 @@
       100% { transform: scale(1); }
     }
     .anim-pop { animation: d3PopBounce 0.22s ease-out; }
+    /* ===== 折りたたみパネル & スリム切替（選択肢スッキリ整理） ===== */
+    .d3-fold-panel {
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      overflow: hidden;
+    }
+    .d3-fold-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--foreground);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .d3-fold-panel > summary::-webkit-details-marker { display: none; }
+    .d3-fold-panel > summary::after {
+      content: '▼ 開く';
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted-foreground);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--background);
+    }
+    .d3-fold-panel[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    .d3-fold-panel[open] > summary::after {
+      content: '▲ 閉じる';
+    }
+    .d3-fold-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .d3-fold-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      display: block;
+      margin-top: 2px;
+    }
+    .d3-mini-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .d3-mini-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-mini-switch-btn.is-active {
+      border-color: var(--primary);
+      background: rgba(34, 211, 238, 0.14);
+    }
+    .d3-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .d3-mode-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .d3-mode-pill.is-active {
+      background: linear-gradient(90deg, #22d3ee, #3b82f6);
+      color: #020617;
+      border-color: #67e8f9;
+    }
     /* ===== ⏱ D3TIME（学習時間ピル＆レポートモーダル） & 🧠 D3MEM（心理学×定着UI） ===== */
     .d3-time-pill {
       display: inline-flex;
@@ -3874,7 +3977,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/26 09:45 JST';
+    const APP_UPDATED_AT = '2026/12/26 14:25 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -24197,95 +24300,33 @@
             </button>
           ` : ''}
 
-          <!-- 2.5 マイクロ目標＆日替わりボーナス / ワンタップ「おまかせ60秒ミックス」 -->
-          ${typeof renderMicroGoalChip === 'function' ? renderMicroGoalChip() : ''}
-          <button type="button" onclick="launchSurpriseMix()" class="d3-surprise-btn">
-            <span>🎲 おまかせ60秒（今日は${typeof getDailyBonusCategory === 'function' ? getDailyBonusCategory() : '理論'}2倍!）</span>
-            <span class="d3-surprise-cta">▶ すぐ遊ぶ</span>
-          </button>
-
-          <!-- 3. Ultra-Simple Primary Action Dock (Always clear, extra-focused on Day 1!) -->
-          ${ul.phase < 4 ? `
-            <div class="d3-home-actions">
-              <button type="button" onclick="setTab('quest')" class="d3-home-act-btn is-quest">
-                <div class="d3-home-act-top">
-                  <span style="font-size:20px;line-height:1;">⚔️</span>
-                  <span class="d3-home-act-pill d3-keep-dark">${gq ? `次:${esc(gq.nextStageId)}` : '開始'}</span>
-                </div>
-                <div class="d3-home-act-title">${ul.questClears === 0 ? '最初のクエストへ！' : 'クエスト出撃！'}</div>
-                <div class="d3-home-act-sub">クリアで地図完成＆🎟️GET</div>
-              </button>
-
-              <button type="button" onclick="openFormulaTop20('${activeMonth.fmCat || '理論'}')" class="d3-home-act-btn is-formula">
-                <div class="d3-home-act-top">
-                  <span style="font-size:20px;line-height:1;">⭐</span>
-                  <span class="d3-home-act-pill d3-keep-dark">${esc(activeMonth.period)}</span>
-                </div>
-                <div class="d3-home-act-title">今月の公式暗記</div>
-                <div class="d3-home-act-sub">${esc(activeMonth.fmCat === 'すべて' ? '4科目' : activeMonth.fmCat)}の公式で地図を点灯</div>
-              </button>
-            </div>
-          ` : ''}
-
-          <!-- 4. Progressive Unlock Roadmap (shows until Phase 4) -->
+          <!-- 3. Progressive Unlock Roadmap (shows until Phase 4) -->
           ${renderUnlockRoadmapCard(ul)}
 
-          <!-- 5. Phase 2+ Unlock: 7-Month Monthly Goal Plan -->
-          ${ul.hasSevenMonthPlan ? renderSevenMonthPlan() : ''}
+          <!-- 4. Collapsed Secondary Tools / Planning / Analytics -->
+          <details class="d3-fold-panel">
+            <summary>
+              <span style="min-width:0;">
+                📋 学習計画・分析・その他ツール
+                <span class="d3-fold-sub">おまかせ60秒・7ヶ月作戦・頻出ランキング・学習ナビなど</span>
+              </span>
+            </summary>
+            <div class="d3-fold-body">
+              ${typeof renderMicroGoalChip === 'function' ? renderMicroGoalChip() : ''}
+              <button type="button" onclick="launchSurpriseMix()" class="d3-surprise-btn">
+                <span>🎲 おまかせ60秒（今日は${typeof getDailyBonusCategory === 'function' ? getDailyBonusCategory() : '理論'}2倍!）</span>
+                <span class="d3-surprise-cta">▶ すぐ遊ぶ</span>
+              </button>
 
-          <!-- 6. Phase 3+ Unlock: Drive 593Q Frequency Ranking Widget -->
-          ${ul.hasFreqWidget && window.D3FREQ && window.D3FREQ.renderHomeWidget ? window.D3FREQ.renderHomeWidget() : ''}
-
-          <!-- 7. Phase 4 Unlock: Personal Navigator, 3-Step Roadmap, Pass Strategy & 4-Pillar Launch -->
-          ${ul.hasFullDashboard ? `
-            ${renderPersonalStudyNavigator()}
-            ${renderPassRoadmap()}
-            ${renderPassStrategySection()}
-
-            <div class="holo-panel rounded-3xl p-4 sm:p-5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="text-sm sm:text-base font-extrabold text-cyan-300">🚀 迷ったらここからスタート（4つの柱）</div>
-                ${gq ? `<div class="text-xs font-mono text-slate-300">次戦：Stage ${esc(gq.nextStageId)}「${esc(gq.nextStageTitle)}」</div>` : ''}
-              </div>
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <button onclick="setTab('quest')"
-                  class="card-lift p-4 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
-                  <div class="text-2xl">⚔️</div>
-                  <div class="text-sm sm:text-base font-extrabold">クエストRPG</div>
-                  <div class="text-[11px] font-bold opacity-90">クリアで地図完成＆🎟️チケット</div>
-                </button>
-
-                <button onclick="startFormulaCalcDrill('すべて');"
-                  class="card-lift p-4 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-400 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
-                  <div class="text-2xl">🔢</div>
-                  <div class="text-sm sm:text-base font-extrabold">数値替え計算</div>
-                  <div class="text-[11px] font-bold opacity-90">全77公式・毎回数字が変わる特訓</div>
-                </button>
-
-                <button onclick="launchPastExamDojo(5, 'すべて', 'lv1', 'test')"
-                  class="card-lift p-4 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-400 text-slate-950 text-left space-y-1 shadow-lg cursor-pointer">
-                  <div class="text-2xl">⚡</div>
-                  <div class="text-sm sm:text-base font-extrabold">バンバン過去問道場</div>
-                  <div class="text-[11px] font-bold opacity-90">${
-                    dojoSummary && dojoSummary.todaySolved > 0
-                      ? `🌱Lv.1〜3・今日 ${dojoSummary.todaySolved}問・制覇 ${dojoSummary.masteredCount}/${store.questions.length}問`
-                      : `🌱Lv.1超入門から・ヒント＆2択＆答え見対応`
-                  }</div>
-                </button>
-
-                <button onclick="setTab('radio')"
-                  class="card-lift p-4 rounded-2xl bg-gradient-to-br from-indigo-400 to-purple-500 text-white text-left space-y-1 shadow-lg cursor-pointer d3-solid-btn">
-                  <div class="text-2xl">🎧</div>
-                  <div class="text-sm sm:text-base font-extrabold">30分ラジオ講義</div>
-                  <div class="text-[11px] font-bold opacity-90">${
-                    radioSummary && radioSummary.totalPlays > 0
-                      ? `聴了 ${radioSummary.uniqueCount}話・累計 ${radioSummary.totalPlays}回${radioSummary.todayPlays > 0 ? `（今日${radioSummary.todayPlays}回）` : ''}`
-                      : 'たとえ話28話・癒しBGM付'
-                  }</div>
-                </button>
-              </div>
+              ${ul.hasSevenMonthPlan ? renderSevenMonthPlan() : ''}
+              ${ul.hasFreqWidget && window.D3FREQ && window.D3FREQ.renderHomeWidget ? window.D3FREQ.renderHomeWidget() : ''}
+              ${ul.hasFullDashboard ? `
+                ${renderPersonalStudyNavigator()}
+                ${renderPassRoadmap()}
+                ${renderPassStrategySection()}
+              ` : ''}
             </div>
-          ` : ''}
+          </details>
         </section>
       `;
     }
@@ -27124,16 +27165,19 @@
       const list = getFilteredQuiz();
       const q = list[ui.quizIndex];
       const mustCount = store.questions.filter(x => getQuestionTier(x).key === 'must').length;
-      const modes = [
+      const primaryModes = [
+        { id: 'all', label: `🌐 全問 (${store.questions.length})` },
+        { id: 'must', label: `🟢 必取 (${mustCount})` },
+        { id: 'unstudied', label: `📉 未着手 (${store.questions.filter(x => (x.attempts || 0) === 0).length})` },
+        { id: 'weak', label: `🚨 苦手 (${store.questions.filter(x => x.lastResult === 'wrong').length})` }
+      ];
+      const extraModes = [
         { id: 'freq', label: `🔥 出題数ランキング`, desc: 'Drive実測593問・頻出順で攻略' },
         { id: 'dojo', label: `⚡ バンバン道場`, desc: '5問/10問・60点ゲージ＆心理ブースト' },
-        { id: 'all', label: `🌐 全演習 (${store.questions.length})`, desc: '公式過去問5択＋穴埋め' },
-        { id: 'must', label: `🟢 必取60点特訓 (${mustCount})`, desc: '落とせない定番だけ集中' },
         { id: 'multiple-choice', label: `🎛️ 本試験5択 (${store.questions.filter(x => x.type === 'multiple-choice').length})`, desc: '公式過去問5肢択一' },
-        { id: 'fill-blank', label: `⌨️ 穴埋めコード解読 (${store.questions.filter(x => x.type === 'fill-blank').length})`, desc: '過去問の重要語句・数値' },
-        { id: 'unstudied', label: `📉 勉強不足・未着手 (${store.questions.filter(x => (x.attempts || 0) === 0).length})`, desc: 'まだ解いていない問題を優先' },
-        { id: 'weak', label: `🚨 苦手リベンジ (${store.questions.filter(x => x.lastResult === 'wrong').length})`, desc: '前回不正解のみ特訓' }
+        { id: 'fill-blank', label: `⌨️ 穴埋め (${store.questions.filter(x => x.type === 'fill-blank').length})`, desc: '過去問の重要語句・数値' }
       ];
+      const extraActive = extraModes.some(m => m.id === ui.quizMode);
       const qTier = q ? getQuestionTier(q) : null;
 
       // Format question text: highlight blank spaces like （　？　） or [ ？ ] as glowing cyber slots
@@ -27148,53 +27192,57 @@
       const quizHasLongChoice = q && Array.isArray(q.choices) && q.choices.some(c => String(c).length > 22);
 
       return `
-        <section class="space-y-5">
-          <!-- Cyber Tactical Quiz Header -->
-          <div class="holo-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/50 grid place-items-center text-xl shadow-[0_0_15px_rgba(16,185,129,0.3)]">✍️</div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">実戦過去問演習シミュレータ（本試験5択＆道場）</h1>
-                  ${ui.comboCount >= 2 ? `<span class="px-2.5 py-0.5 rounded-full ${ui.comboCount >= 3 ? 'bg-amber-500 text-slate-950' : 'bg-rose-500 text-white'} font-mono text-xs font-extrabold animate-bounce">🔥 ${ui.comboCount} COMBO!${ui.comboCount >= 3 ? ' FEVER×1.5' : ''}</span>` : ''}
-                </div>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5 font-mono">
-                  電気技術者試験センター公表の電験三種公式過去問（全${store.questions.length}問・出典明記）を手書き公式＆心理ブースト道場で攻略します。
-                </p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              ${(ui.quizMode !== 'dojo' && ui.quizMode !== 'freq') ? `
-                <button onclick="startQuizSession(ui.quizMode)"
-                  class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-extrabold hover:border-[var(--primary)] transition">
-                  🔀 出題順シャッフル
-                </button>
-              ` : ''}
-              <button onclick="ui.showTools=!ui.showTools; render();"
-                class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
-                  ui.showTools
-                    ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300'
-                    : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'
-                }">
-                🧮 ${ui.showTools ? '電卓・ログ ON' : '電卓・ログ OFF'}
-              </button>
-            </div>
-          </div>
-
-          <!-- Mode Selector Tabs -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            ${modes.map(m => `
-              <button onclick="${m.id === 'dojo' ? "ui.quizMode='dojo'; render();" : (m.id === 'freq' ? "ui.quizMode='freq'; render();" : `startQuizSession('${m.id}')`)}"
-                class="card-lift p-3 rounded-2xl border text-left transition cursor-pointer ${
-                  ui.quizMode === m.id
-                    ? 'bg-gradient-to-br from-cyan-500/25 via-blue-500/20 to-emerald-500/20 border-cyan-400 shadow-[0_0_18px_rgba(0,229,255,0.3)]'
-                    : (m.id === 'freq' ? 'holo-panel border-orange-400/70 bg-orange-950/25 hover:border-orange-300' : (m.id === 'dojo' ? 'holo-panel border-emerald-400/60 bg-emerald-950/30 hover:border-emerald-300' : 'holo-panel opacity-80 hover:opacity-100'))
-                }">
-                <div class="text-xs sm:text-sm font-extrabold">${m.label}</div>
-                <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${m.desc}</div>
+        <section class="space-y-4">
+          <!-- Primary Mode Switcher (4 choices only, clean 2x2 even offline) -->
+          <div class="d3-mode-grid">
+            ${primaryModes.map(m => `
+              <button type="button" onclick="startQuizSession('${m.id}')"
+                class="d3-mode-pill ${ui.quizMode === m.id ? 'is-active' : ''}">
+                ${m.label}
               </button>
             `).join('')}
           </div>
+
+          <!-- Extra Modes & Tools (collapsed by default) -->
+          <details class="d3-fold-panel" ${extraActive ? 'open' : ''}>
+            <summary>
+              <span style="min-width:0;">
+                ⚙️ その他のモード・ツール
+                <span class="d3-fold-sub">頻出ランキング・道場・5択/穴埋め・シャッフル・電卓</span>
+              </span>
+            </summary>
+            <div class="d3-fold-body">
+              <div class="d3-mode-grid">
+                ${extraModes.map(m => `
+                  <button onclick="${m.id === 'dojo' ? "ui.quizMode='dojo'; render();" : (m.id === 'freq' ? "ui.quizMode='freq'; render();" : `startQuizSession('${m.id}')`)}"
+                    class="p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                      ui.quizMode === m.id
+                        ? 'bg-gradient-to-br from-cyan-500/25 via-blue-500/20 to-emerald-500/20 border-cyan-400'
+                        : 'bg-[var(--background)] border-[var(--border)] opacity-90 hover:opacity-100'
+                    }">
+                    <div class="text-xs font-extrabold">${m.label}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">${m.desc}</div>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${(ui.quizMode !== 'dojo' && ui.quizMode !== 'freq') ? `
+                  <button onclick="startQuizSession(ui.quizMode)"
+                    class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-extrabold hover:border-[var(--primary)] transition">
+                    🔀 出題順シャッフル
+                  </button>
+                ` : ''}
+                <button onclick="ui.showTools=!ui.showTools; render();"
+                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
+                    ui.showTools
+                      ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300'
+                      : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'
+                  }">
+                  🧮 ${ui.showTools ? '電卓・ログ ON' : '電卓・ログ OFF'}
+                </button>
+              </div>
+            </div>
+          </details>
 
           <div class="grid gap-5 items-start ${ui.showTools ? 'lg:grid-cols-[1fr_290px]' : 'max-w-3xl mx-auto'}">
             <div class="min-w-0">
@@ -39048,70 +39096,72 @@
 
         ${st.statusMsg ? `<div class="p-3 rounded-2xl bg-cyan-500/20 border border-cyan-400 text-cyan-200 text-xs font-extrabold text-center">${esc(st.statusMsg)}</div>` : ''}
 
-        <!-- Voice & Comfort Studio Card -->
-        <section class="panel rounded-3xl p-4 sm:p-5 border-2 border-cyan-400/45 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="text-sm font-extrabold text-cyan-300">🎧 声＆心地よさスタジオ</span>
-              <span class="text-[11px] font-mono text-slate-400">現在の声：${esc(activeVoice ? activeVoice.name : '自動選択')}</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button onclick="CR.previewVoice()" class="px-3 py-1 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer hover:bg-cyan-300">
+        <!-- Voice & Comfort Studio Card (collapsed by default) -->
+        <details class="d3-fold-panel">
+          <summary>
+            <span style="min-width:0;">
+              🎧 声＆BGM設定
+              <span class="d3-fold-sub">現在の声：${esc(activeVoice ? activeVoice.name : '自動選択')} ／ BGM ${st.bgmOn ? 'ON' : 'OFF'}</span>
+            </span>
+          </summary>
+          <div class="d3-fold-body">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="CR.previewVoice()" class="px-3 py-1.5 rounded-xl bg-cyan-400 text-slate-950 text-xs font-extrabold cursor-pointer hover:bg-cyan-300">
                 🔊 声を試し聞き
               </button>
-              <button onclick="CR.toggleBgm()" class="px-3 py-1 rounded-xl text-xs font-extrabold border cursor-pointer ${
+              <button onclick="CR.toggleBgm()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
                 st.bgmOn ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : 'bg-slate-900 border-slate-700 text-slate-300'
               }">
                 🎵 癒しBGM ${st.bgmOn ? 'ON' : 'OFF'}
               </button>
             </div>
-          </div>
 
-          <!-- 4 Mood Presets -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            ${VOICE_PRESETS.map(p => `
-              <button onclick="CR.applyVoicePreset('${p.id}')" class="p-2.5 rounded-xl border text-left transition cursor-pointer ${
-                st.preset === p.id
-                  ? 'bg-amber-500/20 border-amber-400 text-white'
-                  : 'bg-slate-950/75 border-slate-800 text-slate-300 hover:border-slate-600'
-              }">
-                <div class="text-xs font-extrabold">${p.label}</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">${p.desc}</div>
-              </button>
-            `).join('')}
-          </div>
-
-          <!-- Voice Picker & Pitch Slider -->
-          <div class="grid sm:grid-cols-2 gap-3 text-xs pt-1">
-            <div class="space-y-1">
-              <label class="font-bold text-slate-300 block">🗣️ ナレーター（端末の日本語音声から選択）</label>
-              <select onchange="CR.setVoiceName(this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white font-bold">
-                <option value="">✨ おすすめ自動選択（最も自然な声）</option>
-                ${jaVoices.map(v => `
-                  <option value="${esc(v.name)}" ${st.voiceName === v.name ? 'selected' : ''}>
-                    ${/natural|neural|online|enhanced|premium|拡張|siri/i.test(v.name) ? '★ 高音質: ' : ''}${esc(v.name)}
-                  </option>
-                `).join('')}
-              </select>
-              <div class="text-[10px] text-slate-400">💡 Edgeの「Nanami/Keita (Natural)」やiPhoneの「Kyoko/O-Ren (拡張)」が特に滑らかです</div>
+            <!-- 4 Mood Presets -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${VOICE_PRESETS.map(p => `
+                <button onclick="CR.applyVoicePreset('${p.id}')" class="p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                  st.preset === p.id
+                    ? 'bg-amber-500/20 border-amber-400 text-white'
+                    : 'bg-slate-950/75 border-slate-800 text-slate-300 hover:border-slate-600'
+                }">
+                  <div class="text-xs font-extrabold">${p.label}</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">${p.desc}</div>
+                </button>
+              `).join('')}
             </div>
 
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <label class="font-bold text-slate-300">🎚️ 声の高さ（ピッチ）</label>
-                <span id="radio-pitch-readout" class="font-mono text-cyan-300 font-extrabold">${pitchText(st.pitch)}</span>
+            <!-- Voice Picker & Pitch Slider -->
+            <div class="grid sm:grid-cols-2 gap-3 text-xs pt-1">
+              <div class="space-y-1">
+                <label class="font-bold text-slate-300 block">🗣️ ナレーター（端末の日本語音声から選択）</label>
+                <select onchange="CR.setVoiceName(this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white font-bold">
+                  <option value="">✨ おすすめ自動選択（最も自然な声）</option>
+                  ${jaVoices.map(v => `
+                    <option value="${esc(v.name)}" ${st.voiceName === v.name ? 'selected' : ''}>
+                      ${/natural|neural|online|enhanced|premium|拡張|siri/i.test(v.name) ? '★ 高音質: ' : ''}${esc(v.name)}
+                    </option>
+                  `).join('')}
+                </select>
+                <div class="text-[10px] text-slate-400">💡 Edgeの「Nanami/Keita (Natural)」やiPhoneの「Kyoko/O-Ren (拡張)」が特に滑らかです</div>
               </div>
-              <input type="range" min="0.75" max="1.20" step="0.02" value="${st.pitch}" oninput="CR.setPitch(this.value, false)" onchange="CR.setPitch(this.value, true)"
-                class="w-full accent-cyan-400 cursor-pointer" />
-              ${st.bgmOn ? `
-                <div class="flex items-center justify-between gap-2 text-[11px]">
-                  <span class="text-emerald-300 font-bold">🎵 BGM音量 <span id="radio-bgm-vol-readout" class="font-mono">${Math.round((st.bgmVol / 0.14) * 100)}%</span></span>
-                  <input type="range" min="0.02" max="0.14" step="0.01" value="${st.bgmVol}" oninput="CR.setBgmVol(this.value)" class="w-32 accent-emerald-400 cursor-pointer" />
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="font-bold text-slate-300">🎚️ 声の高さ（ピッチ）</label>
+                  <span id="radio-pitch-readout" class="font-mono text-cyan-300 font-extrabold">${pitchText(st.pitch)}</span>
                 </div>
-              ` : ''}
+                <input type="range" min="0.75" max="1.20" step="0.02" value="${st.pitch}" oninput="CR.setPitch(this.value, false)" onchange="CR.setPitch(this.value, true)"
+                  class="w-full accent-cyan-400 cursor-pointer" />
+                ${st.bgmOn ? `
+                  <div class="flex items-center justify-between gap-2 text-[11px]">
+                    <span class="text-emerald-300 font-bold">🎵 BGM音量 <span id="radio-bgm-vol-readout" class="font-mono">${Math.round((st.bgmVol / 0.14) * 100)}%</span></span>
+                    <input type="range" min="0.02" max="0.14" step="0.01" value="${st.bgmVol}" oninput="CR.setBgmVol(this.value)" class="w-32 accent-emerald-400 cursor-pointer" />
+                  </div>
+                ` : ''}
+              </div>
             </div>
           </div>
-        </section>
+        </details>
 
         <!-- Main Player Card -->
         <section class="panel rounded-3xl p-5 sm:p-6 border-2 ${st.playing ? 'border-amber-400 shadow-[0_0_30px_rgba(251,191,36,0.2)]' : 'border-slate-700'} space-y-5">
@@ -39164,35 +39214,42 @@
             </button>
           </div>
 
-          <div class="grid sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800 text-xs">
-            <div class="space-y-1.5">
-              <div class="font-bold text-slate-400">⏩ 再生スピード</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${[0.85, 0.95, 1.0, 1.15, 1.3].map(r => `
-                  <button onclick="CR.setRate(${r})" class="px-2.5 py-1.5 rounded-lg font-mono font-extrabold border cursor-pointer ${
-                    Math.abs(st.rate - r) < 0.01 ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-900 text-slate-300 border-slate-700'
-                  }">${r.toFixed(2)}x</button>
-                `).join('')}
+          <details class="d3-fold-panel">
+            <summary>
+              <span style="min-width:0;">
+                ⚙️ 再生設定（速度 ${st.rate.toFixed(2)}x・${st.pauseSec === 0 ? '間なし' : `${st.pauseSec}秒間`}）
+              </span>
+            </summary>
+            <div class="d3-fold-body text-xs">
+              <div class="space-y-1.5">
+                <div class="font-bold text-slate-400">⏩ 再生スピード</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${[0.85, 0.95, 1.0, 1.15, 1.3].map(r => `
+                    <button onclick="CR.setRate(${r})" class="px-2.5 py-1.5 rounded-lg font-mono font-extrabold border cursor-pointer ${
+                      Math.abs(st.rate - r) < 0.01 ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-900 text-slate-300 border-slate-700'
+                    }">${r.toFixed(2)}x</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="font-bold text-slate-400">⏳ タイトル後の間（ポーズ）・再生順</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${[[0, 'なし'], [1, '1秒'], [3, '3秒']].map(([sec, lbl]) => `
+                    <button onclick="CR.setPauseSec(${sec})" class="px-2.5 py-1.5 rounded-lg font-extrabold border cursor-pointer ${
+                      st.pauseSec === sec ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-900 text-slate-300 border-slate-700'
+                    }">${lbl}</button>
+                  `).join('')}
+                  <button onclick="CR.toggleLoop()" class="px-2.5 py-1.5 rounded-lg font-extrabold border cursor-pointer ${
+                    st.loop ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400' : 'bg-slate-900 text-slate-400 border-slate-700'
+                  }">🔁 ${st.loop ? 'リピートON' : 'OFF'}</button>
+                  <button onclick="CR.toggleShuffle()" class="px-2.5 py-1.5 rounded-lg font-extrabold border cursor-pointer ${
+                    st.shuffle ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-400'
+                  }">🔀 ${st.shuffle ? 'ランダムON' : 'ランダムOFF'}</button>
+                  <button onclick="CR.playRandomNow()" class="px-2.5 py-1.5 rounded-lg font-extrabold border border-amber-400/60 bg-amber-500/20 text-amber-200 hover:bg-amber-400 hover:text-slate-950 cursor-pointer">🎲 ランダム再生</button>
+                </div>
               </div>
             </div>
-            <div class="space-y-1.5">
-              <div class="font-bold text-slate-400">⏳ タイトル後の間（ポーズ）</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${[[0, 'なし'], [1, '1秒'], [3, '3秒']].map(([sec, lbl]) => `
-                  <button onclick="CR.setPauseSec(${sec})" class="px-2.5 py-1.5 rounded-lg font-extrabold border cursor-pointer ${
-                    st.pauseSec === sec ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-900 text-slate-300 border-slate-700'
-                  }">${lbl}</button>
-                `).join('')}
-                <button onclick="CR.toggleLoop()" class="px-2.5 py-1.5 rounded-lg font-extrabold border cursor-pointer ${
-                  st.loop ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400' : 'bg-slate-900 text-slate-400 border-slate-700'
-                }">🔁 ${st.loop ? 'リピートON' : 'OFF'}</button>
-                <button onclick="CR.toggleShuffle()" class="px-2.5 py-1.5 rounded-lg font-extrabold border cursor-pointer ${
-                  st.shuffle ? 'bg-cyan-400 text-slate-950 border-cyan-300' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-400'
-                }">🔀 ${st.shuffle ? 'ランダムON' : 'ランダムOFF'}</button>
-                <button onclick="CR.playRandomNow()" class="px-2.5 py-1.5 rounded-lg font-extrabold border border-amber-400/60 bg-amber-500/20 text-amber-200 hover:bg-amber-400 hover:text-slate-950 cursor-pointer">🎲 ランダム再生</button>
-              </div>
-            </div>
-          </div>
+          </details>
         </section>
 
         <section class="panel rounded-3xl p-4 sm:p-5 space-y-3">
@@ -40064,36 +40121,41 @@
 
     function renderStudyHub(dueCount) {
       const mode = ui.studyMode || 'formulas';
-      const switcher = `
-        <div class="holo-panel rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div class="flex flex-wrap gap-1.5 flex-1">
-            <button onclick="ui.studyMode='formulas'; render();"
-              class="flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
-                mode === 'formulas' ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 shadow-sm' : 'bg-slate-950/60 text-slate-300 hover:text-white'
-              }">
-              📐 公式・数値替え計算 (77)
+      const mistakeCount = (store.mistakeLog || []).filter(m => !m.mastered).length;
+      let switcher = '';
+      if (mode === 'formulas') {
+        switcher = `
+          <div class="d3-mini-switch">
+            <span class="text-xs font-extrabold text-[var(--muted-foreground)]">📐 公式・数値替え計算 (77)</span>
+            <button type="button" onclick="ui.studyMode='flashcards'; render();" class="d3-mini-switch-btn">
+              🗂️ 図解カード${dueCount > 0 ? ` (${dueCount})` : ''}
             </button>
-            <button onclick="ui.studyMode='flashcards'; render();"
-              class="flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
-                mode === 'flashcards' ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-sm' : 'bg-slate-950/60 text-slate-300 hover:text-white'
-              }">
-              🗂️ 図解カード (120${dueCount > 0 ? ` / 要復習${dueCount}` : ''})
+          </div>`;
+      } else if (mode === 'flashcards') {
+        switcher = `
+          <div class="d3-mini-switch">
+            <button type="button" onclick="ui.studyMode='formulas'; render();" class="d3-mini-switch-btn">
+              ← 📐 公式へ戻る
             </button>
-            <button onclick="ui.studyMode='quiz'; render();"
-              class="flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
-                mode === 'quiz' ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-sm' : 'bg-slate-950/60 text-slate-300 hover:text-white'
-              }">
-              ✍️ 過去問演習 (${store.questions.length})
+            <span class="text-xs font-extrabold text-[var(--muted-foreground)]">🗂️ 図解カード (120)</span>
+          </div>`;
+      } else if (mode === 'quiz') {
+        switcher = `
+          <div class="d3-mini-switch">
+            <span class="text-xs font-extrabold text-[var(--muted-foreground)]">✍️ 過去問 (${store.questions.length}問)</span>
+            <button type="button" onclick="ui.studyMode='mistakes'; render();" class="d3-mini-switch-btn ${mistakeCount > 0 ? 'is-active' : ''}">
+              📕 弱点ノート (${mistakeCount})
             </button>
-            <button onclick="ui.studyMode='mistakes'; render();"
-              class="flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
-                mode === 'mistakes' ? 'bg-gradient-to-r from-rose-500 to-amber-400 text-white shadow-sm' : 'bg-slate-950/60 text-rose-300 hover:text-white'
-              }">
-              📕 弱点ノート (${(store.mistakeLog || []).filter(m => !m.mastered).length})
+          </div>`;
+      } else if (mode === 'mistakes') {
+        switcher = `
+          <div class="d3-mini-switch">
+            <button type="button" onclick="ui.studyMode='quiz'; render();" class="d3-mini-switch-btn">
+              ← ✍️ 過去問へ戻る
             </button>
-          </div>
-        </div>
-      `;
+            <span class="text-xs font-extrabold text-[var(--muted-foreground)]">📕 弱点ノート (${mistakeCount})</span>
+          </div>`;
+      }
       if (mode === 'flashcards') return switcher + renderFlashcards();
       if (mode === 'quiz') return switcher + renderQuiz();
       if (mode === 'mistakes') return switcher + renderMistakeNotebook();
