@@ -4386,9 +4386,12 @@
       font-size: 10px;
       flex: 0 0 auto;
     }
+    .d3-ladder-view {
+      padding-bottom: 92px;
+    }
     .d3-ladder-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       gap: 8px;
       width: 100%;
     }
@@ -4398,15 +4401,18 @@
     .d3-ladder-actions .d3-prop-next,
     .d3-ladder-actions .d3-gemini-btn {
       margin: 0 !important;
-      min-height: 48px;
+      min-height: 50px;
       font-size: 12.5px;
+      font-weight: 900;
       padding: 8px 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      line-height: 1.25;
+      line-height: 1.3;
       box-sizing: border-box;
+      white-space: normal;
+      word-break: keep-all;
     }
     .d3-ladder-stage-tag {
       display: inline-flex;
@@ -4487,7 +4493,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/28 08:47 JST';
+    const APP_UPDATED_AT = '2026/12/28 08:52 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -47433,7 +47439,7 @@
           const firstNode = (theme.mapNodes || [])[0] || '';
           const st = getUnlockedStats();
           return `
-            <section class="space-y-3">
+            <section class="space-y-3 d3-ladder-view">
               <div class="d3-mini-switch">
                 <button type="button" class="d3-mini-switch-btn" onclick="setTab('dashboard')">← 🏠 ホーム</button>
                 <span class="text-xs font-extrabold text-[var(--muted-foreground)]">クリア ${st.clearedCount}/${st.total}</span>
@@ -47465,7 +47471,7 @@
         const isLast = index + 1 >= steps.length;
 
         return `
-          <section class="space-y-3">
+          <section class="space-y-3 d3-ladder-view">
             <div class="d3-mini-switch">
               <button type="button" class="d3-mini-switch-btn" onclick="setTab('dashboard')">← 🏠 ホーム</button>
               <span class="text-xs font-extrabold text-[var(--muted-foreground)]">${theme.icon} ${esc(theme.title)} ・ ${index + 1}/${steps.length}</span>
@@ -47500,7 +47506,7 @@
                 ${window.D3FIELD ? D3FIELD.renderAccordion(item) : ''}
                 <div class="d3-ladder-actions">
                   <button type="button" class="d3-prop-next" onclick="D3LADDER.next()">${isLast ? '🏁 クリア結果へ →' : '次へ →'}</button>
-                  ${window.D3GEMINI ? D3GEMINI.renderAskSlotButton('ladder', item, !ok ? item.choices[picked] : '') : ''}
+                  ${window.D3GEMINI ? D3GEMINI.renderAskSlotButton('ladder', item, !ok ? item.choices[picked] : '').replace('（コピーして開く）', '') : ''}
                 </div>
               ` : ''}
             </div>
