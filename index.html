@@ -4233,7 +4233,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/27 21:48 JST';
+    const APP_UPDATED_AT = '2026/12/27 22:07 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -37706,6 +37706,9 @@
                     ` : ''}
                     <div class="text-slate-100 leading-loose">💡 ${escGreekRuby(mapExplanationChoiceRefs(q.exp, q, dg.choiceOrder))}</div>
                   </div>
+                  ${!isOk && window.D3REVENGE ? D3REVENGE.renderTriggerBtn({ ...q, category: q.subj || '理論' }, 'dungeon') : ''}
+                  ${window.D3FIELD ? D3FIELD.renderAccordion(q) : ''}
+                  ${window.D3GEMINI ? D3GEMINI.renderAskSlotButton('dungeon', { ...q, category: q.subj || '理論', unit: dg.curDoor ? dg.curDoor.title : '' }, !isOk && Array.isArray(q.choices) ? (q.choices[dg.answered] || '') : '') : ''}
                   <button onclick="GQ.advanceDungeonFloor()"
                     class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-400 via-cyan-400 to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg cursor-pointer">
                     ${dg.hp <= 0 ? '📊 探索結果を見る' : `🚪 B${dg.floor + 1}F へ進む →`}
@@ -38342,6 +38345,9 @@
                 <div class="text-xs sm:text-sm text-slate-200 leading-loose">📘 要点解説：${escGreekRuby(mapExplanationChoiceRefs(q.exp, q, ui.choiceOrder))}</div>
                 ${typeof window.renderConceptDiagram === 'function' ? window.renderConceptDiagram({ id: q.sourceQid || '', questKey: `${st.id}-${ui.qIdx}`, category: st.areaName || st.sector || '', question: q.q, explanation: q.exp }) : ''}
                 ${ui.showDetailExp ? buildDetailExplanationHtml(st, q, ui.answered) : ''}
+                ${!isCorrect && window.D3REVENGE ? D3REVENGE.renderTriggerBtn({ ...q, category: st.areaName || q.subj || '理論' }, 'battle') : ''}
+                ${window.D3FIELD ? D3FIELD.renderAccordion(q) : ''}
+                ${window.D3GEMINI ? D3GEMINI.renderAskSlotButton('battle', { ...q, category: st.areaName || q.subj || '理論', unit: st.title || '' }, !isCorrect && Array.isArray(q.choices) ? (q.choices[ui.answered] || '') : '') : ''}
                 <button onclick="GQ.nextBattleStep()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-extrabold text-sm">
                   次へ進む →
                 </button>
@@ -46078,7 +46084,7 @@
     window.D3FIELD = (function () {
       function findMemo(qOrItem) {
         if (!qOrItem) return null;
-        const text = `${qOrItem.unit || ''} ${qOrItem.question || ''} ${qOrItem.explanation || ''} ${qOrItem.oneLiner || ''}`;
+        const text = `${qOrItem.unit || ''} ${qOrItem.question || qOrItem.q || ''} ${qOrItem.explanation || qOrItem.exp || ''} ${qOrItem.oneLiner || ''}`;
         const list = window.FIELD_LINK_MEMOS || [];
         for (const m of list) {
           if (m.match && m.match.some(k => text.includes(k))) return m;
@@ -46106,6 +46112,7 @@
     // ===== 🔁 window.D3REVENGE : 誤答履歴保存 & 誤答直後の「類題でリベンジ」=====
     window.D3REVENGE = (function () {
       const KEY = 'denken3_revenge_v1';
+      const tempItems = {};
       let modalState = null;
 
       function load() {
@@ -46141,7 +46148,7 @@
         if (item.revenge && Array.isArray(item.revenge.choices)) {
           return { ...item.revenge, unit: item.unit || item.category || '比例・倍数' };
         }
-        const text = `${item.unit || ''} ${item.question || ''} ${item.explanation || ''}`;
+        const text = `${item.unit || ''} ${item.question || item.q || ''} ${item.explanation || item.exp || ''}`;
         const list = window.REVENGE_VARIANTS || [];
         for (const v of list) {
           if (v.match && v.match.some(k => text.includes(k))) return v;
@@ -46149,15 +46156,32 @@
         return null;
       }
 
-      function renderTriggerBtn(item) {
+      function renderTriggerBtn(item, slotKey) {
         const v = getVariant(item);
         if (!v) return '';
+        if (slotKey) {
+          tempItems[slotKey] = item;
+          const sk = esc(String(slotKey));
+          return `
+            <button type="button" class="d3-revenge-btn" onclick="D3REVENGE.openSlot('${sk}')">
+              🔁 類題でリベンジ（1問だけ確認）
+            </button>
+          `;
+        }
         const safeId = esc(String(item.id || ''));
         return `
           <button type="button" class="d3-revenge-btn" onclick="D3REVENGE.openForCurrent('${safeId}')">
             🔁 類題でリベンジ（1問だけ確認）
           </button>
         `;
+      }
+
+      function openSlot(slotKey) {
+        const item = tempItems[slotKey];
+        const variant = getVariant(item);
+        if (!variant) return;
+        modalState = { variant, sourceItem: item, picked: null };
+        renderModal();
       }
 
       function findItemById(id) {
@@ -46232,7 +46256,7 @@
         document.body.appendChild(wrap);
       }
 
-      return { load, recordWrong, getVariant, renderTriggerBtn, openForCurrent, pick, close };
+      return { load, recordWrong, getVariant, renderTriggerBtn, openForCurrent, openSlot, pick, close };
     })();
 
     // ===== ⚡ window.D3PROP : 計算不要「比例・倍数クイズ」モード（ランダム9問） =====
@@ -46409,6 +46433,7 @@
       const GEMINI_URL = 'https://gemini.google.com/app';
       let lastDirectItem = null;
       let lastDirectWrong = '';
+      const slotMap = {};
       let toastTimer = null;
 
       function showToast(msg) {
@@ -46474,7 +46499,8 @@
         if (!item) return '';
         if (Array.isArray(item.choices)) {
           const idx = (typeof item.answerIndex === 'number') ? item.answerIndex
-            : ((typeof item.correctChoiceIndex === 'number') ? item.correctChoiceIndex : -1);
+            : ((typeof item.correctChoiceIndex === 'number') ? item.correctChoiceIndex
+              : ((typeof item.ans === 'number') ? item.ans : -1));
           if (idx >= 0 && idx < item.choices.length) return String(item.choices[idx]);
         }
         if (Array.isArray(item.acceptedAnswers) && item.acceptedAnswers.length) {
@@ -46486,13 +46512,13 @@
       function buildSinglePrompt(item, wrongChoice) {
         const qText = String(item.question || item.q || '').trim();
         const correct = getCorrectText(item);
-        const explain = String(item.oneLiner || item.explanation || '').trim();
+        const explain = String(item.oneLiner || item.explanation || item.exp || '').trim();
         const fieldMemo = (window.D3FIELD && D3FIELD.findMemo) ? D3FIELD.findMemo(item) : null;
 
         const lines = [
           '電験三種の問題がしっくり来ないので、直感的な【図解画像】でわかりやすく解説してください。',
           '',
-          `■ 科目/単元: ${item.category || '電験三種'}${item.unit ? ' / ' + item.unit : ''}`,
+          `■ 科目/単元: ${item.category || item.subj || '電験三種'}${item.unit ? ' / ' + item.unit : ''}`,
           `■ 問題: ${qText}`
         ];
         if (Array.isArray(item.choices) && item.choices.length) {
@@ -46600,6 +46626,26 @@
         openGemini();
       }
 
+      function askSlot(slotKey) {
+        const entry = slotMap[slotKey];
+        if (!entry || !entry.item) return;
+        const prompt = buildSinglePrompt(entry.item, entry.wrongChoice || '');
+        copyText(prompt);
+        showToast('📋 図解プロンプトをコピーしました！Geminiに貼り付けて送信してください');
+        openGemini();
+      }
+
+      function renderAskSlotButton(slotKey, item, wrongChoice) {
+        if (!item) return '';
+        slotMap[slotKey] = { item, wrongChoice: String(wrongChoice || '') };
+        const sk = esc(String(slotKey));
+        return `
+          <button type="button" class="d3-gemini-btn" onclick="D3GEMINI.askSlot('${sk}')">
+            🎨 Geminiに図解で聞く（コピーして開く）
+          </button>
+        `;
+      }
+
       function askCheatSheet() {
         const items = collectRecentWrongs(5);
         if (!items.length) {
@@ -46653,9 +46699,11 @@
         collectRecentWrongs,
         askById,
         askDirect,
+        askSlot,
         askCheatSheet,
         renderAskButton,
         renderAskDirectButton,
+        renderAskSlotButton,
         renderCheatSheetButton
       };
     })();
