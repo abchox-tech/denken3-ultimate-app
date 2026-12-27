@@ -4209,6 +4209,260 @@
       font-size: 11.5px;
       font-weight: 800;
     }
+
+    /* ===== 🪜 5分で過去問まで (window.D3LADDER) ===== */
+    .d3-ladder-hero {
+      border-radius: 20px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.28), rgba(15, 23, 42, 0.92));
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+    .d3-ladder-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .d3-ladder-hero-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--foreground);
+      line-height: 1.25;
+    }
+    .d3-ladder-hero-pill {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .d3-ladder-hero-next {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .d3-ladder-hero-cta {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+      color: #020617;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+    .d3-ladder-hero-cta:active { transform: scale(0.985); }
+    .d3-ladder-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+    }
+    .d3-ladder-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+      transition: width 0.25s ease;
+    }
+    .d3-ladder-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .d3-ladder-chips::-webkit-scrollbar { display: none; }
+    .d3-ladder-chip {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.65);
+      color: #e2e8f0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-ladder-chip.is-cleared {
+      border-color: rgba(52, 211, 153, 0.65);
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+    .d3-ladder-chip.is-next {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+    }
+    .d3-home-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .d3-home-sub-btn {
+      width: 100%;
+      min-height: 58px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      box-sizing: border-box;
+    }
+    .d3-home-sub-btn:active { transform: scale(0.985); }
+    .d3-home-sub-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .d3-home-sub-meta {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      line-height: 1.2;
+    }
+    .d3-ladder-gauge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      padding: 7px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 10.5px;
+      font-weight: 800;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .d3-ladder-gstep {
+      padding: 3px 6px;
+      border-radius: 999px;
+      color: var(--muted-foreground);
+      flex: 1 1 auto;
+      text-align: center;
+    }
+    .d3-ladder-gstep.is-active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+    }
+    .d3-ladder-gstep.is-done {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+    .d3-ladder-garrow {
+      color: var(--muted-foreground);
+      opacity: 0.65;
+      font-size: 10px;
+      flex: 0 0 auto;
+    }
+    .d3-ladder-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    @media (max-width: 350px) {
+      .d3-ladder-actions { grid-template-columns: 1fr; }
+    }
+    .d3-ladder-actions .d3-prop-next,
+    .d3-ladder-actions .d3-gemini-btn {
+      margin: 0 !important;
+      min-height: 48px;
+      font-size: 12.5px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.25;
+      box-sizing: border-box;
+    }
+    .d3-ladder-stage-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+    .d3-ladder-stage-tag.is-revenge {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+    }
+    .d3-ladder-stage-tag.is-boss {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fda4af;
+    }
+    .d3-ladder-clear-card {
+      border-radius: 20px;
+      border: 2px solid rgba(52, 211, 153, 0.7);
+      background: linear-gradient(150deg, rgba(6, 78, 59, 0.35), rgba(15, 23, 42, 0.95));
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .d3-ladder-unlock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.18);
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      color: #67e8f9;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .d3-ladder-map-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.22);
+      border: 1px solid rgba(34, 211, 238, 0.6);
+      color: #67e8f9;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -4233,7 +4487,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/27 22:07 JST';
+    const APP_UPDATED_AT = '2026/12/28 08:47 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -24524,34 +24778,11 @@
           <!-- 1. Monthly-Goal Building Electrical System Map -->
           ${window.D3TREE && window.D3TREE.renderView ? window.D3TREE.renderView({ embedded: true }) : ''}
 
-          <!-- 1.5 🧠 今日の記憶セッション & 4科目定着度 -->
-          ${window.D3MEM && window.D3MEM.renderHomeBlock ? window.D3MEM.renderHomeBlock() : ''}
+          <!-- 1.2 🪜 5分で過去問まで（主役ヒーローカード・マップ解放連動） -->
+          ${window.D3LADDER && window.D3LADDER.renderHomeHero ? window.D3LADDER.renderHomeHero() : ''}
 
-          <!-- 1.6 ⚡ 計算不要・比例/倍数クイズ（1タップ直行） -->
-          ${window.D3PROP && window.D3PROP.renderHomeButton ? window.D3PROP.renderHomeButton() : ''}
-
-          <!-- 1.9 次の一手（公式テスト or 次のクエスト） -->
-          ${(() => {
-            if (!window.GQ) return '';
-            const g = GQ.getPendingGate && GQ.getPendingGate();
-            if (g) {
-              const goal = (window.D3FMSTREAK && D3FMSTREAK.goal) || 2;
-              return `
-                <button type="button" onclick="GQ.goGate('${g.fid}')" class="d3-ticket-banner anim-pop" style="border-color:#f59e0b;">
-                  <span style="text-align:left;line-height:1.35;">
-                    🔑 次の一手：公式「${esc(g.title)}」をテスト（🔥${g.streak}/${goal}）<br>
-                    <span style="font-size:11px;opacity:.85;">${goal}回連続正解で Stage ${esc(g.stageId)} が開く</span>
-                  </span>
-                  <span class="d3-ticket-banner-cta d3-keep-dark">🎯 開始 →</span>
-                </button>`;
-            }
-            const sm = GQ.getSummary();
-            return `
-              <button type="button" onclick="setTab('quest'); GQ.openStage('${sm.nextStageId}')" class="d3-ticket-banner anim-pop">
-                <span style="text-align:left;line-height:1.35;">⚔️ 次の一手：Stage ${esc(sm.nextStageId)} に出撃</span>
-                <span class="d3-ticket-banner-cta d3-keep-dark">▶ 出撃</span>
-              </button>`;
-          })()}
+          <!-- 1.5 コンパクト補助ショートカット（記憶セッション / 比例・倍数クイズ） -->
+          ${window.D3LADDER && window.D3LADDER.renderHomeCompactSub ? window.D3LADDER.renderHomeCompactSub() : ''}
 
           <!-- 2. Ticket Ready Banner (when Gacha Tickets > 0) -->
           ${ul.tickets > 0 ? `
@@ -24573,6 +24804,28 @@
               </span>
             </summary>
             <div class="d3-fold-body">
+              ${(() => {
+                if (!window.GQ) return '';
+                const g = GQ.getPendingGate && GQ.getPendingGate();
+                if (g) {
+                  const goal = (window.D3FMSTREAK && D3FMSTREAK.goal) || 2;
+                  return `
+                    <button type="button" onclick="GQ.goGate('${g.fid}')" class="d3-ticket-banner" style="border-color:#f59e0b;">
+                      <span style="text-align:left;line-height:1.35;">
+                        🔑 公式テスト：「${esc(g.title)}」（🔥${g.streak}/${goal}）
+                      </span>
+                      <span class="d3-ticket-banner-cta d3-keep-dark">開始 →</span>
+                    </button>`;
+                }
+                const sm = GQ.getSummary();
+                return `
+                  <button type="button" onclick="setTab('quest'); GQ.openStage('${sm.nextStageId}')" class="d3-ticket-banner">
+                    <span style="text-align:left;line-height:1.35;">⚔️ クエスト：Stage ${esc(sm.nextStageId)} に出撃</span>
+                    <span class="d3-ticket-banner-cta d3-keep-dark">▶ 出撃</span>
+                  </button>`;
+              })()}
+              ${window.D3MEM && window.D3MEM.renderHomeBlock ? window.D3MEM.renderHomeBlock() : ''}
+              ${window.D3PROP && window.D3PROP.renderHomeButton ? window.D3PROP.renderHomeButton() : ''}
               ${window.D3GEMINI ? D3GEMINI.renderCheatSheetButton() : ''}
               ${typeof renderMicroGoalChip === 'function' ? renderMicroGoalChip() : ''}
               <button type="button" onclick="launchSurpriseMix()" class="d3-surprise-btn">
@@ -42590,6 +42843,7 @@
                         <div style="flex:1;min-width:0;">
                           <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                             <span style="font-size:13px;font-weight:900;color:#f8fafc;">${esc(t.name)}</span>
+                            ${(window.D3LADDER && D3LADDER.isNodeUnlocked && D3LADDER.isNodeUnlocked(t.id)) ? `<span class="d3-ladder-map-pill">🪜解放</span>` : ''}
                             ${isNext ? `<span class="d3-ms-elev-badge">START ▶</span>` : ''}
                           </div>
                           <div style="font-size:10.5px;color:#cbd5e1;font-weight:700;margin-top:2px;">
@@ -42908,10 +43162,13 @@
               ` : (lv === 1 ? `
                 <circle cx="${pos.x + 20}" cy="${pos.y - 13}" r="6.5" fill="#0ea5e9" stroke="#061529" stroke-width="1.3"/>
                 <text x="${pos.x + 20}" y="${pos.y - 9.6}" text-anchor="middle" font-size="7.6" font-weight="900" fill="#ffffff">🚧</text>
+              ` : ((window.D3LADDER && D3LADDER.isNodeUnlocked && D3LADDER.isNodeUnlocked(t.id)) ? `
+                <circle cx="${pos.x + 20}" cy="${pos.y - 13}" r="6" fill="#0e7490" stroke="#67e8f9" stroke-width="1.2"/>
+                <text x="${pos.x + 20}" y="${pos.y - 9.8}" text-anchor="middle" font-size="7.2" font-weight="900" fill="#ecfeff">★</text>
               ` : (!showFull && isMonthTarget ? `
                 <circle cx="${pos.x + 20}" cy="${pos.y - 13}" r="5.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2 1.5"/>
                 <text x="${pos.x + 20}" y="${pos.y - 10}" text-anchor="middle" font-size="6.8" font-weight="900" fill="#fde047">🎟</text>
-              ` : ''))))}
+              ` : '')))))}
               <rect x="${pos.x - hw}" y="${pos.y + 19}" width="${pw}" height="15" rx="7.5"
                 fill="${isSel ? '#fbbf24' : rm.pillBg}"
                 stroke="${isSel ? '#fef08a' : rm.stroke}"
@@ -43921,6 +44178,7 @@
       else if (ui.tab === 'flashcards') { ui.studyMode = 'flashcards'; body = renderStudyHub(dueCount); }
       else if (ui.tab === 'quiz') { ui.studyMode = 'quiz'; body = renderStudyHub(dueCount); }
       else if (ui.tab === 'propquiz') body = window.D3PROP ? window.D3PROP.renderView() : '';
+      else if (ui.tab === 'ladder') body = window.D3LADDER ? window.D3LADDER.renderView() : '';
       else if (ui.tab === 'radio') body = window.CR ? window.CR.renderView() : '';
       else body = renderManage();
 
@@ -46705,6 +46963,567 @@
         renderAskDirectButton,
         renderAskSlotButton,
         renderCheatSheetButton
+      };
+    })();
+
+
+    // =========================================================================
+    //  🪜 編集しやすい独立データ配列: window.LADDER_THEMES（5分で過去問まで・全8テーマ）
+    // =========================================================================
+    window.LADDER_THEMES = [
+      {
+        id: 'ld-loss', order: 1, title: '銅損・送電損失', subj: '理論/電力', primarySubj: '電力', icon: '🔥',
+        mapNodes: ['p-line', 't-ohm'],
+        propIds: ['prop-p1', 'prop-t2'],
+        stageIds: ['2-2', '1-1'],
+        match: ['銅損', '送電損失', 'ジュール熱', '電力損失', 'I²R'],
+        revengeId: 'rv-loss',
+        hint: 'I²R と高圧化(1/V²)を一本でつなぐ！'
+      },
+      {
+        id: 'ld-cap', order: 2, title: 'コンデンサ・静電エネルギー', subj: '理論', primarySubj: '理論', icon: '🔌',
+        mapNodes: ['t-cap'],
+        propIds: ['prop-t1', 'prop-t6'],
+        stageIds: ['1-2'],
+        match: ['コンデンサ', '静電エネルギー', '静電容量', '極板'],
+        revengeId: 'rv-cap',
+        hint: 'V一定かQ一定かを見抜く！'
+      },
+      {
+        id: 'ld-ind', order: 3, title: '誘導電動機（速度・トルク）', subj: '機械', primarySubj: '機械', icon: '🌀',
+        mapNodes: ['m-ind'],
+        propIds: ['prop-m1', 'prop-m2'],
+        stageIds: ['3-2'],
+        match: ['誘導電動機', '同期速度', '滑り', 'すべり', 'トルク'],
+        revengeId: 'rv-motor',
+        hint: 'Ns=120f/p と二次入力の比率！'
+      },
+      {
+        id: 'ld-tr', order: 4, title: '変圧器（鉄損・銅損・最大効率）', subj: '機械', primarySubj: '機械', icon: '🔁',
+        mapNodes: ['m-tr'],
+        propIds: ['prop-m3', 'prop-m5'],
+        stageIds: ['3-1'],
+        match: ['変圧器', '鉄損', '最大効率', '巻数比'],
+        revengeId: 'rv-tr',
+        hint: '最大効率の合言葉は「鉄損＝銅損」！'
+      },
+      {
+        id: 'ld-rlc', order: 5, title: 'RLC共振・リアクタンス', subj: '理論', primarySubj: '理論', icon: '〰️',
+        mapNodes: ['t-pf'],
+        propIds: ['prop-t10', 'prop-t11'],
+        stageIds: ['1-3', '1-4'],
+        match: ['共振', 'RLC', 'リアクタンス', 'インピーダンス'],
+        revengeId: 'rv-res',
+        hint: 'XL=XC で打ち消し合い Z=R（最小）！'
+      },
+      {
+        id: 'ld-sag', order: 6, title: '送電線のたるみ・電圧降下', subj: '電力', primarySubj: '電力', icon: '🗼',
+        mapNodes: ['p-line'],
+        propIds: ['prop-p2', 'prop-p5'],
+        stageIds: ['2-2'],
+        match: ['たるみ', '電圧降下', '径間', '張力'],
+        revengeId: 'rv-sag',
+        hint: 'D=wS²/(8T) と ΔV=√3I(Rcosθ+Xsinθ)！'
+      },
+      {
+        id: 'ld-pf', order: 7, title: '力率改善・三相電力', subj: '電力/理論', primarySubj: '理論', icon: '🔺',
+        mapNodes: ['t-3ph', 'l-pf'],
+        propIds: ['prop-p9', 'prop-t14'],
+        stageIds: ['1-3', '4-3'],
+        match: ['力率', '三相', 'Y-Δ', 'cosθ', '皮相電力'],
+        revengeId: 'rv-pf',
+        hint: 'I ∝ 1/cosθ で電流とロスが激減！'
+      },
+      {
+        id: 'ld-gnd', order: 8, title: '接地・絶縁・保護', subj: '法規', primarySubj: '法規', icon: '🌍',
+        mapNodes: ['l-gnd', 'l-ins'],
+        propIds: ['prop-l1', 'prop-l8'],
+        stageIds: ['4-1', '4-2'],
+        match: ['接地', '絶縁抵抗', '耐圧', '混触', '絶縁'],
+        revengeId: null,
+        hint: 'B種接地・0.1/0.2/0.4MΩ・耐圧試験！'
+      }
+    ];
+
+    // =========================================================================
+    //  🪜 window.D3LADDER : 5分で「直感→ライト→ひっかけ→過去問5択」4段階ラダー
+    //  保存キーは独立した `denken3_ladder_v1` のみ（既存セーブキーは一切変更しない）
+    // =========================================================================
+    window.D3LADDER = (function () {
+      const KEY = 'denken3_ladder_v1';
+      let session = null;
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              return {
+                cleared: (p.cleared && typeof p.cleared === 'object') ? p.cleared : {},
+                unlockedNodes: (p.unlockedNodes && typeof p.unlockedNodes === 'object') ? p.unlockedNodes : {},
+                lastThemeId: p.lastThemeId || null
+              };
+            }
+          }
+        } catch (_) {}
+        return { cleared: {}, unlockedNodes: {}, lastThemeId: null };
+      }
+
+      function save(data) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(data));
+        } catch (_) {}
+      }
+
+      function getThemes() {
+        return Array.isArray(window.LADDER_THEMES) ? window.LADDER_THEMES : [];
+      }
+
+      function getThemeById(id) {
+        return getThemes().find(t => t.id === id) || getThemes()[0] || null;
+      }
+
+      function isThemeCleared(themeId) {
+        return !!(load().cleared[themeId]);
+      }
+
+      function isNodeUnlocked(nodeId) {
+        if (!nodeId) return false;
+        return !!(load().unlockedNodes[nodeId]);
+      }
+
+      function getUnlockedStats() {
+        const themes = getThemes();
+        const data = load();
+        const clearedCount = themes.filter(t => !!data.cleared[t.id]).length;
+        const unlockedCount = Object.keys(data.unlockedNodes || {}).filter(k => data.unlockedNodes[k]).length;
+        return { clearedCount, total: themes.length, unlockedCount };
+      }
+
+      function getNextTheme() {
+        const themes = getThemes();
+        if (!themes.length) return null;
+        const data = load();
+        const nextUncleared = themes.find(t => !data.cleared[t.id]);
+        return nextUncleared || themes[0];
+      }
+
+      function normalizeChoiceItem(raw, stepType, meta) {
+        if (!raw) return null;
+        const choices = Array.isArray(raw.choices) ? raw.choices.map(x => String(x)) : [];
+        if (choices.length < 2) return null;
+        const ansIdx = (typeof raw.answerIndex === 'number') ? raw.answerIndex
+          : ((typeof raw.correctChoiceIndex === 'number') ? raw.correctChoiceIndex
+            : ((typeof raw.ans === 'number') ? raw.ans : 0));
+        return {
+          id: String(raw.id || `${meta.themeId}:${stepType}:${Math.random().toString(36).slice(2, 7)}`),
+          stepType,
+          category: String(raw.category || raw.subj || meta.primarySubj || '理論'),
+          unit: String(raw.unit || meta.title || ''),
+          source: String(raw.sourceExam || raw.source || meta.sourceLabel || ''),
+          question: String(raw.question || raw.q || ''),
+          choices,
+          answerIndex: Math.max(0, Math.min(choices.length - 1, ansIdx)),
+          oneLiner: String(raw.oneLiner || raw.explanation || raw.exp || ''),
+          sourceQid: raw.sourceQid || (stepType === 'boss' && raw.id ? String(raw.id) : ''),
+          stageId: raw.stageId || ''
+        };
+      }
+
+      function buildSessionSteps(theme) {
+        const steps = [];
+        const usedTexts = new Set();
+        const propAll = Array.isArray(window.PROP_QUIZ_DATA) ? window.PROP_QUIZ_DATA : [];
+        const kws = Array.isArray(theme.match) ? theme.match : [];
+
+        // STEP 1: 直感キャッチ（PROP_QUIZ_DATAから2問）
+        const pickedProps = [];
+        for (const pid of (theme.propIds || [])) {
+          const hit = propAll.find(p => p.id === pid);
+          if (hit) pickedProps.push(hit);
+        }
+        if (pickedProps.length < 2) {
+          for (const p of propAll) {
+            if (pickedProps.length >= 2) break;
+            if (pickedProps.some(x => x.id === p.id)) continue;
+            const hay = `${p.unit || ''} ${p.question || ''}`;
+            if (kws.some(k => hay.includes(k))) pickedProps.push(p);
+          }
+        }
+        pickedProps.slice(0, 2).forEach(p => {
+          const it = normalizeChoiceItem(p, 'intuition', { themeId: theme.id, primarySubj: theme.primarySubj, title: theme.title, sourceLabel: '① 直感キャッチ' });
+          if (it) {
+            steps.push(it);
+            usedTexts.add(it.question.slice(0, 30));
+          }
+        });
+
+        // STEP 2: 4択ライト（GQ STAGESから1〜2問）
+        const allStages = (window.GQ && typeof window.GQ._getStages === 'function') ? window.GQ._getStages() : [];
+        const lightPool = [];
+        for (const st of allStages) {
+          if (!st || !Array.isArray(st.questions)) continue;
+          const inPrefStage = (theme.stageIds || []).includes(st.id);
+          for (const q of st.questions) {
+            if (!q || !Array.isArray(q.choices) || q.choices.length < 2) continue;
+            const hay = `${st.title || ''} ${q.q || ''} ${q.exp || ''}`;
+            const kwHit = kws.some(k => hay.includes(k));
+            if (kwHit || inPrefStage) {
+              lightPool.push({ q, st, score: (kwHit ? 10 : 0) + (inPrefStage ? 5 : 0) });
+            }
+          }
+        }
+        lightPool.sort((a, b) => b.score - a.score);
+        let lightCount = 0;
+        for (const entry of lightPool) {
+          if (lightCount >= 2) break;
+          const qt = String(entry.q.q || '');
+          if (usedTexts.has(qt.slice(0, 30))) continue;
+          const it = normalizeChoiceItem(
+            { ...entry.q, subj: entry.q.subj || theme.primarySubj, stageId: entry.st.id, source: `⚔️ Stage ${entry.st.id}` },
+            'light',
+            { themeId: theme.id, primarySubj: theme.primarySubj, title: theme.title, sourceLabel: `② 4択ライト（Stage ${entry.st.id}）` }
+          );
+          if (it) {
+            steps.push(it);
+            usedTexts.add(it.question.slice(0, 30));
+            lightCount++;
+          }
+        }
+
+        // STEP 3: ひっかけ確認（REVENGE_VARIANTS または PROP_QUIZ_DATA の revenge）
+        let rv = null;
+        if (theme.revengeId && Array.isArray(window.REVENGE_VARIANTS)) {
+          rv = window.REVENGE_VARIANTS.find(v => v.id === theme.revengeId) || null;
+        }
+        if (!rv && pickedProps.length && pickedProps[0].revenge) {
+          rv = { ...pickedProps[0].revenge, id: `${pickedProps[0].id}-rv`, unit: pickedProps[0].unit || theme.title };
+        }
+        if (!rv && Array.isArray(window.REVENGE_VARIANTS) && window.REVENGE_VARIANTS.length) {
+          rv = window.REVENGE_VARIANTS.find(v => Array.isArray(v.match) && v.match.some(m => kws.includes(m))) || window.REVENGE_VARIANTS[0];
+        }
+        if (rv) {
+          const it = normalizeChoiceItem(
+            { ...rv, category: theme.primarySubj, source: '③ ひっかけ確認' },
+            'revenge',
+            { themeId: theme.id, primarySubj: theme.primarySubj, title: theme.title, sourceLabel: '③ ひっかけ確認' }
+          );
+          if (it) steps.push(it);
+        }
+
+        // STEP 4: BOSS 本試験の過去問5択（store.questions の multiple-choice を優先）
+        const sqAll = (typeof store !== 'undefined' && store && Array.isArray(store.questions)) ? store.questions : [];
+        let bossCandidates = sqAll.filter(q => {
+          if (!q || q.type !== 'multiple-choice' || !Array.isArray(q.choices) || q.choices.length < 2) return false;
+          const hay = `${q.category || ''} ${q.question || ''} ${q.explanation || ''}`;
+          return kws.some(k => hay.includes(k));
+        });
+        bossCandidates.sort((a, b) => {
+          const aSub = a.category === theme.primarySubj ? 1 : 0;
+          const bSub = b.category === theme.primarySubj ? 1 : 0;
+          if (bSub !== aSub) return bSub - aSub;
+          const aFive = (a.choices && a.choices.length >= 5) ? 1 : 0;
+          const bFive = (b.choices && b.choices.length >= 5) ? 1 : 0;
+          return bFive - aFive;
+        });
+        if (!bossCandidates.length) {
+          bossCandidates = sqAll.filter(q => q && q.type === 'multiple-choice' && q.category === theme.primarySubj && Array.isArray(q.choices) && q.choices.length >= 2);
+        }
+        if (bossCandidates.length) {
+          const pick = bossCandidates[Math.floor(Math.random() * Math.min(8, bossCandidates.length))];
+          const it = normalizeChoiceItem(pick, 'boss', { themeId: theme.id, primarySubj: theme.primarySubj, title: theme.title, sourceLabel: '🏁 本試験の過去問' });
+          if (it) steps.push(it);
+        }
+
+        return steps;
+      }
+
+      function start(themeId) {
+        const theme = getThemeById(themeId) || getNextTheme();
+        if (!theme) return;
+        const steps = buildSessionSteps(theme);
+        if (!steps.length) return;
+        session = {
+          theme,
+          steps,
+          index: 0,
+          picked: null,
+          correctCount: 0,
+          done: false
+        };
+        ui.tab = 'ladder';
+        render();
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
+
+      function startNext() {
+        const curId = session && session.theme ? session.theme.id : null;
+        const themes = getThemes();
+        const data = load();
+        const nextUnc = themes.find(t => !data.cleared[t.id] && t.id !== curId)
+          || themes.find(t => !data.cleared[t.id]);
+        if (nextUnc) {
+          start(nextUnc.id);
+          return;
+        }
+        if (curId) {
+          const idx = themes.findIndex(t => t.id === curId);
+          start(themes[(idx + 1) % themes.length].id);
+        } else {
+          start(themes[0] && themes[0].id);
+        }
+      }
+
+      function answer(choiceIdx) {
+        if (!session || session.done || session.picked !== null) return;
+        const item = session.steps[session.index];
+        if (!item) return;
+        session.picked = choiceIdx;
+        const ok = choiceIdx === item.answerIndex;
+        if (ok) {
+          session.correctCount += 1;
+        } else {
+          // 誤答時は止まらず自動記録（復習・リベンジへ連携）
+          try {
+            if (window.D3REVENGE && D3REVENGE.recordWrong) {
+              D3REVENGE.recordWrong(item);
+            }
+          } catch (_) {}
+          try {
+            if (window.D3MEM && D3MEM.recordQuestWrong) {
+              D3MEM.recordQuestWrong(
+                {
+                  q: item.question,
+                  choices: item.choices,
+                  ans: item.answerIndex,
+                  exp: item.oneLiner,
+                  subj: item.category,
+                  stageId: item.stageId || session.theme.id,
+                  sourceQid: item.sourceQid || ''
+                },
+                { category: item.category, source: `🪜 ${session.theme.title}` }
+              );
+            }
+          } catch (_) {}
+        }
+        render();
+      }
+
+      function next() {
+        if (!session) return;
+        if (session.index + 1 >= session.steps.length) {
+          session.done = true;
+          const data = load();
+          data.cleared[session.theme.id] = {
+            at: new Date().toISOString().slice(0, 10),
+            score: session.correctCount,
+            total: session.steps.length
+          };
+          for (const nid of (session.theme.mapNodes || [])) {
+            data.unlockedNodes[nid] = true;
+          }
+          data.lastThemeId = session.theme.id;
+          save(data);
+        } else {
+          session.index += 1;
+          session.picked = null;
+        }
+        render();
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
+
+      function goMap(nodeId) {
+        ui.tab = 'dashboard';
+        if (nodeId && window.D3TREE && typeof D3TREE.selectTown === 'function') {
+          try { D3TREE.selectTown(nodeId); } catch (_) {}
+        }
+        render();
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
+
+      function getNodeNames(nodeIds) {
+        const towns = (window.D3TREE && D3TREE._getTowns) ? D3TREE._getTowns() : [];
+        return (nodeIds || []).map(id => {
+          const t = towns.find(x => x.id === id);
+          return t ? t.name : id;
+        });
+      }
+
+      function renderHomeHero() {
+        const themes = getThemes();
+        const nextT = getNextTheme();
+        const st = getUnlockedStats();
+        const pct = st.total ? Math.round((st.clearedCount / st.total) * 100) : 0;
+        const data = load();
+        if (!nextT) return '';
+        const nodeLabel = getNodeNames(nextT.mapNodes).join('・');
+        return `
+          <div class="d3-ladder-hero">
+            <div class="d3-ladder-hero-top">
+              <div class="d3-ladder-hero-title">🪜 5分で過去問まで</div>
+              <span class="d3-ladder-hero-pill">クリア ${st.clearedCount}/${st.total}・マップ解放</span>
+            </div>
+            <div class="d3-ladder-bar"><div class="d3-ladder-bar-fill" style="width:${Math.max(st.clearedCount ? 6 : 0, pct)}%;"></div></div>
+            <div class="d3-ladder-hero-next">
+              <span style="font-size:22px;flex-shrink:0;">${nextT.icon}</span>
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:13.5px;font-weight:900;color:#f8fafc;line-height:1.25;">次：${esc(nextT.title)} <span style="font-size:10.5px;color:#7dd3fc;">(${esc(nextT.subj)})</span></div>
+                <div style="font-size:11px;font-weight:700;color:#cbd5e1;margin-top:2px;">①直感→②4択→③ひっかけ→🏁過去問 ／ 解放：${esc(nodeLabel)}</div>
+              </div>
+            </div>
+            <button type="button" class="d3-ladder-hero-cta" onclick="D3LADDER.start('${nextT.id}')">
+              ▶ 5分でこのテーマを解放する
+            </button>
+            <div class="d3-ladder-chips" aria-label="テーマ選択">
+              ${themes.map(t => {
+                const cleared = !!data.cleared[t.id];
+                const isNext = t.id === nextT.id && !cleared;
+                return `<button type="button" class="d3-ladder-chip${cleared ? ' is-cleared' : (isNext ? ' is-next' : '')}" onclick="D3LADDER.start('${t.id}')">${cleared ? '✅' : t.icon} ${esc(t.title.split('（')[0])}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderHomeCompactSub() {
+        const ms = (window.D3MEM && D3MEM.getStats) ? D3MEM.getStats() : null;
+        const propN = (window.PROP_QUIZ_DATA || []).length;
+        const memMeta = ms
+          ? (ms.due > 0 ? `復習${ms.due}問 ・ 今日${ms.dailyDone}/${ms.goalCount}` : `定着${ms.mastered}/${ms.total}問`)
+          : 'スキマ時間に交互5問';
+        return `
+          <div class="d3-home-sub-grid">
+            <button type="button" class="d3-home-sub-btn" onclick="if(window.D3MEM&&D3MEM.startSession)D3MEM.startSession()">
+              <span class="d3-home-sub-title">🧠 記憶セッション</span>
+              <span class="d3-home-sub-meta">${esc(memMeta)}</span>
+            </button>
+            <button type="button" class="d3-home-sub-btn" onclick="if(window.D3PROP&&D3PROP.start)D3PROP.start()">
+              <span class="d3-home-sub-title">⚡ 比例・倍数クイズ</span>
+              <span class="d3-home-sub-meta">電卓ゼロ 全${propN}問</span>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderGauge(stepType) {
+        const order = ['intuition', 'light', 'revenge', 'boss'];
+        const labels = { intuition: '①直感', light: '②ライト', revenge: '③ひっかけ', boss: '🏁過去問' };
+        const curPos = order.indexOf(stepType);
+        return `
+          <div class="d3-ladder-gauge" aria-label="進捗ゲージ">
+            ${order.map((k, i) => {
+              const cls = i < curPos ? 'is-done' : (i === curPos ? 'is-active' : '');
+              return `${i > 0 ? '<span class="d3-ladder-garrow">→</span>' : ''}<span class="d3-ladder-gstep ${cls}">${labels[k]}</span>`;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderView() {
+        if (!session) {
+          const nt = getNextTheme();
+          if (nt) start(nt.id);
+          if (!session) return `<div class="d3-prop-card">テーマが見つかりませんでした。</div>`;
+        }
+        const { theme, steps, index, picked, correctCount, done } = session;
+
+        if (done) {
+          const unlockedNames = getNodeNames(theme.mapNodes);
+          const firstNode = (theme.mapNodes || [])[0] || '';
+          const st = getUnlockedStats();
+          return `
+            <section class="space-y-3">
+              <div class="d3-mini-switch">
+                <button type="button" class="d3-mini-switch-btn" onclick="setTab('dashboard')">← 🏠 ホーム</button>
+                <span class="text-xs font-extrabold text-[var(--muted-foreground)]">クリア ${st.clearedCount}/${st.total}</span>
+              </div>
+              <div class="d3-ladder-clear-card">
+                <div style="font-size:36px;">🏁</div>
+                <div style="font-size:18px;font-weight:900;color:#f8fafc;">${theme.icon} ${esc(theme.title)} クリア！</div>
+                <div style="font-size:13px;font-weight:800;color:#6ee7b7;">正解 ${correctCount} / ${steps.length} 問 ・ 5分ラダー完走</div>
+                <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;">
+                  ${unlockedNames.map(n => `<span class="d3-ladder-unlock-badge">🗺️ 「${esc(n)}」を解放！</span>`).join('')}
+                </div>
+                <button type="button" class="d3-ladder-hero-cta" onclick="D3LADDER.startNext()">次のテーマへ（あと5分）→</button>
+                <button type="button" class="d3-mini-switch-btn" style="width:100%;justify-content:center;min-height:46px;" onclick="D3LADDER.goMap('${esc(firstNode)}')">🗺️ マップで見る</button>
+              </div>
+            </section>
+          `;
+        }
+
+        const item = steps[index];
+        const answered = picked !== null;
+        const ok = answered && picked === item.answerIndex;
+        const stageLabels = {
+          intuition: '① 直感キャッチ（約1分）',
+          light: '② 4択ライト（約1分）',
+          revenge: '③ ひっかけ確認（約1分）',
+          boss: '🏁 BOSS 本試験の過去問'
+        };
+        const tagCls = item.stepType === 'revenge' ? 'is-revenge' : (item.stepType === 'boss' ? 'is-boss' : '');
+        const isLast = index + 1 >= steps.length;
+
+        return `
+          <section class="space-y-3">
+            <div class="d3-mini-switch">
+              <button type="button" class="d3-mini-switch-btn" onclick="setTab('dashboard')">← 🏠 ホーム</button>
+              <span class="text-xs font-extrabold text-[var(--muted-foreground)]">${theme.icon} ${esc(theme.title)} ・ ${index + 1}/${steps.length}</span>
+            </div>
+
+            ${renderGauge(item.stepType)}
+
+            <div class="d3-prop-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <span class="d3-ladder-stage-tag ${tagCls}">${stageLabels[item.stepType] || ''}</span>
+                <span style="font-size:10.5px;font-weight:800;color:var(--muted-foreground);">${esc(item.source || item.category)}</span>
+              </div>
+
+              <div class="d3-prop-q">${esc(item.question)}</div>
+
+              <div class="d3-prop-choices">
+                ${item.choices.map((c, ci) => {
+                  let cls = 'd3-prop-choice';
+                  if (answered) {
+                    if (ci === item.answerIndex) cls += ' is-correct';
+                    else if (ci === picked) cls += ' is-wrong';
+                  }
+                  return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="D3LADDER.answer(${ci})">${esc(c)}</button>`;
+                }).join('')}
+              </div>
+
+              ${answered ? `
+                <div class="d3-prop-explain ${ok ? 'is-ok' : 'is-ng'}">
+                  <div style="font-weight:900;margin-bottom:4px;color:${ok ? '#6ee7b7' : '#fda4af'};">${ok ? '✅ 正解！' : '❌ 不正解（復習に自動記録しました）'}</div>
+                  <div>${esc(item.oneLiner || '')}</div>
+                </div>
+                ${window.D3FIELD ? D3FIELD.renderAccordion(item) : ''}
+                <div class="d3-ladder-actions">
+                  <button type="button" class="d3-prop-next" onclick="D3LADDER.next()">${isLast ? '🏁 クリア結果へ →' : '次へ →'}</button>
+                  ${window.D3GEMINI ? D3GEMINI.renderAskSlotButton('ladder', item, !ok ? item.choices[picked] : '') : ''}
+                </div>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      }
+
+      return {
+        KEY,
+        getThemes,
+        getNextTheme,
+        isThemeCleared,
+        isNodeUnlocked,
+        getUnlockedStats,
+        buildSessionSteps,
+        start,
+        startNext,
+        answer,
+        next,
+        goMap,
+        renderHomeHero,
+        renderHomeCompactSub,
+        renderView
       };
     })();
 
