@@ -4167,7 +4167,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/27 15:25 JST';
+    const APP_UPDATED_AT = '2026/12/27 15:33 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -22821,7 +22821,7 @@
         ui.quizOrder = shuffleArray(matched.map((q) => q.id));
       }
       const byId = new Map(store.questions.map((q) => [q.id, q]));
-      return ui.quizOrder.map((id) => byId.get(id)).filter(Boolean);
+      return ui.quizOrder.map((id) => byId.get(id) || (window.D3MEM && D3MEM.getQuestQuestion ? D3MEM.getQuestQuestion(id) : null)).filter(Boolean);
     }
 
     function answerChoice(idx) {
@@ -37042,6 +37042,9 @@
             ansIndex: q.ans
           });
         }
+        if (window.D3MEM && D3MEM.recordQuestWrong) {
+          D3MEM.recordQuestWrong(q, { category: st.areaName || q.subj || '理論', source: `⚔️ クエスト ${st.id}` });
+        }
         ui.combo = 0;
         ui.doubleActive = false;
         if (ui.shieldActive) {
@@ -37194,6 +37197,9 @@
             choices: ui.taCurQ.choices,
             ansIndex: ui.taCurQ.ans
           });
+        }
+        if (window.D3MEM && D3MEM.recordQuestWrong) {
+          D3MEM.recordQuestWrong(ui.taCurQ, { category: ui.taCurQ.subj || '理論', source: '⏱️ 60秒停電復旧' });
         }
         ui.taCombo = 0;
         ui.taTime = Math.max(0, ui.taTime - 5);
@@ -37439,6 +37445,9 @@
             choices: q.choices,
             ansIndex: q.ans
           });
+        }
+        if (window.D3MEM && D3MEM.recordQuestWrong) {
+          D3MEM.recordQuestWrong(q, { category: q.subj || '理論', source: `🏰 迷宮 B${dg.floor}F` });
         }
         if (dg.curDoor.kind === 'treasure') {
           dg.eventLog = '🔒 宝箱の鍵が閉まった…（ダメージ無し！下の解説＆質問で確認して次へ進もう）';
@@ -44895,12 +44904,13 @@
             if (p && typeof p === 'object') {
               if (!p.cards || typeof p.cards !== 'object') p.cards = {};
               if (!p.dailyDone || typeof p.dailyDone !== 'object') p.dailyDone = {};
+              if (!Array.isArray(p.questQueue)) p.questQueue = [];
               if (typeof p.goalCount !== 'number' || p.goalCount < 1) p.goalCount = 5;
               return p;
             }
           }
         } catch (_) {}
-        return { cards: {}, dailyDone: {}, goalCount: 5 };
+        return { cards: {}, dailyDone: {}, goalCount: 5, questQueue: [] };
       }
 
       function ensureState() {
@@ -44964,6 +44974,98 @@
         save();
       }
 
+      function normalizeQuestSubj(raw) {
+        const s = String(raw || '');
+        if (SUBJS.includes(s)) return s;
+        if (s.includes('電力')) return '電力';
+        if (s.includes('機械')) return '機械';
+        if (s.includes('法規')) return '法規';
+        return '理論';
+      }
+
+      function simpleHash(str) {
+        let h = 2166136261;
+        const s = String(str || '');
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36);
+      }
+
+      function recordQuestWrong(q, meta = {}) {
+        if (!q) return null;
+        const st = ensureState();
+        if (!Array.isArray(st.questQueue)) st.questQueue = [];
+        const now = Date.now();
+        const all = (typeof store !== 'undefined' && store && Array.isArray(store.questions)) ? store.questions : [];
+        let linkedId = '';
+        if (q.sourceQid && all.some(x => x.id === q.sourceQid)) {
+          linkedId = q.sourceQid;
+        }
+        if (linkedId) {
+          const c = recordResult(linkedId, 'wrong');
+          if (c) {
+            c.nextReviewAt = now;
+            c.fromQuest = true;
+            st.cards[linkedId] = c;
+            save();
+          }
+          return linkedId;
+        }
+        const qText = String(q.q || q.question || '').trim();
+        const choices = Array.isArray(q.choices) ? q.choices.map(x => String(x)) : [];
+        const ansIdx = (typeof q.ans === 'number') ? q.ans : (typeof q.correctChoiceIndex === 'number' ? q.correctChoiceIndex : 0);
+        if (!qText || choices.length < 2) return null;
+
+        const id = 'gq:' + simpleHash((q.stageId || '') + ':' + qText.slice(0, 80));
+        const item = {
+          id,
+          type: 'multiple-choice',
+          category: normalizeQuestSubj(meta.category || q.subj),
+          source: String(meta.source || '⚔️ クエスト'),
+          question: qText,
+          choices,
+          correctChoiceIndex: ansIdx,
+          explanation: String(q.exp || q.explanation || ''),
+          tier: 'must',
+          attempts: 0,
+          correctCount: 0,
+          lastResult: 'wrong',
+          wrongAt: now
+        };
+        st.questQueue = [item, ...st.questQueue.filter(x => x && x.id !== id)].slice(0, 40);
+        const c = recordResult(id, 'wrong');
+        if (c) {
+          c.nextReviewAt = now;
+          c.fromQuest = true;
+          st.cards[id] = c;
+        }
+        save();
+        return id;
+      }
+
+      function getQuestQuestion(id) {
+        if (!id || !String(id).startsWith('gq:')) return null;
+        const st = ensureState();
+        return (st.questQueue || []).find(x => x && x.id === id) || null;
+      }
+
+      function getQuestDueIds(subj) {
+        const st = ensureState();
+        const now = Date.now();
+        const ids = [];
+        for (const q of (st.questQueue || [])) {
+          if (!q || !q.id) continue;
+          if (subj && SUBJS.includes(subj) && q.category !== subj) continue;
+          const c = st.cards[q.id];
+          if (!c || (c.lastConfidence !== 'sure' && (!c.nextReviewAt || c.nextReviewAt <= now)) || c.lastConfidence === 'wrong') {
+            ids.push(q.id);
+          }
+        }
+        return ids;
+      }
+
       function getDailyDoneCount() {
         const st = ensureState();
         return st.dailyDone[todayKey()] || 0;
@@ -44999,10 +45101,12 @@
           const b = bySubj[s];
           b.pct = b.total ? Math.round((b.mastered / b.total) * 100) : 0;
         });
+        const questDue = getQuestDueIds(null).length;
         return {
           total: qs.length,
           mastered,
-          due,
+          due: due + questDue,
+          questDue,
           fuzzyGuess,
           weak,
           dailyDone: getDailyDoneCount(),
@@ -45016,9 +45120,11 @@
         const pool = subj && SUBJS.includes(subj) ? all.filter(q => q.category === subj) : all;
         const st = ensureState();
         const now = Date.now();
+        const questIds = getQuestDueIds(subj);
 
         const prio = (q) => {
           const c = st.cards[q.id];
+          if (c && c.fromQuest && c.lastConfidence !== 'sure' && (!c.nextReviewAt || c.nextReviewAt <= now)) return -1; // ⓪クエスト/迷宮の誤答
           if (c && c.nextReviewAt && c.nextReviewAt <= now) return 0; // ①期限切れSRS
           if (c && (c.lastConfidence === 'guess' || c.lastConfidence === 'fuzzy')) return 1; // ②勘・あやふや
           if (c && (c.lapses || 0) > 0 && c.lastConfidence !== 'sure') return 2; // ③苦手
@@ -45026,8 +45132,27 @@
           return 4;
         };
 
+        const picked = [];
+        const seen = new Set();
+        // まずクエスト/ダンジョン固有の誤答を先頭へ（最大size問）
+        for (const qid of questIds) {
+          if (picked.length >= size) break;
+          if (!seen.has(qid)) {
+            picked.push(qid);
+            seen.add(qid);
+          }
+        }
+        if (picked.length >= size) return picked;
+
         if (subj && SUBJS.includes(subj)) {
-          return [...pool].sort((a, b) => prio(a) - prio(b)).slice(0, size).map(q => q.id);
+          for (const q of [...pool].sort((a, b) => prio(a) - prio(b))) {
+            if (picked.length >= size) break;
+            if (!seen.has(q.id)) {
+              picked.push(q.id);
+              seen.add(q.id);
+            }
+          }
+          return picked;
         }
 
         // 全体モード：4科目から交互配置（Interleaving）
@@ -45035,14 +45160,17 @@
         SUBJS.forEach(s => {
           buckets[s] = pool.filter(q => q.category === s).sort((a, b) => prio(a) - prio(b));
         });
-        const picked = [];
         const idx = { 理論: 0, 電力: 0, 機械: 0, 法規: 0 };
         while (picked.length < size) {
           let added = false;
           for (const s of SUBJS) {
             if (picked.length >= size) break;
             if (idx[s] < buckets[s].length) {
-              picked.push(buckets[s][idx[s]++].id);
+              const cand = buckets[s][idx[s]++].id;
+              if (!seen.has(cand)) {
+                picked.push(cand);
+                seen.add(cand);
+              }
               added = true;
             }
           }
@@ -45171,7 +45299,8 @@
       function renderHomeBlock() {
         const s = getStats();
         const parts = [];
-        if (s.due > 0) parts.push(`復習期限切れ ${s.due}問`);
+        if (s.questDue > 0) parts.push(`クエスト/迷宮誤答 ${s.questDue}問`);
+        if (s.due - (s.questDue || 0) > 0) parts.push(`復習期限切れ ${s.due - (s.questDue || 0)}問`);
         if (s.fuzzyGuess > 0) parts.push(`勘/あやふや ${s.fuzzyGuess}問`);
         if (s.weak > 0) parts.push(`苦手 ${s.weak}問`);
         const subLine = parts.length ? `${parts.join('・')}から自動出題` : `未挑戦から新規${s.goalCount}問を出題`;
@@ -45207,7 +45336,8 @@
       }
 
       return {
-        getCard, isMastered, recordResult, getStats, pickSession,
+        getCard, isMastered, recordResult, recordQuestWrong, getQuestQuestion, getQuestDueIds,
+        getStats, pickSession,
         startSession, onAnswered, rateConfidence,
         isRevengeNow, isRevengeQueued, getCueHtml,
         renderProgressStrip, renderConfidencePicker, renderRevengeChip, renderHomeBlock
