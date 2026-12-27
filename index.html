@@ -3851,6 +3851,72 @@
       color: #67e8f9;
       background: rgba(14, 116, 144, 0.22);
     }
+    /* ===== 🎨 D3GEMINI（Gemini図解プロンプト＆まとめチートシート） ===== */
+    .d3-gemini-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #a78bfa;
+      background: linear-gradient(135deg, rgba(109,40,217,0.24), rgba(14,116,144,0.22));
+      color: #ede9fe;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+      box-sizing: border-box;
+    }
+    .d3-gemini-btn:active { transform: scale(0.985); }
+    .d3-gemini-sheet-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #c4b5fd;
+      background: linear-gradient(135deg, rgba(91,33,182,0.34), rgba(8,145,178,0.28));
+      color: #f5f3ff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      box-sizing: border-box;
+    }
+    .d3-gemini-sheet-pill {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #c4b5fd;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .d3-gemini-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      z-index: 9999;
+      max-width: min(336px, calc(100vw - 24px));
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #a78bfa;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f5f3ff;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.45;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
     /* ===== ⏱ D3TIME（学習時間ピル＆レポートモーダル） & 🧠 D3MEM（心理学×定着UI） ===== */
     .d3-time-pill {
       display: inline-flex;
@@ -4167,7 +4233,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/27 15:33 JST';
+    const APP_UPDATED_AT = '2026/12/27 21:48 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -24507,6 +24573,7 @@
               </span>
             </summary>
             <div class="d3-fold-body">
+              ${window.D3GEMINI ? D3GEMINI.renderCheatSheetButton() : ''}
               ${typeof renderMicroGoalChip === 'function' ? renderMicroGoalChip() : ''}
               <button type="button" onclick="launchSurpriseMix()" class="d3-surprise-btn">
                 <span>🎲 おまかせ60秒（今日は${typeof getDailyBonusCategory === 'function' ? getDailyBonusCategory() : '理論'}2倍!）</span>
@@ -27652,6 +27719,7 @@
                       ${getQuestionDiagramHtml(q)}
                       ${ui.quizResult === 'wrong' && window.D3REVENGE ? D3REVENGE.renderTriggerBtn(q) : ''}
                       ${window.D3FIELD ? D3FIELD.renderAccordion(q) : ''}
+                      ${window.D3GEMINI ? D3GEMINI.renderAskButton(q, { wrongChoice: ui.quizResult === 'wrong' ? (q.type === 'multiple-choice' && Array.isArray(q.choices) ? q.choices[ui.quizSelectedChoice] : ui.quizFillInput) : '' }) : ''}
                       <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
                         <button onclick="nextQuiz()"
                           class="btn-pulse px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg">
@@ -46156,6 +46224,7 @@
                 <div style="font-weight:900;margin-bottom:4px;color:${ok ? '#6ee7b7' : '#fda4af'};">${ok ? '✅ リベンジ成功！' : '惜しい！要点チェック'}</div>
                 <div>${esc(variant.oneLiner || '')}</div>
               </div>
+              ${window.D3GEMINI ? D3GEMINI.renderAskDirectButton(variant, !ok ? variant.choices[picked] : '') : ''}
               <button type="button" class="d3-prop-next" onclick="D3REVENGE.close()">元の画面に戻る</button>
             ` : ''}
           </div>
@@ -46278,6 +46347,7 @@
                 <div style="font-size:32px;">⚡</div>
                 <div style="font-size:18px;font-weight:900;">完走！ ${state.correctCount} / ${list.length} 問正解</div>
                 <div style="font-size:12.5px;color:var(--muted-foreground);font-weight:700;">全${totalPool}問プールから毎回ランダム${list.length}問を出題します。</div>
+                ${window.D3GEMINI ? D3GEMINI.renderCheatSheetButton() : ''}
                 <button type="button" class="d3-prop-next" onclick="D3PROP.start()">別のランダム${Math.min(SESSION_SIZE, totalPool)}問へ →</button>
                 <button type="button" class="d3-mini-switch-btn" style="justify-content:center;" onclick="setTab('dashboard')">ホームへ戻る</button>
               </div>
@@ -46322,6 +46392,7 @@
                 </div>
                 ${!ok && window.D3REVENGE ? D3REVENGE.renderTriggerBtn(item) : ''}
                 ${window.D3FIELD ? D3FIELD.renderAccordion(item) : ''}
+                ${window.D3GEMINI ? D3GEMINI.renderAskButton(item, { wrongChoice: !ok ? item.choices[state.picked] : '' }) : ''}
                 <button type="button" class="d3-prop-next" onclick="D3PROP.next()">${state.index + 1 >= list.length ? '結果を見る →' : '次の問題へ →'}</button>
               ` : ''}
             </div>
@@ -46330,6 +46401,263 @@
       }
 
       return { SESSION_SIZE, start, answer, next, pickSession, renderHomeButton, renderView };
+    })();
+
+
+    // ===== 🎨 window.D3GEMINI : ワンタップGemini図解プロンプト（案1）＆誤答まとめチートシート（案3） =====
+    window.D3GEMINI = (function () {
+      const GEMINI_URL = 'https://gemini.google.com/app';
+      let lastDirectItem = null;
+      let lastDirectWrong = '';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        try {
+          const old = document.getElementById('d3-gemini-toast');
+          if (old) old.remove();
+          const el = document.createElement('div');
+          el.id = 'd3-gemini-toast';
+          el.className = 'd3-gemini-toast';
+          el.textContent = msg;
+          document.body.appendChild(el);
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            const cur = document.getElementById('d3-gemini-toast');
+            if (cur) cur.remove();
+          }, 3600);
+        } catch (_) {}
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+          return true;
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function findItemById(id) {
+        const sid = String(id || '');
+        if (!sid) return null;
+        const pq = (window.PROP_QUIZ_DATA || []).find(x => String(x.id) === sid);
+        if (pq) return pq;
+        if (typeof store !== 'undefined' && Array.isArray(store.questions)) {
+          const sq = store.questions.find(x => String(x.id) === sid);
+          if (sq) return sq;
+        }
+        if (window.D3MEM && D3MEM.getQuestQuestion) {
+          const gq = D3MEM.getQuestQuestion(sid);
+          if (gq) return gq;
+        }
+        return null;
+      }
+
+      function getCorrectText(item) {
+        if (!item) return '';
+        if (Array.isArray(item.choices)) {
+          const idx = (typeof item.answerIndex === 'number') ? item.answerIndex
+            : ((typeof item.correctChoiceIndex === 'number') ? item.correctChoiceIndex : -1);
+          if (idx >= 0 && idx < item.choices.length) return String(item.choices[idx]);
+        }
+        if (Array.isArray(item.acceptedAnswers) && item.acceptedAnswers.length) {
+          return item.acceptedAnswers.join(' / ');
+        }
+        return '';
+      }
+
+      function buildSinglePrompt(item, wrongChoice) {
+        const qText = String(item.question || item.q || '').trim();
+        const correct = getCorrectText(item);
+        const explain = String(item.oneLiner || item.explanation || '').trim();
+        const fieldMemo = (window.D3FIELD && D3FIELD.findMemo) ? D3FIELD.findMemo(item) : null;
+
+        const lines = [
+          '電験三種の問題がしっくり来ないので、直感的な【図解画像】でわかりやすく解説してください。',
+          '',
+          `■ 科目/単元: ${item.category || '電験三種'}${item.unit ? ' / ' + item.unit : ''}`,
+          `■ 問題: ${qText}`
+        ];
+        if (Array.isArray(item.choices) && item.choices.length) {
+          lines.push(`■ 選択肢: ${item.choices.map((c, i) => `(${i + 1}) ${c}`).join(' / ')}`);
+        }
+        if (wrongChoice) lines.push(`■ 自分が選んだ誤答: ${String(wrongChoice).trim()}`);
+        if (correct) lines.push(`■ 正解: ${correct}`);
+        if (explain) lines.push(`■ 要点メモ: ${explain.slice(0, 260)}`);
+        if (fieldMemo) lines.push(`■ 現場設備の参考: ${fieldMemo.equipment}（${fieldMemo.memo}）`);
+        lines.push(
+          '',
+          '【お願い】',
+          '1. 文字だけでなく、矢印・色分け・日本語ラベル付きのわかりやすい図解画像を1枚生成してください。',
+          wrongChoice
+            ? '2. 誤答と正解の違い（どこで勘違いしやすいか）を左右で対比して見せてください。'
+            : '2. 公式の比例・反比例・2乗の関係や電気の流れがひと目でわかる構成にしてください。',
+          '3. スマホ画面でパッと見て理解できるよう、解説文は短く3行以内にまとめてください。'
+        );
+        return lines.join('\n');
+      }
+
+      function collectRecentWrongs(maxCount = 5) {
+        const picked = [];
+        const seen = new Set();
+
+        // ① クエスト/ダンジョン固有の未克服誤答（D3MEM.questQueue）
+        try {
+          if (window.D3MEM && D3MEM.getQuestDueIds && D3MEM.getQuestQuestion) {
+            for (const qid of D3MEM.getQuestDueIds(null)) {
+              if (picked.length >= maxCount) break;
+              const q = D3MEM.getQuestQuestion(qid);
+              if (q && !seen.has(q.id)) {
+                picked.push(q);
+                seen.add(q.id);
+              }
+            }
+          }
+        } catch (_) {}
+
+        // ② 過去問・比例クイズの誤答ログ（D3REVENGE）
+        try {
+          if (window.D3REVENGE && D3REVENGE.load) {
+            const log = D3REVENGE.load().wrongLog || [];
+            for (const e of log) {
+              if (picked.length >= maxCount) break;
+              if (!e || !e.id || seen.has(e.id)) continue;
+              const item = findItemById(e.id);
+              if (item) {
+                picked.push(item);
+                seen.add(e.id);
+              }
+            }
+          }
+        } catch (_) {}
+
+        return picked;
+      }
+
+      function buildCheatSheetPrompt(items) {
+        const lines = [
+          `最近の電験三種で間違えた ${items.length}問 を、スマホに保存して見返せる【1枚のまとめ図解（チートシート画像・縦長）】にしてください。`,
+          '',
+          '【まとめる問題・要点】'
+        ];
+        items.forEach((it, idx) => {
+          const correct = getCorrectText(it);
+          const exp = String(it.oneLiner || it.explanation || '').replace(/\s+/g, ' ').slice(0, 120);
+          lines.push(
+            `${idx + 1}. [${it.category || '電験'}${it.unit ? '・' + it.unit : ''}] ${String(it.question || it.q || '').replace(/\s+/g, ' ').slice(0, 110)}`,
+            `   正解: ${correct}${exp ? ' ／ 要点: ' + exp : ''}`
+          );
+        });
+        lines.push(
+          '',
+          '【画像のデザイン指定】',
+          '- 縦長（9:16）のスマホ壁紙・写真フォルダで見やすいレイアウト',
+          '- 項目ごとに色分けカード＋アイコン・矢印・日本語ラベル付き',
+          '- 各カードに「間違いやすいポイント」を1行で太字表示'
+        );
+        return lines.join('\n');
+      }
+
+      function openGemini() {
+        try { window.open(GEMINI_URL, '_blank', 'noopener'); } catch (_) {}
+      }
+
+      function askById(id, encodedWrong) {
+        const item = findItemById(id);
+        if (!item) {
+          showToast('問題データを取得できませんでした');
+          return;
+        }
+        const wrong = encodedWrong ? decodeURIComponent(encodedWrong) : '';
+        const prompt = buildSinglePrompt(item, wrong);
+        copyText(prompt);
+        showToast('📋 図解プロンプトをコピーしました！Geminiに貼り付けて送信してください');
+        openGemini();
+      }
+
+      function askDirect() {
+        if (!lastDirectItem) return;
+        const prompt = buildSinglePrompt(lastDirectItem, lastDirectWrong);
+        copyText(prompt);
+        showToast('📋 図解プロンプトをコピーしました！Geminiに貼り付けて送信してください');
+        openGemini();
+      }
+
+      function askCheatSheet() {
+        const items = collectRecentWrongs(5);
+        if (!items.length) {
+          showToast('まだ誤答記録がありません。間違えた問題が溜まると1枚にまとめられます！');
+          return;
+        }
+        const prompt = buildCheatSheetPrompt(items);
+        copyText(prompt);
+        showToast(`📋 誤答${items.length}問のまとめ図解プロンプトをコピーしました！Geminiに貼り付けてください`);
+        openGemini();
+      }
+
+      function renderAskButton(item, opts = {}) {
+        if (!item || !item.id) return '';
+        const safeId = esc(String(item.id));
+        const encWrong = encodeURIComponent(String(opts.wrongChoice || '').slice(0, 80)).replace(/'/g, '%27');
+        return `
+          <button type="button" class="d3-gemini-btn" onclick="D3GEMINI.askById('${safeId}', '${encWrong}')">
+            🎨 Geminiに図解で聞く（コピーして開く）
+          </button>
+        `;
+      }
+
+      function renderAskDirectButton(item, wrongChoice) {
+        if (!item) return '';
+        lastDirectItem = item;
+        lastDirectWrong = String(wrongChoice || '');
+        return `
+          <button type="button" class="d3-gemini-btn" onclick="D3GEMINI.askDirect()">
+            🎨 Geminiに図解で聞く（コピーして開く）
+          </button>
+        `;
+      }
+
+      function renderCheatSheetButton() {
+        const count = collectRecentWrongs(5).length;
+        return `
+          <button type="button" class="d3-gemini-sheet-btn" onclick="D3GEMINI.askCheatSheet()">
+            <span style="min-width:0;">
+              <span style="display:block;font-size:13px;font-weight:900;">🖼️ 誤答を1枚のまとめ図解にする</span>
+              <span style="display:block;font-size:10.5px;font-weight:700;opacity:.85;margin-top:2px;">${count > 0 ? `直近の誤答 ${count}問 をGemini用チートシートに自動作成` : '誤答が記録されると1枚のチートシートを作成できます'}</span>
+            </span>
+            <span class="d3-gemini-sheet-pill">${count > 0 ? `${count}問コピー →` : '準備中'}</span>
+          </button>
+        `;
+      }
+
+      return {
+        buildSinglePrompt,
+        buildCheatSheetPrompt,
+        collectRecentWrongs,
+        askById,
+        askDirect,
+        askCheatSheet,
+        renderAskButton,
+        renderAskDirectButton,
+        renderCheatSheetButton
+      };
     })();
 
     // Clean up any leftover global text zoom preference from earlier build
