@@ -4167,7 +4167,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/27 12:39 JST';
+    const APP_UPDATED_AT = '2026/12/27 15:25 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -45222,146 +45222,542 @@
     //  - REVENGE_VARIANTS : 過去問誤答直後の「類題でリベンジ」確認問題
     // =========================================================================
     window.PROP_QUIZ_DATA = [
-      // ---- 理論（3問）----
+      // ---- 理論（15問）----
       {
-        id: 'prop-t1',
-        category: '理論',
-        unit: '静電エネルギー・コンデンサ',
+        id: 'prop-t1', category: '理論', unit: '静電エネルギー・コンデンサ',
         question: '電源を切り離してコンデンサの極板間隔を 2倍 にすると、静電エネルギーは何倍になる？',
-        choices: ['2倍', '1/2倍', '1倍'],
-        answerIndex: 0,
+        choices: ['2倍', '1/2倍', '1倍'], answerIndex: 0,
         oneLiner: '電荷 Q が一定のとき W = Q²/(2C)、C ∝ 1/d なので W ∝ d → 2倍。',
         revenge: {
-          question: '【類題】今度は電源をつないだまま（電圧 V 一定）極板間隔を 2倍 にすると、静電エネルギーは何倍？',
-          choices: ['2倍', '1/2倍', '1/4倍'],
-          answerIndex: 1,
+          question: '【類題】電源をつないだまま（電圧 V 一定）極板間隔を 2倍 にすると、静電エネルギーは何倍？',
+          choices: ['2倍', '1/2倍', '1/4倍'], answerIndex: 1,
           oneLiner: '電圧 V 一定のとき W = CV²/2、C ∝ 1/d なので W ∝ 1/d → 1/2倍。'
         }
       },
       {
-        id: 'prop-t2',
-        category: '理論',
-        unit: 'ジュール熱・電力',
+        id: 'prop-t2', category: '理論', unit: 'ジュール熱・電力',
         question: '負荷電流が 1/2倍 になると、抵抗の消費電力（銅損 I²R）は何倍になる？',
-        choices: ['1/2倍', '1/4倍', '2倍'],
-        answerIndex: 1,
+        choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 1,
         oneLiner: '損失は電流の2乗に比例（P = I²R）するので、(1/2)² = 1/4倍。',
         revenge: {
           question: '【類題】同じ抵抗で負荷電流が 2倍 になると、発熱量（I²R）は何倍？',
-          choices: ['2倍', '4倍', '1/4倍'],
-          answerIndex: 1,
+          choices: ['2倍', '4倍', '1/4倍'], answerIndex: 1,
           oneLiner: 'P ∝ I² なので 2² = 4倍。過電流時の発熱が急増する理由です。'
         }
       },
       {
-        id: 'prop-t3',
-        category: '理論',
-        unit: 'クーロンの法則',
+        id: 'prop-t3', category: '理論', unit: 'クーロンの法則',
         question: '2つの点電荷の距離を 3倍 に離すと、静電気力は何倍になる？',
-        choices: ['1/3倍', '1/9倍', '3倍'],
-        answerIndex: 1,
+        choices: ['1/3倍', '1/9倍', '3倍'], answerIndex: 1,
         oneLiner: 'F ∝ 1/r²（逆2乗の法則）なので、1/3² = 1/9倍。',
         revenge: {
           question: '【類題】距離を 1/2倍 に近づけると、静電気力は何倍？',
-          choices: ['2倍', '4倍', '1/4倍'],
-          answerIndex: 1,
+          choices: ['2倍', '4倍', '1/4倍'], answerIndex: 1,
           oneLiner: 'F ∝ 1/r² なので 1/(1/2)² = 4倍。'
         }
       },
-      // ---- 電力（3問）----
       {
-        id: 'prop-p1',
-        category: '電力',
-        unit: '送電損失',
+        id: 'prop-t4', category: '理論', unit: 'オームの法則・電力',
+        question: '一定の抵抗にかける電圧 V を 2倍 にすると、消費電力 P は何倍になる？',
+        choices: ['2倍', '4倍', '1/2倍'], answerIndex: 1,
+        oneLiner: 'P = V²/R より電圧の2乗に比例 → 2² = 4倍。',
+        revenge: {
+          question: '【類題】一定の抵抗にかける電圧 V を 1/2倍 にすると、消費電力 P は何倍？',
+          choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 1,
+          oneLiner: 'P = V²/R より (1/2)² = 1/4倍。'
+        }
+      },
+      {
+        id: 'prop-t5', category: '理論', unit: '抵抗率・電線の抵抗',
+        question: '電線の長さを 2倍 にし、断面積を 1/2倍 にすると、電気抵抗 R は何倍になる？',
+        choices: ['1倍', '2倍', '4倍'], answerIndex: 2,
+        oneLiner: 'R = ρl/A より、2 ÷ (1/2) = 4倍。',
+        revenge: {
+          question: '【類題】長さは同じで、丸い電線の直径を 2倍 にすると抵抗 R は何倍？',
+          choices: ['1/2倍', '1/4倍', '4倍'], answerIndex: 1,
+          oneLiner: '断面積 A ∝ 直径²（4倍）なので、R = ρl/A は 1/4倍。'
+        }
+      },
+      {
+        id: 'prop-t6', category: '理論', unit: '静電容量・誘電率',
+        question: '平行板コンデンサに比誘電率 3 の絶縁物を満たすと、静電容量 C は何倍になる？',
+        choices: ['3倍', '1/3倍', '9倍'], answerIndex: 0,
+        oneLiner: 'C = ε0εrS/d より比誘電率 εr に比例 → 3倍。',
+        revenge: {
+          question: '【類題】極板間隔 d だけを 3倍 に広げると、静電容量 C は何倍？',
+          choices: ['3倍', '1/3倍', '1/9倍'], answerIndex: 1,
+          oneLiner: 'C ∝ 1/d なので間隔3倍で容量は 1/3倍。'
+        }
+      },
+      {
+        id: 'prop-t7', category: '理論', unit: '静電エネルギー・コンデンサ',
+        question: '同じコンデンサ（C一定）にかける電圧 V を 2倍 にすると、静電エネルギー W は何倍？',
+        choices: ['2倍', '4倍', '1/2倍'], answerIndex: 1,
+        oneLiner: 'W = CV²/2 より電圧の2乗に比例 → 2² = 4倍。',
+        revenge: {
+          question: '【類題】同じ条件で電圧 V を 2倍 にすると、蓄えられる電荷 Q は何倍？',
+          choices: ['2倍', '4倍', '1倍'], answerIndex: 0,
+          oneLiner: 'Q = CV より電圧 V にそのまま比例 → 2倍。'
+        }
+      },
+      {
+        id: 'prop-t8', category: '理論', unit: '磁気エネルギー・コイル',
+        question: '同じコイル（L一定）に流す電流 I を 2倍 にすると、磁気エネルギー W は何倍？',
+        choices: ['2倍', '4倍', '1/4倍'], answerIndex: 1,
+        oneLiner: 'W = LI²/2 より電流の2乗に比例 → 2² = 4倍。',
+        revenge: {
+          question: '【類題】同じコイルで電流 I を 1/2倍 にすると、磁気エネルギー W は何倍？',
+          choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 1,
+          oneLiner: 'W ∝ I² なので (1/2)² = 1/4倍。'
+        }
+      },
+      {
+        id: 'prop-t9', category: '理論', unit: '自己インダクタンス',
+        question: 'コイルの長さや断面積を変えず、巻数 N だけを 2倍 にするとインダクタンス L は何倍？',
+        choices: ['2倍', '4倍', '1/2倍'], answerIndex: 1,
+        oneLiner: 'L = μN²A/l より巻数 N の2乗に比例 → 2² = 4倍。',
+        revenge: {
+          question: '【類題】同じ条件で巻数 N を 3倍 にすると、インダクタンス L は何倍？',
+          choices: ['3倍', '6倍', '9倍'], answerIndex: 2,
+          oneLiner: 'L ∝ N² なので 3² = 9倍。'
+        }
+      },
+      {
+        id: 'prop-t10', category: '理論', unit: 'リアクタンス',
+        question: '交流電源の周波数 f を 2倍 にすると、コイルの誘導性リアクタンス XL は何倍？',
+        choices: ['2倍', '1/2倍', '4倍'], answerIndex: 0,
+        oneLiner: 'XL = 2πfL より周波数 f に比例 → 2倍。',
+        revenge: {
+          question: '【類題】交流電源の周波数 f を 2倍 にすると、コンデンサのリアクタンス XC は何倍？',
+          choices: ['2倍', '1/2倍', '1/4倍'], answerIndex: 1,
+          oneLiner: 'XC = 1/(2πfC) より周波数 f に反比例 → 1/2倍。'
+        }
+      },
+      {
+        id: 'prop-t11', category: '理論', unit: 'RLC直列共振',
+        question: 'RLC直列回路で、インダクタンス L だけを 4倍 にすると共振周波数 f0 は何倍？',
+        choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 0,
+        oneLiner: 'f0 = 1/(2π√LC) より 1/√4 = 1/2倍。',
+        revenge: {
+          question: '【類題】L と C を両方 2倍 にすると、共振周波数 f0 は何倍？',
+          choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 0,
+          oneLiner: '1/√(2×2) = 1/√4 = 1/2倍。'
+        }
+      },
+      {
+        id: 'prop-t12', category: '理論', unit: '電磁誘導・電磁力',
+        question: '一様磁界中を動く導体棒の速さ v を 3倍 にすると、誘導起電力 e は何倍？',
+        choices: ['3倍', '9倍', '1/3倍'], answerIndex: 0,
+        oneLiner: 'e = Blv より速さ v に比例 → 3倍。',
+        revenge: {
+          question: '【類題】磁束密度 B と電流 I が両方 2倍 になると、電磁力 F = BIl は何倍？',
+          choices: ['2倍', '4倍', '8倍'], answerIndex: 1,
+          oneLiner: 'F = BIl より 2 × 2 = 4倍。'
+        }
+      },
+      {
+        id: 'prop-t13', category: '理論', unit: '平行導体間の電磁力',
+        question: '平行な2本の導体に流れる電流を両方とも 2倍 にすると、導体間に働く力は何倍？',
+        choices: ['2倍', '4倍', '1/2倍'], answerIndex: 1,
+        oneLiner: 'F ∝ I₁I₂/r より 2 × 2 = 4倍。',
+        revenge: {
+          question: '【類題】電流はそのまま、平行2導体の間隔 r を 2倍 に離すと働く力は何倍？',
+          choices: ['2倍', '1/2倍', '1/4倍'], answerIndex: 1,
+          oneLiner: 'F ∝ 1/r（距離に反比例）なので 1/2倍。'
+        }
+      },
+      {
+        id: 'prop-t14', category: '理論', unit: 'Y-Δ変換・三相交流',
+        question: '同じ三相電源で平衡抵抗負荷を Y結線 から Δ結線 に組み替えると、消費電力は何倍？',
+        choices: ['√3倍', '3倍', '1/3倍'], answerIndex: 1,
+        oneLiner: 'Δ結線は相電圧が √3倍 → 電力は (√3)² = 3倍。',
+        revenge: {
+          question: '【類題】同じ条件で Y結線 から Δ結線 に組み替えると、線電流は何倍？',
+          choices: ['√3倍', '3倍', '1/3倍'], answerIndex: 1,
+          oneLiner: '電力が3倍（電圧同じ）なので線電流も 3倍。'
+        }
+      },
+      {
+        id: 'prop-t15', category: '理論', unit: '電流による磁界',
+        question: '無限長直線導体からの距離 r を 2倍 にすると、磁界の強さ H は何倍になる？',
+        choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 0,
+        oneLiner: 'H = I/(2πr) より距離 r に反比例 → 1/2倍。',
+        revenge: {
+          question: '【類題】電流 I を 3倍 にし、距離 r も 3倍 にすると磁界の強さ H は何倍？',
+          choices: ['1倍', '3倍', '9倍'], answerIndex: 0,
+          oneLiner: 'H = I/(2πr) より 3 ÷ 3 = 1倍（変わらない）。'
+        }
+      },
+
+      // ---- 電力（12問）----
+      {
+        id: 'prop-p1', category: '電力', unit: '送電損失',
         question: '送電電力と力率を変えず、送電電圧だけを 2倍 にすると、送電損失は何倍になる？',
-        choices: ['1/2倍', '1/4倍', '4倍'],
-        answerIndex: 1,
+        choices: ['1/2倍', '1/4倍', '4倍'], answerIndex: 1,
         oneLiner: '損失 PL ∝ 1/(V²cos²θ)。電圧2倍で 1/2² = 1/4倍（高圧送電の理由）。',
         revenge: {
           question: '【類題】電圧は同じで、力率を 0.5 から 1.0（2倍）に改善すると送電損失は何倍？',
-          choices: ['1/2倍', '1/4倍', '2倍'],
-          answerIndex: 1,
+          choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 1,
           oneLiner: 'PL ∝ 1/cos²θ なので、力率2倍で損失は 1/2² = 1/4倍。'
         }
       },
       {
-        id: 'prop-p2',
-        category: '電力',
-        unit: '電線のたるみ',
+        id: 'prop-p2', category: '電力', unit: '電線のたるみ',
         question: '架空送電線の径間（スパン S）を 2倍 にすると、たるみ D は何倍になる？',
-        choices: ['2倍', '4倍', '1/2倍'],
-        answerIndex: 1,
+        choices: ['2倍', '4倍', '1/2倍'], answerIndex: 1,
         oneLiner: 'D = wS²/(8T) より D ∝ S²。スパン2倍でたるみは 4倍。',
         revenge: {
           question: '【類題】スパンは同じで、電線の張力 T を 2倍 にするとたるみ D は何倍？',
-          choices: ['2倍', '1/2倍', '1/4倍'],
-          answerIndex: 1,
+          choices: ['2倍', '1/2倍', '1/4倍'], answerIndex: 1,
           oneLiner: 'D = wS²/(8T) より D ∝ 1/T。張力2倍でたるみは 1/2倍。'
         }
       },
       {
-        id: 'prop-p3',
-        category: '電力',
-        unit: '充電電流・静電容量',
+        id: 'prop-p3', category: '電力', unit: '充電電流・静電容量',
         question: '系統の周波数 f が 50Hz から 60Hz（1.2倍）になると、送電線の充電電流 Ic は何倍？',
-        choices: ['1.2倍', '1.44倍', '1/1.2倍'],
-        answerIndex: 0,
-        oneLiner: 'Ic = 2πfCE より f に比例 → 1.2倍。',
+        choices: ['1.2倍', '1.44倍', '1/1.2倍'], answerIndex: 0,
+        oneLiner: 'Ic = 2πfCE より周波数 f に比例 → 1.2倍。',
         revenge: {
           question: '【類題】同じ送電線で、周波数 f と電圧 V が両方 2倍 になると充電容量 Qc は何倍？',
-          choices: ['2倍', '4倍', '8倍'],
-          answerIndex: 2,
+          choices: ['2倍', '4倍', '8倍'], answerIndex: 2,
           oneLiner: 'Qc = 2πfCV² より 2 × 2² = 8倍。'
         }
       },
-      // ---- 機械（3問）----
       {
-        id: 'prop-m1',
-        category: '機械',
-        unit: '同期速度・極数',
+        id: 'prop-p4', category: '電力', unit: '送電電流・高圧化',
+        question: '送電電力と力率を変えず、送電電圧を 2倍 にすると、送電電流 I は何倍になる？',
+        choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 0,
+        oneLiner: 'P = √3VIcosθ より I ∝ 1/V → 1/2倍。',
+        revenge: {
+          question: '【類題】同じ条件で電圧を 2倍 にすると、電圧降下率（ΔV/V）は何倍？',
+          choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 1,
+          oneLiner: 'ΔVが1/2になり基準Vが2倍になるため、ΔV/V ∝ 1/V² → 1/4倍。'
+        }
+      },
+      {
+        id: 'prop-p5', category: '電力', unit: '電圧降下',
+        question: '送電電力 P と力率を変えず、送電電圧を 1/2倍 に下げると、線路の電圧降下 ΔV は何倍？',
+        choices: ['2倍', '4倍', '1/2倍'], answerIndex: 0,
+        oneLiner: '電流 I が 2倍 になるため、ΔV ∝ I より 2倍。',
+        revenge: {
+          question: '【類題】同じ条件で電圧降下率（ΔV/V）は何倍になる？',
+          choices: ['2倍', '4倍', '1倍'], answerIndex: 1,
+          oneLiner: 'ΔV/V ∝ 1/V² なので 1/(1/2)² = 4倍。'
+        }
+      },
+      {
+        id: 'prop-p6', category: '電力', unit: '水力発電の理論水力',
+        question: '水力発電で、流量 Q と有効落差 H を両方 2倍 にすると、理論水力 P は何倍？',
+        choices: ['2倍', '4倍', '8倍'], answerIndex: 1,
+        oneLiner: 'P = 9.8QH より Q × H = 2 × 2 = 4倍。',
+        revenge: {
+          question: '【類題】流量 Q を 2倍、有効落差 H を 1/2倍 にすると理論水力は何倍？',
+          choices: ['1倍', '2倍', '4倍'], answerIndex: 0,
+          oneLiner: '2 × (1/2) = 1倍（変わらない）。'
+        }
+      },
+      {
+        id: 'prop-p7', category: '電力', unit: '風力発電',
+        question: '風力発電で風速 v が 2倍 になると、風車が得られる出力 P は約何倍になる？',
+        choices: ['2倍', '4倍', '8倍'], answerIndex: 2,
+        oneLiner: '風力エネルギーは風速の3乗に比例（P ∝ v³）→ 2³ = 8倍。',
+        revenge: {
+          question: '【類題】風速は同じで、風車の羽根の直径を 2倍 にすると出力は何倍？',
+          choices: ['2倍', '4倍', '8倍'], answerIndex: 1,
+          oneLiner: '受風面積 A ∝ 直径²（4倍）なので出力は 4倍。'
+        }
+      },
+      {
+        id: 'prop-p8', category: '電力', unit: '百分率インピーダンス・短絡電流',
+        question: '同じ定格容量で百分率インピーダンス %Z を 1/2倍 にすると、三相短絡電流 Is は何倍？',
+        choices: ['1/2倍', '2倍', '4倍'], answerIndex: 1,
+        oneLiner: 'Is = (100/%Z) × In より %Z に反比例 → 2倍。',
+        revenge: {
+          question: '【類題】逆に %Z を 2倍 にすると、三相短絡電流 Is は何倍？',
+          choices: ['1/2倍', '2倍', '1/4倍'], answerIndex: 0,
+          oneLiner: 'Is ∝ 1/%Z なので 1/2倍。限流リアクトルを入れる理由です。'
+        }
+      },
+      {
+        id: 'prop-p9', category: '電力', unit: '力率改善・皮相電力',
+        question: '同じ有効電力 P で力率を 0.6 から 0.9（1.5倍）に改善すると、皮相電力 S は何倍？',
+        choices: ['2/3倍', '1.5倍', '4/9倍'], answerIndex: 0,
+        oneLiner: 'S = P/cosθ より力率に反比例 → 1/1.5 = 2/3倍。',
+        revenge: {
+          question: '【類題】同じ条件（電圧一定）で流れる電流 I は何倍になる？',
+          choices: ['2/3倍', '1.5倍', '4/9倍'], answerIndex: 0,
+          oneLiner: 'I ∝ 1/cosθ なので電流も 2/3倍 に減る。'
+        }
+      },
+      {
+        id: 'prop-p10', category: '電力', unit: '電線断面積と送電損失',
+        question: '同じ電流・長さで電線の断面積を 2倍 にすると、送電損失 PL は何倍になる？',
+        choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 0,
+        oneLiner: 'PL = I²R かつ R ∝ 1/A より 1/2倍。',
+        revenge: {
+          question: '【類題】送電電圧を 2倍 にし、同時に電線の抵抗も 2倍 にしたとき送電損失（P・cosθ一定）は何倍？',
+          choices: ['1/2倍', '1/4倍', '1倍'], answerIndex: 0,
+          oneLiner: 'PL ∝ R/V² より 2 ÷ 2² = 1/2倍。'
+        }
+      },
+      {
+        id: 'prop-p11', category: '電力', unit: '変圧器並行運転',
+        question: '定格容量が同じ2台の変圧器で %ZA : %ZB = 1 : 2 のとき、負荷分担 PA : PB の比は？',
+        choices: ['1 : 2', '2 : 1', '4 : 1'], answerIndex: 1,
+        oneLiner: '負荷分担は %Z に反比例するので、小さい方が多く受け持つ → 2 : 1。',
+        revenge: {
+          question: '【類題】並行運転する2台の変圧器のうち、%Z が小さい方は大きい方より負荷を多く分担する？',
+          choices: ['多く分担する', '少なく分担する', '同じになる'], answerIndex: 0,
+          oneLiner: '電気は通りやすい（%Zが小さい）変圧器に多く流れます。'
+        }
+      },
+      {
+        id: 'prop-p12', category: '電力', unit: '線路リアクタンス',
+        question: '系統の周波数が 50Hz から 60Hz（1.2倍）になると、送電線の誘導リアクタンス X は何倍？',
+        choices: ['1.2倍', '1.44倍', '1/1.2倍'], answerIndex: 0,
+        oneLiner: 'X = 2πfL より周波数 f に比例 → 1.2倍。',
+        revenge: {
+          question: '【類題】同じ電流が流れるとき、リアクタンスによる電圧降下 IX は何倍？',
+          choices: ['1.2倍', '1.44倍', '1倍'], answerIndex: 0,
+          oneLiner: 'X が 1.2倍 なので電圧降下 IX も 1.2倍。'
+        }
+      },
+
+      // ---- 機械（12問）----
+      {
+        id: 'prop-m1', category: '機械', unit: '同期速度・極数',
         question: '誘導電動機の極数 p を 4極 から 8極（2倍）にすると、同期速度 Ns は何倍になる？',
-        choices: ['2倍', '1/2倍', '1/4倍'],
-        answerIndex: 1,
+        choices: ['2倍', '1/2倍', '1/4倍'], answerIndex: 1,
         oneLiner: 'Ns = 120f/p より極数 p に反比例 → 1/2倍。',
         revenge: {
           question: '【類題】極数は同じで、インバータで周波数 f を 2倍 にすると同期速度 Ns は何倍？',
-          choices: ['2倍', '1/2倍', '4倍'],
-          answerIndex: 0,
+          choices: ['2倍', '1/2倍', '4倍'], answerIndex: 0,
           oneLiner: 'Ns = 120f/p より周波数 f に比例 → 2倍。'
         }
       },
       {
-        id: 'prop-m2',
-        category: '機械',
-        unit: '誘導電動機のトルク',
+        id: 'prop-m2', category: '機械', unit: '誘導電動機のトルク',
         question: '誘導電動機の端子電圧 V が 0.9倍 に低下すると、最大トルク（始動トルク）は約何倍？',
-        choices: ['0.9倍', '0.81倍', '1.11倍'],
-        answerIndex: 1,
+        choices: ['0.9倍', '0.81倍', '1.11倍'], answerIndex: 1,
         oneLiner: 'トルク T ∝ V²（電圧の2乗に比例）。0.9² = 0.81倍に落ちる。',
         revenge: {
           question: '【類題】端子電圧 V が 1/2倍 になると、誘導電動機のトルクは何倍？',
-          choices: ['1/2倍', '1/4倍', '2倍'],
-          answerIndex: 1,
+          choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 1,
           oneLiner: 'T ∝ V² なので (1/2)² = 1/4倍。電圧低下に弱いポイントです。'
         }
       },
       {
-        id: 'prop-m3',
-        category: '機械',
-        unit: '変圧器の損失',
+        id: 'prop-m3', category: '機械', unit: '変圧器の損失',
         question: '変圧器の負荷率が 1/2倍 になると、鉄損 Pi と銅損 Pc はそれぞれどうなる？',
-        choices: ['鉄損1倍・銅損1/4倍', '鉄損1/2倍・銅損1/2倍', '鉄損1/4倍・銅損1倍'],
-        answerIndex: 0,
+        choices: ['鉄損1倍・銅損1/4倍', '鉄損1/2倍・銅損1/2倍', '鉄損1/4倍・銅損1倍'], answerIndex: 0,
         oneLiner: '鉄損は無負荷損で一定（1倍）、銅損は負荷率の2乗に比例（1/4倍）。',
         revenge: {
           question: '【類題】負荷率が 2倍（過負荷）になると、変圧器の銅損 Pc は何倍？',
-          choices: ['2倍', '4倍', '1倍'],
-          answerIndex: 1,
+          choices: ['2倍', '4倍', '1倍'], answerIndex: 1,
           oneLiner: '銅損 Pc ∝ (負荷率)² なので 2² = 4倍。'
+        }
+      },
+      {
+        id: 'prop-m4', category: '機械', unit: '出力とトルク',
+        question: '負荷トルク T を一定にして回転速度 N を 2倍 にすると、必要な出力 P は何倍？',
+        choices: ['2倍', '4倍', '1/2倍'], answerIndex: 0,
+        oneLiner: 'P = ωT より回転速度に比例 → 2倍。',
+        revenge: {
+          question: '【類題】出力 P を一定にして回転速度 N を 2倍 にすると、トルク T は何倍？',
+          choices: ['2倍', '1/2倍', '1/4倍'], answerIndex: 1,
+          oneLiner: 'T = P/ω より回転速度に反比例 → 1/2倍（ギア比の考え方）。'
+        }
+      },
+      {
+        id: 'prop-m5', category: '機械', unit: '変圧器の巻数比',
+        question: '変圧器の一次巻数 N1 だけを 2倍 にすると、二次電圧 V2 は何倍になる？',
+        choices: ['2倍', '1/2倍', '4倍'], answerIndex: 1,
+        oneLiner: 'V2 = V1 × (N2/N1) より N1 に反比例 → 1/2倍。',
+        revenge: {
+          question: '【類題】一次巻数 N1 と二次巻数 N2 を両方 2倍 にすると、二次電圧 V2 は何倍？',
+          choices: ['1倍', '2倍', '4倍'], answerIndex: 0,
+          oneLiner: '巻数比 N2/N1 が同じなので二次電圧は 1倍（変わらない）。'
+        }
+      },
+      {
+        id: 'prop-m6', category: '機械', unit: '変圧器の最大磁束',
+        question: '一次電圧と巻数を変えず、周波数 f だけを 2倍 にすると鉄心の最大磁束 Φm は何倍？',
+        choices: ['2倍', '1/2倍', '1倍'], answerIndex: 1,
+        oneLiner: 'V1 = 4.44fN1Φm より Φm ∝ V1/(fN1) → 1/2倍。',
+        revenge: {
+          question: '【類題】一次電圧 V1 と周波数 f を両方 2倍（V/f一定）にすると最大磁束 Φm は何倍？',
+          choices: ['1倍', '2倍', '1/2倍'], answerIndex: 0,
+          oneLiner: 'V/f が一定なので最大磁束 Φm は 1倍（インバータ制御の基本）。'
+        }
+      },
+      {
+        id: 'prop-m7', category: '機械', unit: '直流電動機の弱め界磁',
+        question: '直流電動機の逆起電力 E が一定のとき、界磁磁束 Φ を 1/2倍 にすると速度 N は何倍？',
+        choices: ['2倍', '1/2倍', '4倍'], answerIndex: 0,
+        oneLiner: 'N ∝ E/Φ より磁束に反比例 → 2倍（弱め界磁で高速化）。',
+        revenge: {
+          question: '【類題】逆に界磁磁束 Φ を 2倍 にすると、回転速度 N は何倍？',
+          choices: ['2倍', '1/2倍', '1倍'], answerIndex: 1,
+          oneLiner: 'N ∝ 1/Φ なので速度は 1/2倍 に下がる。'
+        }
+      },
+      {
+        id: 'prop-m8', category: '機械', unit: '直流電動機のトルク',
+        question: '界磁磁束 Φ を一定にして電機子電流 Ia を 2倍 にすると、発生トルク T は何倍？',
+        choices: ['2倍', '4倍', '1/2倍'], answerIndex: 0,
+        oneLiner: 'T ∝ ΦIa より電機子電流に比例 → 2倍。',
+        revenge: {
+          question: '【類題】界磁磁束 Φ と電機子電流 Ia が両方 2倍 になると、トルク T は何倍？',
+          choices: ['2倍', '4倍', '8倍'], answerIndex: 1,
+          oneLiner: '2 × 2 = 4倍。'
+        }
+      },
+      {
+        id: 'prop-m9', category: '機械', unit: '照明・逆2乗の法則',
+        question: '点光源からの距離 r を 2倍 に離すと、面の照度 E は何倍になる？',
+        choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 1,
+        oneLiner: 'E = I/r²（逆2乗の法則）より 1/2² = 1/4倍。',
+        revenge: {
+          question: '【類題】光度 I を 4倍 にし、距離 r を 2倍 にすると照度 E は何倍？',
+          choices: ['1倍', '2倍', '4倍'], answerIndex: 0,
+          oneLiner: 'E = I/r² より 4 ÷ 2² = 1倍（変わらない）。'
+        }
+      },
+      {
+        id: 'prop-m10', category: '機械', unit: 'ファン・ポンプの相似則',
+        question: 'ファン（送風機）の回転速度 N を 2倍 にすると、必要な軸動力 P は何倍になる？',
+        choices: ['2倍', '4倍', '8倍'], answerIndex: 2,
+        oneLiner: '軸動力は回転速度の3乗に比例（P ∝ N³）→ 2³ = 8倍。',
+        revenge: {
+          question: '【類題】ファンの回転速度 N を 2倍 にすると、風量 Q は何倍になる？',
+          choices: ['2倍', '4倍', '8倍'], answerIndex: 0,
+          oneLiner: '風量 Q ∝ N（1乗比例）なので 2倍。'
+        }
+      },
+      {
+        id: 'prop-m11', category: '機械', unit: '誘導電動機の黄金比',
+        question: '滑り s = 0.05 の誘導電動機で、二次銅損 Pc2 は二次入力 P2 の何倍？',
+        choices: ['0.05倍', '0.95倍', '0.0025倍'], answerIndex: 0,
+        oneLiner: 'P2 : Pc2 : Pm = 1 : s : (1-s) より、Pc2 = sP2 = 0.05倍。',
+        revenge: {
+          question: '【類題】滑り s = 0.1 のとき、機械出力 Pm は二次入力 P2 の何倍？',
+          choices: ['0.1倍', '0.9倍', '0.81倍'], answerIndex: 1,
+          oneLiner: 'Pm = (1-s)P2 より 1 - 0.1 = 0.9倍。'
+        }
+      },
+      {
+        id: 'prop-m12', category: '機械', unit: 'Y-Δ始動',
+        question: 'Y-Δ（スターデルタ）始動の始動電流と始動トルクは、直入れ始動の何倍？',
+        choices: ['1/√3倍', '1/3倍', '1/2倍'], answerIndex: 1,
+        oneLiner: '相電圧が 1/√3倍 → 始動電流も始動トルクも (1/√3)² = 1/3倍。',
+        revenge: {
+          question: '【類題】Y結線運転時、相電圧は線間電圧の何倍？',
+          choices: ['1倍', '1/√3倍', '1/3倍'], answerIndex: 1,
+          oneLiner: 'Y結線の相電圧 Vp = Vl/√3（1/√3倍）。'
+        }
+      },
+
+      // ---- 法規（9問）----
+      {
+        id: 'prop-l1', category: '法規', unit: '接地抵抗・接地電圧上昇',
+        question: '同じ地絡電流 Ig が流れたとき、接地抵抗 R を 1/2倍 に下げると接地電圧上昇は何倍？',
+        choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 0,
+        oneLiner: 'V = IgR より接地抵抗 R に比例 → 1/2倍。',
+        revenge: {
+          question: '【類題】接地抵抗 R は一定で、地絡電流 Ig が 2倍 になると接地電圧上昇は何倍？',
+          choices: ['2倍', '4倍', '1/2倍'], answerIndex: 0,
+          oneLiner: 'V = IgR より Ig に比例 → 2倍。'
+        }
+      },
+      {
+        id: 'prop-l2', category: '法規', unit: '電線のたるみ・張力',
+        question: '同じスパンで電線の水平張力 T を 2倍 にすると、たるみ D は何倍になる？',
+        choices: ['2倍', '1/2倍', '1/4倍'], answerIndex: 1,
+        oneLiner: 'D = wS²/(8T) より張力 T に反比例 → 1/2倍。',
+        revenge: {
+          question: '【類題】張力は同じで、スパン S を 1/2倍 にするとたるみ D は何倍？',
+          choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 1,
+          oneLiner: 'D ∝ S² なので (1/2)² = 1/4倍。'
+        }
+      },
+      {
+        id: 'prop-l3', category: '法規', unit: '負荷率・需要率',
+        question: '最大需要電力が一定のとき、平均需要電力を 2倍 にすると負荷率は何倍になる？',
+        choices: ['2倍', '1/2倍', '4倍'], answerIndex: 0,
+        oneLiner: '負荷率 = 平均需要電力 ÷ 最大需要電力 なので 2倍。',
+        revenge: {
+          question: '【類題】設備容量が一定で、最大需要電力が 1/2倍 になると需要率は何倍？',
+          choices: ['2倍', '1/2倍', '1/4倍'], answerIndex: 1,
+          oneLiner: '需要率 = 最大需要電力 ÷ 設備容量 なので 1/2倍。'
+        }
+      },
+      {
+        id: 'prop-l4', category: '法規', unit: '不等率',
+        question: '各需要家の最大電力の合計が一定で、合成最大需要電力が 1/2倍 になると不等率は何倍？',
+        choices: ['2倍', '1/2倍', '1倍'], answerIndex: 0,
+        oneLiner: '不等率 = 各最大の和 ÷ 合成最大 なので 1/(1/2) = 2倍。',
+        revenge: {
+          question: '【類題】不等率の値として必ず成り立つ範囲はどれ？',
+          choices: ['常に1以上', '常に1以下', '0〜1の間'], answerIndex: 0,
+          oneLiner: '同時ピークは合計以下になるため、不等率は常に 1 以上。'
+        }
+      },
+      {
+        id: 'prop-l5', category: '法規', unit: '電力用コンデンサ',
+        question: '電力用コンデンサにかかる電圧 V が 1.1倍 になると、無効電力容量 Q は約何倍？',
+        choices: ['1.1倍', '1.21倍', '0.9倍'], answerIndex: 1,
+        oneLiner: 'Q = 2πfCV² より電圧の2乗に比例 → 1.1² = 1.21倍。',
+        revenge: {
+          question: '【類題】電圧は同じで、周波数 f が 50→60Hz（1.2倍）になると Q は何倍？',
+          choices: ['1.2倍', '1.44倍', '1/1.2倍'], answerIndex: 0,
+          oneLiner: 'Q = 2πfCV² より周波数 f に比例 → 1.2倍。'
+        }
+      },
+      {
+        id: 'prop-l6', category: '法規', unit: '配電線の力率改善',
+        question: '同じ有効電力・電圧で、力率を 0.5 から 1.0（2倍）にすると線電流 I は何倍？',
+        choices: ['1/2倍', '1/4倍', '2倍'], answerIndex: 0,
+        oneLiner: 'I ∝ 1/cosθ なので力率2倍で電流は 1/2倍。',
+        revenge: {
+          question: '【類題】同じ条件で配電線の電力損失（I²R）は何倍になる？',
+          choices: ['1/2倍', '1/4倍', '1/8倍'], answerIndex: 1,
+          oneLiner: '電流が 1/2倍 → 損失 I²R は (1/2)² = 1/4倍。'
+        }
+      },
+      {
+        id: 'prop-l7', category: '法規', unit: '変圧器の省エネ・全日効率',
+        question: '変圧器の負荷率が下がっても減らずに一定でかかり続ける損失はどっち？',
+        choices: ['鉄損（一定損）', '銅損（負荷損）', 'どちらも0になる'], answerIndex: 0,
+        oneLiner: '鉄損は電圧がかかっている限り24時間一定。軽負荷運用で効くポイントです。',
+        revenge: {
+          question: '【類題】過負荷時に負荷率の2乗で急増する損失はどっち？',
+          choices: ['鉄損（一定損）', '銅損（負荷損）', 'どちらも同じ'], answerIndex: 1,
+          oneLiner: '銅損 Pc ∝ (負荷率)² なので過負荷で一気に発熱が増えます。'
+        }
+      },
+      {
+        id: 'prop-l8', category: '法規', unit: '絶縁抵抗・漏れ電流',
+        question: '絶縁抵抗 R が一定のとき、かかる電圧 V が 2倍 になると漏れ電流 I は何倍？',
+        choices: ['2倍', '4倍', '1/2倍'], answerIndex: 0,
+        oneLiner: 'I = V/R より電圧 V に比例 → 2倍。',
+        revenge: {
+          question: '【類題】電圧は同じで、絶縁抵抗 R を 2倍 に改善すると漏れ電流 I は何倍？',
+          choices: ['2倍', '1/2倍', '1/4倍'], answerIndex: 1,
+          oneLiner: 'I = V/R より絶縁抵抗 R に反比例 → 1/2倍。'
+        }
+      },
+      {
+        id: 'prop-l9', category: '法規', unit: '耐圧試験・最大値',
+        question: '正弦波交流電圧の最大値は、実効値の何倍？',
+        choices: ['√2倍', '2倍', '1/√2倍'], answerIndex: 0,
+        oneLiner: 'Vm = √2 × V（約1.41倍）。絶縁・耐圧を考えるときの基本関係です。',
+        revenge: {
+          question: '【類題】抵抗に正弦波交流をかけるとき、平均電力は実効値電圧の何乗に比例？',
+          choices: ['1乗', '2乗', '3乗'], answerIndex: 1,
+          oneLiner: 'P = V²/R より実効値電圧の 2乗 に比例します。'
         }
       }
     ];
-
     window.FIELD_LINK_MEMOS = [
       {
         id: 'fl-plc-io',
@@ -45640,24 +46036,62 @@
       return { load, recordWrong, getVariant, renderTriggerBtn, openForCurrent, pick, close };
     })();
 
-    // ===== ⚡ window.D3PROP : 計算不要「比例・倍数クイズ」モード =====
+    // ===== ⚡ window.D3PROP : 計算不要「比例・倍数クイズ」モード（ランダム9問） =====
     window.D3PROP = (function () {
-      let state = { index: 0, picked: null, correctCount: 0, answeredCount: 0, done: false };
+      const SESSION_SIZE = 9;
+      let state = { session: [], index: 0, picked: null, correctCount: 0, answeredCount: 0, done: false };
 
       function getList() {
         return window.PROP_QUIZ_DATA || [];
       }
 
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      function pickSession() {
+        const all = getList();
+        if (all.length <= SESSION_SIZE) return shuffle(all);
+        const byCat = {};
+        for (const item of all) {
+          if (!byCat[item.category]) byCat[item.category] = [];
+          byCat[item.category].push(item);
+        }
+        const picked = [];
+        const usedIds = new Set();
+        const cats = shuffle(Object.keys(byCat));
+        const perCat = Math.max(1, Math.floor(SESSION_SIZE / Math.max(1, cats.length)));
+        for (const cat of cats) {
+          const pool = shuffle(byCat[cat]).slice(0, perCat);
+          for (const item of pool) {
+            if (picked.length < SESSION_SIZE) {
+              picked.push(item);
+              usedIds.add(item.id);
+            }
+          }
+        }
+        const rest = shuffle(all.filter(x => !usedIds.has(x.id)));
+        for (const item of rest) {
+          if (picked.length >= SESSION_SIZE) break;
+          picked.push(item);
+        }
+        return shuffle(picked);
+      }
+
       function start() {
-        state = { index: 0, picked: null, correctCount: 0, answeredCount: 0, done: false };
+        state = { session: pickSession(), index: 0, picked: null, correctCount: 0, answeredCount: 0, done: false };
         ui.tab = 'propquiz';
         render();
         try { window.scrollTo(0, 0); } catch (_) {}
       }
 
       function answer(idx) {
-        const list = getList();
-        const item = list[state.index];
+        const item = state.session[state.index];
         if (!item || state.picked !== null) return;
         state.picked = idx;
         state.answeredCount += 1;
@@ -45671,8 +46105,7 @@
       }
 
       function next() {
-        const list = getList();
-        if (state.index + 1 >= list.length) {
+        if (state.index + 1 >= state.session.length) {
           state.done = true;
         } else {
           state.index += 1;
@@ -45683,10 +46116,11 @@
 
       function renderHomeButton() {
         const n = getList().length;
+        const size = Math.min(SESSION_SIZE, n);
         return `
           <button type="button" class="d3-prop-home-btn" onclick="D3PROP.start()">
             <span style="min-width:0;">
-              <span style="display:block;font-size:14px;font-weight:900;">⚡ 比例・倍数クイズ（計算不要・${n}問）</span>
+              <span style="display:block;font-size:14px;font-weight:900;">⚡ 比例・倍数クイズ（ランダム${size}問 / 全${n}問）</span>
               <span style="display:block;font-size:11px;font-weight:700;opacity:.82;margin-top:2px;">電卓ゼロ・片手2〜3択でスキマ時間に即答</span>
             </span>
             <span class="d3-prop-home-cta">はじめる →</span>
@@ -45695,7 +46129,11 @@
       }
 
       function renderView() {
-        const list = getList();
+        if (!state.session.length && getList().length) {
+          state.session = pickSession();
+        }
+        const list = state.session;
+        const totalPool = getList().length;
         if (!list.length) {
           return `<div class="d3-prop-card"><div>比例・倍数クイズが登録されていません。</div></div>`;
         }
@@ -45709,8 +46147,8 @@
               <div class="d3-prop-card" style="text-align:center;">
                 <div style="font-size:32px;">⚡</div>
                 <div style="font-size:18px;font-weight:900;">完走！ ${state.correctCount} / ${list.length} 問正解</div>
-                <div style="font-size:12.5px;color:var(--muted-foreground);font-weight:700;">公式の比例・2乗関係は、本番でも電卓なしで秒殺できます。</div>
-                <button type="button" class="d3-prop-next" onclick="D3PROP.start()">もう1周する</button>
+                <div style="font-size:12.5px;color:var(--muted-foreground);font-weight:700;">全${totalPool}問プールから毎回ランダム${list.length}問を出題します。</div>
+                <button type="button" class="d3-prop-next" onclick="D3PROP.start()">別のランダム${Math.min(SESSION_SIZE, totalPool)}問へ →</button>
                 <button type="button" class="d3-mini-switch-btn" style="justify-content:center;" onclick="setTab('dashboard')">ホームへ戻る</button>
               </div>
             </section>
@@ -45725,7 +46163,7 @@
           <section class="space-y-3">
             <div class="d3-mini-switch">
               <button type="button" class="d3-mini-switch-btn" onclick="setTab('dashboard')">← 🏠 ホーム</button>
-              <span class="text-xs font-extrabold text-[var(--muted-foreground)]">${esc(item.category)} ・ ${state.index + 1} / ${list.length}</span>
+              <span class="text-xs font-extrabold text-[var(--muted-foreground)]">${esc(item.category)} ・ ${state.index + 1} / ${list.length}（全${totalPool}問）</span>
             </div>
 
             <div class="d3-prop-card">
@@ -45761,7 +46199,7 @@
         `;
       }
 
-      return { start, answer, next, renderHomeButton, renderView };
+      return { SESSION_SIZE, start, answer, next, pickSession, renderHomeButton, renderView };
     })();
 
     // Clean up any leftover global text zoom preference from earlier build
