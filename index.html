@@ -3661,6 +3661,196 @@
       color: #020617;
       border-color: #67e8f9;
     }
+    /* ===== ⚡ D3PROP（比例・倍数クイズ） / 🔁 D3REVENGE（類題リベンジ） / 🏭 D3FIELD（現場設備リンク） ===== */
+    .d3-prop-home-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1.5px solid #22d3ee;
+      background: linear-gradient(135deg, rgba(14,116,144,0.28), rgba(15,23,42,0.88));
+      color: var(--foreground);
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      box-sizing: border-box;
+    }
+    .d3-prop-home-cta {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #22d3ee;
+      color: #020617;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .d3-prop-card {
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .d3-prop-q {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.55;
+      color: var(--foreground);
+    }
+    .d3-prop-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .d3-prop-choice {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.08s ease;
+    }
+    .d3-prop-choice:active { transform: scale(0.985); }
+    .d3-prop-choice.is-correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+    .d3-prop-choice.is-wrong {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+    }
+    .d3-prop-explain {
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .d3-prop-explain.is-ok { border-color: #10b981; }
+    .d3-prop-explain.is-ng { border-color: #f43f5e; }
+    .d3-prop-next {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, #22d3ee, #3b82f6);
+      color: #020617;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .d3-revenge-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .d3-revenge-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9992;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .d3-revenge-modal {
+      width: 100%;
+      max-width: 360px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      border: 2px solid #f59e0b;
+      background: var(--card);
+      color: var(--foreground);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+    .d3-field-acc {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .d3-field-acc > summary {
+      list-style: none;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--foreground);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+    .d3-field-acc > summary::-webkit-details-marker { display: none; }
+    .d3-field-acc > summary::before {
+      content: '▶';
+      font-size: 10px;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .d3-field-acc[open] > summary::before {
+      content: '▼';
+    }
+    .d3-field-acc-title {
+      flex: 1;
+      text-align: left;
+    }
+    .d3-field-acc-body {
+      padding: 0 12px 11px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--foreground);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    .d3-field-equip {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #67e8f9;
+      background: rgba(14, 116, 144, 0.22);
+    }
     /* ===== ⏱ D3TIME（学習時間ピル＆レポートモーダル） & 🧠 D3MEM（心理学×定着UI） ===== */
     .d3-time-pill {
       display: inline-flex;
@@ -3977,7 +4167,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/26 14:25 JST';
+    const APP_UPDATED_AT = '2026/12/27 12:39 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -22666,6 +22856,7 @@
         triggerPraiseToast('解説を読んで次で仕留めましょう！（弱点ノート記録）', '+10 XP');
       }
       q.lastResult = ui.quizResult;
+      if (!ok && window.D3REVENGE && D3REVENGE.recordWrong) D3REVENGE.recordWrong(q);
       if (window.D3MEM && D3MEM.onAnswered) D3MEM.onAnswered(q, ok);
       recordActivity();
       saveStore();
@@ -22705,6 +22896,7 @@
         triggerPraiseToast('解説を読んで次で仕留めましょう！（弱点ノート記録）', '+10 XP');
       }
       q.lastResult = ui.quizResult;
+      if (!ok && window.D3REVENGE && D3REVENGE.recordWrong) D3REVENGE.recordWrong(q);
       if (window.D3MEM && D3MEM.onAnswered) D3MEM.onAnswered(q, ok);
       recordActivity();
       saveStore();
@@ -24268,6 +24460,9 @@
 
           <!-- 1.5 🧠 今日の記憶セッション & 4科目定着度 -->
           ${window.D3MEM && window.D3MEM.renderHomeBlock ? window.D3MEM.renderHomeBlock() : ''}
+
+          <!-- 1.6 ⚡ 計算不要・比例/倍数クイズ（1タップ直行） -->
+          ${window.D3PROP && window.D3PROP.renderHomeButton ? window.D3PROP.renderHomeButton() : ''}
 
           <!-- 1.9 次の一手（公式テスト or 次のクエスト） -->
           ${(() => {
@@ -27455,6 +27650,8 @@
                       ${window.D3MEM ? D3MEM.renderRevengeChip(q) : ''}
                       ${window.D3MEM ? D3MEM.renderConfidencePicker(q) : ''}
                       ${getQuestionDiagramHtml(q)}
+                      ${ui.quizResult === 'wrong' && window.D3REVENGE ? D3REVENGE.renderTriggerBtn(q) : ''}
+                      ${window.D3FIELD ? D3FIELD.renderAccordion(q) : ''}
                       <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
                         <button onclick="nextQuiz()"
                           class="btn-pulse px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg">
@@ -43640,6 +43837,7 @@
       else if (ui.tab === 'formulas') body = renderStudyHub(dueCount);
       else if (ui.tab === 'flashcards') { ui.studyMode = 'flashcards'; body = renderStudyHub(dueCount); }
       else if (ui.tab === 'quiz') { ui.studyMode = 'quiz'; body = renderStudyHub(dueCount); }
+      else if (ui.tab === 'propquiz') body = window.D3PROP ? window.D3PROP.renderView() : '';
       else if (ui.tab === 'radio') body = window.CR ? window.CR.renderView() : '';
       else body = renderManage();
 
@@ -45014,6 +45212,556 @@
         isRevengeNow, isRevengeQueued, getCueHtml,
         renderProgressStrip, renderConfidencePicker, renderRevengeChip, renderHomeBlock
       };
+    })();
+
+
+    // =========================================================================
+    //  編集しやすい独立データ配列（後から自由に追記・編集OK）
+    //  - PROP_QUIZ_DATA   : 計算不要「比例・倍数クイズ」（理論3・電力3・機械3）
+    //  - FIELD_LINK_MEMOS : 現場設備リンクメモ（FA・電気保全設備と電験単元）
+    //  - REVENGE_VARIANTS : 過去問誤答直後の「類題でリベンジ」確認問題
+    // =========================================================================
+    window.PROP_QUIZ_DATA = [
+      // ---- 理論（3問）----
+      {
+        id: 'prop-t1',
+        category: '理論',
+        unit: '静電エネルギー・コンデンサ',
+        question: '電源を切り離してコンデンサの極板間隔を 2倍 にすると、静電エネルギーは何倍になる？',
+        choices: ['2倍', '1/2倍', '1倍'],
+        answerIndex: 0,
+        oneLiner: '電荷 Q が一定のとき W = Q²/(2C)、C ∝ 1/d なので W ∝ d → 2倍。',
+        revenge: {
+          question: '【類題】今度は電源をつないだまま（電圧 V 一定）極板間隔を 2倍 にすると、静電エネルギーは何倍？',
+          choices: ['2倍', '1/2倍', '1/4倍'],
+          answerIndex: 1,
+          oneLiner: '電圧 V 一定のとき W = CV²/2、C ∝ 1/d なので W ∝ 1/d → 1/2倍。'
+        }
+      },
+      {
+        id: 'prop-t2',
+        category: '理論',
+        unit: 'ジュール熱・電力',
+        question: '負荷電流が 1/2倍 になると、抵抗の消費電力（銅損 I²R）は何倍になる？',
+        choices: ['1/2倍', '1/4倍', '2倍'],
+        answerIndex: 1,
+        oneLiner: '損失は電流の2乗に比例（P = I²R）するので、(1/2)² = 1/4倍。',
+        revenge: {
+          question: '【類題】同じ抵抗で負荷電流が 2倍 になると、発熱量（I²R）は何倍？',
+          choices: ['2倍', '4倍', '1/4倍'],
+          answerIndex: 1,
+          oneLiner: 'P ∝ I² なので 2² = 4倍。過電流時の発熱が急増する理由です。'
+        }
+      },
+      {
+        id: 'prop-t3',
+        category: '理論',
+        unit: 'クーロンの法則',
+        question: '2つの点電荷の距離を 3倍 に離すと、静電気力は何倍になる？',
+        choices: ['1/3倍', '1/9倍', '3倍'],
+        answerIndex: 1,
+        oneLiner: 'F ∝ 1/r²（逆2乗の法則）なので、1/3² = 1/9倍。',
+        revenge: {
+          question: '【類題】距離を 1/2倍 に近づけると、静電気力は何倍？',
+          choices: ['2倍', '4倍', '1/4倍'],
+          answerIndex: 1,
+          oneLiner: 'F ∝ 1/r² なので 1/(1/2)² = 4倍。'
+        }
+      },
+      // ---- 電力（3問）----
+      {
+        id: 'prop-p1',
+        category: '電力',
+        unit: '送電損失',
+        question: '送電電力と力率を変えず、送電電圧だけを 2倍 にすると、送電損失は何倍になる？',
+        choices: ['1/2倍', '1/4倍', '4倍'],
+        answerIndex: 1,
+        oneLiner: '損失 PL ∝ 1/(V²cos²θ)。電圧2倍で 1/2² = 1/4倍（高圧送電の理由）。',
+        revenge: {
+          question: '【類題】電圧は同じで、力率を 0.5 から 1.0（2倍）に改善すると送電損失は何倍？',
+          choices: ['1/2倍', '1/4倍', '2倍'],
+          answerIndex: 1,
+          oneLiner: 'PL ∝ 1/cos²θ なので、力率2倍で損失は 1/2² = 1/4倍。'
+        }
+      },
+      {
+        id: 'prop-p2',
+        category: '電力',
+        unit: '電線のたるみ',
+        question: '架空送電線の径間（スパン S）を 2倍 にすると、たるみ D は何倍になる？',
+        choices: ['2倍', '4倍', '1/2倍'],
+        answerIndex: 1,
+        oneLiner: 'D = wS²/(8T) より D ∝ S²。スパン2倍でたるみは 4倍。',
+        revenge: {
+          question: '【類題】スパンは同じで、電線の張力 T を 2倍 にするとたるみ D は何倍？',
+          choices: ['2倍', '1/2倍', '1/4倍'],
+          answerIndex: 1,
+          oneLiner: 'D = wS²/(8T) より D ∝ 1/T。張力2倍でたるみは 1/2倍。'
+        }
+      },
+      {
+        id: 'prop-p3',
+        category: '電力',
+        unit: '充電電流・静電容量',
+        question: '系統の周波数 f が 50Hz から 60Hz（1.2倍）になると、送電線の充電電流 Ic は何倍？',
+        choices: ['1.2倍', '1.44倍', '1/1.2倍'],
+        answerIndex: 0,
+        oneLiner: 'Ic = 2πfCE より f に比例 → 1.2倍。',
+        revenge: {
+          question: '【類題】同じ送電線で、周波数 f と電圧 V が両方 2倍 になると充電容量 Qc は何倍？',
+          choices: ['2倍', '4倍', '8倍'],
+          answerIndex: 2,
+          oneLiner: 'Qc = 2πfCV² より 2 × 2² = 8倍。'
+        }
+      },
+      // ---- 機械（3問）----
+      {
+        id: 'prop-m1',
+        category: '機械',
+        unit: '同期速度・極数',
+        question: '誘導電動機の極数 p を 4極 から 8極（2倍）にすると、同期速度 Ns は何倍になる？',
+        choices: ['2倍', '1/2倍', '1/4倍'],
+        answerIndex: 1,
+        oneLiner: 'Ns = 120f/p より極数 p に反比例 → 1/2倍。',
+        revenge: {
+          question: '【類題】極数は同じで、インバータで周波数 f を 2倍 にすると同期速度 Ns は何倍？',
+          choices: ['2倍', '1/2倍', '4倍'],
+          answerIndex: 0,
+          oneLiner: 'Ns = 120f/p より周波数 f に比例 → 2倍。'
+        }
+      },
+      {
+        id: 'prop-m2',
+        category: '機械',
+        unit: '誘導電動機のトルク',
+        question: '誘導電動機の端子電圧 V が 0.9倍 に低下すると、最大トルク（始動トルク）は約何倍？',
+        choices: ['0.9倍', '0.81倍', '1.11倍'],
+        answerIndex: 1,
+        oneLiner: 'トルク T ∝ V²（電圧の2乗に比例）。0.9² = 0.81倍に落ちる。',
+        revenge: {
+          question: '【類題】端子電圧 V が 1/2倍 になると、誘導電動機のトルクは何倍？',
+          choices: ['1/2倍', '1/4倍', '2倍'],
+          answerIndex: 1,
+          oneLiner: 'T ∝ V² なので (1/2)² = 1/4倍。電圧低下に弱いポイントです。'
+        }
+      },
+      {
+        id: 'prop-m3',
+        category: '機械',
+        unit: '変圧器の損失',
+        question: '変圧器の負荷率が 1/2倍 になると、鉄損 Pi と銅損 Pc はそれぞれどうなる？',
+        choices: ['鉄損1倍・銅損1/4倍', '鉄損1/2倍・銅損1/2倍', '鉄損1/4倍・銅損1倍'],
+        answerIndex: 0,
+        oneLiner: '鉄損は無負荷損で一定（1倍）、銅損は負荷率の2乗に比例（1/4倍）。',
+        revenge: {
+          question: '【類題】負荷率が 2倍（過負荷）になると、変圧器の銅損 Pc は何倍？',
+          choices: ['2倍', '4倍', '1倍'],
+          answerIndex: 1,
+          oneLiner: '銅損 Pc ∝ (負荷率)² なので 2² = 4倍。'
+        }
+      }
+    ];
+
+    window.FIELD_LINK_MEMOS = [
+      {
+        id: 'fl-plc-io',
+        unit: '直流回路・論理・データ変換',
+        match: ['オーム', '分圧', 'プルアップ', 'ディジタル', 'A/D', '量子化', '論理', 'ビット', '2進'],
+        equipment: 'PLC / AC・DCセンサー',
+        memo: 'PLCの24V DC入力や近接・光電センサーの信号判定と同じ仕組み。配線抵抗による電圧降下やチャタリング／ノイズ対策の判断に直結します。'
+      },
+      {
+        id: 'fl-cap',
+        unit: '静電エネルギー・コンデンサ',
+        match: ['コンデンサ', '静電', '極板', '静電容量', '電荷', '充電'],
+        equipment: 'サーボ（MR-J4等） / インバータ',
+        memo: 'MR-J4等のサーボアンプやインバータ内部の平滑コンデンサそのもの。停電後も電荷が残るため、点検前は放電待ち＋検電が必須です。'
+      },
+      {
+        id: 'fl-ind',
+        unit: '電磁誘導・コイル・リアクタンス',
+        match: ['インダクタンス', 'コイル', 'リアクタンス', '共振', '電磁誘導', '高周波', '表皮'],
+        equipment: '高周波加熱炉 / 電磁弁・リレー',
+        memo: '高周波加熱炉の共振回路や、リレー・電磁弁コイルの逆起電力サージ対策（フライホイールダイオード）に直結する単元です。'
+      },
+      {
+        id: 'fl-motor',
+        unit: '誘導電動機・同期速度・トルク',
+        match: ['誘導電動機', '同期速度', '滑り', '極数', 'Y-Δ', 'スターデルタ', 'トルク', '電動機'],
+        equipment: 'コンベア・ポンプ / インバータ',
+        memo: '工場の三相モーターとインバータの周波数制御（V/f制御）そのもの。電圧低下時にトルクが2乗で落ちるため、始動不良切り分けに効きます。'
+      },
+      {
+        id: 'fl-servo',
+        unit: '直流機・制御・フィードバック',
+        match: ['直流電動機', '逆起電力', 'フィードバック', '伝達関数', 'PID', '制御', '位置決め'],
+        equipment: 'サーボ（MR-J4等） / 位置決め軸',
+        memo: 'サーボアンプの速度・位置ループ（PIDゲイン調整）と回生制動の基礎。負荷変動やハンチングの原因を電気的に読めるようになります。'
+      },
+      {
+        id: 'fl-loss',
+        unit: '損失・銅損・鉄損・力率',
+        match: ['銅損', '鉄損', '送電損失', '電力損失', '力率', '発熱', 'ジュール熱', 'たるみ'],
+        equipment: '制御盤・キュービクル・変圧器',
+        memo: '制御盤の端子台・ブレーカー発熱や、キュービクル変圧器の異常温度上昇の原理。電流2乗で発熱が急増するため増し締め点検が効きます。'
+      },
+      {
+        id: 'fl-safety',
+        unit: '接地・絶縁・保護協調',
+        match: ['接地', '絶縁抵抗', '漏電', '遮断器', '短絡', '過電流', '感電', '保護'],
+        equipment: '制御盤 / ELB・MCCB / 接地線',
+        memo: '盤内漏電ブレーカー（ELB）のトリップ調査やメガー測定の根拠。A〜D種接地と絶縁基準を知ると故障切り分けが一気に速くなります。'
+      }
+    ];
+
+    window.REVENGE_VARIANTS = [
+      {
+        id: 'rv-loss',
+        match: ['銅損', '電力損失', '送電損失', 'ジュール熱', 'I^2R', 'I²R'],
+        unit: '損失（I²R・力率）',
+        question: '【類題】抵抗はそのまま、流れる電流だけを 2倍 にすると、発熱（銅損）は何倍になる？',
+        choices: ['2倍', '4倍', '1/2倍'],
+        answerIndex: 1,
+        oneLiner: 'P = I²R より電流の2乗に比例 → 2² = 4倍。'
+      },
+      {
+        id: 'rv-cap',
+        match: ['コンデンサ', '静電エネルギー', '極板', '静電容量'],
+        unit: 'コンデンサ',
+        question: '【類題】電源につないだまま（V一定）でコンデンサの極板間隔を 2倍 にすると、静電エネルギーは？',
+        choices: ['2倍', '1/2倍', '1倍'],
+        answerIndex: 1,
+        oneLiner: 'V一定のときは W = CV²/2。C ∝ 1/d なのでエネルギーは 1/2倍。'
+      },
+      {
+        id: 'rv-motor',
+        match: ['誘導電動機', '同期速度', '滑り', '極数', 'トルク'],
+        unit: '誘導電動機',
+        question: '【類題】電源周波数 50Hz で 4極の誘導電動機を、6極 に変更すると同期速度は？',
+        choices: ['上がる（1.5倍）', '下がる（2/3倍）', '変わらない'],
+        answerIndex: 1,
+        oneLiner: 'Ns = 120f/p。極数が増えると速度は反比例して下がる（1500→1000 min⁻¹）。'
+      },
+      {
+        id: 'rv-pf',
+        match: ['力率', '無効電力', '皮相電力', 'cosθ'],
+        unit: '交流電力・力率',
+        question: '【類題】同じ有効電力を送るとき、力率 cosθ が下がると必要な電流 I はどうなる？',
+        choices: ['増える（I ∝ 1/cosθ）', '減る（I ∝ cosθ）', '変わらない'],
+        answerIndex: 0,
+        oneLiner: 'P = √3VIcosθ より I ∝ 1/cosθ。力率悪化は電流増加＆発熱増加に直結。'
+      },
+      {
+        id: 'rv-tr',
+        match: ['変圧器', '鉄損', '負荷率', '最大効率'],
+        unit: '変圧器',
+        question: '【類題】変圧器が最大効率で運転する条件として正しいのは？',
+        choices: ['鉄損 = 銅損', '鉄損 = 0', '銅損 = 鉄損の2倍'],
+        answerIndex: 0,
+        oneLiner: '一定損（鉄損 Pi）と負荷損（m²Pc）が等しくなる負荷率 m = √(Pi/Pc) で最大効率。'
+      },
+      {
+        id: 'rv-res',
+        match: ['共振', 'RLC', 'リアクタンス'],
+        unit: '共振・リアクタンス',
+        question: '【類題】RLC直列共振のとき、インピーダンス Z の大きさと電流はどうなる？',
+        choices: ['Z最小・電流最大', 'Z最大・電流最小', '変化しない'],
+        answerIndex: 0,
+        oneLiner: 'XL = XC で打ち消し合い Z = R（最小）になり、電流は最大になります。'
+      },
+      {
+        id: 'rv-sag',
+        match: ['たるみ', '径間', '張力'],
+        unit: '送電線のたるみ',
+        question: '【類題】電線の張力 T を 2倍 にすると、たるみ D は何倍になる？',
+        choices: ['2倍', '1/2倍', '1/4倍'],
+        answerIndex: 1,
+        oneLiner: 'D = wS²/(8T) より張力に反比例 → 1/2倍。'
+      }
+    ];
+
+    // ===== 🏭 window.D3FIELD : 現場設備リンクメモ 1行アコーディオン =====
+    window.D3FIELD = (function () {
+      function findMemo(qOrItem) {
+        if (!qOrItem) return null;
+        const text = `${qOrItem.unit || ''} ${qOrItem.question || ''} ${qOrItem.explanation || ''} ${qOrItem.oneLiner || ''}`;
+        const list = window.FIELD_LINK_MEMOS || [];
+        for (const m of list) {
+          if (m.match && m.match.some(k => text.includes(k))) return m;
+        }
+        return null;
+      }
+
+      function renderAccordion(qOrItem) {
+        const memo = findMemo(qOrItem);
+        if (!memo) return '';
+        return `
+          <details class="d3-field-acc">
+            <summary><span class="d3-field-acc-title">現場の設備で言うと？</span></summary>
+            <div class="d3-field-acc-body">
+              <div class="d3-field-equip">🏭 ${esc(memo.equipment)}</div>
+              <div>${esc(memo.memo)}</div>
+            </div>
+          </details>
+        `;
+      }
+
+      return { findMemo, renderAccordion };
+    })();
+
+    // ===== 🔁 window.D3REVENGE : 誤答履歴保存 & 誤答直後の「類題でリベンジ」=====
+    window.D3REVENGE = (function () {
+      const KEY = 'denken3_revenge_v1';
+      let modalState = null;
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          const obj = raw ? JSON.parse(raw) : null;
+          if (obj && typeof obj === 'object' && Array.isArray(obj.wrongLog)) return obj;
+        } catch (_) {}
+        return { wrongLog: [] };
+      }
+
+      function save(data) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify({ wrongLog: (data.wrongLog || []).slice(0, 60) }));
+        } catch (_) {}
+      }
+
+      function recordWrong(item) {
+        if (!item) return;
+        const data = load();
+        const entry = {
+          id: String(item.id || ''),
+          cat: String(item.category || ''),
+          unit: String(item.unit || '').slice(0, 40),
+          at: new Date().toISOString().slice(0, 10)
+        };
+        data.wrongLog = [entry, ...data.wrongLog.filter(x => x.id !== entry.id)].slice(0, 60);
+        save(data);
+      }
+
+      function getVariant(item) {
+        if (!item) return null;
+        if (item.revenge && Array.isArray(item.revenge.choices)) {
+          return { ...item.revenge, unit: item.unit || item.category || '比例・倍数' };
+        }
+        const text = `${item.unit || ''} ${item.question || ''} ${item.explanation || ''}`;
+        const list = window.REVENGE_VARIANTS || [];
+        for (const v of list) {
+          if (v.match && v.match.some(k => text.includes(k))) return v;
+        }
+        return null;
+      }
+
+      function renderTriggerBtn(item) {
+        const v = getVariant(item);
+        if (!v) return '';
+        const safeId = esc(String(item.id || ''));
+        return `
+          <button type="button" class="d3-revenge-btn" onclick="D3REVENGE.openForCurrent('${safeId}')">
+            🔁 類題でリベンジ（1問だけ確認）
+          </button>
+        `;
+      }
+
+      function findItemById(id) {
+        const pq = (window.PROP_QUIZ_DATA || []).find(x => String(x.id) === String(id));
+        if (pq) return pq;
+        if (typeof store !== 'undefined' && Array.isArray(store.questions)) {
+          const sq = store.questions.find(x => String(x.id) === String(id));
+          if (sq) return sq;
+        }
+        return null;
+      }
+
+      function openForCurrent(id) {
+        const item = findItemById(id);
+        const variant = getVariant(item);
+        if (!variant) return;
+        modalState = { variant, sourceItem: item, picked: null };
+        renderModal();
+      }
+
+      function pick(idx) {
+        if (!modalState || modalState.picked !== null) return;
+        modalState.picked = idx;
+        renderModal();
+      }
+
+      function close() {
+        modalState = null;
+        const old = document.getElementById('d3-revenge-backdrop');
+        if (old) old.remove();
+      }
+
+      function renderModal() {
+        const old = document.getElementById('d3-revenge-backdrop');
+        if (old) old.remove();
+        if (!modalState) return;
+        const { variant, picked } = modalState;
+        const answered = picked !== null;
+        const ok = answered && picked === variant.answerIndex;
+
+        const wrap = document.createElement('div');
+        wrap.id = 'd3-revenge-backdrop';
+        wrap.className = 'd3-revenge-backdrop';
+        wrap.onclick = (e) => { if (e.target === wrap) close(); };
+        wrap.innerHTML = `
+          <div class="d3-revenge-modal" role="dialog" aria-modal="true" aria-label="類題でリベンジ">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="font-size:14px;font-weight:900;color:#fde68a;">🔁 類題でリベンジ（${esc(variant.unit || '')}）</div>
+              <button type="button" class="d3-time-close" onclick="D3REVENGE.close()" aria-label="閉じる">✕</button>
+            </div>
+            <div class="d3-prop-q">${esc(variant.question)}</div>
+            <div class="d3-prop-choices">
+              ${variant.choices.map((c, idx) => {
+                let cls = 'd3-prop-choice';
+                if (answered) {
+                  if (idx === variant.answerIndex) cls += ' is-correct';
+                  else if (idx === picked) cls += ' is-wrong';
+                }
+                return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="D3REVENGE.pick(${idx})">${esc(c)}</button>`;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="d3-prop-explain ${ok ? 'is-ok' : 'is-ng'}">
+                <div style="font-weight:900;margin-bottom:4px;color:${ok ? '#6ee7b7' : '#fda4af'};">${ok ? '✅ リベンジ成功！' : '惜しい！要点チェック'}</div>
+                <div>${esc(variant.oneLiner || '')}</div>
+              </div>
+              <button type="button" class="d3-prop-next" onclick="D3REVENGE.close()">元の画面に戻る</button>
+            ` : ''}
+          </div>
+        `;
+        document.body.appendChild(wrap);
+      }
+
+      return { load, recordWrong, getVariant, renderTriggerBtn, openForCurrent, pick, close };
+    })();
+
+    // ===== ⚡ window.D3PROP : 計算不要「比例・倍数クイズ」モード =====
+    window.D3PROP = (function () {
+      let state = { index: 0, picked: null, correctCount: 0, answeredCount: 0, done: false };
+
+      function getList() {
+        return window.PROP_QUIZ_DATA || [];
+      }
+
+      function start() {
+        state = { index: 0, picked: null, correctCount: 0, answeredCount: 0, done: false };
+        ui.tab = 'propquiz';
+        render();
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
+
+      function answer(idx) {
+        const list = getList();
+        const item = list[state.index];
+        if (!item || state.picked !== null) return;
+        state.picked = idx;
+        state.answeredCount += 1;
+        const ok = idx === item.answerIndex;
+        if (ok) {
+          state.correctCount += 1;
+        } else if (window.D3REVENGE && D3REVENGE.recordWrong) {
+          D3REVENGE.recordWrong(item);
+        }
+        render();
+      }
+
+      function next() {
+        const list = getList();
+        if (state.index + 1 >= list.length) {
+          state.done = true;
+        } else {
+          state.index += 1;
+          state.picked = null;
+        }
+        render();
+      }
+
+      function renderHomeButton() {
+        const n = getList().length;
+        return `
+          <button type="button" class="d3-prop-home-btn" onclick="D3PROP.start()">
+            <span style="min-width:0;">
+              <span style="display:block;font-size:14px;font-weight:900;">⚡ 比例・倍数クイズ（計算不要・${n}問）</span>
+              <span style="display:block;font-size:11px;font-weight:700;opacity:.82;margin-top:2px;">電卓ゼロ・片手2〜3択でスキマ時間に即答</span>
+            </span>
+            <span class="d3-prop-home-cta">はじめる →</span>
+          </button>
+        `;
+      }
+
+      function renderView() {
+        const list = getList();
+        if (!list.length) {
+          return `<div class="d3-prop-card"><div>比例・倍数クイズが登録されていません。</div></div>`;
+        }
+        if (state.done) {
+          return `
+            <section class="space-y-4">
+              <div class="d3-mini-switch">
+                <button type="button" class="d3-mini-switch-btn" onclick="setTab('dashboard')">← 🏠 ホーム</button>
+                <span class="text-xs font-extrabold text-[var(--muted-foreground)]">比例・倍数クイズ</span>
+              </div>
+              <div class="d3-prop-card" style="text-align:center;">
+                <div style="font-size:32px;">⚡</div>
+                <div style="font-size:18px;font-weight:900;">完走！ ${state.correctCount} / ${list.length} 問正解</div>
+                <div style="font-size:12.5px;color:var(--muted-foreground);font-weight:700;">公式の比例・2乗関係は、本番でも電卓なしで秒殺できます。</div>
+                <button type="button" class="d3-prop-next" onclick="D3PROP.start()">もう1周する</button>
+                <button type="button" class="d3-mini-switch-btn" style="justify-content:center;" onclick="setTab('dashboard')">ホームへ戻る</button>
+              </div>
+            </section>
+          `;
+        }
+
+        const item = list[state.index];
+        const answered = state.picked !== null;
+        const ok = answered && state.picked === item.answerIndex;
+
+        return `
+          <section class="space-y-3">
+            <div class="d3-mini-switch">
+              <button type="button" class="d3-mini-switch-btn" onclick="setTab('dashboard')">← 🏠 ホーム</button>
+              <span class="text-xs font-extrabold text-[var(--muted-foreground)]">${esc(item.category)} ・ ${state.index + 1} / ${list.length}</span>
+            </div>
+
+            <div class="d3-prop-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="d3-mem-pill">⚡ 計算不要・${esc(item.category)}</span>
+                <span style="font-size:11px;font-weight:800;color:var(--muted-foreground);">${esc(item.unit || '')}</span>
+              </div>
+
+              <div class="d3-prop-q">${esc(item.question)}</div>
+
+              <div class="d3-prop-choices">
+                ${item.choices.map((c, idx) => {
+                  let cls = 'd3-prop-choice';
+                  if (answered) {
+                    if (idx === item.answerIndex) cls += ' is-correct';
+                    else if (idx === state.picked) cls += ' is-wrong';
+                  }
+                  return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="D3PROP.answer(${idx})">${esc(c)}</button>`;
+                }).join('')}
+              </div>
+
+              ${answered ? `
+                <div class="d3-prop-explain ${ok ? 'is-ok' : 'is-ng'}">
+                  <div style="font-weight:900;margin-bottom:4px;color:${ok ? '#6ee7b7' : '#fda4af'};">${ok ? '✅ 正解！' : '❌ 不正解'}</div>
+                  <div>${esc(item.oneLiner || '')}</div>
+                </div>
+                ${!ok && window.D3REVENGE ? D3REVENGE.renderTriggerBtn(item) : ''}
+                ${window.D3FIELD ? D3FIELD.renderAccordion(item) : ''}
+                <button type="button" class="d3-prop-next" onclick="D3PROP.next()">${state.index + 1 >= list.length ? '結果を見る →' : '次の問題へ →'}</button>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      }
+
+      return { start, answer, next, renderHomeButton, renderView };
     })();
 
     // Clean up any leftover global text zoom preference from earlier build
