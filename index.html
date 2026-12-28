@@ -4554,7 +4554,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/28 09:57 JST';
+    const APP_UPDATED_AT = '2026/12/29 08:55 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -25151,6 +25151,13 @@
                     <div class="text-[11px] font-mono text-[var(--muted-foreground)] mt-0.5">次回: ${previewInterval(card, 4)} (+15 XP)</div>
                   </button>
                 </div>
+                ${card && window.D3GEMINI ? D3GEMINI.renderAskSlotButton('flashcard', {
+                  category: card.category || '図解カード',
+                  unit: card.front || '',
+                  question: card.front || '',
+                  acceptedAnswers: card.back ? [card.back] : [],
+                  explanation: card.explanation || ''
+                }, '') : ''}
               ` : `
                 <div class="flex justify-center gap-3">
                   <button onclick="ui.fcFlipped=true; render();"
@@ -27560,6 +27567,8 @@
                         : '💥 不正解！解説を確認しよう（3問後にスピードリベンジを自動予約しました！）'}
                     </div>
                     ${typeof window.renderPastExamAnalysisReport === 'function' ? window.renderPastExamAnalysisReport(q) : ''}
+                    ${window.D3FIELD ? D3FIELD.renderAccordion(q) : ''}
+                    ${window.D3GEMINI ? D3GEMINI.renderAskSlotButton('dojo', q, (st.lastStatus === 'wrong' || st.lastStatus === 'high_wrong') ? (typeof st.lastPickedText === 'string' ? st.lastPickedText : '') : '') : ''}
                     <button type="button" onclick="DOJO.nextQuestion()"
                       class="btn-pulse w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-emerald-400 to-teal-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg cursor-pointer">
                       ${st.curIdx + 1 < st.queue.length ? `➡ 次の問題へ（${st.curIdx + 2} / ${st.queue.length}）` : '🏆 スプリント結果を見る →'}
@@ -31682,6 +31691,13 @@
                   ` : ''}
                 </div>
 
+                ${window.D3GEMINI ? D3GEMINI.renderAskSlotButton('fm_builder', {
+                  category: item.category || '公式',
+                  unit: item.title || '',
+                  question: `公式パズル：${item.title || ''}（${item.fullExpr || ''}）`,
+                  acceptedAnswers: item.fullExpr ? [item.fullExpr] : [],
+                  explanation: `成り立ち: ${item.whyShape || ''} / ひっかけ: ${item.trap || ''} / 語呂: ${item.mnemonic || ''}`
+                }, '') : ''}
                 <button onclick="nextFormulaPuzzle()"
                   class="btn-pulse w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-300 to-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl">
                   次の公式を組み立てる →
@@ -33814,6 +33830,13 @@
                 ${p.subLabel ? `<div class="text-xs text-cyan-200 font-bold">📊 関連値：${esc(p.subLabel)} → <span class="font-mono">${esc(p.subVal)}</span></div>` : ''}
                 <div class="text-xs text-slate-200 leading-relaxed">💡 ${esc(p.tip)}</div>
 
+                ${window.D3GEMINI ? D3GEMINI.renderAskSlotButton('fm_calc', {
+                  category: p.category || '公式計算',
+                  unit: p.title || '',
+                  question: p.question || p.prompt || `${p.title || ''} の計算問題`,
+                  acceptedAnswers: [`${p.ansStr || ''} ${p.mainUnit || ''}`.trim()],
+                  explanation: `公式: ${p.formula || ''} / ポイント: ${p.tip || ''}`
+                }, cd.result !== 'correct' ? (cd.inputVal || '') : '') : ''}
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button onclick="nextCalcDrill(true)" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer">
                     🔄 同じ公式で数字を変えてもう1問
@@ -35748,6 +35771,14 @@
                   ` : ''}
 
                   ${window.D3FMSTREAK ? window.D3FMSTREAK.nextActionHtml(item.id) : ''}
+                  ${window.D3GEMINI ? D3GEMINI.renderAskSlotButton('fm_drill', {
+                    category: item.category || '公式',
+                    unit: item.title || '',
+                    question: item.drillQ || `${item.title} の公式は？`,
+                    choices: Array.isArray(item.drillChoices) ? item.drillChoices : [],
+                    answerIndex: 0,
+                    explanation: `公式: ${item.fullExpr || ''} / 成り立ち: ${item.whyShape || ''} / ひっかけ: ${item.trap || ''} / 語呂: ${item.mnemonic || ''}`
+                  }, (ui.fmDrillSelected !== null && ui.fmDrillSelected !== 0 && Array.isArray(item.drillChoices)) ? (item.drillChoices[ui.fmDrillSelected] || '') : '') : ''}
                   <button onclick="nextFormulaDrill()" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm hover:opacity-90 transition">
                     次の公式チェックへ →
                   </button>
