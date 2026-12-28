@@ -4554,7 +4554,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/28 09:54 JST';
+    const APP_UPDATED_AT = '2026/12/28 09:57 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -46785,30 +46785,99 @@
         } catch (_) {}
       }
 
-      function copyText(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-          return true;
-        }
-        return fallbackCopy(text);
-      }
+      let lastPromptText = '';
 
-      function fallbackCopy(text) {
+      function syncCopy(text) {
         try {
           const ta = document.createElement('textarea');
           ta.value = text;
+          ta.setAttribute('readonly', '');
           ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          ta.style.left = '0';
+          ta.style.width = '2px';
+          ta.style.height = '2px';
+          ta.style.opacity = '0.01';
+          ta.style.fontSize = '16px';
+          ta.style.pointerEvents = 'none';
           document.body.appendChild(ta);
-          ta.focus();
+          try { ta.focus({ preventScroll: true }); } catch (_) { ta.focus(); }
           ta.select();
-          const ok = document.execCommand('copy');
+          try { ta.setSelectionRange(0, text.length); } catch (_) {}
+          const ok = !!document.execCommand('copy');
           ta.remove();
           return ok;
         } catch (_) {
           return false;
         }
+      }
+
+      function showManualCopyModal(text) {
+        try {
+          const old = document.getElementById('d3-gemini-copy-modal');
+          if (old) old.remove();
+          const wrap = document.createElement('div');
+          wrap.id = 'd3-gemini-copy-modal';
+          wrap.className = 'd3-revenge-backdrop';
+          wrap.onclick = (e) => { if (e.target === wrap) wrap.remove(); };
+          wrap.innerHTML = `
+            <div class="d3-revenge-modal" role="dialog" aria-modal="true" aria-label="Gemini図解プロンプト">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="font-size:14px;font-weight:900;color:#c4b5fd;">🎨 Gemini用プロンプト</div>
+                <button type="button" class="d3-time-close" onclick="document.getElementById('d3-gemini-copy-modal').remove()" aria-label="閉じる">✕</button>
+              </div>
+              <textarea id="d3-gemini-copy-ta" readonly style="width:100%;height:180px;border-radius:10px;padding:10px;background:var(--background);color:var(--foreground);border:1px solid var(--border);font-size:12px;line-height:1.45;box-sizing:border-box;"></textarea>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="d3-prop-next" style="flex:1;" onclick="D3GEMINI.copyFromModal(true)">📋 コピーしてGeminiを開く</button>
+              </div>
+            </div>
+          `;
+          document.body.appendChild(wrap);
+          const ta = document.getElementById('d3-gemini-copy-ta');
+          if (ta) {
+            ta.value = text;
+            ta.focus();
+            ta.select();
+          }
+        } catch (_) {}
+      }
+
+      function copyFromModal(alsoOpen) {
+        const ta = document.getElementById('d3-gemini-copy-ta');
+        const text = (ta && ta.value) || lastPromptText;
+        if (!text) return;
+        const ok = syncCopy(text);
+        if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        showToast('📋 コピーしました！Geminiに貼り付けて送信してください');
+        const m = document.getElementById('d3-gemini-copy-modal');
+        if (m) m.remove();
+        if (alsoOpen) openGemini();
+      }
+
+      // PCブラウザでは window.open 後に非同期 clipboard.writeText がフォーカス喪失で失敗するため、
+      // 必ず window.open より前に同期コピー（execCommand）を完了させてから Gemini を開く。
+      function copyAndOpen(prompt, okToastMsg) {
+        lastPromptText = prompt;
+        const syncOk = syncCopy(prompt);
+        if (syncOk) {
+          showToast(okToastMsg);
+          openGemini();
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(prompt)
+            .then(() => {
+              showToast(okToastMsg);
+              openGemini();
+            })
+            .catch(() => {
+              showManualCopyModal(prompt);
+            });
+          return;
+        }
+        showManualCopyModal(prompt);
       }
 
       function findItemById(id) {
@@ -46945,26 +47014,20 @@
         }
         const wrong = encodedWrong ? decodeURIComponent(encodedWrong) : '';
         const prompt = buildSinglePrompt(item, wrong);
-        copyText(prompt);
-        showToast('📋 図解プロンプトをコピーしました！Geminiに貼り付けて送信してください');
-        openGemini();
+        copyAndOpen(prompt, '📋 図解プロンプトをコピーしました！Geminiに貼り付けて送信してください');
       }
 
       function askDirect() {
         if (!lastDirectItem) return;
         const prompt = buildSinglePrompt(lastDirectItem, lastDirectWrong);
-        copyText(prompt);
-        showToast('📋 図解プロンプトをコピーしました！Geminiに貼り付けて送信してください');
-        openGemini();
+        copyAndOpen(prompt, '📋 図解プロンプトをコピーしました！Geminiに貼り付けて送信してください');
       }
 
       function askSlot(slotKey) {
         const entry = slotMap[slotKey];
         if (!entry || !entry.item) return;
         const prompt = buildSinglePrompt(entry.item, entry.wrongChoice || '');
-        copyText(prompt);
-        showToast('📋 図解プロンプトをコピーしました！Geminiに貼り付けて送信してください');
-        openGemini();
+        copyAndOpen(prompt, '📋 図解プロンプトをコピーしました！Geminiに貼り付けて送信してください');
       }
 
       function renderAskSlotButton(slotKey, item, wrongChoice) {
@@ -46985,9 +47048,7 @@
           return;
         }
         const prompt = buildCheatSheetPrompt(items);
-        copyText(prompt);
-        showToast(`📋 誤答${items.length}問のまとめ図解プロンプトをコピーしました！Geminiに貼り付けてください`);
-        openGemini();
+        copyAndOpen(prompt, `📋 誤答${items.length}問のまとめ図解プロンプトをコピーしました！Geminiに貼り付けてください`);
       }
 
       function renderAskButton(item, opts = {}) {
@@ -47033,6 +47094,7 @@
         askDirect,
         askSlot,
         askCheatSheet,
+        copyFromModal,
         renderAskButton,
         renderAskDirectButton,
         renderAskSlotButton,
