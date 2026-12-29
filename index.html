@@ -4530,6 +4530,921 @@
         right: max(16px, calc(50% - 456px)) !important;
       }
     }
+
+    /* ===== 📚 D3ARCHIVE : 全過去問アーカイブ（完全オフラインCSS・360px/720px・全テーマ対応） ===== */
+    .d3-arch-page {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .d3-arch-view-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      box-sizing: border-box;
+      margin-bottom: 4px;
+    }
+    .d3-arch-view-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 6px;
+      min-height: 40px;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .d3-arch-view-btn.is-active {
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    html[data-theme="dark"] .d3-arch-view-btn.is-active,
+    html[data-theme="pop"] .d3-arch-view-btn.is-active,
+    html[data-theme="meter"] .d3-arch-view-btn.is-active,
+    html[data-theme="sunset"] .d3-arch-view-btn.is-active {
+      background: linear-gradient(90deg, #22d3ee, #3b82f6);
+      color: #020617;
+      border-color: #67e8f9;
+    }
+    .d3-arch-root,
+    .d3-arch-root *,
+    .d3-arch-lightbox,
+    .d3-arch-lightbox * {
+      box-sizing: border-box;
+    }
+    .d3-arch-root {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+    .d3-arch-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      min-width: 0;
+    }
+    .d3-arch-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--foreground);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .d3-arch-status-txt strong {
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .d3-arch-status-count {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.14);
+      border: 1px solid rgba(2, 132, 199, 0.35);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .d3-arch-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    html[data-theme="dark"] .d3-arch-banner,
+    html[data-theme="pop"] .d3-arch-banner,
+    html[data-theme="meter"] .d3-arch-banner,
+    html[data-theme="sunset"] .d3-arch-banner {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    .d3-arch-retry-btn {
+      appearance: none;
+      border: 1px solid currentColor;
+      border-radius: 8px;
+      background: transparent;
+      color: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-arch-subj-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .d3-arch-subj-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 2px;
+      min-height: 36px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+    .d3-arch-subj-btn.is-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .d3-arch-axis-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .d3-arch-axis-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 4px;
+      min-height: 36px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .d3-arch-axis-btn.is-active {
+      background: rgba(2, 132, 199, 0.16);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    html[data-theme="dark"] .d3-arch-axis-btn.is-active,
+    html[data-theme="pop"] .d3-arch-axis-btn.is-active,
+    html[data-theme="meter"] .d3-arch-axis-btn.is-active,
+    html[data-theme="sunset"] .d3-arch-axis-btn.is-active {
+      background: rgba(34, 211, 238, 0.18);
+      color: #67e8f9;
+      border-color: #22d3ee;
+    }
+    .d3-arch-axis-ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+    .d3-arch-select {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .d3-arch-chip-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .d3-arch-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-arch-chip.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .d3-arch-chip-cnt {
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.78;
+    }
+    .d3-arch-qnum-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .d3-arch-qnum-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 2px;
+      min-height: 34px;
+      cursor: pointer;
+    }
+    .d3-arch-qnum-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .d3-arch-qnum-btn.is-muted {
+      opacity: 0.48;
+    }
+    .d3-arch-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .d3-arch-search {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 36px 7px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    .d3-arch-search:focus {
+      border-color: var(--primary);
+    }
+    .d3-arch-search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.25);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .d3-arch-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .d3-arch-toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-arch-toggle.is-active {
+      background: rgba(5, 150, 105, 0.16);
+      border-color: #10b981;
+      color: #065f46;
+    }
+    html[data-theme="dark"] .d3-arch-toggle.is-active,
+    html[data-theme="pop"] .d3-arch-toggle.is-active,
+    html[data-theme="meter"] .d3-arch-toggle.is-active,
+    html[data-theme="sunset"] .d3-arch-toggle.is-active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #34d399;
+      color: #6ee7b7;
+    }
+    .d3-arch-reset-inline {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 6px;
+      margin-left: auto;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-arch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+    }
+    .d3-arch-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .d3-arch-card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .d3-arch-badges,
+    .d3-arch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .d3-arch-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.4;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      white-space: nowrap;
+    }
+    .d3-arch-badge.is-theory {
+      background: rgba(2, 132, 199, 0.14);
+      border-color: rgba(2, 132, 199, 0.42);
+      color: #0369a1;
+    }
+    .d3-arch-badge.is-power {
+      background: rgba(217, 119, 6, 0.14);
+      border-color: rgba(217, 119, 6, 0.42);
+      color: #92400e;
+    }
+    .d3-arch-badge.is-machine {
+      background: rgba(124, 58, 237, 0.14);
+      border-color: rgba(124, 58, 237, 0.42);
+      color: #5b21b6;
+    }
+    .d3-arch-badge.is-law {
+      background: rgba(5, 150, 105, 0.14);
+      border-color: rgba(5, 150, 105, 0.42);
+      color: #065f46;
+    }
+    .d3-arch-badge-b {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(217, 119, 6, 0.55);
+      color: #92400e;
+    }
+    .d3-arch-badge-partial {
+      background: rgba(100, 116, 139, 0.14);
+      border-color: rgba(100, 116, 139, 0.4);
+      color: #475569;
+    }
+    html[data-theme="dark"] .d3-arch-badge.is-theory,
+    html[data-theme="pop"] .d3-arch-badge.is-theory,
+    html[data-theme="meter"] .d3-arch-badge.is-theory,
+    html[data-theme="sunset"] .d3-arch-badge.is-theory {
+      color: #7dd3fc;
+    }
+    html[data-theme="dark"] .d3-arch-badge.is-power,
+    html[data-theme="pop"] .d3-arch-badge.is-power,
+    html[data-theme="meter"] .d3-arch-badge.is-power,
+    html[data-theme="sunset"] .d3-arch-badge.is-power,
+    html[data-theme="dark"] .d3-arch-badge-b,
+    html[data-theme="pop"] .d3-arch-badge-b,
+    html[data-theme="meter"] .d3-arch-badge-b,
+    html[data-theme="sunset"] .d3-arch-badge-b {
+      color: #fde68a;
+    }
+    html[data-theme="dark"] .d3-arch-badge.is-machine,
+    html[data-theme="pop"] .d3-arch-badge.is-machine,
+    html[data-theme="meter"] .d3-arch-badge.is-machine,
+    html[data-theme="sunset"] .d3-arch-badge.is-machine {
+      color: #ddd6fe;
+    }
+    html[data-theme="dark"] .d3-arch-badge.is-law,
+    html[data-theme="pop"] .d3-arch-badge.is-law,
+    html[data-theme="meter"] .d3-arch-badge.is-law,
+    html[data-theme="sunset"] .d3-arch-badge.is-law {
+      color: #6ee7b7;
+    }
+    html[data-theme="dark"] .d3-arch-badge-partial,
+    html[data-theme="pop"] .d3-arch-badge-partial,
+    html[data-theme="meter"] .d3-arch-badge-partial,
+    html[data-theme="sunset"] .d3-arch-badge-partial {
+      color: #cbd5e1;
+    }
+    .d3-arch-tag {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .d3-arch-tag-unit {
+      border-color: rgba(2, 132, 199, 0.35);
+      background: rgba(2, 132, 199, 0.08);
+    }
+    .d3-arch-tag-fm {
+      border-color: rgba(217, 119, 6, 0.38);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    .d3-arch-stem {
+      white-space: pre-line;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--foreground);
+      word-break: break-word;
+    }
+    .d3-arch-figs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .d3-arch-fig-box {
+      margin: 0;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .d3-arch-fig-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      cursor: zoom-in;
+      border-radius: 6px;
+    }
+    .d3-arch-fig-cap {
+      margin-top: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .d3-arch-subq {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--background);
+    }
+    .d3-arch-subq-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .d3-arch-subq-badge {
+      flex-shrink: 0;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+    .d3-arch-subq-txt {
+      flex: 1;
+      min-width: 0;
+      white-space: pre-line;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--foreground);
+    }
+    .d3-arch-choices-compact {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .d3-arch-choice-pill {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 42px;
+      padding: 6px 3px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .d3-arch-choice-pill-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.9;
+      line-height: 1.2;
+    }
+    .d3-arch-choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .d3-arch-choice-row {
+      appearance: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .d3-arch-choice-num {
+      flex-shrink: 0;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .d3-arch-choice-txt {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+    .d3-arch-choice-pill.is-picked,
+    .d3-arch-choice-row.is-picked {
+      border-color: var(--primary);
+      background: rgba(2, 132, 199, 0.16);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    html[data-theme="dark"] .d3-arch-choice-pill.is-picked,
+    html[data-theme="dark"] .d3-arch-choice-row.is-picked,
+    html[data-theme="pop"] .d3-arch-choice-pill.is-picked,
+    html[data-theme="pop"] .d3-arch-choice-row.is-picked,
+    html[data-theme="meter"] .d3-arch-choice-pill.is-picked,
+    html[data-theme="meter"] .d3-arch-choice-row.is-picked,
+    html[data-theme="sunset"] .d3-arch-choice-pill.is-picked,
+    html[data-theme="sunset"] .d3-arch-choice-row.is-picked {
+      border-color: #22d3ee;
+      background: rgba(34, 211, 238, 0.2);
+      box-shadow: inset 0 0 0 1px #22d3ee;
+    }
+    .d3-arch-ans {
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--background);
+      overflow: hidden;
+    }
+    .d3-arch-ans > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .d3-arch-ans > summary::-webkit-details-marker {
+      display: none;
+    }
+    .d3-arch-ans > summary::after {
+      content: '▾';
+      font-size: 13px;
+      transition: transform 0.15s ease;
+    }
+    .d3-arch-ans[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .d3-arch-ans-body {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .d3-arch-ans-verdicts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .d3-arch-ans-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .d3-arch-ans-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(5, 150, 105, 0.16);
+      border: 1px solid rgba(5, 150, 105, 0.45);
+      color: #065f46;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    html[data-theme="dark"] .d3-arch-ans-badge,
+    html[data-theme="pop"] .d3-arch-ans-badge,
+    html[data-theme="meter"] .d3-arch-ans-badge,
+    html[data-theme="sunset"] .d3-arch-ans-badge {
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.2);
+    }
+    .d3-arch-ans-txt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .d3-arch-verdict-ok {
+      font-size: 12px;
+      font-weight: 900;
+      color: #059669;
+    }
+    .d3-arch-verdict-ng {
+      font-size: 12px;
+      font-weight: 900;
+      color: #e11d48;
+    }
+    html[data-theme="dark"] .d3-arch-verdict-ok,
+    html[data-theme="pop"] .d3-arch-verdict-ok,
+    html[data-theme="meter"] .d3-arch-verdict-ok,
+    html[data-theme="sunset"] .d3-arch-verdict-ok {
+      color: #34d399;
+    }
+    html[data-theme="dark"] .d3-arch-verdict-ng,
+    html[data-theme="pop"] .d3-arch-verdict-ng,
+    html[data-theme="meter"] .d3-arch-verdict-ng,
+    html[data-theme="sunset"] .d3-arch-verdict-ng {
+      color: #fda4af;
+    }
+    .d3-arch-fm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .d3-arch-fm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(217, 119, 6, 0.4);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    .d3-arch-fm-info {
+      flex: 1;
+      min-width: 140px;
+    }
+    .d3-arch-fm-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--foreground);
+    }
+    .d3-arch-fm-expr {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .d3-arch-fm-btn {
+      appearance: none;
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(2, 132, 199, 0.55);
+      background: rgba(2, 132, 199, 0.12);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .d3-arch-exp-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .d3-arch-exp-formula {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+      background: rgba(2, 132, 199, 0.09);
+      font-weight: 800;
+      font-size: 12.5px;
+      word-break: break-word;
+    }
+    .d3-arch-exp-txt,
+    .d3-arch-exp-step {
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .d3-arch-exp-step {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+    .d3-arch-exp-empty {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .d3-arch-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 28px 16px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .d3-arch-reset-btn,
+    .d3-arch-more-btn {
+      appearance: none;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary);
+      background: var(--card);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .d3-arch-reset-btn {
+      width: auto;
+      padding: 8px 16px;
+    }
+    .d3-arch-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.9);
+      padding: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .d3-arch-lightbox.is-open {
+      display: flex;
+    }
+    .d3-arch-lb-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 96vw;
+      max-height: 92vh;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .d3-arch-lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .d3-arch-lb-cap {
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .d3-arch-lb-close {
+      appearance: none;
+      flex-shrink: 0;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .d3-arch-lb-img-wrap {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      text-align: center;
+      max-height: 80vh;
+    }
+    .d3-arch-lb-img-wrap img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .d3-arch-panel,
+      .d3-arch-card {
+        padding: 16px;
+      }
+      .d3-arch-view-btn {
+        font-size: 13px;
+      }
+      .d3-arch-subj-btn,
+      .d3-arch-axis-btn {
+        font-size: 12.5px;
+      }
+      .d3-arch-qnum-grid {
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+      }
+      .d3-arch-lb-card {
+        max-width: 820px;
+        padding: 14px;
+      }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -4554,7 +5469,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/29 08:55 JST';
+    const APP_UPDATED_AT = '2026/12/29 23:31 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -20247,7 +21162,7 @@
           unlockAllMode: mr.unlockAllMode,
           tickets: mr.tickets,
           hasSkinGacha: phase >= 1,
-          hasQuizTab: phase >= 2,
+          hasQuizTab: true,
           hasSevenMonthPlan: phase >= 2,
           hasQuestAdvanced: phase >= 2,
           hasRadioTab: phase >= 3,
@@ -27753,6 +28668,30 @@
     window.launchPastExamDojo = launchPastExamDojo;
 
     function renderQuiz() {
+      const isArchiveView = ui.quizView === 'archive';
+      const viewSwitchHtml = `
+        <div class="d3-arch-view-switch" role="tablist" aria-label="過去問表示モード">
+          <button type="button" role="tab" aria-selected="${!isArchiveView}"
+            onclick="ui.quizView='practice'; render();"
+            class="d3-arch-view-btn ${!isArchiveView ? 'is-active' : ''}">
+            ✍️ 演習モード (${store.questions.length}問)
+          </button>
+          <button type="button" role="tab" aria-selected="${isArchiveView}"
+            onclick="if(window.D3ARCHIVE) D3ARCHIVE.open();"
+            class="d3-arch-view-btn ${isArchiveView ? 'is-active' : ''}">
+            📚 全過去問アーカイブ
+          </button>
+        </div>
+      `;
+      if (isArchiveView) {
+        return `
+          <section class="d3-arch-page">
+            ${viewSwitchHtml}
+            ${window.D3ARCHIVE ? D3ARCHIVE.renderView() : '<div class="d3-arch-empty">⏳ アーカイブを読み込み中…</div>'}
+          </section>
+        `;
+      }
+
       const list = getFilteredQuiz();
       const q = list[ui.quizIndex];
       const mustCount = store.questions.filter(x => getQuestionTier(x).key === 'must').length;
@@ -27784,6 +28723,7 @@
 
       return `
         <section class="space-y-4">
+          ${viewSwitchHtml}
           <!-- Primary Mode Switcher (4 choices only, clean 2x2 even offline) -->
           <div class="d3-mode-grid">
             ${primaryModes.map(m => `
@@ -47691,6 +48631,1432 @@
         renderHomeHero,
         renderHomeCompactSub,
         renderView
+      };
+    })();
+
+    // ===== 📚 window.D3ARCHIVE : 全過去問アーカイブ（年度別・単元別・使用公式別／図版拡大／オフライン対応） =====
+    window.D3ARCHIVE = (function () {
+      const REMOTE_ORIGIN = 'https://abchox-tech.github.io/denken3-ultimate-app/';
+      const REMOTE_BASE = REMOTE_ORIGIN + 'past_archive/';
+      const CACHE_NAME = 'denken3-past-archive-v1';
+      const PAGE_SIZE = 20;
+      const SUBJ_ORDER = ['理論', '電力', '機械', '法規'];
+      const SUBJ_META = {
+        '理論': { icon: '⚡', file: 'theory.json', slug: 'theory', cls: 'is-theory' },
+        '電力': { icon: '🗼', file: 'power.json', slug: 'power', cls: 'is-power' },
+        '機械': { icon: '⚙️', file: 'machine.json', slug: 'machine', cls: 'is-machine' },
+        '法規': { icon: '⚖️', file: 'law.json', slug: 'law', cls: 'is-law' }
+      };
+
+      const state = {
+        initTried: false,
+        loading: false,
+        errorMsg: '',
+        activeBase: '',
+        isRemoteFallback: false,
+        isBuiltinFallback: false,
+        manifest: null,
+        subjData: {},
+        subjPromises: {},
+        subject: 'all',     // 'all' | '理論' | '電力' | '機械' | '法規'
+        axis: 'unit',       // 'unit' | 'formula' | 'exam'
+        unit: 'all',
+        formula: 'all',     // 'all' | '__none__' | fmId
+        exam: 'all',        // 'all' | examSlug
+        qNum: 0,            // 0 = all
+        search: '',
+        imgOnly: false,
+        bOnly: false,
+        limit: PAGE_SIZE,
+        picks: {},          // { [qId]: { main?: number, subs?: { [subIdx]: number } } } (1-based)
+        formulaMap: null,
+        catalogList: null,
+        searchTimer: null,
+        composing: false,
+        filteredCache: [],
+        lastRecordMap: {}
+      };
+
+      function escHtml(v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      function escAttr(v) {
+        return escHtml(v).replace(/`/g, '&#96;');
+      }
+
+      function escJsArg(v) {
+        return String(v == null ? '' : v)
+          .replace(/\\/g, '\\\\')
+          .replace(/'/g, "\\'")
+          .replace(/\r/g, '\\r')
+          .replace(/\n/g, '\\n');
+      }
+
+      function fmtNum(n) {
+        const num = Number(n) || 0;
+        return num.toLocaleString('ja-JP');
+      }
+
+      function isHttpPage() {
+        try {
+          return location.protocol === 'http:' || location.protocol === 'https:';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function canUseCacheStorage() {
+        try {
+          if (!window.caches || typeof window.caches.open !== 'function') return false;
+          return location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function fetchJsonCached(url) {
+        let netErr = null;
+        try {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const text = await res.text();
+          const data = JSON.parse(text);
+          if (canUseCacheStorage()) {
+            try {
+              const cache = await window.caches.open(CACHE_NAME);
+              await cache.put(url, new Response(text, {
+                status: 200,
+                headers: { 'Content-Type': 'application/json; charset=utf-8' }
+              }));
+            } catch (_) {}
+          }
+          return data;
+        } catch (err) {
+          netErr = err;
+        }
+        if (canUseCacheStorage()) {
+          try {
+            const cache = await window.caches.open(CACHE_NAME);
+            const hit = await cache.match(url);
+            if (hit) return await hit.json();
+          } catch (_) {}
+        }
+        throw netErr || new Error('fetch failed');
+      }
+
+      function resolveImgSrc(src) {
+        const s = String(src || '').trim();
+        if (!s) return '';
+        if (/^(https?:|data:|blob:)/i.test(s)) return s;
+        if (state.activeBase === REMOTE_BASE) {
+          return REMOTE_ORIGIN + s.replace(/^\/+/, '');
+        }
+        return s;
+      }
+
+      function getCatalogMap() {
+        if (!state.formulaMap) {
+          state.formulaMap = {};
+          if (typeof getFormulaCatalog === 'function') {
+            try {
+              state.catalogList = getFormulaCatalog() || [];
+              state.catalogList.forEach(function (f) {
+                if (f && f.id) state.formulaMap[f.id] = f;
+              });
+            } catch (_) {
+              state.catalogList = [];
+            }
+          } else {
+            state.catalogList = [];
+          }
+        }
+        return state.formulaMap;
+      }
+
+      function getFormulaMeta(fid) {
+        const map = getCatalogMap();
+        const cat = map[fid] || null;
+        const mList = (state.manifest && Array.isArray(state.manifest.formulas)) ? state.manifest.formulas : [];
+        const mf = mList.find(function (x) { return x && x.id === fid; }) || null;
+        if (!cat && !mf) return null;
+        return {
+          id: fid,
+          subj: (mf && mf.subj) || (cat && cat.category) || '',
+          title: (cat && cat.title) || (mf && mf.title) || fid,
+          expr: (cat && (cat.fullExpr || cat.expr)) || (mf && mf.expr) || '',
+          callName: (cat && cat.callName) || '',
+          count: (mf && mf.count) || 0
+        };
+      }
+
+      function getUnitMeta(unitId) {
+        if (!unitId || !state.manifest || !Array.isArray(state.manifest.units)) return null;
+        return state.manifest.units.find(function (u) { return u && u.id === unitId; }) || null;
+      }
+
+      function getExamMeta(examSlug) {
+        if (!examSlug || !state.manifest || !Array.isArray(state.manifest.exams)) return null;
+        return state.manifest.exams.find(function (e) { return e && e.slug === examSlug; }) || null;
+      }
+
+      function parseSourceExam(raw) {
+        const s = String(raw || '').replace(/^出典[:：]\s*/, '').trim();
+        let examLabel = s.replace(/\s*(理論|電力|機械|法規)\s*問\s*\d+.*$/, '').replace(/[（(][^）)]*[）)]\s*$/, '').trim();
+        if (!examLabel) examLabel = '内蔵問題';
+        let qNum = 0;
+        const qm = s.match(/問\s*(\d+)/);
+        if (qm) qNum = parseInt(qm[1], 10) || 0;
+        let short = examLabel
+          .replace(/令和(\d+)年度/, function (_, n) { return 'R' + String(n).padStart(2, '0'); })
+          .replace(/平成(\d+)年度/, function (_, n) { return 'H' + String(n).padStart(2, '0'); })
+          .replace(/\s+/g, '');
+        if (!short) short = examLabel;
+        const slug = 'bi_' + short.toLowerCase().replace(/[^a-z0-9\u3040-\u9fff]+/g, '_');
+        return { examSlug: slug, exam: short, examLabel: examLabel, qNum: qNum };
+      }
+
+      function buildBuiltinArchive() {
+        const list = (typeof store !== 'undefined' && store && Array.isArray(store.questions)) ? store.questions : [];
+        const subjData = { '理論': [], '電力': [], '機械': [], '法規': [] };
+        const examMap = {};
+        const unitMap = {};
+        const fmCount = {};
+        const catMap = getCatalogMap();
+
+        list.forEach(function (q, idx) {
+          const subj = SUBJ_META[q.category] ? q.category : '理論';
+          const parsed = parseSourceExam(q.sourceExam);
+          const examSlug = parsed.examSlug;
+          if (!examMap[examSlug]) {
+            examMap[examSlug] = {
+              slug: examSlug,
+              name: parsed.exam,
+              label: parsed.examLabel,
+              complete: false,
+              counts: { '理論': 0, '電力': 0, '機械': 0, '法規': 0 }
+            };
+          }
+          examMap[examSlug].counts[subj] = (examMap[examSlug].counts[subj] || 0) + 1;
+
+          const uName = (q.unit && String(q.unit).trim()) || (subj + '（内蔵演習）');
+          const uId = 'bi_' + SUBJ_META[subj].slug + '_' + uName.replace(/\s+/g, '_');
+          if (!unitMap[uId]) {
+            unitMap[uId] = { id: uId, subj: subj, icon: SUBJ_META[subj].icon, name: uName, count: 0 };
+          }
+          unitMap[uId].count += 1;
+
+          const fIds = [];
+          if (q.formulaId && catMap[q.formulaId]) fIds.push(q.formulaId);
+          if (Array.isArray(q.formulaIds)) {
+            q.formulaIds.forEach(function (fid) { if (fid && fIds.indexOf(fid) === -1) fIds.push(fid); });
+          }
+          fIds.forEach(function (fid) { fmCount[fid] = (fmCount[fid] || 0) + 1; });
+
+          const isMC = Array.isArray(q.choices) && q.choices.length > 0;
+          const ansNum = (typeof q.correctChoiceIndex === 'number')
+            ? q.correctChoiceIndex + 1
+            : ((typeof q.answerIndex === 'number') ? q.answerIndex + 1 : 0);
+
+          subjData[subj].push({
+            id: q.id || ('builtin-' + idx),
+            examSlug: examSlug,
+            exam: parsed.exam,
+            examLabel: parsed.examLabel,
+            subj: subj,
+            qNum: parsed.qNum || (subjData[subj].length + 1),
+            kind: q.kind === 'B' ? 'B' : 'A',
+            source: 'builtin',
+            unitId: uId,
+            formulaIds: fIds,
+            stem: String(q.question || ''),
+            images: [],
+            choices: isMC ? q.choices.slice() : [],
+            answer: isMC ? ansNum : 0,
+            acceptedAnswers: !isMC && Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers.slice() : [],
+            subQuestions: [],
+            linkedQid: q.id || '',
+            explanation: String(q.explanation || ''),
+            formulaText: String(q.formula || '')
+          });
+        });
+
+        const exams = Object.values(examMap).sort(function (a, b) {
+          return b.name.localeCompare(a.name, 'ja');
+        });
+        const subjects = SUBJ_ORDER.map(function (s) {
+          return { id: s, slug: SUBJ_META[s].slug, file: SUBJ_META[s].file, count: subjData[s].length };
+        });
+        const formulas = Object.keys(fmCount).map(function (fid) {
+          const cat = catMap[fid];
+          return {
+            id: fid,
+            subj: cat ? (cat.category || '') : '',
+            title: cat ? (cat.title || fid) : fid,
+            expr: cat ? (cat.fullExpr || '') : '',
+            count: fmCount[fid]
+          };
+        }).sort(function (a, b) { return b.count - a.count; });
+
+        return {
+          manifest: {
+            version: 'builtin',
+            totalQuestions: list.length,
+            completeExams: 0,
+            totalExams: exams.length,
+            totalImages: 0,
+            exams: exams,
+            subjects: subjects,
+            units: Object.values(unitMap),
+            formulas: formulas
+          },
+          subjData: subjData
+        };
+      }
+
+      async function loadSubjectFile(subj) {
+        if (state.subjData[subj]) return state.subjData[subj];
+        if (state.isBuiltinFallback) {
+          state.subjData[subj] = [];
+          return [];
+        }
+        if (state.subjPromises[subj]) return state.subjPromises[subj];
+
+        const mSubjs = (state.manifest && Array.isArray(state.manifest.subjects)) ? state.manifest.subjects : [];
+        const sMeta = mSubjs.find(function (x) { return x && x.id === subj; });
+        const fileName = (sMeta && sMeta.file) || (SUBJ_META[subj] && SUBJ_META[subj].file);
+        if (!fileName || !state.activeBase) return [];
+
+        const p = fetchJsonCached(state.activeBase + fileName).then(function (arr) {
+          state.subjData[subj] = Array.isArray(arr) ? arr : [];
+          delete state.subjPromises[subj];
+          return state.subjData[subj];
+        }).catch(function () {
+          delete state.subjPromises[subj];
+          state.errorMsg = subj + 'データの読み込みに失敗しました。通信環境をご確認ください。';
+          state.subjData[subj] = state.subjData[subj] || [];
+          return state.subjData[subj];
+        });
+        state.subjPromises[subj] = p;
+        return p;
+      }
+
+      async function ensureActiveSubjectsLoaded() {
+        if (!state.manifest || state.isBuiltinFallback) return;
+        const targets = state.subject === 'all' ? SUBJ_ORDER.slice() : [state.subject];
+        const missing = targets.filter(function (s) { return !state.subjData[s]; });
+        if (!missing.length) return;
+        state.loading = true;
+        refreshArchiveDom();
+        await Promise.all(missing.map(loadSubjectFile));
+        state.loading = false;
+        refreshArchiveDom();
+      }
+
+      async function ensureLoaded(forceRetry) {
+        if (forceRetry) {
+          state.manifest = null;
+          state.subjData = {};
+          state.subjPromises = {};
+          state.isBuiltinFallback = false;
+          state.isRemoteFallback = false;
+          state.errorMsg = '';
+          state.initTried = false;
+        }
+        if (state.loading || (state.manifest && !forceRetry)) return;
+        state.initTried = true;
+        state.loading = true;
+        refreshArchiveDom();
+
+        const bases = isHttpPage() ? ['./past_archive/', REMOTE_BASE] : [REMOTE_BASE];
+        let loadedManifest = null;
+        let usedBase = '';
+
+        for (let i = 0; i < bases.length; i++) {
+          const b = bases[i];
+          try {
+            const data = await fetchJsonCached(b + 'manifest.json');
+            if (data && Array.isArray(data.exams) && Array.isArray(data.subjects)) {
+              loadedManifest = data;
+              usedBase = b;
+              break;
+            }
+          } catch (_) {}
+        }
+
+        if (loadedManifest) {
+          state.manifest = loadedManifest;
+          state.activeBase = usedBase;
+          state.isRemoteFallback = (isHttpPage() && usedBase === REMOTE_BASE);
+          state.isBuiltinFallback = false;
+          state.errorMsg = '';
+          const targets = state.subject === 'all' ? SUBJ_ORDER.slice() : [state.subject];
+          await Promise.all(targets.map(loadSubjectFile));
+        } else {
+          const built = buildBuiltinArchive();
+          state.manifest = built.manifest;
+          state.subjData = built.subjData;
+          state.activeBase = '';
+          state.isRemoteFallback = false;
+          state.isBuiltinFallback = true;
+          state.errorMsg = '';
+        }
+
+        state.loading = false;
+        refreshArchiveDom();
+      }
+
+      function hasAnyImage(q) {
+        if (Array.isArray(q.images) && q.images.length > 0) return true;
+        if (Array.isArray(q.subQuestions)) {
+          return q.subQuestions.some(function (sq) {
+            return Array.isArray(sq && sq.images) && sq.images.length > 0;
+          });
+        }
+        return false;
+      }
+
+      function isBProblem(q) {
+        return q.kind === 'B' || (Array.isArray(q.subQuestions) && q.subQuestions.length > 0);
+      }
+
+      function getLoadedPool() {
+        const targets = state.subject === 'all' ? SUBJ_ORDER : [state.subject];
+        let pool = [];
+        targets.forEach(function (s) {
+          const arr = state.subjData[s];
+          if (Array.isArray(arr) && arr.length) pool = pool.concat(arr);
+        });
+        return pool;
+      }
+
+      function getExamOrderMap() {
+        const map = {};
+        const exams = (state.manifest && Array.isArray(state.manifest.exams)) ? state.manifest.exams : [];
+        exams.forEach(function (e, i) { if (e && e.slug) map[e.slug] = i; });
+        return map;
+      }
+
+      function getFilteredList() {
+        const pool = getLoadedPool();
+        const searchRaw = String(state.search || '').trim().toLowerCase();
+        const tokens = searchRaw ? searchRaw.split(/\s+/).filter(Boolean) : [];
+        const unitCache = {};
+        const getUnitName = function (uid) {
+          if (!uid) return '';
+          if (!(uid in unitCache)) {
+            const um = getUnitMeta(uid);
+            unitCache[uid] = um ? String(um.name || '') : '';
+          }
+          return unitCache[uid];
+        };
+
+        const out = pool.filter(function (q) {
+          if (!q) return false;
+          if (state.axis === 'unit' && state.unit !== 'all' && q.unitId !== state.unit) return false;
+          if (state.axis === 'formula' && state.formula !== 'all') {
+            const fIds = Array.isArray(q.formulaIds) ? q.formulaIds : [];
+            if (state.formula === '__none__') {
+              if (fIds.length > 0) return false;
+            } else if (fIds.indexOf(state.formula) === -1) {
+              return false;
+            }
+          }
+          if (state.axis === 'exam' && state.exam !== 'all') {
+            if (q.examSlug !== state.exam) return false;
+            if (state.qNum > 0 && Number(q.qNum) !== state.qNum) return false;
+          }
+          if (state.imgOnly && !hasAnyImage(q)) return false;
+          if (state.bOnly && !isBProblem(q)) return false;
+
+          if (tokens.length) {
+            const fText = (Array.isArray(q.formulaIds) ? q.formulaIds : []).map(function (fid) {
+              const fm = getFormulaMeta(fid);
+              return fm ? (fm.title + ' ' + fm.expr + ' ' + fm.callName) : fid;
+            }).join(' ');
+            const subText = Array.isArray(q.subQuestions)
+              ? q.subQuestions.map(function (sq) {
+                return (sq.label || '') + ' ' + (sq.text || '') + ' ' + (Array.isArray(sq.choices) ? sq.choices.join(' ') : '');
+              }).join(' ')
+              : '';
+            const hay = [
+              q.exam, q.examLabel, q.examSlug, q.subj,
+              '問' + q.qNum, 'q' + q.qNum,
+              q.stem,
+              Array.isArray(q.choices) ? q.choices.join(' ') : '',
+              subText,
+              getUnitName(q.unitId),
+              fText,
+              q.formulaText,
+              q.explanation
+            ].join(' ').toLowerCase();
+            for (let i = 0; i < tokens.length; i++) {
+              if (hay.indexOf(tokens[i]) === -1) return false;
+            }
+          }
+          return true;
+        });
+
+        const examOrder = getExamOrderMap();
+        const subjOrder = { '理論': 0, '電力': 1, '機械': 2, '法規': 3 };
+        out.sort(function (a, b) {
+          const ea = (a.examSlug in examOrder) ? examOrder[a.examSlug] : 9999;
+          const eb = (b.examSlug in examOrder) ? examOrder[b.examSlug] : 9999;
+          if (ea !== eb) return ea - eb;
+          const sa = (a.subj in subjOrder) ? subjOrder[a.subj] : 9;
+          const sb = (b.subj in subjOrder) ? subjOrder[b.subj] : 9;
+          if (sa !== sb) return sa - sb;
+          return (Number(a.qNum) || 0) - (Number(b.qNum) || 0);
+        });
+
+        state.filteredCache = out;
+        return out;
+      }
+
+      function renderFigBox(im, fallbackLabel) {
+        const src = resolveImgSrc(im && im.src);
+        if (!src) return '';
+        const cap = (im && im.caption) ? String(im.caption).trim() : '';
+        const wAttr = (im && im.w > 0) ? ' width="' + Math.round(im.w) + '"' : '';
+        const hAttr = (im && im.h > 0) ? ' height="' + Math.round(im.h) + '"' : '';
+        const alt = cap || fallbackLabel || '問題図版';
+        return (
+          '<figure class="d3-arch-fig-box">' +
+            '<img src="' + escAttr(src) + '" alt="' + escAttr(alt) + '"' + wAttr + hAttr +
+              ' loading="lazy" decoding="async"' +
+              ' onclick="D3ARCHIVE.openLightbox(this.src, \'' + escAttr(escJsArg(cap)) + '\')"' +
+              ' onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.textContent=\'画像を読み込めませんでした\';" />' +
+            '<figcaption class="d3-arch-fig-cap">' + (cap ? escHtml(cap) + ' ・ ' : '') + 'タップで拡大</figcaption>' +
+          '</figure>'
+        );
+      }
+
+      function renderChoicesBlock(q, choices, subIdx, choiceImgs, pickKey) {
+        const arr = Array.isArray(choices) ? choices : [];
+        const picked = getPicked(pickKey, subIdx);
+        const imgHtml = Array.isArray(choiceImgs) && choiceImgs.length
+          ? '<div class="d3-arch-figs">' + choiceImgs.map(function (im, i) { return renderFigBox(im, '選択肢の図' + (i + 1)); }).join('') + '</div>'
+          : '';
+        if (!arr.length && !imgHtml) return '';
+
+        const allCompact = arr.length > 0 && arr.every(function (c) {
+          const t = String(c == null ? '' : c).trim();
+          return !t || t.length <= 5 || /^[(\uff08]?[1-5１-５][)\uff09]?$/.test(t);
+        });
+
+        const showCompact = arr.length >= 2 && (imgHtml ? allCompact : arr.every(function (c) { return !String(c == null ? '' : c).trim(); }));
+        const btns = arr.map(function (c, i) {
+          const num = i + 1;
+          const isPicked = picked === num;
+          const txt = String(c == null ? '' : c).trim();
+          const cleanTxt = txt.replace(/^[(\uff08]\s*[1-5１-５]\s*[)\uff09]\s*/, '');
+          const args = '\'' + escAttr(escJsArg(pickKey)) + '\',' + subIdx + ',' + num;
+          if (showCompact) {
+            return (
+              '<button type="button" class="d3-arch-choice-pill' + (isPicked ? ' is-picked' : '') + '"' +
+                ' data-arch-pick="' + escAttr(pickKey + ':' + subIdx + ':' + num) + '"' +
+                ' aria-pressed="' + (isPicked ? 'true' : 'false') + '"' +
+                ' onclick="D3ARCHIVE.pickChoice(' + args + ')">' +
+                '<span>(' + num + ')</span>' +
+                (cleanTxt && !/^[1-5１-５]$/.test(cleanTxt) ? '<span class="d3-arch-choice-pill-sub">' + escHtml(cleanTxt) + '</span>' : '') +
+              '</button>'
+            );
+          }
+          return (
+            '<button type="button" class="d3-arch-choice-row' + (isPicked ? ' is-picked' : '') + '"' +
+              ' data-arch-pick="' + escAttr(pickKey + ':' + subIdx + ':' + num) + '"' +
+              ' aria-pressed="' + (isPicked ? 'true' : 'false') + '"' +
+              ' onclick="D3ARCHIVE.pickChoice(' + args + ')">' +
+              '<span class="d3-arch-choice-num">(' + num + ')</span>' +
+              '<span class="d3-arch-choice-txt">' + escHtml(cleanTxt || ('選択肢 ' + num)) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        return (
+          imgHtml +
+          (btns ? '<div class="' + (showCompact ? 'd3-arch-choices-compact' : 'd3-arch-choices-list') + '">' + btns + '</div>' : '')
+        );
+      }
+
+      function getPicked(qId, subIdx) {
+        const entry = state.picks[qId];
+        if (!entry) return 0;
+        if (subIdx < 0) return entry.main || 0;
+        return (entry.subs && entry.subs[subIdx]) ? entry.subs[subIdx] : 0;
+      }
+
+      function normalizeSubLabel(lbl, idx) {
+        const raw = String(lbl || '').trim();
+        if (raw) return raw;
+        return '(' + String.fromCharCode(97 + idx) + ')';
+      }
+
+      function renderAnswerVerdict(q) {
+        const isB = isBProblem(q) && Array.isArray(q.subQuestions) && q.subQuestions.length > 0;
+        if (isB) {
+          const lines = q.subQuestions.map(function (sq, idx) {
+            const lbl = normalizeSubLabel(sq.label, idx);
+            const ans = Number(sq.answer) || 0;
+            const picked = getPicked(q.id, idx);
+            const ansTxt = (ans > 0 && Array.isArray(sq.choices) && sq.choices[ans - 1])
+              ? String(sq.choices[ans - 1]).trim()
+              : '';
+            let statusHtml = '';
+            if (picked > 0 && ans > 0) {
+              statusHtml = picked === ans
+                ? '<span class="d3-arch-verdict-ok">⭕ 的中！</span>'
+                : '<span class="d3-arch-verdict-ng">❌ あなたの選択：(' + picked + ')</span>';
+            }
+            return (
+              '<div class="d3-arch-ans-line">' +
+                '<span class="d3-arch-ans-badge">✅ 正解 ' + escHtml(lbl) + '：' + (ans > 0 ? '(' + ans + ')' : '—') + '</span>' +
+                (ansTxt ? '<span class="d3-arch-ans-txt">' + escHtml(ansTxt) + '</span>' : '') +
+                statusHtml +
+              '</div>'
+            );
+          }).join('');
+          return '<div class="d3-arch-ans-verdicts">' + lines + '</div>';
+        }
+
+        const ans = Number(q.answer) || 0;
+        const picked = getPicked(q.id, -1);
+        if (ans > 0) {
+          const ansTxt = (Array.isArray(q.choices) && q.choices[ans - 1])
+            ? String(q.choices[ans - 1]).trim()
+            : '';
+          let statusHtml = '';
+          if (picked > 0) {
+            statusHtml = picked === ans
+              ? '<span class="d3-arch-verdict-ok">⭕ 的中！</span>'
+              : '<span class="d3-arch-verdict-ng">❌ あなたの選択：(' + picked + ')</span>';
+          }
+          return (
+            '<div class="d3-arch-ans-line">' +
+              '<span class="d3-arch-ans-badge">✅ 正解：(' + ans + ')</span>' +
+              (ansTxt ? '<span class="d3-arch-ans-txt">' + escHtml(ansTxt) + '</span>' : '') +
+              statusHtml +
+            '</div>'
+          );
+        }
+
+        if (Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length) {
+          return (
+            '<div class="d3-arch-ans-line">' +
+              '<span class="d3-arch-ans-badge">✅ 正解：' + escHtml(q.acceptedAnswers.join(' / ')) + '</span>' +
+            '</div>'
+          );
+        }
+        return '<div class="d3-arch-ans-line"><span class="d3-arch-ans-badge">✅ 解答未収録</span></div>';
+      }
+
+      function buildWrongChoiceText(q) {
+        const isB = isBProblem(q) && Array.isArray(q.subQuestions) && q.subQuestions.length > 0;
+        if (isB) {
+          const wrongParts = [];
+          q.subQuestions.forEach(function (sq, idx) {
+            const p = getPicked(q.id, idx);
+            const ans = Number(sq.answer) || 0;
+            if (p > 0 && ans > 0 && p !== ans) {
+              const t = (Array.isArray(sq.choices) && sq.choices[p - 1]) ? sq.choices[p - 1] : '';
+              wrongParts.push(normalizeSubLabel(sq.label, idx) + ' (' + p + ')' + (t ? ' ' + t : ''));
+            }
+          });
+          return wrongParts.join(' / ');
+        }
+        const p = getPicked(q.id, -1);
+        const ans = Number(q.answer) || 0;
+        if (p > 0 && ans > 0 && p !== ans) {
+          const t = (Array.isArray(q.choices) && q.choices[p - 1]) ? q.choices[p - 1] : '';
+          return '(' + p + ')' + (t ? ' ' + t : '');
+        }
+        return '';
+      }
+
+      function buildGeminiItem(q, unitName, stepMeta) {
+        const isB = isBProblem(q) && Array.isArray(q.subQuestions) && q.subQuestions.length > 0;
+        const baseChoices = (Array.isArray(q.choices) && q.choices.length)
+          ? q.choices
+          : (isB && Array.isArray(q.subQuestions[0].choices) ? q.subQuestions[0].choices : []);
+        const subText = isB
+          ? '\n' + q.subQuestions.map(function (sq, i) { return normalizeSubLabel(sq.label, i) + ' ' + (sq.text || ''); }).join('\n')
+          : '';
+        const bAnsLine = isB
+          ? '正解: ' + q.subQuestions.map(function (sq, i) {
+              return normalizeSubLabel(sq.label, i) + ' (' + (sq.answer || '?') + ')';
+            }).join(' ／ ')
+          : '';
+        const expParts = [
+          bAnsLine,
+          q.formulaText,
+          q.explanation,
+          stepMeta && stepMeta.rule
+        ].filter(Boolean);
+        return {
+          id: q.id,
+          category: q.subj,
+          unit: unitName || '',
+          question: String(q.stem || '') + subText,
+          choices: baseChoices,
+          answerIndex: (!isB && Number(q.answer) > 0) ? (Number(q.answer) - 1) : -1,
+          explanation: expParts.join('\n')
+        };
+      }
+
+      function renderCard(q) {
+        if (!q) return '';
+        state.lastRecordMap[q.id] = q;
+        const sm = SUBJ_META[q.subj] || SUBJ_META['理論'];
+        const examMeta = getExamMeta(q.examSlug);
+        const unitMeta = getUnitMeta(q.unitId);
+        const unitName = unitMeta ? unitMeta.name : '';
+        const isB = isBProblem(q) && Array.isArray(q.subQuestions) && q.subQuestions.length > 0;
+        const fIds = Array.isArray(q.formulaIds) ? q.formulaIds : [];
+        const imgs = Array.isArray(q.images) ? q.images : [];
+
+        const stemImgs = imgs.filter(function (im) {
+          const p = (im && im.pos) ? String(im.pos).toLowerCase() : 'stem';
+          return p !== 'choices' && p !== 'a' && p !== 'b';
+        });
+        const choiceImgs = imgs.filter(function (im) {
+          return im && String(im.pos || '').toLowerCase() === 'choices';
+        });
+        const subTopImgsByPos = {
+          a: imgs.filter(function (im) { return im && String(im.pos || '').toLowerCase() === 'a'; }),
+          b: imgs.filter(function (im) { return im && String(im.pos || '').toLowerCase() === 'b'; })
+        };
+
+        const badges = [
+          '<span class="d3-arch-badge d3-arch-badge-exam">' + escHtml(q.exam || q.examLabel || '過去問') + '</span>',
+          '<span class="d3-arch-badge ' + sm.cls + '">' + sm.icon + ' ' + escHtml(q.subj) + '</span>',
+          '<span class="d3-arch-badge d3-arch-badge-qnum">問' + escHtml(q.qNum || '?') + '</span>',
+          '<span class="d3-arch-badge ' + (isB ? 'd3-arch-badge-b' : 'd3-arch-badge-a') + '">' + (isB ? '⭐ B問題' : 'A問題') + '</span>'
+        ];
+        if (q.source === 'builtin' && (!examMeta || !examMeta.complete)) {
+          badges.push('<span class="d3-arch-badge d3-arch-badge-partial">一部収録</span>');
+        }
+
+        const tagChips = [];
+        if (q.unitId && unitName) {
+          tagChips.push(
+            '<button type="button" class="d3-arch-tag d3-arch-tag-unit" onclick="D3ARCHIVE.filterByUnit(\'' + escAttr(escJsArg(q.unitId)) + '\')">' +
+              escHtml((unitMeta.icon || '📂') + ' ' + unitName) +
+            '</button>'
+          );
+        }
+        fIds.forEach(function (fid) {
+          const fm = getFormulaMeta(fid);
+          const label = fm ? fm.title : fid;
+          tagChips.push(
+            '<button type="button" class="d3-arch-tag d3-arch-tag-fm" onclick="D3ARCHIVE.filterByFormula(\'' + escAttr(escJsArg(fid)) + '\')">' +
+              '📐 ' + escHtml(label) +
+            '</button>'
+          );
+        });
+
+        const stemFigsHtml = stemImgs.length
+          ? '<div class="d3-arch-figs">' + stemImgs.map(function (im, i) { return renderFigBox(im, '問題図' + (i + 1)); }).join('') + '</div>'
+          : '';
+
+        let bodyInteractiveHtml = '';
+        if (isB) {
+          const extraChoiceHtml = choiceImgs.length
+            ? '<div class="d3-arch-figs">' + choiceImgs.map(function (im, i) { return renderFigBox(im, '選択肢の図' + (i + 1)); }).join('') + '</div>'
+            : '';
+          bodyInteractiveHtml = extraChoiceHtml + q.subQuestions.map(function (sq, idx) {
+            const lbl = normalizeSubLabel(sq.label, idx);
+            const posKey = lbl.toLowerCase().indexOf('b') !== -1 ? 'b' : (lbl.toLowerCase().indexOf('a') !== -1 ? 'a' : (idx === 0 ? 'a' : (idx === 1 ? 'b' : '')));
+            const ownImgs = Array.isArray(sq.images) ? sq.images : [];
+            const seenSrc = {};
+            ownImgs.forEach(function (im) { if (im && im.src) seenSrc[im.src] = true; });
+            const mergedImgs = ownImgs.concat((subTopImgsByPos[posKey] || []).filter(function (im) {
+              return im && im.src && !seenSrc[im.src];
+            }));
+            const sqFigsHtml = mergedImgs.length
+              ? '<div class="d3-arch-figs">' + mergedImgs.map(function (im, i) { return renderFigBox(im, lbl + ' 図' + (i + 1)); }).join('') + '</div>'
+              : '';
+            return (
+              '<div class="d3-arch-subq">' +
+                '<div class="d3-arch-subq-head">' +
+                  '<span class="d3-arch-subq-badge">' + escHtml(lbl) + '</span>' +
+                  '<div class="d3-arch-subq-txt">' + escHtml(sq.text || '') + '</div>' +
+                '</div>' +
+                sqFigsHtml +
+                renderChoicesBlock(q, sq.choices, idx, [], q.id) +
+              '</div>'
+            );
+          }).join('');
+        } else {
+          bodyInteractiveHtml = renderChoicesBlock(q, q.choices, -1, choiceImgs, q.id);
+        }
+
+        const stepMeta = (typeof PAST_EXAM_STEP_MAP !== 'undefined' && q.linkedQid && PAST_EXAM_STEP_MAP[q.linkedQid])
+          ? PAST_EXAM_STEP_MAP[q.linkedQid]
+          : null;
+
+        const formulaDetailHtml = fIds.length
+          ? '<div class="d3-arch-fm-list">' + fIds.map(function (fid) {
+              const fm = getFormulaMeta(fid);
+              if (!fm) return '';
+              return (
+                '<div class="d3-arch-fm-row">' +
+                  '<div class="d3-arch-fm-info">' +
+                    '<div class="d3-arch-fm-title">📐 ' + escHtml(fm.title) + '</div>' +
+                    (fm.expr ? '<div class="d3-arch-fm-expr">' + escHtml(fm.expr) + '</div>' : '') +
+                  '</div>' +
+                  '<button type="button" class="d3-arch-fm-btn" onclick="D3ARCHIVE.openFormula(\'' + escAttr(escJsArg(fid)) + '\')">📐 公式を見る</button>' +
+                '</div>'
+              );
+            }).join('') + '</div>'
+          : '';
+
+        const expBlocks = [];
+        if (q.formulaText) {
+          expBlocks.push('<div class="d3-arch-exp-formula">【使用式】 ' + escHtml(q.formulaText) + '</div>');
+        }
+        if (q.explanation) {
+          expBlocks.push('<div class="d3-arch-exp-txt">' + escHtml(q.explanation) + '</div>');
+        }
+        if (stepMeta) {
+          const stepLines = [];
+          if (stepMeta.formula && stepMeta.formula !== q.formulaText) stepLines.push('式：' + stepMeta.formula);
+          if (stepMeta.rule && stepMeta.rule !== q.explanation) stepLines.push(stepMeta.rule);
+          if (stepMeta.transform) stepLines.push('変形：' + stepMeta.transform + (stepMeta.transformWhy ? '（' + stepMeta.transformWhy + '）' : ''));
+          if (stepMeta.unitNote) stepLines.push('単位：' + stepMeta.unitNote);
+          if (stepLines.length) {
+            expBlocks.push('<div class="d3-arch-exp-step">' + escHtml(stepLines.join('\n')) + '</div>');
+          }
+        }
+        if (!expBlocks.length) {
+          expBlocks.push('<div class="d3-arch-exp-empty">※ 公式解答のみ収録されています。下のボタンからGeminiに図解解説を依頼できます。</div>');
+        }
+
+        const fieldHtml = (window.D3FIELD && typeof D3FIELD.renderAccordion === 'function')
+          ? D3FIELD.renderAccordion({
+              unit: unitName,
+              question: q.stem,
+              explanation: q.explanation || (stepMeta && stepMeta.rule) || ''
+            })
+          : '';
+
+        const geminiHtml = (window.D3GEMINI && typeof D3GEMINI.renderAskSlotButton === 'function')
+          ? D3GEMINI.renderAskSlotButton('arch_' + q.id, buildGeminiItem(q, unitName, stepMeta), buildWrongChoiceText(q))
+          : '';
+
+        return (
+          '<article class="d3-arch-card" id="d3-arch-card-' + escAttr(q.id) + '">' +
+            '<div class="d3-arch-card-head">' +
+              '<div class="d3-arch-badges">' + badges.join('') + '</div>' +
+              (tagChips.length ? '<div class="d3-arch-tags">' + tagChips.join('') + '</div>' : '') +
+            '</div>' +
+            '<div class="d3-arch-stem">' + escHtml(q.stem || '') + '</div>' +
+            stemFigsHtml +
+            bodyInteractiveHtml +
+            '<details class="d3-arch-ans" data-arch-ans="' + escAttr(q.id) + '">' +
+              '<summary>👁️ 解答・解説を開く</summary>' +
+              '<div class="d3-arch-ans-body">' +
+                '<div data-arch-feedback="' + escAttr(q.id) + '">' + renderAnswerVerdict(q) + '</div>' +
+                formulaDetailHtml +
+                '<div class="d3-arch-exp-box">' + expBlocks.join('') + '</div>' +
+                fieldHtml +
+                (geminiHtml ? '<div data-arch-gemini="' + escAttr(q.id) + '">' + geminiHtml + '</div>' : '') +
+              '</div>' +
+            '</details>' +
+          '</article>'
+        );
+      }
+
+      function renderStatusInner() {
+        const m = state.manifest;
+        if (!m) {
+          return '<span class="d3-arch-status-txt">📚 アーカイブを読み込み中…</span>';
+        }
+        const total = m.totalQuestions || 0;
+        const comp = m.completeExams || 0;
+        const totEx = m.totalExams || (Array.isArray(m.exams) ? m.exams.length : 0);
+        const filteredLen = state.filteredCache.length;
+        const hasFilter = isFiltered();
+        return (
+          '<span class="d3-arch-status-txt">' +
+            '収録 <strong>' + fmtNum(total) + '</strong>問' +
+            (state.isBuiltinFallback ? '' : ' ・ 図版完全収録 <strong>' + comp + '/' + totEx + '</strong>回') +
+          '</span>' +
+          '<span class="d3-arch-status-count">' +
+            (hasFilter ? '該当 ' + fmtNum(filteredLen) + '問' : '表示 ' + fmtNum(filteredLen) + '問') +
+          '</span>'
+        );
+      }
+
+      function renderResultsInner() {
+        if (state.loading && !state.manifest) {
+          return '<div class="d3-arch-empty">⏳ 過去問アーカイブを読み込んでいます…</div>';
+        }
+        if (state.loading && !getLoadedPool().length) {
+          return '<div class="d3-arch-empty">⏳ ' + escHtml(state.subject === 'all' ? '全4科目' : state.subject) + 'のデータを読み込んでいます…</div>';
+        }
+        const list = getFilteredList();
+        if (!list.length) {
+          return (
+            '<div class="d3-arch-empty">' +
+              '<div>該当する問題が見つかりませんでした。</div>' +
+              (isFiltered() ? '<button type="button" class="d3-arch-reset-btn" onclick="D3ARCHIVE.resetFilters()">↺ 絞り込みを解除</button>' : '') +
+            '</div>'
+          );
+        }
+        const visible = list.slice(0, state.limit);
+        const remaining = list.length - visible.length;
+        return (
+          '<div class="d3-arch-list" id="d3-arch-list">' +
+            visible.map(renderCard).join('') +
+          '</div>' +
+          (remaining > 0
+            ? '<button type="button" class="d3-arch-more-btn" id="d3-arch-more-btn" onclick="D3ARCHIVE.showMore()">もっと見る（残り ' + fmtNum(remaining) + '問）</button>'
+            : '')
+        );
+      }
+
+      function isFiltered() {
+        return state.unit !== 'all'
+          || state.formula !== 'all'
+          || state.exam !== 'all'
+          || state.qNum > 0
+          || String(state.search || '').trim() !== ''
+          || state.imgOnly
+          || state.bOnly;
+      }
+
+      function getUnitsForActiveSubject() {
+        const units = (state.manifest && Array.isArray(state.manifest.units)) ? state.manifest.units : [];
+        if (state.subject === 'all') return units;
+        return units.filter(function (u) { return u && u.subj === state.subject; });
+      }
+
+      function getFormulasForActiveSubject() {
+        const formulas = (state.manifest && Array.isArray(state.manifest.formulas)) ? state.manifest.formulas : [];
+        const list = state.subject === 'all'
+          ? formulas.slice()
+          : formulas.filter(function (f) { return f && f.subj === state.subject; });
+        list.sort(function (a, b) { return (b.count || 0) - (a.count || 0); });
+        return list;
+      }
+
+      function renderAxisControls() {
+        const m = state.manifest;
+        if (!m) return '';
+
+        if (state.axis === 'unit') {
+          const units = getUnitsForActiveSubject();
+          const opts = ['<option value="all">すべての単元（' + units.length + '）</option>'].concat(units.map(function (u) {
+            const prefix = state.subject === 'all' ? '[' + u.subj + '] ' : '';
+            const sel = state.unit === u.id ? ' selected' : '';
+            return '<option value="' + escAttr(u.id) + '"' + sel + '>' + escHtml(prefix + (u.icon || '') + ' ' + u.name + ' (' + (u.count || 0) + '問)') + '</option>';
+          })).join('');
+          const chips = ['<button type="button" class="d3-arch-chip' + (state.unit === 'all' ? ' is-active' : '') + '" onclick="D3ARCHIVE.setUnit(\'all\')">すべて</button>']
+            .concat(units.map(function (u) {
+              const active = state.unit === u.id;
+              return (
+                '<button type="button" class="d3-arch-chip' + (active ? ' is-active' : '') + '"' +
+                  ' onclick="D3ARCHIVE.setUnit(\'' + escAttr(escJsArg(u.id)) + '\')">' +
+                  escHtml((u.icon || '📂') + ' ' + u.name) +
+                  '<span class="d3-arch-chip-cnt">' + (u.count || 0) + '</span>' +
+                '</button>'
+              );
+            })).join('');
+          return (
+            '<select class="d3-arch-select" aria-label="単元を選択" onchange="D3ARCHIVE.setUnit(this.value)">' + opts + '</select>' +
+            '<div class="d3-arch-chip-scroll">' + chips + '</div>'
+          );
+        }
+
+        if (state.axis === 'formula') {
+          const formulas = getFormulasForActiveSubject();
+          const topChips = formulas.slice(0, 20);
+          const opts = [
+            '<option value="all"' + (state.formula === 'all' ? ' selected' : '') + '>すべての公式（' + formulas.length + '）</option>',
+            '<option value="__none__"' + (state.formula === '__none__' ? ' selected' : '') + '>📘 公式なし（知識・条文）</option>'
+          ].concat(formulas.map(function (f) {
+            const fm = getFormulaMeta(f.id);
+            const title = (fm && fm.title) || f.title || f.id;
+            const prefix = state.subject === 'all' && f.subj ? '[' + f.subj + '] ' : '';
+            const sel = state.formula === f.id ? ' selected' : '';
+            return '<option value="' + escAttr(f.id) + '"' + sel + '>' + escHtml(prefix + title + ' (' + (f.count || 0) + '問)') + '</option>';
+          })).join('');
+          const chips = [
+            '<button type="button" class="d3-arch-chip' + (state.formula === 'all' ? ' is-active' : '') + '" onclick="D3ARCHIVE.setFormula(\'all\')">すべて</button>',
+            '<button type="button" class="d3-arch-chip' + (state.formula === '__none__' ? ' is-active' : '') + '" onclick="D3ARCHIVE.setFormula(\'__none__\')">📘 公式なし（知識・条文）</button>'
+          ].concat(topChips.map(function (f) {
+            const fm = getFormulaMeta(f.id);
+            const title = (fm && fm.title) || f.title || f.id;
+            const active = state.formula === f.id;
+            return (
+              '<button type="button" class="d3-arch-chip' + (active ? ' is-active' : '') + '"' +
+                ' onclick="D3ARCHIVE.setFormula(\'' + escAttr(escJsArg(f.id)) + '\')">' +
+                '📐 ' + escHtml(title) +
+                '<span class="d3-arch-chip-cnt">' + (f.count || 0) + '</span>' +
+              '</button>'
+            );
+          })).join('');
+          return (
+            '<select class="d3-arch-select" aria-label="使用公式を選択" onchange="D3ARCHIVE.setFormula(this.value)">' + opts + '</select>' +
+            '<div class="d3-arch-chip-scroll">' + chips + '</div>'
+          );
+        }
+
+        // exam axis
+        const exams = Array.isArray(m.exams) ? m.exams : [];
+        const opts = ['<option value="all"' + (state.exam === 'all' ? ' selected' : '') + '>すべての年度（' + exams.length + '回）</option>']
+          .concat(exams.map(function (e) {
+            const status = e.complete ? '✅完全' : '一部収録';
+            const sel = state.exam === e.slug ? ' selected' : '';
+            return '<option value="' + escAttr(e.slug) + '"' + sel + '>' + escHtml((e.name || e.slug) + '（' + (e.label || '') + '） ' + status) + '</option>';
+          })).join('');
+
+        let qJumpHtml = '';
+        if (state.exam !== 'all' && state.subject !== 'all') {
+          const curExam = getExamMeta(state.exam);
+          const countHint = (curExam && curExam.counts && curExam.counts[state.subject]) ? curExam.counts[state.subject] : 0;
+          const pool = getLoadedPool().filter(function (q) { return q && q.examSlug === state.exam; });
+          const maxNumFromData = pool.reduce(function (mx, q) { return Math.max(mx, Number(q.qNum) || 0); }, 0);
+          const maxNum = Math.max(maxNumFromData, countHint, 0);
+          if (maxNum > 0) {
+            const presentSet = {};
+            pool.forEach(function (q) { if (q.qNum) presentSet[Number(q.qNum)] = true; });
+            const qBtns = [];
+            for (let n = 1; n <= maxNum; n++) {
+              const active = state.qNum === n;
+              const missing = pool.length > 0 && !presentSet[n];
+              qBtns.push(
+                '<button type="button" class="d3-arch-qnum-btn' + (active ? ' is-active' : '') + (missing ? ' is-muted' : '') + '"' +
+                  ' onclick="D3ARCHIVE.setQNum(' + (active ? 0 : n) + ')">問' + n + '</button>'
+              );
+            }
+            qJumpHtml = '<div class="d3-arch-qnum-grid">' + qBtns.join('') + '</div>';
+          }
+        }
+        return (
+          '<select class="d3-arch-select" aria-label="年度を選択" onchange="D3ARCHIVE.setExam(this.value)">' + opts + '</select>' +
+          qJumpHtml
+        );
+      }
+
+      function renderView() {
+        if (!state.manifest && !state.loading && !state.initTried) {
+          setTimeout(function () { ensureLoaded(false); }, 0);
+        }
+        if (state.manifest) {
+          getFilteredList();
+        }
+        const m = state.manifest;
+        const totalBuiltin = (typeof store !== 'undefined' && store && Array.isArray(store.questions)) ? store.questions.length : 0;
+
+        const subjTabs = [
+          { id: 'all', label: 'すべて' },
+          { id: '理論', label: '⚡理論' },
+          { id: '電力', label: '🗼電力' },
+          { id: '機械', label: '⚙️機械' },
+          { id: '法規', label: '⚖️法規' }
+        ].map(function (t) {
+          return (
+            '<button type="button" class="d3-arch-subj-btn' + (state.subject === t.id ? ' is-active' : '') + '"' +
+              ' onclick="D3ARCHIVE.setSubject(\'' + t.id + '\')">' + t.label + '</button>'
+          );
+        }).join('');
+
+        const axisTabs = [
+          { id: 'unit', label: '📂 単元別' },
+          { id: 'formula', label: '📐 使用公式別' },
+          { id: 'exam', label: '📅 年度別' }
+        ].map(function (a) {
+          return (
+            '<button type="button" class="d3-arch-axis-btn' + (state.axis === a.id ? ' is-active' : '') + '"' +
+              ' onclick="D3ARCHIVE.setAxis(\'' + a.id + '\')">' + a.label + '</button>'
+          );
+        }).join('');
+
+        const offlineBanner = state.isBuiltinFallback
+          ? '<div class="d3-arch-banner">📴 オフライン簡易版：内蔵' + fmtNum((m && m.totalQuestions) || totalBuiltin) + '問を表示中' +
+              '<button type="button" class="d3-arch-retry-btn" onclick="D3ARCHIVE.retryLoad()">↻ 再読込</button>' +
+            '</div>'
+          : (state.errorMsg ? '<div class="d3-arch-banner">' + escHtml(state.errorMsg) + '</div>' : '');
+
+        return (
+          '<div id="d3-arch-root" class="d3-arch-root">' +
+            '<div class="d3-arch-panel">' +
+              '<div class="d3-arch-status" id="d3-arch-status">' + renderStatusInner() + '</div>' +
+              offlineBanner +
+              '<div class="d3-arch-subj-bar" role="tablist" aria-label="科目フィルタ">' + subjTabs + '</div>' +
+              '<div class="d3-arch-axis-bar" role="tablist" aria-label="参照軸">' + axisTabs + '</div>' +
+              '<div id="d3-arch-axis-ctrl" class="d3-arch-axis-ctrl">' + renderAxisControls() + '</div>' +
+              '<div class="d3-arch-search-wrap">' +
+                '<input id="d3-arch-search-input" type="search" class="d3-arch-search"' +
+                  ' value="' + escAttr(state.search) + '"' +
+                  ' placeholder="年度・問番号・問題文・公式・単元で検索..."' +
+                  ' oncompositionstart="D3ARCHIVE._setComposing(true)"' +
+                  ' oncompositionend="D3ARCHIVE._setComposing(false, this.value)"' +
+                  ' oninput="D3ARCHIVE.setSearch(this.value)" />' +
+                '<button id="d3-arch-clear-btn" type="button" class="d3-arch-search-clear"' +
+                  ' style="' + (state.search ? '' : 'display:none;') + '"' +
+                  ' aria-label="検索をクリア" onclick="D3ARCHIVE.setSearch(\'\', true)">✕</button>' +
+              '</div>' +
+              '<div class="d3-arch-toggles">' +
+                '<button type="button" class="d3-arch-toggle' + (state.imgOnly ? ' is-active' : '') + '" onclick="D3ARCHIVE.toggleImgOnly()">🖼️ 図ありのみ</button>' +
+                '<button type="button" class="d3-arch-toggle' + (state.bOnly ? ' is-active' : '') + '" onclick="D3ARCHIVE.toggleBOnly()">⭐ B問題のみ</button>' +
+                (isFiltered() ? '<button type="button" class="d3-arch-reset-inline" onclick="D3ARCHIVE.resetFilters()">↺ リセット</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div id="d3-arch-results">' + renderResultsInner() + '</div>' +
+          '</div>'
+        );
+      }
+
+      function refreshArchiveDom() {
+        const root = document.getElementById('d3-arch-root');
+        if (!root) return;
+        const activeId = document.activeElement ? document.activeElement.id : '';
+        const caret = (activeId === 'd3-arch-search-input' && document.activeElement) ? document.activeElement.selectionStart : null;
+        root.outerHTML = renderView();
+        if (activeId === 'd3-arch-search-input') {
+          const inp = document.getElementById('d3-arch-search-input');
+          if (inp) {
+            inp.focus();
+            if (caret != null) { try { inp.setSelectionRange(caret, caret); } catch (_) {} }
+          }
+        }
+      }
+
+      function refreshResultsOnly() {
+        const resEl = document.getElementById('d3-arch-results');
+        const stEl = document.getElementById('d3-arch-status');
+        const clrEl = document.getElementById('d3-arch-clear-btn');
+        if (clrEl) clrEl.style.display = state.search ? '' : 'none';
+        if (resEl) {
+          resEl.innerHTML = renderResultsInner();
+          if (stEl) stEl.innerHTML = renderStatusInner();
+        } else {
+          refreshArchiveDom();
+        }
+      }
+
+      function ensureLightboxDom() {
+        let el = document.getElementById('d3-arch-lightbox');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'd3-arch-lightbox';
+          el.className = 'd3-arch-lightbox';
+          el.setAttribute('role', 'dialog');
+          el.setAttribute('aria-modal', 'true');
+          el.setAttribute('aria-label', '図版の拡大表示');
+          el.innerHTML =
+            '<div class="d3-arch-lb-card">' +
+              '<div class="d3-arch-lb-head">' +
+                '<span class="d3-arch-lb-cap" id="d3-arch-lb-cap"></span>' +
+                '<button type="button" class="d3-arch-lb-close" onclick="D3ARCHIVE.closeLightbox()">✕ 閉じる</button>' +
+              '</div>' +
+              '<div class="d3-arch-lb-img-wrap">' +
+                '<img id="d3-arch-lb-img" alt="拡大図版" />' +
+              '</div>' +
+            '</div>';
+          el.addEventListener('click', function (ev) {
+            if (ev.target === el) closeLightbox();
+          });
+          document.body.appendChild(el);
+        }
+        return el;
+      }
+
+      function onEscKey(ev) {
+        if (ev && ev.key === 'Escape') closeLightbox();
+      }
+
+      function openLightbox(src, caption) {
+        if (!src) return;
+        const el = ensureLightboxDom();
+        const img = document.getElementById('d3-arch-lb-img');
+        const cap = document.getElementById('d3-arch-lb-cap');
+        if (img) img.src = src;
+        if (cap) cap.textContent = caption ? String(caption) : '図版拡大（スクロール／ピンチ可）';
+        el.classList.add('is-open');
+        document.addEventListener('keydown', onEscKey);
+      }
+
+      function closeLightbox() {
+        const el = document.getElementById('d3-arch-lightbox');
+        if (el) el.classList.remove('is-open');
+        document.removeEventListener('keydown', onEscKey);
+      }
+
+      function scrollToRootTop() {
+        const el = document.getElementById('d3-arch-root');
+        if (el && typeof el.scrollIntoView === 'function') {
+          try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+        }
+      }
+
+      function open() {
+        if (typeof ui !== 'undefined' && ui) {
+          ui.tab = 'quiz';
+          ui.quizView = 'archive';
+        }
+        if (typeof render === 'function') render();
+        ensureLoaded(false);
+      }
+
+      function close() {
+        if (typeof ui !== 'undefined' && ui) {
+          ui.quizView = 'practice';
+        }
+        if (typeof render === 'function') render();
+      }
+
+      function retryLoad() {
+        ensureLoaded(true);
+      }
+
+      function setSubject(subj) {
+        const next = (subj === 'all' || SUBJ_META[subj]) ? subj : 'all';
+        state.subject = next;
+        state.qNum = 0;
+        state.limit = PAGE_SIZE;
+        if (next !== 'all') {
+          if (state.unit !== 'all') {
+            const um = getUnitMeta(state.unit);
+            if (!um || um.subj !== next) state.unit = 'all';
+          }
+          if (state.formula !== 'all' && state.formula !== '__none__') {
+            const fm = getFormulaMeta(state.formula);
+            if (fm && fm.subj && fm.subj !== next) state.formula = 'all';
+          }
+        }
+        refreshArchiveDom();
+        ensureActiveSubjectsLoaded();
+      }
+
+      function setAxis(axis) {
+        if (axis !== 'unit' && axis !== 'formula' && axis !== 'exam') return;
+        state.axis = axis;
+        state.qNum = 0;
+        state.limit = PAGE_SIZE;
+        refreshArchiveDom();
+      }
+
+      function setUnit(unitId) {
+        state.unit = unitId || 'all';
+        state.limit = PAGE_SIZE;
+        refreshArchiveDom();
+      }
+
+      function setFormula(fid) {
+        state.formula = fid || 'all';
+        state.limit = PAGE_SIZE;
+        refreshArchiveDom();
+      }
+
+      function setExam(slug) {
+        state.exam = slug || 'all';
+        state.qNum = 0;
+        state.limit = PAGE_SIZE;
+        refreshArchiveDom();
+      }
+
+      function setQNum(n) {
+        state.qNum = Number(n) || 0;
+        state.limit = PAGE_SIZE;
+        refreshArchiveDom();
+      }
+
+      function _setComposing(flag, finalVal) {
+        state.composing = !!flag;
+        if (!flag && typeof finalVal === 'string') {
+          setSearch(finalVal, true);
+        }
+      }
+
+      function setSearch(val, immediate) {
+        state.search = String(val == null ? '' : val);
+        state.limit = PAGE_SIZE;
+        if (immediate) {
+          if (state.searchTimer) { clearTimeout(state.searchTimer); state.searchTimer = null; }
+          const inp = document.getElementById('d3-arch-search-input');
+          if (inp && inp.value !== state.search) inp.value = state.search;
+          refreshResultsOnly();
+          return;
+        }
+        if (state.composing) return;
+        if (state.searchTimer) clearTimeout(state.searchTimer);
+        state.searchTimer = setTimeout(function () {
+          state.searchTimer = null;
+          refreshResultsOnly();
+        }, 140);
+      }
+
+      function toggleImgOnly() {
+        state.imgOnly = !state.imgOnly;
+        state.limit = PAGE_SIZE;
+        refreshArchiveDom();
+      }
+
+      function toggleBOnly() {
+        state.bOnly = !state.bOnly;
+        state.limit = PAGE_SIZE;
+        refreshArchiveDom();
+      }
+
+      function showMore() {
+        const list = state.filteredCache.length ? state.filteredCache : getFilteredList();
+        const prev = state.limit;
+        state.limit += PAGE_SIZE;
+        const listEl = document.getElementById('d3-arch-list');
+        if (!listEl) {
+          refreshResultsOnly();
+          return;
+        }
+        const chunk = list.slice(prev, state.limit);
+        if (chunk.length) {
+          listEl.insertAdjacentHTML('beforeend', chunk.map(renderCard).join(''));
+        }
+        const btn = document.getElementById('d3-arch-more-btn');
+        const remaining = list.length - state.limit;
+        if (btn) {
+          if (remaining > 0) {
+            btn.textContent = 'もっと見る（残り ' + fmtNum(remaining) + '問）';
+          } else {
+            btn.remove();
+          }
+        }
+      }
+
+      function pickChoice(qId, subIdx, choiceNum) {
+        if (!state.picks[qId]) state.picks[qId] = { main: 0, subs: {} };
+        const entry = state.picks[qId];
+        if (subIdx < 0) {
+          entry.main = (entry.main === choiceNum) ? 0 : choiceNum;
+        } else {
+          if (!entry.subs) entry.subs = {};
+          entry.subs[subIdx] = (entry.subs[subIdx] === choiceNum) ? 0 : choiceNum;
+        }
+        const curPicked = subIdx < 0 ? entry.main : entry.subs[subIdx];
+
+        const cardEl = document.getElementById('d3-arch-card-' + qId);
+        if (cardEl) {
+          const prefix = qId + ':' + subIdx + ':';
+          const btns = cardEl.querySelectorAll('[data-arch-pick]');
+          btns.forEach(function (b) {
+            const key = b.getAttribute('data-arch-pick') || '';
+            if (key.indexOf(prefix) === 0) {
+              const num = parseInt(key.slice(prefix.length), 10);
+              const active = num === curPicked;
+              b.classList.toggle('is-picked', active);
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            }
+          });
+          const q = state.lastRecordMap[qId];
+          if (q) {
+            const fbEl = cardEl.querySelector('[data-arch-feedback]');
+            if (fbEl) fbEl.innerHTML = renderAnswerVerdict(q);
+            if (window.D3GEMINI && typeof D3GEMINI.renderAskSlotButton === 'function') {
+              const gEl = cardEl.querySelector('[data-arch-gemini]');
+              if (gEl) {
+                const um = getUnitMeta(q.unitId);
+                const sm = (typeof PAST_EXAM_STEP_MAP !== 'undefined' && q.linkedQid && PAST_EXAM_STEP_MAP[q.linkedQid]) ? PAST_EXAM_STEP_MAP[q.linkedQid] : null;
+                gEl.innerHTML = D3GEMINI.renderAskSlotButton('arch_' + q.id, buildGeminiItem(q, um ? um.name : '', sm), buildWrongChoiceText(q));
+              }
+            }
+          }
+        }
+      }
+
+      function filterByUnit(unitId) {
+        if (!unitId) return;
+        const um = getUnitMeta(unitId);
+        state.axis = 'unit';
+        state.unit = unitId;
+        state.formula = 'all';
+        state.exam = 'all';
+        state.qNum = 0;
+        state.limit = PAGE_SIZE;
+        if (um && state.subject !== 'all' && state.subject !== um.subj) {
+          state.subject = um.subj;
+        }
+        refreshArchiveDom();
+        ensureActiveSubjectsLoaded();
+        scrollToRootTop();
+      }
+
+      function filterByFormula(fid) {
+        if (!fid) return;
+        state.axis = 'formula';
+        state.formula = fid;
+        state.unit = 'all';
+        state.exam = 'all';
+        state.qNum = 0;
+        state.limit = PAGE_SIZE;
+        const fm = getFormulaMeta(fid);
+        if (fm && fm.subj && state.subject !== 'all' && state.subject !== fm.subj) {
+          state.subject = 'all';
+        }
+        refreshArchiveDom();
+        ensureActiveSubjectsLoaded();
+        scrollToRootTop();
+      }
+
+      function openFormula(fid) {
+        if (!fid) return;
+        const hasLabCfg = typeof getFormulaLabConfigs === 'function'
+          && getFormulaLabConfigs().some(function (c) { return c && c.id === fid; });
+        if (hasLabCfg && typeof openFormulaInLab === 'function') {
+          if (typeof ui !== 'undefined' && ui) ui.fmCategory = 'すべて';
+          openFormulaInLab(fid);
+          return;
+        }
+        if (window.D3TREE && typeof D3TREE.startDrillFor === 'function') {
+          D3TREE.startDrillFor(fid);
+          return;
+        }
+        if (typeof ui !== 'undefined' && ui) {
+          ui.tab = 'study';
+          ui.studyMode = 'formulas';
+          ui.fmCategory = 'すべて';
+        }
+        if (typeof render === 'function') render();
+      }
+
+      function resetFilters() {
+        state.unit = 'all';
+        state.formula = 'all';
+        state.exam = 'all';
+        state.qNum = 0;
+        state.search = '';
+        state.imgOnly = false;
+        state.bOnly = false;
+        state.limit = PAGE_SIZE;
+        refreshArchiveDom();
+      }
+
+      return {
+        open: open,
+        close: close,
+        renderView: renderView,
+        setSubject: setSubject,
+        setAxis: setAxis,
+        setUnit: setUnit,
+        setFormula: setFormula,
+        setExam: setExam,
+        setQNum: setQNum,
+        setSearch: setSearch,
+        toggleImgOnly: toggleImgOnly,
+        toggleBOnly: toggleBOnly,
+        showMore: showMore,
+        pickChoice: pickChoice,
+        filterByUnit: filterByUnit,
+        filterByFormula: filterByFormula,
+        openLightbox: openLightbox,
+        closeLightbox: closeLightbox,
+        resetFilters: resetFilters,
+        openFormula: openFormula,
+        retryLoad: retryLoad,
+        _setComposing: _setComposing
       };
     })();
 
