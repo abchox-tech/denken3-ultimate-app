@@ -89,5 +89,89 @@
     "title": "【水力発電】出力 P = 9.8QHη [kW] と 水車",
     "w": 864,
     "h": 1152
+  },
+  "p_dist": {
+    "src": "past_archive/guides/p_dist.webp",
+    "subj": "電力",
+    "title": "【配電】単相3線式・電圧降下・配電方式",
+    "w": 864,
+    "h": 1152
+  },
+  "p_therm": {
+    "src": "past_archive/guides/p_therm.webp",
+    "subj": "電力",
+    "title": "【火力発電】熱効率 η [%] と ランキンサイクル",
+    "w": 864,
+    "h": 1152
+  },
+  "p_nuc": {
+    "src": "past_archive/guides/p_nuc.webp",
+    "subj": "電力",
+    "title": "【原子力・再エネ】軽水炉・太陽光・風力",
+    "w": 864,
+    "h": 1152
+  },
+  "p_cable": {
+    "src": "past_archive/guides/p_cable.webp",
+    "subj": "電力",
+    "title": "【地中送電】CVケーブル・充電電流・損失",
+    "w": 864,
+    "h": 1152
+  },
+  "p_mat": {
+    "src": "past_archive/guides/p_mat.webp",
+    "subj": "電力",
+    "title": "【電気材料】導体・絶縁油・SF₆ガス",
+    "w": 864,
+    "h": 1152
+  },
+  "m_light": {
+    "src": "past_archive/guides/m_light.webp",
+    "subj": "機械",
+    "title": "【照明・電熱・応用】照度・熱量・ヒートポンプ",
+    "w": 864,
+    "h": 1152
+  },
+  "m_sync": {
+    "src": "past_archive/guides/m_sync.webp",
+    "subj": "機械",
+    "title": "【同期機】短絡比 K・V曲線・出力公式",
+    "w": 864,
+    "h": 1152
+  },
+  "m_dc": {
+    "src": "past_archive/guides/m_dc.webp",
+    "subj": "機械",
+    "title": "【直流機】起電力 E [V]・トルク T [N・m]・特性",
+    "w": 864,
+    "h": 1152
+  },
+  "m_tr": {
+    "src": "past_archive/guides/m_tr.webp",
+    "subj": "機械",
+    "title": "【変圧器】変圧比・最大効率・V結線",
+    "w": 864,
+    "h": 1152
+  },
+  "m_pe": {
+    "src": "past_archive/guides/m_pe.webp",
+    "subj": "機械",
+    "title": "【パワエレ】整流・チョッパ・インバータ",
+    "w": 864,
+    "h": 1152
+  },
+  "m_info": {
+    "src": "past_archive/guides/m_info.webp",
+    "subj": "機械",
+    "title": "【情報・論理回路】論理ゲート・ド・モルガン・2進数",
+    "w": 864,
+    "h": 1152
+  },
+  "m_ctrl": {
+    "src": "past_archive/guides/m_ctrl.webp",
+    "subj": "機械",
+    "title": "【自動制御】フィードバック・PID・ボード線図",
+    "w": 864,
+    "h": 1152
   }
 }
