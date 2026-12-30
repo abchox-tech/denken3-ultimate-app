@@ -5770,6 +5770,63 @@
       color: #e2e8f0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+    /* ===== 🔀 D3TRANSFORM: 回路・式変換トレーニング ===== */
+    .d3-tf-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .d3-tf-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .d3-tf-back { border: 1.5px solid var(--border); background: var(--card); color: var(--foreground); border-radius: 10px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .d3-tf-prog { font-size: 12px; font-weight: 800; color: var(--muted-foreground); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .d3-tf-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+    .d3-tf-cat { border: 1.5px solid var(--border); background: var(--card); color: var(--foreground); border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .d3-tf-cat.is-active { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .d3-tf-card { border: 1.5px solid var(--border); background: var(--card); color: var(--foreground); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
+    .d3-tf-badge { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .d3-tf-badge.is-circuit { background: #dbeafe; color: #1d4ed8; }
+    .d3-tf-badge.is-formula { background: #fef3c7; color: #b45309; }
+    .d3-tf-badge.is-sign { background: #dcfce7; color: #15803d; }
+    .d3-tf-q { font-size: 15px; font-weight: 900; line-height: 1.45; }
+    .d3-tf-svg-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 8px; text-align: center; }
+    .d3-tf-svg-box svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
+    .d3-tf-eq-box { background: #eff6ff; border: 1.5px solid #93c5fd; color: #0f172a; border-radius: 12px; padding: 12px; text-align: center; font-size: 18px; font-weight: 900; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .d3-tf-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .d3-tf-slot { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 8px; font-size: 11.5px; font-weight: 800; color: #64748b; background: #f8fafc; min-height: 44px; display: flex; align-items: center; gap: 6px; }
+    .d3-tf-slot.is-filled { border-style: solid; border-color: #2563eb; background: #eff6ff; color: #1e3a8a; }
+    .d3-tf-opts { display: flex; flex-direction: column; gap: 8px; }
+    .d3-tf-opt { width: 100%; min-height: 52px; padding: 11px 13px; border-radius: 13px; border: 2px solid var(--border); background: var(--card); color: var(--foreground); font-size: 14px; font-weight: 800; text-align: left; cursor: pointer; line-height: 1.35; }
+    .d3-tf-opt:active { transform: scale(0.985); }
+    .d3-tf-opt.is-picked { border-color: #2563eb; background: #eff6ff; color: #1e3a8a; opacity: 0.7; }
+    .d3-tf-opt.is-ok { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .d3-tf-opt.is-ng { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+    .d3-tf-sign-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .d3-tf-sign-btn { min-height: 68px; border-radius: 15px; border: 2px solid transparent; font-size: 18px; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .d3-tf-sign-btn.is-plus { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+    .d3-tf-sign-btn.is-minus { background: #fef2f2; border-color: #dc2626; color: #b91c1c; }
+    .d3-tf-sign-btn small { font-size: 11px; font-weight: 700; }
+    .d3-tf-reset { align-self: flex-end; border: 1px solid var(--border); background: transparent; color: var(--muted-foreground); border-radius: 8px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .d3-tf-exp { border-radius: 14px; padding: 12px; background: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a; display: flex; flex-direction: column; gap: 10px; }
+    .d3-tf-exp.is-ok { border-color: #16a34a; background: #f0fdf4; }
+    .d3-tf-exp.is-ng { border-color: #dc2626; background: #fef2f2; }
+    .d3-tf-verdict { font-size: 15px; font-weight: 900; }
+    .d3-tf-compare { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 520px) { .d3-tf-compare { grid-template-columns: 1fr 1fr; } }
+    .d3-tf-cmp-card { border-radius: 10px; padding: 8px; border: 1.5px solid #cbd5e1; background: #fff; text-align: center; }
+    .d3-tf-cmp-card.is-after { border-color: #16a34a; background: #f0fdf4; }
+    .d3-tf-cmp-lbl { font-size: 11px; font-weight: 900; margin-bottom: 4px; color: #334155; }
+    .d3-tf-cmp-card.is-after .d3-tf-cmp-lbl { color: #15803d; }
+    .d3-tf-cmp-card svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+    .d3-tf-rel-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .d3-tf-rel { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 900; }
+    .d3-tf-rel.is-dir { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .d3-tf-rel.is-inv { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+    .d3-tf-tester { border-radius: 10px; border: 1.5px solid #94a3b8; background: #ffffff; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; font-weight: 700; }
+    .d3-tf-next { width: 100%; min-height: 48px; border: 0; border-radius: 13px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-size: 14.5px; font-weight: 900; cursor: pointer; }
+    .d3-tf-done { text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 18px 14px; }
+    .d3-tf-score { font-size: 32px; font-weight: 900; color: #2563eb; }
+    .d3-tf-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+    .d3-tf-stat { border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 8px 6px; }
+    .d3-tf-stat strong { display: block; font-size: 16px; font-weight: 900; }
+    .d3-tf-stat span { font-size: 10.5px; font-weight: 700; color: var(--muted-foreground); }
+    .d3-home-sub-wide { grid-column: 1 / -1; min-height: 52px; border-color: rgba(37, 99, 235, 0.45); background: linear-gradient(135deg, rgba(239, 246, 255, 0.92), rgba(219, 234, 254, 0.72)); color: #1e3a8a; }
+    .d3-home-sub-wide .d3-home-sub-meta { color: #1d4ed8; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -5794,7 +5851,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/31 01:08 JST';
+    const APP_UPDATED_AT = '2026/12/31 08:11 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -45549,6 +45606,7 @@
       else if (ui.tab === 'quiz') { ui.studyMode = 'quiz'; body = renderStudyHub(dueCount); }
       else if (ui.tab === 'propquiz') body = window.D3PROP ? window.D3PROP.renderView() : '';
       else if (ui.tab === 'ladder') body = window.D3LADDER ? window.D3LADDER.renderView() : '';
+      else if (ui.tab === 'transform') body = window.D3TRANSFORM ? window.D3TRANSFORM.renderView() : '';
       else if (ui.tab === 'radio') body = window.CR ? window.CR.renderView() : '';
       else body = renderManage();
 
@@ -48834,6 +48892,10 @@
               <span class="d3-home-sub-title">⚡ 比例・倍数クイズ</span>
               <span class="d3-home-sub-meta">電卓ゼロ 全${propN}問</span>
             </button>
+            <button type="button" class="d3-home-sub-btn d3-home-sub-wide" onclick="if(window.D3TRANSFORM&&D3TRANSFORM.start)D3TRANSFORM.start('mix')">
+              <span class="d3-home-sub-title">🔀 回路・式変換トレーニング</span>
+              <span class="d3-home-sub-meta">回路単純化・公式変形・符号±（10〜15秒）</span>
+            </button>
           </div>
         `;
       }
@@ -50704,6 +50766,514 @@
         retryLoad: retryLoad,
         _setComposing: _setComposing
       };
+    })();
+
+    // =========================================================================
+    // 🔀 window.TRANSFORM_QUIZ_DATA & window.D3TRANSFORM
+    //    回路・式変換トレーニング（回路単純化・公式変形・符号±）
+    //    独立保存キー: denken3_transform_v1（既存セーブキーは一切変更しない）
+    // =========================================================================
+    window.TRANSFORM_QUIZ_DATA = [
+      // ----- 1. 回路変換（単純化）トレーニング（3問） -----
+      {
+        id: 'tf-c1',
+        cat: 'circuit',
+        prompt: '2電源回路で、E₁ だけによる電流を求めたい。正しい変換手順を①→②の順に選べ。',
+        svgBefore: `<svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="220" height="72" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="130" y1="20" x2="130" y2="92" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="20" cy="56" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="20" y="61" font-size="11" font-weight="bold" text-anchor="middle" fill="#1d4ed8">E₁</text>
+          <rect x="58" y="11" width="38" height="18" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+          <text x="77" y="24" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">R₁</text>
+          <rect x="115" y="42" width="30" height="28" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+          <text x="130" y="60" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">R₂</text>
+          <rect x="164" y="11" width="38" height="18" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+          <text x="183" y="24" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">R₃</text>
+          <circle cx="240" cy="56" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="240" y="61" font-size="11" font-weight="bold" text-anchor="middle" fill="#b91c1c">E₂</text>
+        </svg>`,
+        svgAfter: `<svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="220" height="72" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="130" y1="20" x2="130" y2="92" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="5,3"/>
+          <circle cx="20" cy="56" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="20" y="61" font-size="11" font-weight="bold" text-anchor="middle" fill="#1d4ed8">E₁</text>
+          <rect x="52" y="10" width="54" height="20" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="79" y="24" font-size="10" font-weight="bold" text-anchor="middle" fill="#14532d">R₁+(R₂//R₃)</text>
+          <line x1="240" y1="20" x2="240" y2="92" stroke="#dc2626" stroke-width="3.5"/>
+          <text x="234" y="106" font-size="10" font-weight="bold" text-anchor="end" fill="#b91c1c">E₂を短絡（導線化）</text>
+          <text x="130" y="59" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#15803d">R₂//R₃</text>
+        </svg>`,
+        steps: [
+          'E₂（電圧源）を短絡して導線にする',
+          'R₂ と R₃ を並列合成し、R₁ と直列に足す',
+          'E₂（電圧源）を開放して切り離す',
+          'R₁ と R₃ を先に直列で足す'
+        ],
+        answerSeq: [0, 1],
+        explain: '重ね合わせの理では「電圧源は短絡（0V）、電流源は開放（0A）」。E₂ を短絡すると R₂ と R₃ が並列になり、それに R₁ が直列につながった単純回路になります。'
+      },
+      {
+        id: 'tf-c2',
+        cat: 'circuit',
+        prompt: '図の直並列混在回路を1個の合成抵抗にしたい。正しい変換手順を①→②の順に選べ。',
+        svgBefore: `<svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="55" x2="50" y2="55" stroke="#1e293b" stroke-width="2.5"/>
+          <rect x="50" y="44" width="44" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="72" y="59" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">R₁</text>
+          <line x1="94" y1="55" x2="120" y2="55" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="120" y1="24" x2="120" y2="86" stroke="#ea580c" stroke-width="2.5"/>
+          <line x1="120" y1="24" x2="210" y2="24" stroke="#ea580c" stroke-width="2.5"/>
+          <line x1="120" y1="86" x2="210" y2="86" stroke="#ea580c" stroke-width="2.5"/>
+          <line x1="210" y1="24" x2="210" y2="86" stroke="#ea580c" stroke-width="2.5"/>
+          <rect x="145" y="13" width="40" height="22" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="165" y="28" font-size="11" font-weight="bold" text-anchor="middle" fill="#9a3412">R₂</text>
+          <rect x="145" y="75" width="40" height="22" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="165" y="90" font-size="11" font-weight="bold" text-anchor="middle" fill="#9a3412">R₃</text>
+          <line x1="210" y1="55" x2="244" y2="55" stroke="#1e293b" stroke-width="2.5"/>
+        </svg>`,
+        svgAfter: `<svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="55" x2="48" y2="55" stroke="#1e293b" stroke-width="2.5"/>
+          <rect x="48" y="41" width="60" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="78" y="59" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">R₁</text>
+          <line x1="108" y1="55" x2="140" y2="55" stroke="#1e293b" stroke-width="2.5"/>
+          <rect x="140" y="41" width="76" height="28" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+          <text x="178" y="59" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#14532d">R₂₃ = R₂//R₃</text>
+          <line x1="216" y1="55" x2="244" y2="55" stroke="#1e293b" stroke-width="2.5"/>
+          <text x="130" y="96" font-size="11" font-weight="bold" text-anchor="middle" fill="#15803d">合成後：R = R₁ + R₂₃</text>
+        </svg>`,
+        steps: [
+          '並列部分の R₂ と R₃ を和分の積で1個にする',
+          '直列になった R₁ と合成抵抗 R₂₃ を足す',
+          'R₁ と R₂ を先に足し算する',
+          'R₁ と R₃ を並列として計算する'
+        ],
+        answerSeq: [0, 1],
+        explain: '内側の固まり（並列 R₂//R₃）から順に1個に潰していくのが鉄則です。R₂₃ を作れば、あとは R₁ との単純な直列の足し算だけになります。'
+      },
+      {
+        id: 'tf-c3',
+        cat: 'circuit',
+        prompt: '平衡条件 R₁R₄ = R₂R₃ が成り立つブリッジ回路。正しい単純化手順を①→②の順に選べ。',
+        svgBefore: `<svg viewBox="0 0 260 116" xmlns="http://www.w3.org/2000/svg">
+          <line x1="18" y1="58" x2="48" y2="58" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="48,58 130,16 212,58 130,100" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="130" y1="16" x2="130" y2="100" stroke="#dc2626" stroke-width="2.5"/>
+          <circle cx="130" cy="58" r="13" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="130" y="62" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#b91c1c">G</text>
+          <text x="80" y="31" font-size="11" font-weight="bold" fill="#1d4ed8">R₁</text>
+          <text x="172" y="31" font-size="11" font-weight="bold" fill="#1d4ed8">R₂</text>
+          <text x="80" y="92" font-size="11" font-weight="bold" fill="#ea580c">R₃</text>
+          <text x="172" y="92" font-size="11" font-weight="bold" fill="#ea580c">R₄</text>
+          <line x1="212" y1="58" x2="242" y2="58" stroke="#1e293b" stroke-width="2.5"/>
+        </svg>`,
+        svgAfter: `<svg viewBox="0 0 260 116" xmlns="http://www.w3.org/2000/svg">
+          <line x1="18" y1="58" x2="48" y2="58" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="48" y1="26" x2="48" y2="90" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="212" y1="26" x2="212" y2="90" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="48" y1="26" x2="212" y2="26" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="48" y1="90" x2="212" y2="90" stroke="#ea580c" stroke-width="2.5"/>
+          <rect x="92" y="14" width="76" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="130" y="30" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">R₁ + R₂</text>
+          <rect x="92" y="78" width="76" height="24" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+          <text x="130" y="94" font-size="11" font-weight="bold" text-anchor="middle" fill="#9a3412">R₃ + R₄</text>
+          <line x1="212" y1="58" x2="242" y2="58" stroke="#1e293b" stroke-width="2.5"/>
+          <text x="130" y="61" font-size="10" font-weight="bold" text-anchor="middle" fill="#15803d">G切り離し（0A）</text>
+        </svg>`,
+        steps: [
+          '中央の G（検流計）を切り離して開放する',
+          '上ルート(R₁+R₂)と下ルート(R₃+R₄)を並列合成する',
+          '中央の G を短絡して1本につなぐ',
+          '斜め同士の R₁ と R₄ を並列合成する'
+        ],
+        answerSeq: [0, 1],
+        explain: '平衡時は上下の中点の電位が等しく G に電流 0A なので、G を外しても回路は変わりません。上(R₁+R₂)と下(R₃+R₄)の並列回路に一瞬で変わります。'
+      },
+
+      // ----- 2. 公式変形（逆比・移項）トレーニング（3問） -----
+      {
+        id: 'tf-f1',
+        cat: 'formula',
+        prompt: 'コンデンサの基本式を、静電容量 C を求める形に変形すると？',
+        eqText: 'V = Q / C  →  C = ？',
+        choices: ['C = Q / V', 'C = Q × V', 'C = V / Q'],
+        answer: 0,
+        rels: [
+          { type: 'dir', text: 'Q と C は 比例 ↑↑（V一定のとき）' },
+          { type: 'inv', text: 'V と C は 反比例 ↑↓（Q一定のとき）' }
+        ],
+        explain: '両辺に C をかけてから V で割ると C = Q / V になります。「V と C の位置をそのまま入れ替える」と覚えると一瞬です。'
+      },
+      {
+        id: 'tf-f2',
+        cat: 'formula',
+        prompt: '容量比 C₁ : C₂ = 1 : 3 のコンデンサを直列につないだ。電圧比 V₁ : V₂ は？',
+        eqText: '直列（Q 同じ）： C₁ : C₂ = 1 : 3  →  V₁ : V₂ = ？',
+        choices: ['1 : 3', '3 : 1', '1 : 9'],
+        answer: 1,
+        rels: [
+          { type: 'inv', text: '直列コンデンサ：容量 C と電圧 V は 反比例 ↑↓' },
+          { type: 'dir', text: '同じ電荷 Q = C₁V₁ = C₂V₂ [C]' }
+        ],
+        explain: '直列は電荷 Q が共通なので V = Q / C。容量が小さい C₁ ほど電圧 V₁ が大きくなり、逆比の 3 : 1 になります。'
+      },
+      {
+        id: 'tf-f3',
+        cat: 'formula',
+        prompt: '抵抗 R₁ と R₂ が並列接続。全電流 I から R₁ 側の電流 I₁ を求める分流式は？',
+        eqText: '並列（V 同じ）： I₁ = I × （ ？ ）',
+        choices: ['R₁ / (R₁ + R₂)', 'R₂ / (R₁ + R₂)', '(R₁ + R₂) / R₂'],
+        answer: 1,
+        rels: [
+          { type: 'inv', text: '抵抗 R と電流 I は 反比例 ↑↓（抵抗小＝電流大）' },
+          { type: 'dir', text: '分流は分子に「反対側の抵抗 R₂」を置く！' }
+        ],
+        explain: '電流は通りやすい方（抵抗が小さい方）へ多く流れます。R₁ の電流を求めるときは、分子に反対側の R₂ を置くのが逆比の鉄則です。'
+      },
+
+      // ----- 3. 符号（＋／−）判断トレーニング（テスターイメージ）（3問） -----
+      {
+        id: 'tf-s1',
+        cat: 'sign',
+        prompt: 'a点からみた b点の電圧 Vab の符号はどっち？',
+        svg: `<svg viewBox="0 0 260 112" xmlns="http://www.w3.org/2000/svg">
+          <line x1="36" y1="62" x2="112" y2="62" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="112" y1="40" x2="112" y2="84" stroke="#1e293b" stroke-width="3"/>
+          <line x1="132" y1="24" x2="132" y2="100" stroke="#dc2626" stroke-width="4.5"/>
+          <line x1="132" y1="62" x2="224" y2="62" stroke="#1e293b" stroke-width="2.5"/>
+          <text x="122" y="18" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">10 [V]</text>
+          <text x="102" y="34" font-size="13" font-weight="bold" text-anchor="end" fill="#334155">−</text>
+          <text x="142" y="34" font-size="13" font-weight="bold" text-anchor="start" fill="#dc2626">＋</text>
+          <circle cx="52" cy="62" r="6" fill="#0f172a"/>
+          <text x="52" y="45" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">a</text>
+          <text x="52" y="88" font-size="10" font-weight="bold" text-anchor="middle" fill="#334155">黒棒(COM)</text>
+          <circle cx="208" cy="62" r="6" fill="#dc2626"/>
+          <text x="208" y="45" font-size="13" font-weight="bold" text-anchor="middle" fill="#dc2626">b</text>
+          <text x="208" y="88" font-size="10" font-weight="bold" text-anchor="middle" fill="#b91c1c">赤棒(＋)</text>
+        </svg>`,
+        answerSign: '+',
+        testerText: 'a点にテスターの黒棒（COM）、b点に赤棒を当てると、b点の方が電池の「＋」側で 10 [V] 高い → 表示は ＋10 [V]！'
+      },
+      {
+        id: 'tf-s2',
+        cat: 'sign',
+        prompt: 'a点からみた b点の電圧 Vab の符号はどっち？',
+        svg: `<svg viewBox="0 0 260 112" xmlns="http://www.w3.org/2000/svg">
+          <line x1="36" y1="62" x2="112" y2="62" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="112" y1="24" x2="112" y2="100" stroke="#dc2626" stroke-width="4.5"/>
+          <line x1="132" y1="40" x2="132" y2="84" stroke="#1e293b" stroke-width="3"/>
+          <line x1="132" y1="62" x2="224" y2="62" stroke="#1e293b" stroke-width="2.5"/>
+          <text x="122" y="18" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">10 [V]</text>
+          <text x="102" y="34" font-size="13" font-weight="bold" text-anchor="end" fill="#dc2626">＋</text>
+          <text x="142" y="34" font-size="13" font-weight="bold" text-anchor="start" fill="#334155">−</text>
+          <circle cx="52" cy="62" r="6" fill="#0f172a"/>
+          <text x="52" y="45" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">a</text>
+          <text x="52" y="88" font-size="10" font-weight="bold" text-anchor="middle" fill="#334155">黒棒(COM)</text>
+          <circle cx="208" cy="62" r="6" fill="#dc2626"/>
+          <text x="208" y="45" font-size="13" font-weight="bold" text-anchor="middle" fill="#dc2626">b</text>
+          <text x="208" y="88" font-size="10" font-weight="bold" text-anchor="middle" fill="#b91c1c">赤棒(＋)</text>
+        </svg>`,
+        answerSign: '-',
+        testerText: 'a点に黒棒（COM）、b点に赤棒を当てると、b点の方が電池の「−」側で 10 [V] 低い → 表示は −10 [V]！'
+      },
+      {
+        id: 'tf-s3',
+        cat: 'sign',
+        prompt: '抵抗に a → b 向きで電流 I [A] が流れている。a点からみた b点の電圧 Vab の符号は？',
+        svg: `<svg viewBox="0 0 260 112" xmlns="http://www.w3.org/2000/svg">
+          <line x1="36" y1="62" x2="96" y2="62" stroke="#1e293b" stroke-width="2.5"/>
+          <rect x="96" y="47" width="68" height="30" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+          <text x="130" y="66" font-size="11" font-weight="bold" text-anchor="middle" fill="#9a3412">R [Ω]</text>
+          <line x1="164" y1="62" x2="224" y2="62" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="92" y1="28" x2="162" y2="28" stroke="#2563eb" stroke-width="2.5"/>
+          <polygon points="168,28 158,23 158,33" fill="#2563eb"/>
+          <text x="130" y="20" font-size="11" font-weight="bold" text-anchor="middle" fill="#1d4ed8">電流 I [A]（a → b）</text>
+          <circle cx="52" cy="62" r="6" fill="#0f172a"/>
+          <text x="52" y="45" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">a</text>
+          <text x="52" y="88" font-size="10" font-weight="bold" text-anchor="middle" fill="#334155">黒棒(COM)</text>
+          <circle cx="208" cy="62" r="6" fill="#dc2626"/>
+          <text x="208" y="45" font-size="13" font-weight="bold" text-anchor="middle" fill="#dc2626">b</text>
+          <text x="208" y="88" font-size="10" font-weight="bold" text-anchor="middle" fill="#b91c1c">赤棒(＋)</text>
+        </svg>`,
+        answerSign: '-',
+        testerText: '電流は電位の「高い(a) → 低い(b)」へ流れるので、赤棒を当てた b点の方が低い！ よって表示は −（マイナス）！'
+      }
+    ];
+
+    window.D3TRANSFORM = (function () {
+      const KEY = 'denken3_transform_v1';
+      const CAT_META = {
+        mix: { label: 'MIX (5問)', cls: '' },
+        circuit: { label: '回路変換 (3問)', cls: 'is-circuit' },
+        formula: { label: '公式変形 (3問)', cls: 'is-formula' },
+        sign: { label: '符号± (3問)', cls: 'is-sign' }
+      };
+      let mode = 'mix';
+      let deck = [];
+      let idx = 0;
+      let correctCnt = 0;
+      let answered = false;
+      let isOk = false;
+      let pickedChoice = null;
+      let pickedSeq = [];
+      let done = false;
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') return p;
+          }
+        } catch (_) {}
+        return { attempts: 0, correct: 0, streak: 0, bestStreak: 0 };
+      }
+
+      function saveStats(st) {
+        try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {}
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function start(cat) {
+        mode = (cat && CAT_META[cat]) ? cat : 'mix';
+        const all = window.TRANSFORM_QUIZ_DATA || [];
+        if (mode === 'mix') {
+          deck = shuffle(all).slice(0, 5);
+        } else {
+          deck = shuffle(all.filter(q => q.cat === mode));
+        }
+        idx = 0;
+        correctCnt = 0;
+        answered = false;
+        isOk = false;
+        pickedChoice = null;
+        pickedSeq = [];
+        done = false;
+        if (typeof ui !== 'undefined') ui.tab = 'transform';
+        if (typeof render === 'function') render();
+      }
+
+      function recordResult(ok) {
+        const st = loadStats();
+        st.attempts = (st.attempts || 0) + 1;
+        if (ok) {
+          st.correct = (st.correct || 0) + 1;
+          st.streak = (st.streak || 0) + 1;
+          if (st.streak > (st.bestStreak || 0)) st.bestStreak = st.streak;
+        } else {
+          st.streak = 0;
+        }
+        saveStats(st);
+      }
+
+      function pickStep(stepIdx) {
+        const q = deck[idx];
+        if (!q || answered || q.cat !== 'circuit') return;
+        if (pickedSeq.includes(stepIdx)) return;
+        pickedSeq.push(stepIdx);
+        if (pickedSeq.length === q.answerSeq.length) {
+          answered = true;
+          isOk = q.answerSeq.every((v, i) => pickedSeq[i] === v);
+          if (isOk) correctCnt++;
+          recordResult(isOk);
+        }
+        if (typeof render === 'function') render();
+      }
+
+      function resetSteps() {
+        if (answered) return;
+        pickedSeq = [];
+        if (typeof render === 'function') render();
+      }
+
+      function pickChoice(choiceIdx) {
+        const q = deck[idx];
+        if (!q || answered || q.cat !== 'formula') return;
+        pickedChoice = choiceIdx;
+        answered = true;
+        isOk = choiceIdx === q.answer;
+        if (isOk) correctCnt++;
+        recordResult(isOk);
+        if (typeof render === 'function') render();
+      }
+
+      function pickSign(signVal) {
+        const q = deck[idx];
+        if (!q || answered || q.cat !== 'sign') return;
+        pickedChoice = signVal;
+        answered = true;
+        isOk = signVal === q.answerSign;
+        if (isOk) correctCnt++;
+        recordResult(isOk);
+        if (typeof render === 'function') render();
+      }
+
+      function next() {
+        if (idx + 1 >= deck.length) {
+          done = true;
+        } else {
+          idx++;
+          answered = false;
+          isOk = false;
+          pickedChoice = null;
+          pickedSeq = [];
+        }
+        if (typeof render === 'function') render();
+      }
+
+      function goHome() {
+        if (typeof ui !== 'undefined') ui.tab = 'dashboard';
+        if (typeof render === 'function') render();
+      }
+
+      function renderCatBar() {
+        return `<div class="d3-tf-cats">${Object.keys(CAT_META).map(k =>
+          `<button type="button" class="d3-tf-cat ${mode === k ? 'is-active' : ''}" onclick="D3TRANSFORM.start('${k}')">${CAT_META[k].label}</button>`
+        ).join('')}</div>`;
+      }
+
+      function renderView() {
+        if (!deck.length) start(mode);
+        const st = loadStats();
+        const header = `
+          <div class="d3-tf-top">
+            <button type="button" class="d3-tf-back" onclick="D3TRANSFORM.goHome()">← ホームへ</button>
+            <div style="font-size:14px;font-weight:900;">🔀 回路・式変換トレーニング</div>
+            <span class="d3-tf-prog">${done ? '完了' : `${idx + 1} / ${deck.length}`}</span>
+          </div>
+          ${renderCatBar()}
+        `;
+
+        if (done) {
+          const acc = deck.length ? Math.round((correctCnt / deck.length) * 100) : 0;
+          return `
+            <div class="d3-tf-wrap">
+              ${header}
+              <div class="d3-tf-card d3-tf-done">
+                <div style="font-size:14px;font-weight:800;">🎉 セッション完了！</div>
+                <div class="d3-tf-score">${correctCnt} / ${deck.length} 問正解</div>
+                <div style="font-size:13px;font-weight:700;color:var(--muted-foreground);">正答率 ${acc}%</div>
+                <div class="d3-tf-stat-row">
+                  <div class="d3-tf-stat"><strong>${st.streak || 0}</strong><span>連続正解</span></div>
+                  <div class="d3-tf-stat"><strong>${st.bestStreak || 0}</strong><span>最高連続</span></div>
+                  <div class="d3-tf-stat"><strong>${st.correct || 0}/${st.attempts || 0}</strong><span>累計正解</span></div>
+                </div>
+                <button type="button" class="d3-tf-next" onclick="D3TRANSFORM.start('${mode}')">🔁 もう一度挑戦</button>
+                <button type="button" class="d3-tf-back" style="width:100%;padding:10px;" onclick="D3TRANSFORM.goHome()">← ホームへ戻る</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const q = deck[idx];
+        const catBadge = q.cat === 'circuit'
+          ? '<span class="d3-tf-badge is-circuit">回路変換（単純化）</span>'
+          : (q.cat === 'formula'
+            ? '<span class="d3-tf-badge is-formula">公式変形（逆比・移項）</span>'
+            : '<span class="d3-tf-badge is-sign">符号（＋／−）判断</span>');
+
+        let bodyHtml = '';
+        if (q.cat === 'circuit') {
+          const slotHtml = q.answerSeq.map((_, i) => {
+            const picked = pickedSeq[i];
+            const txt = picked != null ? q.steps[picked] : `手順 ${i + 1} を選択…`;
+            return `<div class="d3-tf-slot ${picked != null ? 'is-filled' : ''}"><strong>${i === 0 ? '①' : '②'}</strong><span>${txt}</span></div>`;
+          }).join('');
+          const optsHtml = q.steps.map((s, i) => {
+            const pPos = pickedSeq.indexOf(i);
+            let cls = '';
+            if (answered) {
+              if (q.answerSeq.includes(i)) cls = 'is-ok';
+              else if (pPos >= 0) cls = 'is-ng';
+            } else if (pPos >= 0) {
+              cls = 'is-picked';
+            }
+            const tag = pPos >= 0 ? (pPos === 0 ? '① ' : '② ') : '';
+            return `<button type="button" class="d3-tf-opt ${cls}" ${answered ? 'disabled' : ''} onclick="D3TRANSFORM.pickStep(${i})">${tag}${s}</button>`;
+          }).join('');
+          bodyHtml = `
+            <div class="d3-tf-svg-box">${q.svgBefore}</div>
+            <div class="d3-tf-slots">${slotHtml}</div>
+            ${!answered && pickedSeq.length ? `<button type="button" class="d3-tf-reset" onclick="D3TRANSFORM.resetSteps()">↺ 選び直す</button>` : ''}
+            <div class="d3-tf-opts">${optsHtml}</div>
+          `;
+        } else if (q.cat === 'formula') {
+          const optsHtml = q.choices.map((c, i) => {
+            let cls = '';
+            if (answered) {
+              if (i === q.answer) cls = 'is-ok';
+              else if (i === pickedChoice) cls = 'is-ng';
+            }
+            return `<button type="button" class="d3-tf-opt ${cls}" ${answered ? 'disabled' : ''} onclick="D3TRANSFORM.pickChoice(${i})">${c}</button>`;
+          }).join('');
+          bodyHtml = `
+            <div class="d3-tf-eq-box">${q.eqText}</div>
+            <div class="d3-tf-opts">${optsHtml}</div>
+          `;
+        } else {
+          bodyHtml = `
+            <div class="d3-tf-svg-box">${q.svg}</div>
+            <div class="d3-tf-sign-row">
+              <button type="button" class="d3-tf-sign-btn is-plus ${answered && q.answerSign === '+' ? 'is-ok' : (answered && pickedChoice === '+' && !isOk ? 'is-ng' : '')}" ${answered ? 'disabled' : ''} onclick="D3TRANSFORM.pickSign('+')">
+                <span>＋</span><small>プラス（bが高い）</small>
+              </button>
+              <button type="button" class="d3-tf-sign-btn is-minus ${answered && q.answerSign === '-' ? 'is-ok' : (answered && pickedChoice === '-' && !isOk ? 'is-ng' : '')}" ${answered ? 'disabled' : ''} onclick="D3TRANSFORM.pickSign('-')">
+                <span>−</span><small>マイナス（bが低い）</small>
+              </button>
+            </div>
+          `;
+        }
+
+        let expHtml = '';
+        if (answered) {
+          let extra = '';
+          if (q.cat === 'circuit') {
+            extra = `
+              <div class="d3-tf-compare">
+                <div class="d3-tf-cmp-card"><div class="d3-tf-cmp-lbl">元の回路</div>${q.svgBefore}</div>
+                <div class="d3-tf-cmp-card is-after"><div class="d3-tf-cmp-lbl">変換後の単純回路</div>${q.svgAfter}</div>
+              </div>
+              <div style="font-size:12px;font-weight:800;color:#15803d;">正解手順：① ${q.steps[q.answerSeq[0]]} → ② ${q.steps[q.answerSeq[1]]}</div>
+            `;
+          } else if (q.cat === 'formula') {
+            extra = `<div class="d3-tf-rel-tags">${(q.rels || []).map(r =>
+              `<span class="d3-tf-rel ${r.type === 'dir' ? 'is-dir' : 'is-inv'}">${r.text}</span>`
+            ).join('')}</div>`;
+          } else {
+            extra = `<div class="d3-tf-tester">🧪 テスター基準：${q.testerText}</div>`;
+          }
+          expHtml = `
+            <div class="d3-tf-exp ${isOk ? 'is-ok' : 'is-ng'}">
+              <div class="d3-tf-verdict">${isOk ? '⭕ 正解！' : '❌ 不正解…'}</div>
+              ${extra}
+              ${q.explain ? `<div style="font-size:12.5px;line-height:1.5;font-weight:700;">${q.explain}</div>` : ''}
+            </div>
+            <button type="button" class="d3-tf-next" onclick="D3TRANSFORM.next()">${idx + 1 >= deck.length ? '結果を見る →' : '次の問題へ →'}</button>
+          `;
+        }
+
+        return `
+          <div class="d3-tf-wrap">
+            ${header}
+            <div class="d3-tf-card">
+              ${catBadge}
+              <div class="d3-tf-q">${q.prompt}</div>
+              ${bodyHtml}
+              ${expHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      return { start, renderView, pickStep, resetSteps, pickChoice, pickSign, next, goHome, getStats: loadStats };
     })();
 
     // Clean up any leftover global text zoom preference from earlier build
