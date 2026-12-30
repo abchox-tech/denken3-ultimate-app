@@ -173,5 +173,47 @@
     "title": "【自動制御】フィードバック・PID・ボード線図",
     "w": 864,
     "h": 1152
+  },
+  "m_chem": {
+    "src": "past_archive/guides/m_chem.webp",
+    "subj": "機械",
+    "title": "【電気化学・電池】ファラデーの法則 と 二次電池",
+    "w": 864,
+    "h": 1152
+  },
+  "l_law": {
+    "src": "past_archive/guides/l_law.webp",
+    "subj": "法規",
+    "title": "【法規】電気工作物の分類・保安規程・電圧基準",
+    "w": 864,
+    "h": 1152
+  },
+  "l_prot": {
+    "src": "past_archive/guides/l_prot.webp",
+    "subj": "法規",
+    "title": "【高圧受電】PAS・LBS・CB・標準電圧の許容値",
+    "w": 864,
+    "h": 1152
+  },
+  "l_wire": {
+    "src": "past_archive/guides/l_wire.webp",
+    "subj": "法規",
+    "title": "【架空電線路】高さ・風圧荷重・支線の計算",
+    "w": 864,
+    "h": 1152
+  },
+  "l_calc": {
+    "src": "past_archive/guides/l_calc.webp",
+    "subj": "法規",
+    "title": "【施設管理計算】需要率・不等率・負荷率・力率改善",
+    "w": 864,
+    "h": 1152
+  },
+  "l_ins": {
+    "src": "past_archive/guides/l_ins.webp",
+    "subj": "法規",
+    "title": "【絶縁管理】絶縁抵抗 [MΩ] と 絶縁耐力試験 [V]",
+    "w": 864,
+    "h": 1152
   }
 }
