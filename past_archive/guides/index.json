@@ -1,0 +1,72 @@
+{
+  "t_elec": {
+    "src": "past_archive/guides/t_elec.webp",
+    "subj": "理論",
+    "title": "【静電気】クーロン力・電界・コンデンサ",
+    "w": 864,
+    "h": 1152
+  },
+  "t_ac": {
+    "src": "past_archive/guides/t_ac.webp",
+    "subj": "理論",
+    "title": "【単相交流】RLC回路・共振・力率 cosθ",
+    "w": 864,
+    "h": 1152
+  },
+  "t_semi": {
+    "src": "past_archive/guides/t_semi.webp",
+    "subj": "理論",
+    "title": "【電子】半導体・トランジスタ・オペアンプ",
+    "w": 864,
+    "h": 1152
+  },
+  "t_dc": {
+    "src": "past_archive/guides/t_dc.webp",
+    "subj": "理論",
+    "title": "【直流回路】合成抵抗・ブリッジ・テブナン",
+    "w": 864,
+    "h": 1152
+  },
+  "t_mag": {
+    "src": "past_archive/guides/t_mag.webp",
+    "subj": "理論",
+    "title": "【電磁気】磁界・電磁力・電磁誘導",
+    "w": 864,
+    "h": 1152
+  },
+  "t_meas": {
+    "src": "past_archive/guides/t_meas.webp",
+    "subj": "理論",
+    "title": "【電気計測】分流器・倍率器 と 計器のしくみ",
+    "w": 864,
+    "h": 1152
+  },
+  "t_3ph": {
+    "src": "past_archive/guides/t_3ph.webp",
+    "subj": "理論",
+    "title": "【三相交流】Y結線 と Δ結線 √3 の使い分け",
+    "w": 864,
+    "h": 1152
+  },
+  "p_line": {
+    "src": "past_archive/guides/p_line.webp",
+    "subj": "電力",
+    "title": "【送電】三相3線式の 電圧降下 と 電力損失",
+    "w": 864,
+    "h": 1152
+  },
+  "m_ind": {
+    "src": "past_archive/guides/m_ind.webp",
+    "subj": "機械",
+    "title": "【誘導機】同期速度 Ns・滑り s・回転速度 N",
+    "w": 864,
+    "h": 1152
+  },
+  "l_gnd": {
+    "src": "past_archive/guides/l_gnd.webp",
+    "subj": "法規",
+    "title": "【接地工事】A・B・C・D種 接地抵抗値 まとめ",
+    "w": 864,
+    "h": 1152
+  }
+}

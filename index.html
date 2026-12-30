@@ -5469,7 +5469,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/30 08:13 JST';
+    const APP_UPDATED_AT = '2026/12/30 15:13 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -48656,6 +48656,7 @@
         isRemoteFallback: false,
         isBuiltinFallback: false,
         manifest: null,
+        guides: null,
         subjData: {},
         subjPromises: {},
         subject: 'all',     // 'all' | '理論' | '電力' | '機械' | '法規'
@@ -48993,6 +48994,12 @@
           state.isBuiltinFallback = false;
           state.errorMsg = '';
           const targets = state.subject === 'all' ? SUBJ_ORDER.slice() : [state.subject];
+          fetchJsonCached(usedBase + 'guides/index.json').then(function (g) {
+            if (g && typeof g === 'object') {
+              state.guides = g;
+              refreshArchiveDom();
+            }
+          }).catch(function () {});
           await Promise.all(targets.map(loadSubjectFile));
         } else {
           const built = buildBuiltinArchive();
@@ -49467,6 +49474,9 @@
               '<summary>👁️ 解答・解説を開く</summary>' +
               '<div class="d3-arch-ans-body">' +
                 '<div data-arch-feedback="' + escAttr(q.id) + '">' + renderAnswerVerdict(q) + '</div>' +
+                (state.guides && q.unitId && state.guides[q.unitId]
+                  ? '<button type="button" onclick="D3ARCHIVE.openGuide(\'' + escAttr(q.unitId) + '\')" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:8px 0 6px;padding:9px 12px;border-radius:10px;border:1.5px solid #2563eb;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#1d4ed8;font-size:13px;font-weight:700;cursor:pointer;">🎨 この単元の直感図解を見る（単位つき）</button>'
+                  : '') +
                 formulaDetailHtml +
                 '<div class="d3-arch-exp-box">' + expBlocks.join('') + '</div>' +
                 fieldHtml +
@@ -49796,6 +49806,14 @@
         document.removeEventListener('keydown', onEscKey);
       }
 
+      function openGuide(unitId) {
+        if (!state.guides || !unitId || !state.guides[unitId]) return;
+        const g = state.guides[unitId];
+        const base = state.activeBase || (isHttpPage() ? './past_archive/' : REMOTE_BASE);
+        const rel = String(g.src || '').replace(/^past_archive\//, '');
+        openLightbox(base + rel, g.title || '直感図解ガイド');
+      }
+
       function scrollToRootTop() {
         const el = document.getElementById('d3-arch-root');
         if (el && typeof el.scrollIntoView === 'function') {
@@ -50062,6 +50080,7 @@
         filterByFormula: filterByFormula,
         openLightbox: openLightbox,
         closeLightbox: closeLightbox,
+        openGuide: openGuide,
         resetFilters: resetFilters,
         openFormula: openFormula,
         retryLoad: retryLoad,
