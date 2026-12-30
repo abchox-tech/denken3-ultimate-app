@@ -5783,6 +5783,8 @@
     .d3-tf-badge.is-circuit { background: #dbeafe; color: #1d4ed8; }
     .d3-tf-badge.is-formula { background: #fef3c7; color: #b45309; }
     .d3-tf-badge.is-sign { background: #dcfce7; color: #15803d; }
+    .d3-tf-badge.is-unit { background: #f3e8ff; color: #7e22ce; }
+    .d3-tf-badge.is-math { background: #cffafe; color: #0e7490; }
     .d3-tf-q { font-size: 15px; font-weight: 900; line-height: 1.45; }
     .d3-tf-svg-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 8px; text-align: center; }
     .d3-tf-svg-box svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
@@ -5851,7 +5853,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/31 08:11 JST';
+    const APP_UPDATED_AT = '2026/12/31 08:39 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -48894,7 +48896,7 @@
             </button>
             <button type="button" class="d3-home-sub-btn d3-home-sub-wide" onclick="if(window.D3TRANSFORM&&D3TRANSFORM.start)D3TRANSFORM.start('mix')">
               <span class="d3-home-sub-title">🔀 回路・式変換トレーニング</span>
-              <span class="d3-home-sub-meta">回路単純化・公式変形・符号±（10〜15秒）</span>
+              <span class="d3-home-sub-meta">回路・式変形・単位換算・数学・符号±（全${(window.TRANSFORM_QUIZ_DATA||[]).length}問）</span>
             </button>
           </div>
         `;
@@ -50930,6 +50932,127 @@
         ],
         explain: '電流は通りやすい方（抵抗が小さい方）へ多く流れます。R₁ の電流を求めるときは、分子に反対側の R₂ を置くのが逆比の鉄則です。'
       },
+      {
+        id: 'tf-f4',
+        cat: 'formula',
+        prompt: '電力の公式を、抵抗 R [Ω] を求める形に変形すると？',
+        eqText: 'P = V² / R  →  R = ？',
+        choices: ['R = V² / P', 'R = P / V²', 'R = P × V²'],
+        answer: 0,
+        rels: [
+          { type: 'inv', text: 'R と P は 反比例 ↑↓（V一定のとき）' },
+          { type: 'dir', text: 'V² と P は 比例 ↑↑（2倍で 4倍！）' }
+        ],
+        explain: 'V = Q/C → C = Q/V とまったく同じ形です。分母の R と左辺の P をそのまま入れ替えるだけで R = V² / P になります。'
+      },
+      {
+        id: 'tf-f5',
+        cat: 'formula',
+        prompt: '同期速度の公式を、極数 p を求める形に変形すると？',
+        eqText: 'Ns = 120f / p  →  p = ？',
+        choices: ['p = 120f / Ns', 'p = Ns / 120f', 'p = 120f × Ns'],
+        answer: 0,
+        rels: [
+          { type: 'inv', text: '極数 p と同期速度 Ns は 反比例 ↑↓' },
+          { type: 'dir', text: '周波数 f と同期速度 Ns は 比例 ↑↑' }
+        ],
+        explain: '左辺の Ns と分母の p を入れ替えて p = 120f / Ns。極数が増えるほど回転磁界は遅くなります（2極=3000、4極=1500 min⁻¹ @50Hz）。'
+      },
+      {
+        id: 'tf-f6',
+        cat: 'formula',
+        prompt: '誘導機の回転速度の式を、滑り s を求める形に変形すると？',
+        eqText: 'N = (1 − s) Ns  →  s = ？',
+        choices: ['s = (Ns − N) / Ns', 's = (N − Ns) / Ns', 's = Ns / (Ns − N)'],
+        answer: 0,
+        rels: [
+          { type: 'inv', text: '滑り s が小さいほど N は Ns に近づく ↑↓' },
+          { type: 'dir', text: 's は必ず「Ns からの遅れ割合」で正の値！' }
+        ],
+        explain: '両辺を Ns で割って 1 − s = N/Ns → s = 1 − N/Ns = (Ns − N)/Ns。N は Ns より少し遅いので、分子は必ず (Ns − N) です。'
+      },
+
+      // ----- 4. 単位換算トレーニング（3問） -----
+      {
+        id: 'tf-u1',
+        cat: 'unit',
+        prompt: '電力量 1 [kW・h] を熱量 [kJ] に換算すると？',
+        eqText: '1 [kW・h] = ？ [kJ]',
+        choices: ['3,600 [kJ]', '60 [kJ]', '360 [kJ]'],
+        answer: 0,
+        rels: [
+          { type: 'dir', text: '1 [W] = 1 [J/s]（1秒あたりの仕事）' },
+          { type: 'dir', text: '1 [h] = 60 × 60 = 3,600 [s]' }
+        ],
+        explain: '1 [kW] × 1 [h] = 1 [kJ/s] × 3,600 [s] = 3,600 [kJ]。火力発電や電熱計算で毎回使う最重要の換算です。'
+      },
+      {
+        id: 'tf-u2',
+        cat: 'unit',
+        prompt: '静電容量 50 [μF] を基本単位 [F] の指数表記に直すと？',
+        eqText: '50 [μF] = ？ [F]',
+        choices: ['50 × 10⁻³ [F]', '50 × 10⁻⁶ [F]', '50 × 10⁻⁹ [F]'],
+        answer: 1,
+        rels: [
+          { type: 'dir', text: 'm (ミリ) = 10⁻³ ／ μ (マイクロ) = 10⁻⁶' },
+          { type: 'dir', text: 'n (ナノ) = 10⁻⁹ ／ p (ピコ) = 10⁻¹²' }
+        ],
+        explain: 'μ（マイクロ）は 10⁻⁶ です。コンデンサは μF（10⁻⁶）、インダクタンスは mH（10⁻³）で出題されることが多いので即答できるようにしましょう。'
+      },
+      {
+        id: 'tf-u3',
+        cat: 'unit',
+        prompt: '電池容量 1 [A・h] を電気量 [C]（クーロン）に換算すると？',
+        eqText: '1 [A・h] = ？ [C]',
+        choices: ['3,600 [C]', '1,000 [C]', '96,500 [C]'],
+        answer: 0,
+        rels: [
+          { type: 'dir', text: 'Q = I × t [C]（[A] × [s] = [C]）' },
+          { type: 'dir', text: '1 [h] = 3,600 [s] → 1 [A] × 3,600 [s]' }
+        ],
+        explain: '電気量 [C] は [A] × [s]。時間 [h] を秒 [s] に直すため 3,600 を掛けます。（ちなみに 96,500 [C/mol] はファラデー定数です）'
+      },
+
+      // ----- 5. 電験で使う数学トレーニング（3問） -----
+      {
+        id: 'tf-m1',
+        cat: 'math',
+        prompt: '力率 cosθ = 0.8 のとき、無効電力に使う sinθ の値は？',
+        eqText: 'cosθ = 0.8  →  sinθ = ？',
+        choices: ['0.2', '0.6', '0.5'],
+        answer: 1,
+        rels: [
+          { type: 'dir', text: '鉄板の直角三角形：3 : 4 : 5（0.6 : 0.8 : 1）' },
+          { type: 'dir', text: 'sin²θ + cos²θ = 1' }
+        ],
+        explain: 'cosθ = 0.8 なら sinθ = 0.6、cosθ = 0.6 なら sinθ = 0.8！「3 : 4 : 5」を覚えておけばルート計算なしで0.5秒で出ます。'
+      },
+      {
+        id: 'tf-m2',
+        cat: 'math',
+        prompt: '交流計算の虚数単位 j について、j² の値は？',
+        eqText: 'j × j = j² = ？',
+        choices: ['1', '−1', 'j'],
+        answer: 1,
+        rels: [
+          { type: 'dir', text: '1 / j = −j（分母の有理化で超頻出！）' },
+          { type: 'inv', text: 'コイル = +jωL（進み+90°） / コンデンサ = −j/(ωC)' }
+        ],
+        explain: 'j² = −1 です。これを使うと「1/j = j/j² = −j」と一発で変形でき、容量性リアクタンス Xc = 1/(jωC) = −j/(ωC) がすぐ作れます。'
+      },
+      {
+        id: 'tf-m3',
+        cat: 'math',
+        prompt: 'ボード線図や増幅器で、電圧利得 10倍 は何 [dB]（デシベル）？',
+        eqText: '20 log₁₀(10) = ？ [dB]',
+        choices: ['10 [dB]', '20 [dB]', '40 [dB]'],
+        answer: 1,
+        rels: [
+          { type: 'dir', text: '10倍 = 20 [dB] ／ 100倍 = 40 [dB] ／ 1000倍 = 60 [dB]' },
+          { type: 'inv', text: '1/10倍 = −20 [dB]（2倍 ≈ +6 [dB]）' }
+        ],
+        explain: '電圧・ゲインは 20 log₁₀(倍率) [dB]。log₁₀(10) = 1 なので 20×1 = 20 [dB]。桁が1つ増えるごとに +20 [dB] と覚えましょう！'
+      },
 
       // ----- 3. 符号（＋／−）判断トレーニング（テスターイメージ）（3問） -----
       {
@@ -51005,7 +51128,9 @@
       const CAT_META = {
         mix: { label: 'MIX (5問)', cls: '' },
         circuit: { label: '回路変換 (3問)', cls: 'is-circuit' },
-        formula: { label: '公式変形 (3問)', cls: 'is-formula' },
+        formula: { label: '公式変形 (6問)', cls: 'is-formula' },
+        unit: { label: '単位換算 (3問)', cls: 'is-unit' },
+        math: { label: '使う数学 (3問)', cls: 'is-math' },
         sign: { label: '符号± (3問)', cls: 'is-sign' }
       };
       let mode = 'mix';
@@ -51096,7 +51221,7 @@
 
       function pickChoice(choiceIdx) {
         const q = deck[idx];
-        if (!q || answered || q.cat !== 'formula') return;
+        if (!q || answered || (q.cat !== 'formula' && q.cat !== 'unit' && q.cat !== 'math')) return;
         pickedChoice = choiceIdx;
         answered = true;
         isOk = choiceIdx === q.answer;
@@ -51178,7 +51303,11 @@
           ? '<span class="d3-tf-badge is-circuit">回路変換（単純化）</span>'
           : (q.cat === 'formula'
             ? '<span class="d3-tf-badge is-formula">公式変形（逆比・移項）</span>'
-            : '<span class="d3-tf-badge is-sign">符号（＋／−）判断</span>');
+            : (q.cat === 'unit'
+              ? '<span class="d3-tf-badge is-unit">単位換算</span>'
+              : (q.cat === 'math'
+                ? '<span class="d3-tf-badge is-math">使う数学</span>'
+                : '<span class="d3-tf-badge is-sign">符号（＋／−）判断</span>')));
 
         let bodyHtml = '';
         if (q.cat === 'circuit') {
@@ -51205,7 +51334,7 @@
             ${!answered && pickedSeq.length ? `<button type="button" class="d3-tf-reset" onclick="D3TRANSFORM.resetSteps()">↺ 選び直す</button>` : ''}
             <div class="d3-tf-opts">${optsHtml}</div>
           `;
-        } else if (q.cat === 'formula') {
+        } else if (q.cat === 'formula' || q.cat === 'unit' || q.cat === 'math') {
           const optsHtml = q.choices.map((c, i) => {
             let cls = '';
             if (answered) {
@@ -51243,7 +51372,7 @@
               </div>
               <div style="font-size:12px;font-weight:800;color:#15803d;">正解手順：① ${q.steps[q.answerSeq[0]]} → ② ${q.steps[q.answerSeq[1]]}</div>
             `;
-          } else if (q.cat === 'formula') {
+          } else if (q.cat === 'formula' || q.cat === 'unit' || q.cat === 'math') {
             extra = `<div class="d3-tf-rel-tags">${(q.rels || []).map(r =>
               `<span class="d3-tf-rel ${r.type === 'dir' ? 'is-dir' : 'is-inv'}">${r.text}</span>`
             ).join('')}</div>`;
