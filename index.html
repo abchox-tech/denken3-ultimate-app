@@ -5584,6 +5584,192 @@
       line-height: 1.3;
       color: #0f172a;
     }
+    .d3-book-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 12px 4px;
+      background: #eff6ff;
+    }
+    .d3-book-mode-grp {
+      display: inline-flex;
+      background: #dbeafe;
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .d3-book-mode-btn {
+      border: 0;
+      background: transparent;
+      color: #1e3a8a;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .d3-book-mode-btn.is-active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .d3-book-read-btn {
+      border: 1px solid #2563eb;
+      background: #ffffff;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .d3-book-ch {
+      margin-bottom: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .d3-book-ch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .d3-book-ch-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .d3-book-toc-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 0;
+      border-bottom: 1px solid #f1f5f9;
+      background: #ffffff;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+    }
+    .d3-book-toc-row:last-child {
+      border-bottom: 0;
+    }
+    .d3-book-toc-row:active {
+      background: #eff6ff;
+    }
+    .d3-book-pg-num {
+      flex: 0 0 auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+    .d3-book-toc-title {
+      flex: 1 1 auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .d3-book-toc-arrow {
+      flex: 0 0 auto;
+      font-size: 14px;
+      color: #94a3b8;
+      font-weight: 800;
+    }
+    .d3-book-thumb-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .d3-book-thumb-pg {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .d3-book-stage {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      padding: 8px;
+      touch-action: pan-y pinch-zoom;
+      -webkit-overflow-scrolling: touch;
+    }
+    .d3-book-page-img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+    @keyframes d3PageNext {
+      from { opacity: 0.2; transform: translateX(26px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes d3PagePrev {
+      from { opacity: 0.2; transform: translateX(-26px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .d3-book-anim-next { animation: d3PageNext 0.22s ease-out; }
+    .d3-book-anim-prev { animation: d3PagePrev 0.22s ease-out; }
+    .d3-book-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: #1e293b;
+      color: #f8fafc;
+      border-top: 1px solid #334155;
+    }
+    .d3-book-nav-btn {
+      flex: 0 0 auto;
+      border: 1px solid #475569;
+      background: #334155;
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .d3-book-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .d3-book-nav-info {
+      flex: 1 1 auto;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
@@ -5608,7 +5794,7 @@
     //  12. window.D3CALC               : 本番準拠ルート付き電卓ウィジェット
     // =========================================================================
     const STORAGE_KEY = 'kakustudy_denken3_v1';
-    const APP_UPDATED_AT = '2026/12/30 20:10 JST';
+    const APP_UPDATED_AT = '2026/12/30 21:29 JST';
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
@@ -49844,7 +50030,7 @@
             '<div class="d3-arch-panel">' +
               '<div class="d3-arch-status" id="d3-arch-status">' + renderStatusInner() + '</div>' +
               (state.guides && Object.keys(state.guides).length
-                ? '<button type="button" class="d3-arch-gal-btn" onclick="D3ARCHIVE.openGallery()">🎨 直感図解ギャラリー（' + Object.keys(state.guides).length + '/31枚を一覧で見る）</button>'
+                ? '<button type="button" class="d3-arch-gal-btn" onclick="D3ARCHIVE.openGallery()">📖 直感図解テキスト（目次・' + Object.keys(state.guides).length + '/31ページ）</button>'
                 : '') +
               offlineBanner +
               '<div class="d3-arch-subj-bar" role="tablist" aria-label="科目フィルタ">' + subjTabs + '</div>' +
@@ -49948,15 +50134,48 @@
         document.removeEventListener('keydown', onEscKey);
       }
 
-      function openGuide(unitId) {
-        if (!state.guides || !unitId || !state.guides[unitId]) return;
-        const g = state.guides[unitId];
-        const base = state.activeBase || (isHttpPage() ? './past_archive/' : REMOTE_BASE);
-        const rel = String(g.src || '').replace(/^past_archive\//, '');
-        openLightbox(base + rel, g.title || '直感図解ガイド');
+      let gallerySubj = 'all';
+      let galleryMode = 'toc'; // 'toc' | 'grid' | 'reader'
+      let readerIdx = 0;
+      let readerAnim = '';
+      let touchStartX = null;
+      let touchStartY = null;
+
+      function getOrderedGuides() {
+        const gMap = state.guides || {};
+        const subjOrder = ['理論', '電力', '機械', '法規'];
+        const list = [];
+        subjOrder.forEach(function (s) {
+          Object.keys(gMap).forEach(function (uid) {
+            const m = gMap[uid];
+            if (m && m.subj === s) {
+              list.push({ uid: uid, meta: m });
+            }
+          });
+        });
+        Object.keys(gMap).forEach(function (uid) {
+          if (!list.some(function (x) { return x.uid === uid; })) {
+            list.push({ uid: uid, meta: gMap[uid] || {} });
+          }
+        });
+        return list.map(function (item, idx) {
+          item.pageNum = idx + 1;
+          return item;
+        });
       }
 
-      let gallerySubj = 'all';
+      function onBookKey(ev) {
+        const el = document.getElementById('d3-arch-gallery');
+        if (!el || !el.classList.contains('is-open')) return;
+        if (ev.key === 'Escape') {
+          if (galleryMode === 'reader') backToToc();
+          else closeGallery();
+        } else if (galleryMode === 'reader') {
+          if (ev.key === 'ArrowRight') turnGuidePage(1);
+          else if (ev.key === 'ArrowLeft') turnGuidePage(-1);
+        }
+      }
+
       function ensureGalleryDom() {
         let el = document.getElementById('d3-arch-gallery');
         if (!el) {
@@ -49965,7 +50184,7 @@
           el.className = 'd3-arch-gal-overlay';
           el.setAttribute('role', 'dialog');
           el.setAttribute('aria-modal', 'true');
-          el.setAttribute('aria-label', '直感図解ギャラリー');
+          el.setAttribute('aria-label', '直感図解テキスト');
           el.addEventListener('click', function (ev) {
             if (ev.target === el) closeGallery();
           });
@@ -49974,14 +50193,74 @@
         return el;
       }
 
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
       function renderGalleryInner() {
         const el = ensureGalleryDom();
-        const gMap = state.guides || {};
-        const entries = Object.keys(gMap).map(function (uid) {
-          return { uid: uid, meta: gMap[uid] };
-        });
-        const counts = { all: entries.length, '理論': 0, '電力': 0, '機械': 0, '法規': 0 };
-        entries.forEach(function (e) {
+        const allPages = getOrderedGuides();
+        const total = allPages.length;
+        const base = state.activeBase || (isHttpPage() ? './past_archive/' : REMOTE_BASE);
+
+        if (galleryMode === 'reader' && total > 0) {
+          if (readerIdx < 0) readerIdx = 0;
+          if (readerIdx >= total) readerIdx = total - 1;
+          const cur = allPages[readerIdx];
+          const rel = String((cur.meta && cur.meta.src) || '').replace(/^past_archive\//, '');
+          const title = (cur.meta && cur.meta.title) || cur.uid;
+          const subj = (cur.meta && cur.meta.subj) || '';
+          const animCls = readerAnim === 'next' ? ' d3-book-anim-next' : (readerAnim === 'prev' ? ' d3-book-anim-prev' : '');
+          readerAnim = '';
+
+          el.innerHTML =
+            '<div class="d3-arch-gal-card" style="background:#0f172a;">' +
+              '<div class="d3-arch-gal-head">' +
+                '<button type="button" class="d3-arch-gal-close" onclick="D3ARCHIVE.backToToc()">≡ 目次</button>' +
+                '<span class="d3-arch-gal-title" style="flex:1;text-align:center;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+                  escHtml(subj + '｜' + title) +
+                '</span>' +
+                '<button type="button" class="d3-arch-gal-close" onclick="D3ARCHIVE.closeGallery()">✕ 閉じる</button>' +
+              '</div>' +
+              '<div id="d3-book-stage" class="d3-book-stage">' +
+                '<img class="d3-book-page-img' + animCls + '" src="' + escAttr(base + rel) + '" alt="' + escAttr(title) + '" />' +
+              '</div>' +
+              '<div class="d3-book-nav">' +
+                '<button type="button" class="d3-book-nav-btn"' + (readerIdx <= 0 ? ' disabled' : '') +
+                  ' onclick="D3ARCHIVE.turnGuidePage(-1)">← 前</button>' +
+                '<span class="d3-book-nav-info">p.' + pad2(cur.pageNum) + ' / ' + total + '</span>' +
+                '<button type="button" class="d3-book-nav-btn"' + (readerIdx >= total - 1 ? ' disabled' : '') +
+                  ' onclick="D3ARCHIVE.turnGuidePage(1)">次 →</button>' +
+              '</div>' +
+            '</div>';
+
+          const stage = document.getElementById('d3-book-stage');
+          if (stage) {
+            stage.addEventListener('touchstart', function (ev) {
+              if (ev.touches && ev.touches.length === 1) {
+                touchStartX = ev.touches[0].clientX;
+                touchStartY = ev.touches[0].clientY;
+              } else {
+                touchStartX = null;
+              }
+            }, { passive: true });
+            stage.addEventListener('touchend', function (ev) {
+              if (touchStartX === null || !ev.changedTouches || !ev.changedTouches.length) return;
+              const dx = ev.changedTouches[0].clientX - touchStartX;
+              const dy = ev.changedTouches[0].clientY - touchStartY;
+              touchStartX = null;
+              touchStartY = null;
+              if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                if (dx < 0) turnGuidePage(1);
+                else turnGuidePage(-1);
+              }
+            }, { passive: true });
+          }
+          return;
+        }
+
+        const counts = { all: total, '理論': 0, '電力': 0, '機械': 0, '法規': 0 };
+        allPages.forEach(function (e) {
           const s = (e.meta && e.meta.subj) || '';
           if (counts[s] != null) counts[s]++;
         });
@@ -49995,35 +50274,87 @@
             '</button>'
           );
         }).join('');
-        const base = state.activeBase || (isHttpPage() ? './past_archive/' : REMOTE_BASE);
-        const filtered = entries.filter(function (e) {
+
+        const modeBarHtml =
+          '<div class="d3-book-mode-bar">' +
+            '<div class="d3-book-mode-grp">' +
+              '<button type="button" class="d3-book-mode-btn' + (galleryMode === 'toc' ? ' is-active' : '') + '" onclick="D3ARCHIVE.setGalleryMode(\'toc\')">≡ 目次</button>' +
+              '<button type="button" class="d3-book-mode-btn' + (galleryMode === 'grid' ? ' is-active' : '') + '" onclick="D3ARCHIVE.setGalleryMode(\'grid\')">▦ サムネ</button>' +
+            '</div>' +
+            (total ? '<button type="button" class="d3-book-read-btn" onclick="D3ARCHIVE.openGuidePage(' + readerIdx + ')">📖 続きを読む (p.' + pad2(Math.min(readerIdx + 1, total)) + ')</button>' : '') +
+          '</div>';
+
+        const filtered = allPages.filter(function (e) {
           return gallerySubj === 'all' || (e.meta && e.meta.subj === gallerySubj);
         });
-        const gridHtml = filtered.length
-          ? filtered.map(function (e) {
-              const rel = String((e.meta && e.meta.src) || '').replace(/^past_archive\//, '');
-              const title = (e.meta && e.meta.title) || e.uid;
-              const subj = (e.meta && e.meta.subj) || '';
-              return (
-                '<button type="button" class="d3-arch-gal-item" onclick="D3ARCHIVE.openGuide(\'' + escAttr(e.uid) + '\')">' +
-                  '<img src="' + escAttr(base + rel) + '" alt="' + escAttr(title) + '" loading="lazy" />' +
-                  '<div class="d3-arch-gal-meta">' +
-                    '<span class="d3-arch-gal-subj">' + escHtml(subj) + '</span>' +
-                    '<div class="d3-arch-gal-cap">' + escHtml(title) + '</div>' +
-                  '</div>' +
-                '</button>'
-              );
-            }).join('')
-          : '<div class="d3-arch-empty" style="grid-column:1/-1;">この科目の図解はまだ準備中です。</div>';
+
+        let bodyHtml = '';
+        if (galleryMode === 'toc') {
+          const chMeta = [
+            { subj: '理論', ch: '第1章 理論', totalUnit: 8 },
+            { subj: '電力', ch: '第2章 電力', totalUnit: 8 },
+            { subj: '機械', ch: '第3章 機械', totalUnit: 9 },
+            { subj: '法規', ch: '第4章 法規', totalUnit: 6 }
+          ];
+          const chHtml = chMeta.filter(function (c) {
+            return gallerySubj === 'all' || gallerySubj === c.subj;
+          }).map(function (c) {
+            const rows = filtered.filter(function (e) { return e.meta && e.meta.subj === c.subj; });
+            const rowsHtml = rows.length
+              ? rows.map(function (e) {
+                  const title = (e.meta && e.meta.title) || e.uid;
+                  return (
+                    '<button type="button" class="d3-book-toc-row" onclick="D3ARCHIVE.openGuidePage(' + (e.pageNum - 1) + ')">' +
+                      '<span class="d3-book-pg-num">p.' + pad2(e.pageNum) + '</span>' +
+                      '<span class="d3-book-toc-title">' + escHtml(title) + '</span>' +
+                      '<span class="d3-book-toc-arrow">›</span>' +
+                    '</button>'
+                  );
+                }).join('')
+              : '<div style="padding:10px 12px;font-size:12px;color:#64748b;">準備中…</div>';
+            return (
+              '<div class="d3-book-ch">' +
+                '<div class="d3-book-ch-head">' +
+                  '<span>' + escHtml(c.ch) + '</span>' +
+                  '<span class="d3-book-ch-badge">' + rows.length + ' / ' + c.totalUnit + '</span>' +
+                '</div>' +
+                rowsHtml +
+              '</div>'
+            );
+          }).join('');
+          bodyHtml = chHtml || '<div class="d3-arch-empty">目次データがありません。</div>';
+        } else {
+          const gridHtml = filtered.length
+            ? filtered.map(function (e) {
+                const rel = String((e.meta && e.meta.src) || '').replace(/^past_archive\//, '');
+                const title = (e.meta && e.meta.title) || e.uid;
+                const subj = (e.meta && e.meta.subj) || '';
+                return (
+                  '<button type="button" class="d3-arch-gal-item" onclick="D3ARCHIVE.openGuidePage(' + (e.pageNum - 1) + ')">' +
+                    '<div class="d3-book-thumb-wrap">' +
+                      '<img src="' + escAttr(base + rel) + '" alt="' + escAttr(title) + '" loading="lazy" />' +
+                      '<span class="d3-book-thumb-pg">p.' + pad2(e.pageNum) + '</span>' +
+                    '</div>' +
+                    '<div class="d3-arch-gal-meta">' +
+                      '<span class="d3-arch-gal-subj">' + escHtml(subj) + '</span>' +
+                      '<div class="d3-arch-gal-cap">' + escHtml(title) + '</div>' +
+                    '</div>' +
+                  '</button>'
+                );
+              }).join('')
+            : '<div class="d3-arch-empty" style="grid-column:1/-1;">この科目の図解はまだ準備中です。</div>';
+          bodyHtml = '<div class="d3-arch-gal-grid">' + gridHtml + '</div>';
+        }
 
         el.innerHTML =
           '<div class="d3-arch-gal-card">' +
             '<div class="d3-arch-gal-head">' +
-              '<span class="d3-arch-gal-title">🎨 直感図解ギャラリー（' + entries.length + '/31枚）</span>' +
+              '<span class="d3-arch-gal-title">📖 直感図解テキスト（' + total + '/31ページ）</span>' +
               '<button type="button" class="d3-arch-gal-close" onclick="D3ARCHIVE.closeGallery()">✕ 閉じる</button>' +
             '</div>' +
+            modeBarHtml +
             '<div class="d3-arch-gal-tabs">' + tabsHtml + '</div>' +
-            '<div class="d3-arch-gal-body"><div class="d3-arch-gal-grid">' + gridHtml + '</div></div>' +
+            '<div class="d3-arch-gal-body">' + bodyHtml + '</div>' +
           '</div>';
       }
 
@@ -50032,16 +50363,66 @@
         renderGalleryInner();
       }
 
+      function setGalleryMode(mode) {
+        galleryMode = (mode === 'grid' || mode === 'reader') ? mode : 'toc';
+        renderGalleryInner();
+      }
+
+      function openGuidePage(idx) {
+        const allPages = getOrderedGuides();
+        if (!allPages.length) return;
+        const n = Math.max(0, Math.min(allPages.length - 1, Number(idx) || 0));
+        readerAnim = n > readerIdx ? 'next' : (n < readerIdx ? 'prev' : '');
+        readerIdx = n;
+        galleryMode = 'reader';
+        renderGalleryInner();
+        ensureGalleryDom().classList.add('is-open');
+        document.addEventListener('keydown', onBookKey);
+      }
+
+      function turnGuidePage(delta) {
+        const allPages = getOrderedGuides();
+        if (!allPages.length) return;
+        const next = readerIdx + (Number(delta) || 0);
+        if (next < 0 || next >= allPages.length) return;
+        readerAnim = delta > 0 ? 'next' : 'prev';
+        readerIdx = next;
+        galleryMode = 'reader';
+        renderGalleryInner();
+      }
+
+      function backToToc() {
+        galleryMode = 'toc';
+        renderGalleryInner();
+      }
+
+      function openGuide(unitId) {
+        if (!state.guides || !unitId || !state.guides[unitId]) return;
+        const allPages = getOrderedGuides();
+        const idx = allPages.findIndex(function (x) { return x.uid === unitId; });
+        if (idx >= 0) {
+          openGuidePage(idx);
+          return;
+        }
+        const g = state.guides[unitId];
+        const base = state.activeBase || (isHttpPage() ? './past_archive/' : REMOTE_BASE);
+        const rel = String(g.src || '').replace(/^past_archive\//, '');
+        openLightbox(base + rel, g.title || '直感図解ガイド');
+      }
+
       function openGallery(subj) {
         if (!state.guides || !Object.keys(state.guides).length) return;
         gallerySubj = subj || 'all';
+        if (galleryMode === 'reader') galleryMode = 'toc';
         renderGalleryInner();
         ensureGalleryDom().classList.add('is-open');
+        document.addEventListener('keydown', onBookKey);
       }
 
       function closeGallery() {
         const el = document.getElementById('d3-arch-gallery');
         if (el) el.classList.remove('is-open');
+        document.removeEventListener('keydown', onBookKey);
       }
 
       function scrollToRootTop() {
@@ -50314,6 +50695,10 @@
         openGallery: openGallery,
         closeGallery: closeGallery,
         setGalleryFilter: setGalleryFilter,
+        setGalleryMode: setGalleryMode,
+        openGuidePage: openGuidePage,
+        turnGuidePage: turnGuidePage,
+        backToToc: backToToc,
         resetFilters: resetFilters,
         openFormula: openFormula,
         retryLoad: retryLoad,
