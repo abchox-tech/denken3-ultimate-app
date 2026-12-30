@@ -68,5 +68,26 @@
     "title": "【接地工事】A・B・C・D種 接地抵抗値 まとめ",
     "w": 864,
     "h": 1152
+  },
+  "t_trans": {
+    "src": "past_archive/guides/t_trans.webp",
+    "subj": "理論",
+    "title": "【過渡現象】RC・RL回路 と 時定数 τ [s]",
+    "w": 864,
+    "h": 1152
+  },
+  "p_sub": {
+    "src": "past_archive/guides/p_sub.webp",
+    "subj": "電力",
+    "title": "【変電】開閉器 CB/DS・保護継電器・短絡電流",
+    "w": 864,
+    "h": 1152
+  },
+  "p_hydro": {
+    "src": "past_archive/guides/p_hydro.webp",
+    "subj": "電力",
+    "title": "【水力発電】出力 P = 9.8QHη [kW] と 水車",
+    "w": 864,
+    "h": 1152
   }
 }
